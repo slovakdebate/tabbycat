@@ -83,6 +83,8 @@ def expected_feedback_targets(debateadj, feedback_paths=None, debate=None):
 
     if feedback_paths == 'no-adjs':
         targets = []
+    elif feedback_paths == 'assessors':
+        targets = assessor_feedback_targets(debateadj.adjudicator_id, adjudicators.with_positions())
     elif feedback_paths == 'all-adjs' or debateadj.type == DebateAdjudicator.TYPE_CHAIR:
         targets = [(adj, pos) for adj, pos in adjudicators.with_positions() if adj.id != debateadj.adjudicator_id]
     elif feedback_paths == 'with-p-on-p' and debateadj.type == DebateAdjudicator.TYPE_PANEL:
@@ -97,6 +99,19 @@ def expected_feedback_targets(debateadj, feedback_paths=None, debate=None):
         targets = []
 
     return targets
+
+
+def assessor_feedback_targets(source_id, adjs_with_positions):
+    """Returns the (adj, pos) pairs that the adjudicator with id `source_id` is
+    expected to assess: everyone else on the panel whose base score is below
+    the source's assessor level. Adjudicators without an assessor level assess
+    no one."""
+    adjs_with_positions = list(adjs_with_positions)
+    source = next((adj for adj, _ in adjs_with_positions if adj.id == source_id), None)
+    if source is None or source.assessor_level is None:
+        return []
+    return [(adj, pos) for adj, pos in adjs_with_positions
+            if adj.id != source_id and adj.base_score is not None and adj.base_score < source.assessor_level]
 
 
 def get_feedback_overview(t, adjudicators):

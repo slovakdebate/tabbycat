@@ -673,3 +673,47 @@ class TestFeedbackProgress(TestCase):
         self.tournament.preferences['debate_rules__ballots_per_debate_elim'] = 'per-debate'
         progress = self.assertTeamProgress('orallist', True, 0, 1, 1, 0, 1, 0.0)
         self.assertEqual(len(progress.unexpected_trackers()), 1)
+
+    # ==========================================================================
+    # Assessors
+    # ==========================================================================
+
+    def _set_levels(self, **levels):
+        """`levels` maps adjudicator name to (base_score, assessor_level)."""
+        for name, (base, level) in levels.items():
+            Adjudicator.objects.filter(tournament=self.tournament, name=name).update(
+                base_score=base, assessor_level=level)
+
+    def _targets(self, debate, a):
+        from ..utils import expected_feedback_targets
+        return sorted(adj.name for adj, _ in expected_feedback_targets(self._da(debate, a), 'assessors'))
+
+    def test_assessor_targets_lower_base_scores_only(self):
+        # chair 0 assesses at 3.0; panellist 2 sits exactly at 3.0, so is not assessed
+        self._set_levels(**{'0': (2.5, 3.0), '1': (1.0, None), '2': (3.0, None), '3': (0.5, None)})
+        debate = self._create_debate((0, 1), (0, 1, 2), "aan", trainees=[3])
+        self.assertEqual(self._targets(debate, 0), ['1', '3'])
+        self.assertEqual(self._targets(debate, 1), [])
+        self.assertEqual(self._targets(debate, 2), [])
+        self.assertEqual(self._targets(debate, 3), [])
+
+    def test_assessor_level_is_not_fixed_to_one_value(self):
+        # A panellist assessing at 2.0 assesses the 1.5 chair and the 0.5 trainee,
+        # but not the 2.0 panellist; a 1.0 assessor only gets the trainee.
+        self._set_levels(**{'0': (1.5, None), '1': (2.5, 2.0), '2': (2.0, 1.0), '3': (0.5, None)})
+        debate = self._create_debate((0, 1), (0, 1, 2), "aan", trainees=[3])
+        self.assertEqual(self._targets(debate, 1), ['0', '3'])
+        self.assertEqual(self._targets(debate, 2), ['3'])
+        self.assertEqual(self._targets(debate, 0), [])
+
+    def test_assessor_mode_non_assessor_chair_owes_nothing(self):
+        self._set_levels(**{'0': (2.0, None), '1': (1.0, None), '2': (1.0, None)})
+        self._create_debate((0, 1), (0, 1, 2), "aan")
+        self.assertAdjudicatorProgress('assessors', 0, 0, 0, 0, 0, 1.0)
+        self.assertAdjudicatorProgress('minimal', 0, 0, 2, 0, 2, 0.0)
+
+    def test_assessor_mode_assessor_progress(self):
+        self._set_levels(**{'0': (2.0, None), '1': (3.0, 2.5), '2': (1.0, None)})
+        debate = self._create_debate((0, 1), (0, 1, 2), "aan")
+        self._create_feedback(self._da(debate, 1), 2)
+        self.assertAdjudicatorProgress('assessors', 1, 1, 2, 1, 1, 1/2)

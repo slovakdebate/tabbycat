@@ -22,7 +22,7 @@ class EditPanelOrDebateAdjSerializer(AdjudicatorSerializer, VueDraggableItemMixi
         model = AdjudicatorSerializer.Meta.model
         fields = (*AdjudicatorSerializer.Meta.fields,
                   *VueDraggableItemMixin.Meta.fields,
-                  'score')
+                  'score', 'assessor_level')
 
 
 class EditDebateAdjsDebateSerializer(DebateSerializerMixin):

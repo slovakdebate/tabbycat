@@ -71,6 +71,46 @@ h6,
   white-space: nowrap;
 }
 
+// Assessor level badge; same shape as the online badge, warm colour so the two
+// read apart when they sit next to each other.
+.assessor-status {
+  display: inline-block;
+  padding: 0.2em 0.4em;
+  border: 1px solid #fff;
+  border-radius: 0.25rem;
+  background-color: #9a5b00;
+  color: #fff;
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+// Online + assessor together become one segmented pill.
+.adj-status-badges {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  > .badge {
+    margin-left: 0;
+  }
+
+  > .badge:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > .badge + .badge {
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
 .lead .strong,
 .lead strong {
   font-weight: bold; // The font for .lead items doesn't have a 'bolder' weight

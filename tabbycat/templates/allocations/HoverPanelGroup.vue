@@ -1,5 +1,5 @@
 <script setup>
-import OnlineStatusBadge from '../components/OnlineStatusBadge.vue'
+import AdjudicatorStatusBadges from '../components/AdjudicatorStatusBadges.vue'
 defineProps({ groups: Array })
 </script>
 
@@ -12,10 +12,14 @@ defineProps({ groups: Array })
       >
         <button
           v-for="item in group"
-          :class="['btn', item.css]"
+          :class="['btn', item.css, {'d-inline-flex align-items-center': item.is_online || item.assessor_level != null}]"
         >
-          {{ item.title }}
-          <online-status-badge :online="item.is_online" />
+          <span class="text-truncate">{{ item.title }}</span>
+          <adjudicator-status-badges
+            class="flex-shrink-0"
+            :online="item.is_online"
+            :assessor-level="item.assessor_level"
+          />
         </button>
       </div>
     </template>

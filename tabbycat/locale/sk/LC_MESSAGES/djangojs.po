@@ -244,6 +244,28 @@ msgstr " Označiť prítomných ako dostupných"
 msgid " Set Not Checked-In as Unavailable"
 msgstr " Označiť neprítomných ako nedostupných"
 
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Participating remotely"
+msgstr "Zúčastňuje sa na diaľku"
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Online adjudicator: participating remotely"
+msgstr "Online rozhodca/rozhodkyňa: zúčastňuje sa na diaľku"
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Online"
+msgstr "Online"
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgctxt "assessor badge"
+msgid "A"
+msgstr "P"
+
+#: templates/components/AdjudicatorStatusBadges.vue
+#, javascript-format
+msgid "Assessor: gives feedback on adjudicators with a base score below %s"
+msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre nižším ako %s"
+
 #~ msgid "Scan Using Camera"
 #~ msgstr "Skenovanie pomocou fotoaparátu"
 

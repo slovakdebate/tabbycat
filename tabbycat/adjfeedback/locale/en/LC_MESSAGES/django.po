@@ -891,3 +891,8 @@ msgstr[1] ""
 #: adjfeedback/views.py:912
 msgid "Custom Feedback Questions"
 msgstr ""
+
+#: adjfeedback/templates/feedback_overview.html
+#, python-format
+msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects only assessors to submit feedback, on the members of their panel whose base score is below the assessor's level. Adjudicators who are not assessors are not expected to submit feedback on other adjudicators."
+msgstr ""

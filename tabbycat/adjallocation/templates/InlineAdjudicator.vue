@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import OnlineStatusBadge from '../../templates/components/OnlineStatusBadge.vue'
+import AdjudicatorStatusBadges from '../../templates/components/AdjudicatorStatusBadges.vue'
 import { useDragAndDropStore } from '../../templates/allocations/DragAndDropStore.js'
 import { useDjangoI18n } from '../../templates/composables/useDjangoI18n.js'
 import { useHighlightable } from '../../templates/composables/useHighlightable.js'
@@ -137,8 +137,9 @@ const showHovers = () => {
     <div class="text-truncate">
       {{ displayName }}<span v-if="symbol">&nbsp;{{ symbol }}</span>
     </div>
-    <online-status-badge
+    <adjudicator-status-badges
       :online="adjudicator.is_online"
+      :assessor-level="adjudicator.assessor_level"
       class="flex-shrink-0"
     />
   </div>

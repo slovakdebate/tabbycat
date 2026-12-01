@@ -2310,3 +2310,7 @@ msgstr ""
 #, python-format
 msgid "Tournament options saved based on preset %(name)s."
 msgstr ""
+
+#: options/preferences.py
+msgid "Assessors on panel members whose base score is below their assessor level"
+msgstr ""
