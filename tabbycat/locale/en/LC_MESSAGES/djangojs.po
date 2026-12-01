@@ -220,3 +220,25 @@ msgstr ""
 #: templates/tables/CheckboxTablesContainer.vue:197
 msgid " Set Not Checked-In as Unavailable"
 msgstr ""
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Participating remotely"
+msgstr ""
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Online adjudicator: participating remotely"
+msgstr ""
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgid "Online"
+msgstr ""
+
+#: templates/components/AdjudicatorStatusBadges.vue
+msgctxt "assessor badge"
+msgid "A"
+msgstr ""
+
+#: templates/components/AdjudicatorStatusBadges.vue
+#, javascript-format
+msgid "Assessor: gives feedback on adjudicators with a base score below %s"
+msgstr ""

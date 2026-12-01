@@ -27,6 +27,7 @@ const makePersonItem = (participant) => {
       'user',
     ),
     is_online: participant.is_online,
+    assessor_level: participant.assessor_level,
   }
 }
 
@@ -55,7 +56,7 @@ const makeClashItems = (clashes) => {
     for (const clash of clashes.adjudicator) {
       const adj = allAdjudicators.value?.[clash.id]
       if (adj) {
-        adjudicators.push({ ...makeItem(adj.name, 'conflictable hover-adjudicator', ''), is_online: adj.is_online })
+        adjudicators.push({ ...makeItem(adj.name, 'conflictable hover-adjudicator', ''), is_online: adj.is_online, assessor_level: adj.assessor_level })
       }
     }
   }
@@ -94,6 +95,7 @@ const makeHistoryItems = (histories) => {
         const css = `btn-xs-text btn-outline-info conflictable panel-histories-${history.ago}-ago`
         formattedHistories[history.ago].push({
           ...makeItem(adjName, css, false), is_online: allAdjudicators.value[history.id].is_online,
+          assessor_level: allAdjudicators.value[history.id].assessor_level,
         })
       }
     }

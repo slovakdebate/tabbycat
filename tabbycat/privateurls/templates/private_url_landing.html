@@ -126,7 +126,7 @@
     {% endif %}
 
     {% if pref.participant_feedback == 'private-urls' %}
-        {% if not object.adjudicator and pref.feedback_from_teams != 'no-one' or object.adjudicator and pref.feedback_paths != 'no-adjs' %}
+        {% if not object.adjudicator and pref.feedback_from_teams != 'no-one' or object.adjudicator and pref.feedback_paths != 'no-adjs' and pref.feedback_paths != 'assessors' or object.adjudicator and pref.feedback_paths == 'assessors' and object.adjudicator.assessor_level is not None %}
           {% trans "Submit Feedback" as text %}
           {% if object.adjudicator %}
             {% tournamenturl 'adjfeedback-public-add-from-adjudicator-randomised' url_key as url %}

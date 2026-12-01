@@ -398,6 +398,8 @@ class Exporter:
                 'independent': str(adj.independent).lower(),
                 'score': str(adj.base_score),
             })
+            if adj.assessor_level is not None:
+                adj_tag.set('assessor-level', str(adj.assessor_level))
 
             if adj.institution is not None:
                 adj_tag.set('institutions', INST_PREFIX + str(adj.institution_id))
@@ -834,6 +836,7 @@ class Importer:
                 institution=self.institutions.get(adj.get('institutions', "").split(" ")[0]),
                 independent=adj.get('independent', False) == 'true', adj_core=adj.get('core', False) == 'true',
                 is_tester=self._is_true(adj.get('tester', 'false')),
+                assessor_level=adj.get('assessor-level'),
                 name=adj.get('name'), gender=adj.get('gender', ''), email=adj.get('email', ''))
             adj_obj.save()
             self.adjudicators[adj.get('id')] = adj_obj

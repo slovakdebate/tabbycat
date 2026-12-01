@@ -720,6 +720,7 @@ class AdjudicatorSerializer(serializers.ModelSerializer):
             if not with_permission(permission=Permission.VIEW_FEEDBACK_OVERVIEW):
                 fields.pop('base_score')
                 fields.pop('trainee')
+                fields.pop('assessor_level')
 
             if not with_permission(permission=Permission.VIEW_PARTICIPANT_CONTACT):
                 fields.pop('email')

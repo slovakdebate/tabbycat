@@ -73,7 +73,8 @@
 .vue-draggable {
   position: relative; /* For the position of the tooltip */
 
-  .online-status {
+  .online-status,
+  .assessor-status {
     font-size: 0.6em;
     padding: 0.1em 0.3em;
   }

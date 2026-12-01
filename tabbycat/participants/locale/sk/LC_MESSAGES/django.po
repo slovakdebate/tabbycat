@@ -1333,3 +1333,11 @@ msgstr "Zaregistrovaný/á"
 
 #~ msgid "<strong>Don't forget:</strong> If this team should be conflicted against its own institution, you should add this conflict <strong>now</strong> in the <strong>Team-institution conflicts</strong> tab above, because the own-institution conflict is <strong>not</strong> automatically created when using this form."
 #~ msgstr "<strong>Nezabudni:</strong> Ak má mať tento tím konflikt s vlastným debatným klubom, pridaj tento konflikt <strong>teraz</strong> v tabe konfliktov tím-klub."
+
+#: participants/models.py
+msgid "assessor level"
+msgstr "úroveň posudzovateľa"
+
+#: participants/models.py
+msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
+msgstr "Nechajte prázdne, ak tento rozhodca nie je posudzovateľ. Od posudzovateľa sa očakáva spätná väzba na rozhodcov v jeho paneli, ktorých základné skóre je nižšie ako táto úroveň, ak je konfigurácia spätnej väzby nastavená na posudzovateľov."

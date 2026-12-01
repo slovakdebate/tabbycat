@@ -571,6 +571,7 @@ class FeedbackPaths(ChoicePreference):
         ('all-adjs', _("All adjudicators (including trainees) on each other")),
         ('with-p-on-p', _("Panellists on eachother and chairs, trainees on chairs, chairs on everyone")),
         ('no-adjs', _("Neither chairs, nor panellists nor trainees")),
+        ('assessors', _("Assessors on panel members whose base score is below their assessor level")),
     )
     default = 'with-p-on-c'
 

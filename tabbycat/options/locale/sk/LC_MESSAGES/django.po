@@ -2336,3 +2336,7 @@ msgstr "Nastavenia turnaja uložené podľa prednastavenia %(name)s."
 
 #~ msgid "Self-split ballots require Tabbycat default adjudicator weighting."
 #~ msgstr "Hlasovacie lístky s rozhodnutím 2 : 1 od jediného rozhodcu vyžadujú predvolené váhovanie rozhodcov Tabbycatu."
+
+#: options/preferences.py
+msgid "Assessors on panel members whose base score is below their assessor level"
+msgstr "Posudzovatelia na členov panelu so základným skóre nižším, než je ich úroveň posudzovateľa"

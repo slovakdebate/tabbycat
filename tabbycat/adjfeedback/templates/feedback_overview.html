@@ -22,6 +22,10 @@
     {% blocktrans trimmed asvar p1 %}
       The current <a href="{{ option_url }}" class="alert-link">feedback configuration</a> allows and expects all adjudicators (including trainees) to submit feedback on every other member of the panel (including trainees).
     {% endblocktrans %}
+  {% elif pref.feedback_paths == 'assessors' %}
+    {% blocktrans trimmed asvar p1 %}
+      The current <a href="{{ option_url }}" class="alert-link">feedback configuration</a> allows and expects only assessors to submit feedback, on the members of their panel whose base score is below the assessor's level. Adjudicators who are not assessors are not expected to submit feedback on other adjudicators.
+    {% endblocktrans %}
   {% elif pref.feedback_paths == 'no-adjs' %}
     {% blocktrans trimmed asvar p1 %}
       The current <a href="{{ option_url }}" class="alert-link">feedback configuration</a> disallows adjudicators to submit feedback on other members of the panel (including trainees).

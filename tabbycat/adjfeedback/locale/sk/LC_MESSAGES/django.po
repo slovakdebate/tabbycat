@@ -929,3 +929,8 @@ msgstr "Vlastné otázky spätnej väzby"
 
 #~ msgid "This tournament expects you to submit feedback <strong>only on the adjudicator who delivered the adjudication</strong>. Do not submit feedback on other adjudicators."
 #~ msgstr "Tento turnaj očakáva spätnú väzbu <strong>iba na rozhodcu/rozhodkyňu, ktorý/ktorá predniesol/a rozhodnutie</strong>. Neodosielaj spätnú väzbu na ostatných rozhodcov."
+
+#: adjfeedback/templates/feedback_overview.html
+#, python-format
+msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects only assessors to submit feedback, on the members of their panel whose base score is below the assessor's level. Adjudicators who are not assessors are not expected to submit feedback on other adjudicators."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že spätnú väzbu zasielajú iba posudzovatelia, a to na členov svojho panelu, ktorých základné skóre je nižšie ako úroveň posudzovateľa. Od rozhodcov, ktorí nie sú posudzovatelia, sa spätná väzba na iných rozhodcov neočakáva."
