@@ -242,3 +242,10 @@ msgstr ""
 #, javascript-format
 msgid "Assessor: gives feedback on adjudicators with a base score below %s"
 msgstr ""
+
+#: templates/modals/ModalForAllocating.vue
+msgid ""
+"Assign trainees only to assessors — trainees go only to rooms with\n"
+"                                         someone who can assess them, preferring assessors they\n"
+"                                         have not had before"
+msgstr ""

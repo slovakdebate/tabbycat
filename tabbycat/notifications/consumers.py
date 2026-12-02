@@ -52,7 +52,7 @@ class NotificationQueueConsumer(SyncConsumer):
             t = round.tournament
         else:
             round = None
-            t = Tournament.objects.get(pk=event['extra'].pop('tournament_id'))
+            t = Tournament.all_objects.get(pk=event['extra'].pop('tournament_id'))
             event['extra']['tournament'] = t
 
         from_email, reply_to = tournament_from_email(t)

@@ -539,3 +539,9 @@ SEASON_BREAKS_EXPORT_ENDPOINT = (
 )
 SEASON_BREAKS_EXPORT_TOKEN = RESULTS_EXPORT_TOKEN
 SEASON_BREAKS_EXPORT_TIMEOUT = int(os.environ.get('SEASON_BREAKS_EXPORT_TIMEOUT', '') or '10')
+
+# ==============================================================================
+# Easter egg (Konami code reveals this tournament's link)
+# ==============================================================================
+
+EASTER_EGG_TOURNAMENT_SLUG = os.environ.get('EASTER_EGG_TOURNAMENT_SLUG', '').strip()

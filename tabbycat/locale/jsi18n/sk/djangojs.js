@@ -59,6 +59,7 @@
     "Assessor: gives feedback on adjudicators with a base score below %s": "Posudzovate\u013e: d\u00e1va sp\u00e4tn\u00fa v\u00e4zbu rozhodcom so z\u00e1kladn\u00fdm sk\u00f3re ni\u017e\u0161\u00edm ako %s",
     "Assign Automatic Priorities by Bracket": "Priradi\u0165 automatick\u00e9 priority pod\u013ea ko\u0161a",
     "Assign Automatic Priorities by Liveness": "Priradi\u0165 automatick\u00e9 priority pod\u013ea liveness",
+    "Assign trainees only to assessors \u2014 trainees go only to rooms with\n                                         someone who can assess them, preferring assessors they\n                                         have not had before": "Pride\u013eova\u0165 shadows iba posudzovate\u013eom \u2014 shadows p\u00f4jdu iba do miestnost\u00ed s niek\u00fdm, kto ich m\u00f4\u017ee pos\u00fadi\u0165, prednostne k posudzovate\u013eom, ktor\u00fdch e\u0161te nemali",
     "August": "august",
     "Auto-Allocate": "Automatick\u00e9 pride\u013eovanie",
     "Auto-Allocate Adjudicators": "Automaticky prideli\u0165 rozhodcov",

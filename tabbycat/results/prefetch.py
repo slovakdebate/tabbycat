@@ -98,7 +98,7 @@ def populate_results(ballotsubs, tournament=None):
         return
 
     if tournament is None:
-        tournament = Tournament.objects.get(round__debate__ballotsubmission=ballotsubs[0])
+        tournament = Tournament.all_objects.get(round__debate__ballotsubmission=ballotsubs[0])
     positions = tournament.positions
 
     results_by_debate_id = {}

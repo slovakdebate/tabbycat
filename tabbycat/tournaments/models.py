@@ -22,7 +22,7 @@ PROHIBITED_TOURNAMENT_SLUGS = [
     'start', 'create', 'load-demo', # Setup Wizards
     'tournament', 'notifications', 'archive', 'api', 'breaks', 'feedback-export', 'converter', 'categories', # Cross-Tournament app's view roots
     'favicon.ico', 'robots.txt', 'navigatorPush.service.js', # Files that must be at top level
-    '__debug__', 'static', 'style', 'i18n', 'jsi18n']  # Misc
+    '__debug__', 'static', 'style', 'i18n', 'jsi18n', 'konami']  # Misc
 
 
 def validate_tournament_slug(value):
@@ -82,7 +82,22 @@ class TournamentCategory(models.Model):
         return any(ancestor.pk == other.pk for ancestor in self.get_ancestors())
 
 
+class VisibleTournamentManager(models.Manager):
+    """Default manager: hides the easter-egg tournament (EASTER_EGG_TOURNAMENT_SLUG)
+    from every listing, admin page, form choice and API list. Use
+    `Tournament.all_objects` when a lookup must still find it (e.g. by URL slug)."""
+
+    def get_queryset(self):
+        from django.conf import settings
+        qs = super().get_queryset()
+        slug = getattr(settings, 'EASTER_EGG_TOURNAMENT_SLUG', '')
+        return qs.exclude(slug=slug) if slug else qs
+
+
 class Tournament(models.Model):
+    objects = VisibleTournamentManager()
+    all_objects = models.Manager()
+
     name = models.CharField(max_length=100,
         verbose_name=_("name"),
         help_text=_("The full name, e.g. \"Australasian Intervarsity Debating Championships 2016\""))

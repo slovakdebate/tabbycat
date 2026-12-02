@@ -5,6 +5,8 @@ from math import exp
 from django.utils.translation import gettext as _, ngettext
 from munkres import Munkres
 
+from adjfeedback.utils import can_assess
+
 from .base import AdjudicatorAllocationError, BaseAdjudicatorAllocator, register
 from ..allocation import AdjudicatorAllocation
 
@@ -24,6 +26,7 @@ class BaseHungarianAllocator(BaseAdjudicatorAllocator):
         self.history_penalty = t.pref('adj_history_penalty')
         self.no_panellists = t.pref('no_panellist_position')
         self.no_trainees = t.pref('no_trainee_position')
+        self.trainees_to_assessors_only = t.pref('trainees_to_assessors_only')
         self.feedback_weight = self.round.feedback_weight
         self.user_warnings = []  # Surfaced to users for non-error disclosures
 
@@ -86,6 +89,9 @@ class BaseHungarianAllocator(BaseAdjudicatorAllocator):
         return cost
 
     def allocate_trainees(self, trainees, allocation, debates):
+        if self.trainees_to_assessors_only:
+            return self.allocate_trainees_to_assessors(trainees, allocation)
+
         if len(trainees) > 0 and len(debates) > 0:
             allocation_by_debate = {aa.container: aa for aa in allocation}
 
@@ -105,6 +111,80 @@ class BaseHungarianAllocator(BaseAdjudicatorAllocator):
             for debate, trainee in result:
                 allocation_by_debate[debate].trainees.append(trainee)
                 logger.info("allocating to %s: %s (t)", debate, trainee)
+
+    # Costs used when trainees may only go to assessors, in tiers so that each
+    # one outweighs everything below it put together:
+    #  - NO_ASSESSOR_COST: nobody in the room can assess the trainee. Pairs at
+    #    this cost are never allocated.
+    #  - ASSESSOR_CONFLICT_COST: the trainee conflicts with a team or panel
+    #    member. Allowed only if there's no other way to place the trainee.
+    #  - ASSESSOR_REPEAT_PENALTY: per previous round the trainee spent with one
+    #    of the room's assessors, plus up to half that again the more recent the
+    #    latest was. So the allocator first minimises repeats, then prefers the
+    #    assessor the trainee had longest ago.
+    #  - calc_cost(): room importance fit and history (at most a few million).
+    NO_ASSESSOR_COST = 1e15
+    ASSESSOR_CONFLICT_COST = 1e12
+    ASSESSOR_REPEAT_PENALTY = 1e7
+
+    def assessor_repeat_cost(self, trainee, assessors):
+        cost = 0
+        now = self.round.seq
+        for assessor in assessors:
+            rounds = self.history.adj_adj_rounds(trainee, assessor)
+            if rounds:
+                ago = max(now - max(rounds), 1)
+                cost += self.ASSESSOR_REPEAT_PENALTY * (len(rounds) + 0.5 / ago)
+        return cost
+
+    def allocate_trainees_to_assessors(self, trainees, allocation):
+        """Allocates trainees only to rooms where at least one chair or
+        panellist can assess them (see `can_assess()`). Rooms can take more than
+        one trainee: trainees are placed in passes, one per room per pass, until
+        every trainee is placed or no room can take any of the rest."""
+        allocation = [aa for aa in allocation if aa.chair is not None]
+        remaining = list(trainees)
+
+        while remaining and allocation:
+            cost_matrix = []
+            for aa in allocation:
+                voting = [aa.chair] + list(aa.panellists)
+                row = []
+                for trainee in remaining:
+                    assessors = [adj for adj in voting if can_assess(adj, trainee)]
+                    if not assessors:
+                        row.append(self.NO_ASSESSOR_COST)
+                        continue
+                    cost = self.calc_cost(aa.container, trainee, adjustment=-2.0, chair=aa.chair)
+                    cost += self.assessor_repeat_cost(trainee, assessors)
+                    if any(self.conflicts.conflict_adj_team(trainee, team) for team in aa.container.teams) or \
+                            any(self.conflicts.conflict_adj_adj(trainee, adj) for adj in voting):
+                        cost += self.ASSESSOR_CONFLICT_COST
+                    row.append(cost)
+                cost_matrix.append(row)
+
+            logger.info("optimizing trainees for assessors (matrix size: %d rooms by %d trainees)",
+                        len(cost_matrix), len(remaining))
+            indices = self.munkres.compute(cost_matrix)
+            placed = [(i, j) for i, j in indices
+                      if i < len(allocation) and j < len(remaining) and cost_matrix[i][j] < self.NO_ASSESSOR_COST]
+            if not placed:
+                break
+
+            for i, j in placed:
+                allocation[i].trainees.append(remaining[j])
+                logger.info("allocating to %s: %s (t, assessed)", allocation[i].container, remaining[j])
+            placed_trainees = {j for i, j in placed}
+            remaining = [t for j, t in enumerate(remaining) if j not in placed_trainees]
+
+        if remaining:
+            warning_msg = ngettext(
+                "%(count)s trainee was not allocated because no room has an assessor who can assess them: %(names)s",
+                "%(count)s trainees were not allocated because no room has an assessor who can assess them: %(names)s",
+                len(remaining),
+            ) % {'count': len(remaining), 'names': ", ".join(adj.name for adj in remaining)}
+            self.user_warnings.append(warning_msg)
+            logger.warning(warning_msg)
 
     def check_matrix_exists(self, n_debates, n_voting):
         if n_voting == 0:

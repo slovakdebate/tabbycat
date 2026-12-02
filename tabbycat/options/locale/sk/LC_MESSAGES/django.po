@@ -2360,3 +2360,11 @@ msgstr "Ak je zaškrtnuté, tím, ktorý mal v predkole duplicitnú (iron-person
 #: options/preferences.py
 msgid "Exclude iron-person rounds from wins and ballots"
 msgstr "Nezapočítať iron-person kolá do výhier a ballots"
+
+#: options/preferences.py
+msgid "When auto-allocating, only place trainees in rooms where someone on the panel can assess them (has an assessor level above the trainee's base score), and avoid repeating the same assessor for a trainee where possible"
+msgstr "Pri automatickom prideľovaní dávať shadows iba do miestností, kde ich niekto z panelu môže posúdiť (má úroveň posudzovateľa vyššiu, než je základné skóre shadowa), a podľa možnosti sa vyhýbať tomu, aby shadowa posudzoval ten istý posudzovateľ opakovane"
+
+#: options/preferences.py
+msgid "Assign trainees only to assessors"
+msgstr "Prideľovať shadows iba posudzovateľom"

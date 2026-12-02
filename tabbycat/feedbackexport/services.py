@@ -379,10 +379,10 @@ def load_tournament_for_activity(tournament):
     from seasonbreaks.models import BreakTournament
 
     if isinstance(tournament, BreakTournament):
-        return Tournament.objects.get(pk=tournament.tournament_id)
+        return Tournament.all_objects.get(pk=tournament.tournament_id)
     if isinstance(tournament, Tournament):
         return tournament
-    return Tournament.objects.get(pk=tournament)
+    return Tournament.all_objects.get(pk=tournament)
 
 
 def break_tournament_metadata(tournament):

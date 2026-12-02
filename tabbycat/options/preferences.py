@@ -492,6 +492,17 @@ class HideTraineePosition(BooleanPreference):
 
 
 @tournament_preferences_registry.register
+class TraineesToAssessorsOnly(BooleanPreference):
+    help_text = _("When auto-allocating, only place trainees in rooms where someone on the panel "
+        "can assess them (has an assessor level above the trainee's base score), and avoid "
+        "repeating the same assessor for a trainee where possible")
+    verbose_name = _("Assign trainees only to assessors")
+    section = draw_rules
+    name = 'trainees_to_assessors_only'
+    default = False
+
+
+@tournament_preferences_registry.register
 class ByeTeamResults(ChoicePreference):
     help_text = _("How to handle teams who were marked available yet excluded from"
         "a round (a bye)")

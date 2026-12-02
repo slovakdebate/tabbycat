@@ -56,6 +56,7 @@ class BaseEditDebateOrPanelAdjudicatorsView(DebateDragAndDropMixin, Administrato
             'draw_rules__adj_history_penalty',
             'draw_rules__preformed_panel_mismatch_penalty',
             'draw_rules__no_trainee_position',
+            'draw_rules__trainees_to_assessors_only',
             'draw_rules__no_panellist_position',
         ]
         info['allocationSettings'] = {}

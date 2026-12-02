@@ -609,3 +609,10 @@ msgstr[2] "Vymazané %(count)d tím-inštitúcia konflikty."
 #: adjallocation/views.py:458
 msgid "No changes were made to team-institution conflicts."
 msgstr "Žiadne zmeny neboli spravené pre tieto konflikty."
+
+#: adjallocation/allocators/hungarian.py
+msgid "%(count)s trainee was not allocated because no room has an assessor who can assess them: %(names)s"
+msgid_plural "%(count)s trainees were not allocated because no room has an assessor who can assess them: %(names)s"
+msgstr[0] "%(count)s shadow nebol pridelený, pretože žiadna miestnosť nemá posudzovateľa, ktorý ho môže posúdiť: %(names)s"
+msgstr[1] "%(count)s shadows neboli pridelení, pretože žiadna miestnosť nemá posudzovateľa, ktorý ich môže posúdiť: %(names)s"
+msgstr[2] "%(count)s shadows neboli pridelení, pretože žiadna miestnosť nemá posudzovateľa, ktorý ich môže posúdiť: %(names)s"
