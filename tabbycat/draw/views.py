@@ -485,7 +485,7 @@ class AdminDrawView(RoundMixin, AdministratorMixin, AdminDrawUtilitiesMixin, Vue
         metrics = self.tournament.pref('team_standings_precedence')
         pullup_penalty = self.tournament.pref('draw_pullup_penalty')
         extra_metrics = ['npullups'] if pullup_penalty > 0 else []
-        generator = TeamStandingsGenerator(metrics[0:1], (), extra_metrics=extra_metrics)
+        generator = TeamStandingsGenerator(metrics[0:1], (), extra_metrics=extra_metrics, for_draw=True)
         standings = generator.generate(teams, round=self.round.prev)
         draw_table = PositionBalanceReportDrawTableBuilder(view=self)
         draw_table.build(draw, teams, side_histories_before, side_histories_now, standings)
@@ -542,7 +542,7 @@ class AdminDrawView(RoundMixin, AdministratorMixin, AdminDrawUtilitiesMixin, Vue
                     'draw_strength_rank' not in extra_metrics
                 ):
                     extra_metrics.append('draw_strength_rank')
-                generator = TeamStandingsGenerator(metrics, rankings, extra_metrics=tuple(extra_metrics))
+                generator = TeamStandingsGenerator(metrics, rankings, extra_metrics=tuple(extra_metrics), for_draw=True)
                 standings = generator.generate(teams, round=r.prev)
                 if not r.is_break_round:
                     table.add_debate_ranking_columns(draw, standings)
@@ -656,7 +656,7 @@ class PositionBalanceReportView(RoundMixin, AdministratorMixin, VueTableTemplate
         metrics = self.tournament.pref('team_standings_precedence')
         pullup_penalty = self.tournament.pref('draw_pullup_penalty')
         extra_metrics = ['npullups'] if pullup_penalty > 0 else []
-        generator = TeamStandingsGenerator(metrics[0:1], (), extra_metrics=extra_metrics)
+        generator = TeamStandingsGenerator(metrics[0:1], (), extra_metrics=extra_metrics, for_draw=True)
         standings = generator.generate(teams, round=self.round.prev)
 
         if pullup_penalty > 0:
@@ -1461,7 +1461,7 @@ class EditDebateTeamsView(DebateDragAndDropMixin, AdministratorMixin, TemplateVi
         # TODO: account for shared teams
         teams = Team.objects.filter(tournament=self.tournament).prefetch_related('speaker_set', 'break_categories')
         teams = annotate_availability(teams, self.round)
-        populate_win_counts(teams)
+        populate_win_counts(teams, for_draw=True)
         serialized_teams = EditDebateTeamsTeamSerializer(teams, many=True)
         return self.json_render(serialized_teams.data)
 

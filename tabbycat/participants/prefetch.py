@@ -4,18 +4,32 @@ from django.db.models.functions import Coalesce
 from adjallocation.models import DebateAdjudicator
 from adjfeedback.models import AdjudicatorFeedback
 from participants.models import Adjudicator, Team
+from results.ironperson import excludes_iron_person_results
 from standings.teams import PointsMetricAnnotator, WinsMetricAnnotator
 
 
-def populate_win_counts(teams, round=None):
+def populate_win_counts(teams, round=None, for_draw=False):
     """Populates the `_win_count` and `_points` attributes of the teams in
-    `teams`. Operates in-place."""
+    `teams`. Operates in-place.
+
+    Unless `for_draw` is True (the counts are used for the draw or its
+    brackets), iron-person rounds are left out when the tournament excludes
+    them from wins and ballots (see results/ironperson.py)."""
 
     teams_by_id = {team.id: team for team in teams}
+    if not teams_by_id:
+        return
+
+    tournament = round.tournament if round is not None else next(iter(teams_by_id.values())).tournament
+    exclude = not for_draw and excludes_iron_person_results(tournament)
+    wins_annotator = WinsMetricAnnotator()
+    points_annotator = PointsMetricAnnotator()
+    wins_annotator.exclude_iron_person_results = exclude
+    points_annotator.exclude_iron_person_results = exclude
 
     teams_annotated = Team.objects.filter(id__in=teams_by_id.keys()).annotate(
-        win_count_annotation=WinsMetricAnnotator().get_annotation(round=round),
-        points_annotation=Coalesce(PointsMetricAnnotator().get_annotation(round=round), Value(0)),
+        win_count_annotation=wins_annotator.get_annotation(round=round),
+        points_annotation=Coalesce(points_annotator.get_annotation(round=round), Value(0)),
     )
 
     for team in teams_annotated:

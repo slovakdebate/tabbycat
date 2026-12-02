@@ -53,6 +53,7 @@ from adjallocation.allocation import AdjudicatorAllocation
 from adjallocation.models import DebateAdjudicator
 from draw.types import DebateSide
 
+from .ironperson import IRON_PERSON_COUNT, iron_person_mode, teamscore_speech_score
 from .result_info import DebateResultInfo
 from .scoresheet import (HighPointWinsRequiredScoresheet, LowPointWinsAllowedScoresheet, PolyEliminationScoresheet,
     PolyNoWinScoresheet, PolyScoresheet, ResultOnlyScoresheet, TiedPointWinsAllowedScoresheet)
@@ -1359,6 +1360,11 @@ class ConsensusDebateResultWithScores(DebateResultWithScoresMixin, ConsensusDeba
                 score = int(score)
             self.set_cross_score(cross_score.debate_team.side, cross_score.cross_examination, score)
 
+    def full_load_from_db(self):
+        super().full_load_from_db()
+        # Recovering the cross total from TeamScore.score depends on which
+        # speeches are duplicates, so it must run after load_speakers() has
+        # loaded the ghost flags.
         if self.using_cross_examinations and not self.crosses:
             self._load_cross_totals_from_team_scores()
 
@@ -1377,19 +1383,31 @@ class ConsensusDebateResultWithScores(DebateResultWithScoresMixin, ConsensusDeba
     def set_cross_total(self, side, score):
         self.scoresheet.set_cross_total(side, score)
 
-    def _speech_total_component(self, side):
-        if self.tournament.pref('teamscore_includes_ghosts'):
-            positions = self.positions
-        else:
-            positions = [pos for pos in self.positions if not self.get_ghost(side, pos)]
-
-        speech_total = 0.0
-        for pos in positions:
+    def _teamscore_speech_total(self, side, mode=None):
+        """Sum of what each speech contributes to the team score, applying the
+        iron-person behaviour to duplicate speeches. None if incomplete."""
+        if mode is None:
+            mode = iron_person_mode(self.tournament)
+        speech_total = 0
+        for pos in self.positions:
             score = self.get_score(side, pos)
             if score is None:
                 return None
-            speech_total += float(score)
+            contribution = teamscore_speech_score(
+                self.tournament, pos, score, self.get_ghost(side, pos),
+                self.scoresheet.criteria_scores[side][pos], mode=mode)
+            if contribution is None:
+                return None
+            speech_total += contribution
         return speech_total
+
+    def _speech_total_component(self, side):
+        # Must match the speech part of teamscore_field_score(), since it is
+        # subtracted from the saved TeamScore.score to recover cross totals.
+        speech_total = self._teamscore_speech_total(side)
+        if speech_total is None:
+            return None
+        return float(speech_total)
 
     def _load_cross_totals_from_team_scores(self):
         teamscores = self.ballotsub.teamscore_set.filter(
@@ -1481,12 +1499,13 @@ class ConsensusDebateResultWithScores(DebateResultWithScoresMixin, ConsensusDeba
     speakercriterionscore_field_score = get_criterion_score
 
     def teamscore_field_score(self, side):
-        if self.tournament.pref('teamscore_includes_ghosts'):
+        mode = iron_person_mode(self.tournament)
+        if mode == IRON_PERSON_COUNT:
             return self.scoresheet.get_total(side)
 
-        speech_total = sum(self.get_score(side, pos) for pos in self.positions if not self.get_ghost(side, pos))
+        speech_total = self._teamscore_speech_total(side, mode)
         cross_total = self.scoresheet.get_cross_total(side)
-        if cross_total is None:
+        if speech_total is None or cross_total is None:
             return None
         return speech_total + cross_total
 
@@ -1629,13 +1648,11 @@ class DebateResultByAdjudicatorWithScores(DebateResultWithScoresMixin, DebateRes
         self.scoresheets[adjudicator].set_cross_total(side, score)
 
     def _speech_total_component(self, adjudicator, side):
-        if self.tournament.pref('teamscore_includes_ghosts'):
-            positions = self.positions
-        else:
-            positions = [pos for pos in self.positions if not self.get_ghost(side, pos)]
-
+        # TeamScoreByAdj.score is always the adjudicator's raw ballot total
+        # (see teamscorebyadj_field_score()), so every speech counts here at
+        # its raw score, whatever the iron-person behaviour.
         speech_total = 0.0
-        for pos in positions:
+        for pos in self.positions:
             score = self.get_score(adjudicator, side, pos)
             if score is None:
                 return None
@@ -1695,11 +1712,24 @@ class DebateResultByAdjudicatorWithScores(DebateResultWithScoresMixin, DebateRes
         return self.scoresheets[adj].get_total(side)
 
     def _teamscore_score_component(self, adj, side):
-        if self.tournament.pref('teamscore_includes_ghosts'):
-            return self.scoresheets[adj].get_total(side)
+        mode = iron_person_mode(self.tournament)
+        sheet = self.scoresheets[adj]
+        if mode == IRON_PERSON_COUNT:
+            return sheet.get_total(side)
 
-        speech_total = sum(self.get_score(adj, side, pos) for pos in self.positions if not self.get_ghost(side, pos))
-        cross_total = self.scoresheets[adj].get_cross_total(side)
+        speech_total = 0
+        for pos in self.positions:
+            score = sheet.get_score(side, pos)
+            if score is None:
+                return None
+            contribution = teamscore_speech_score(
+                self.tournament, pos, score, self.get_ghost(side, pos),
+                sheet.criteria_scores[side][pos], mode=mode)
+            if contribution is None:
+                return None
+            speech_total += contribution
+
+        cross_total = sheet.get_cross_total(side)
         if cross_total is None:
             return None
         return speech_total + cross_total

@@ -63,7 +63,7 @@ def calculate_anticipated_draw(round):
         teams=True, adjudicators=False, speakers=False, venues=False)
     if round.prev.prev:
         populate_win_counts([team for debate in debates for team in debate.teams],
-            round=round.prev.prev)
+            round=round.prev.prev, for_draw=True)
     else:
         # just say everyone is on zero (since no rounds have finished yet)
         for debate in debates:

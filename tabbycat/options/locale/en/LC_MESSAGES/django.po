@@ -209,14 +209,6 @@ msgstr ""
 msgid "Ballot introduction/explanation"
 msgstr ""
 
-#: options/preferences.py:151
-msgid "If checked, all speaker scores, including for duplicate speeches, will be counted for team scores"
-msgstr ""
-
-#: options/preferences.py:152
-msgid "Team score includes ghosts"
-msgstr ""
-
 #: options/preferences.py:159 options/templates/preferences_index.html:20
 msgid "Draw Rules"
 msgstr ""
@@ -2313,4 +2305,32 @@ msgstr ""
 
 #: options/preferences.py
 msgid "Assessors on panel members whose base score is below their assessor level"
+msgstr ""
+
+#: options/preferences.py
+msgid "How duplicate (iron-person) speeches count towards team scores and margins. Duplicate speeches never count towards speaker standings, and the winner is always taken from the ballot. Ballots already entered are recalculated only when they are resaved."
+msgstr ""
+
+#: options/preferences.py
+msgid "Iron person behaviour"
+msgstr ""
+
+#: options/preferences.py
+msgid "Count duplicate speeches normally"
+msgstr ""
+
+#: options/preferences.py
+msgid "Don't count duplicate speeches"
+msgstr ""
+
+#: options/preferences.py
+msgid "Count duplicate speeches at the minimum score"
+msgstr ""
+
+#: options/preferences.py
+msgid "If checked, a team that had a duplicate (iron-person) speech in a preliminary round gets no win, points or ballots from that round in the standings, breaks and season breaks. The draw still counts them. Team speaker scores are unaffected. Byes always count."
+msgstr ""
+
+#: options/preferences.py
+msgid "Exclude iron-person rounds from wins and ballots"
 msgstr ""

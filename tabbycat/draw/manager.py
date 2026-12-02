@@ -500,7 +500,8 @@ class PowerPairedDrawManager(BaseDrawManager):
             extra_metrics.add('npullups')
         extra_metrics -= set(metrics)
 
-        generator = TeamStandingsGenerator(metrics, ('rank', 'subrank'), tiebreak="random", extra_metrics=list(extra_metrics))
+        generator = TeamStandingsGenerator(metrics, ('rank', 'subrank'), tiebreak="random", extra_metrics=list(extra_metrics),
+                                           for_draw=True)
         standings = generator.generate(teams, round=self.round.prev)
 
         ranked = []

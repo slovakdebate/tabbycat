@@ -10,6 +10,7 @@ from draw.models import Debate, DebateTeam
 from draw.types import DebateSide
 from tournaments.models import Round
 
+from .ironperson import iron_person_mode, teamscore_speech_score
 from .models import BallotSubmission, CrossExaminationScore, SpeakerScore, TeamScore
 
 logger = logging.getLogger(__name__)
@@ -580,6 +581,7 @@ def _calculate_running_bye_averages(debateteam, *, lineup, criteria, crosses, po
 
     cross_scores = []
     if tournament.pref('cross_examinations_enabled'):
+        iron_mode = iron_person_mode(tournament)
         teamscore_lookup = list(_confirmed_real_team_scores(debateteam.team, tournament))
         for teamscore in teamscore_lookup:
             if teamscore.score is None:
@@ -587,10 +589,20 @@ def _calculate_running_bye_averages(debateteam, *, lineup, criteria, crosses, po
             speakers = SpeakerScore.objects.filter(
                 ballot_submission=teamscore.ballot_submission,
                 debate_team=teamscore.debate_team,
-            )
-            if not tournament.pref('teamscore_includes_ghosts'):
-                speakers = speakers.filter(ghost=False)
-            speech_total = sum(float(score) for score in speakers.values_list('score', flat=True))
+            ).prefetch_related('speakercriterionscore_set__criterion')
+            # Subtract the speeches exactly as they counted in the saved team
+            # score, including the iron-person behaviour for duplicates.
+            speech_total = 0.0
+            for ss in speakers:
+                filled = {cs.criterion_id: cs.score for cs in ss.speakercriterionscore_set.all()}
+                criteria_scores = {
+                    criterion: filled.get(criterion.id)
+                    for criterion in criteria
+                    if criterion.applies_to_position(ss.position, reply_position, using_replies)
+                }
+                contribution = teamscore_speech_score(
+                    tournament, ss.position, float(ss.score), ss.ghost, criteria_scores, mode=iron_mode)
+                speech_total += float(contribution or 0)
             cross_scores.append(float(teamscore.score) - speech_total)
 
     if cross_scores:

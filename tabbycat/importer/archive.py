@@ -47,10 +47,13 @@ class Exporter:
             'name': tournament.name,
             'short': tournament.short_name,
             'adjudicator-weighting': tournament.pref('adjudicator_weighting'),
-            'teamscore-includes-ghosts': str(tournament.pref('teamscore_includes_ghosts')).lower(),
+            'iron-person-behaviour': tournament.pref('iron_person_behaviour'),
+            # Legacy attribute, kept so older versions can still read the archive
+            'teamscore-includes-ghosts': str(tournament.pref('iron_person_behaviour') == 'count').lower(),
             'winners-in-ballots': tournament.pref('winners_in_ballots'),
             'score-aggregation-function': tournament.pref('score_aggregation_function'),
             'allow-self-split-ballots': str(tournament.pref('allow_self_split_ballots')).lower(),
+            'exclude-iron-person-results': str(tournament.pref('exclude_iron_person_results')).lower(),
             'ballots-per-debate-prelim': tournament.pref('ballots_per_debate_prelim'),
             'ballots-per-debate-elim': tournament.pref('ballots_per_debate_elim'),
         })
@@ -614,10 +617,16 @@ class Importer:
             if adjudicator_weighting in self.ADJUDICATOR_WEIGHTING_CHOICES:
                 self.tournament.preferences['debate_rules__adjudicator_weighting'] = adjudicator_weighting
                 self.tournament._prefs.pop('adjudicator_weighting', None)
-            teamscore_includes_ghosts = self.root.get('teamscore-includes-ghosts')
-            if teamscore_includes_ghosts is not None:
-                self.tournament.preferences['scoring__teamscore_includes_ghosts'] = self._is_true(teamscore_includes_ghosts)
-                self.tournament._prefs.pop('teamscore_includes_ghosts', None)
+            iron_person_behaviour = self.root.get('iron-person-behaviour')
+            if iron_person_behaviour not in {'count', 'exclude', 'minimum'}:
+                teamscore_includes_ghosts = self.root.get('teamscore-includes-ghosts')
+                if teamscore_includes_ghosts is not None:
+                    iron_person_behaviour = 'count' if self._is_true(teamscore_includes_ghosts) else 'exclude'
+                else:
+                    iron_person_behaviour = None
+            if iron_person_behaviour is not None:
+                self.tournament.preferences['scoring__iron_person_behaviour'] = iron_person_behaviour
+                self.tournament._prefs.pop('iron_person_behaviour', None)
             winners_in_ballots = self.root.get('winners-in-ballots')
             if winners_in_ballots in {'none', 'high-points', 'tied-points', 'low-points'}:
                 self.tournament.preferences['debate_rules__winners_in_ballots'] = winners_in_ballots
@@ -631,6 +640,10 @@ class Importer:
                 raise ValueError("Median scoring requires default adjudicator weighting")
             self.tournament.preferences['scoring__score_aggregation_function'] = aggregation
             self.tournament.preferences['data_entry__allow_self_split_ballots'] = allow_self_split
+            exclude_iron = self.root.get('exclude-iron-person-results')
+            if exclude_iron is not None:
+                self.tournament.preferences['standings__exclude_iron_person_results'] = self._is_true(exclude_iron)
+                self.tournament._prefs.pop('exclude_iron_person_results', None)
 
     def import_score_components(self):
         self.score_criteria = {}

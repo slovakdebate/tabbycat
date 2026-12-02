@@ -4,6 +4,7 @@ import logging
 from django.db.models import Count, Max, Q, Sum
 from django.utils.translation import gettext_lazy as _
 
+from results.ironperson import counted_result_q, excludes_iron_person_results
 from standings.teams import TeamStandingsGenerator
 from tournaments.models import Round
 
@@ -101,7 +102,13 @@ def calculate_live_thresholds(bc, tournament, round):
     total_rounds = tournament.prelim_rounds().count()
 
     if not bc.is_general:
+        # Kept in one filter() call so that all conditions apply to the same
+        # TeamScore rows that are summed below.
+        counted = Q()
+        if excludes_iron_person_results(tournament):
+            counted = counted_result_q('debateteam__teamscore__', 'debateteam__side')
         team_scores = bc.team_set.filter(
+            counted,
             debateteam__debate__round__seq__lt=round.seq,
             debateteam__teamscore__ballot_submission__confirmed=True,
             debateteam__teamscore__points__isnull=False,

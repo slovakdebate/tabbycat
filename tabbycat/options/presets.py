@@ -217,7 +217,7 @@ class BritishParliamentaryPreferences(PreferencesPreset):
     scoring__score_max                         = Decimal('100') # WUDC Schedule 1: 5.3
     scoring__score_step                        = Decimal('1')
     scoring__maximum_margin                    = 0.0
-    scoring__teamscore_includes_ghosts         = True  # WUDC 35.9.3.2
+    scoring__iron_person_behaviour             = 'count'  # WUDC 35.9.3.2
     # Debate Rules
     debate_rules__substantive_speakers         = 2
     debate_rules__teams_in_debate              = 4
@@ -518,7 +518,7 @@ class SDLFormatPreferences(PreferencesPreset):
     scoring__cross_score_max                   = Decimal('24')
     scoring__cross_score_step                  = Decimal('1')
     scoring__margin_includes_dissenters        = False
-    scoring__teamscore_includes_ghosts         = True
+    scoring__iron_person_behaviour             = 'count'
 
     # Draw Rules
     draw_rules__adj_min_voting_score           = 1.0

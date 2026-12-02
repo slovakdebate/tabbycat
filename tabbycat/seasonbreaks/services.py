@@ -10,6 +10,7 @@ from django.utils import timezone
 from adjallocation.models import DebateAdjudicator
 from draw.types import DebateSide
 from participants.models import Adjudicator, Speaker, Team
+from results.ironperson import counts_result, excludes_iron_person_results
 from results.models import BallotSubmission, SpeakerScore, TeamScore
 from tournaments.models import Round
 
@@ -306,6 +307,7 @@ def freeze_break_tournament(break_tournament: BreakTournament) -> dict:
     speaker_totals = defaultdict(lambda: {'speeches': 0, 'round_ids': set()})
 
     if break_tournament.counts_for_break:
+        exclude_iron = excludes_iron_person_results(tournament)
         team_scores = TeamScore.objects.filter(
             ballot_submission__confirmed=True,
             ballot_submission__discarded=False,
@@ -316,9 +318,12 @@ def freeze_break_tournament(break_tournament: BreakTournament) -> dict:
         for team_score in team_scores:
             team = team_score.debate_team.team
             totals = team_totals[team]
-            if team_score.win:
+            # Iron-person rounds may give no wins or ballots (speaker score
+            # still counts); see results/ironperson.py.
+            counts = not exclude_iron or counts_result(team_score)
+            if counts and team_score.win:
                 totals['wins'] += 1
-            if team_score.votes_given is not None and team_score.votes_possible:
+            if counts and team_score.votes_given is not None and team_score.votes_possible:
                 totals['ballots'] += (team_score.votes_given / team_score.votes_possible) * 3
             if team_score.score is not None:
                 totals['speaker_score'] += team_score.score
