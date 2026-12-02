@@ -9,6 +9,7 @@ from django.db.models import Avg, Case, Count, F, FloatField, Max, Min, OuterRef
 from django.db.models.functions import Cast, Coalesce, NullIf, Round as RoundScore
 from django.utils.translation import gettext_lazy as _
 
+from results.ironperson import counted_result_q
 from results.models import SpeakerScore, TeamScore
 from tournaments.models import Round
 
@@ -66,6 +67,9 @@ class TeamMetricQuerySetMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator):
 
     query_group = 'team__debateteam__teamscore'
     round_value = False
+    # All team-result metrics in speaker standings count wins, points or
+    # ballots, so they skip iron-person rounds when flagged.
+    affected_by_iron_person = True
 
     def get_field(self):
         return self.field
@@ -79,6 +83,8 @@ class TeamMetricQuerySetMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator):
         )
         if self.where_value is not None:
             annotation_filter &= Q(**{self.field: self.where_value})
+        if self.affected_by_iron_person and self.exclude_iron_person_results:
+            annotation_filter &= counted_result_q('team__debateteam__teamscore__', 'team__debateteam__side')
 
         return self.function(self.get_field(), filter=annotation_filter)
 

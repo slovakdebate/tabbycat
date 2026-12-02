@@ -118,27 +118,15 @@ def populate_results(ballotsubs, tournament=None):
         crosses = []
 
     def _speech_component_consensus(result, side):
-        if tournament.pref('teamscore_includes_ghosts'):
-            positions_for_total = positions
-        else:
-            positions_for_total = [pos for pos in positions if not result.get_ghost(side, pos)]
-
-        speech_total = 0.0
-        for pos in positions_for_total:
-            score = result.get_score(side, pos)
-            if score is None:
-                return None
-            speech_total += float(score)
-        return speech_total
+        # Same as the speech part of the saved TeamScore.score, including the
+        # iron-person behaviour for duplicate speeches.
+        return result._speech_total_component(side)
 
     def _speech_component_by_adj(result, adjudicator, side):
-        if tournament.pref('teamscore_includes_ghosts'):
-            positions_for_total = positions
-        else:
-            positions_for_total = [pos for pos in positions if not result.get_ghost(side, pos)]
-
+        # TeamScoreByAdj.score is the adjudicator's raw ballot total, so every
+        # speech counts at its raw score here.
         speech_total = 0.0
-        for pos in positions_for_total:
+        for pos in positions:
             score = result.get_score(adjudicator, side, pos)
             if score is None:
                 return None

@@ -75,6 +75,9 @@ class BaseMetricAnnotator:
     listed = True
     ascending = False  # if True, this metric is sorted in ascending order, not descending
     none_is_lowest = False  # if True, None sorts below all numeric values rather than as zero
+    # Set by the standings generator; annotators that count wins, points or
+    # ballots skip iron-person rounds when it's True (results/ironperson.py).
+    exclude_iron_person_results = False
 
     def run(self, queryset, standings, round=None, tournament=None):
         standings.record_added_metric(

@@ -367,9 +367,13 @@ class Team(models.Model):
         try:
             return self._wins_count
         except AttributeError:
+            from results.ironperson import counted_result_q, excludes_iron_person_results
             from results.models import TeamScore
-            self._wins_count = TeamScore.objects.filter(ballot_submission__confirmed=True,
-                    debate_team__team=self, win=True).count()
+            scores = TeamScore.objects.filter(ballot_submission__confirmed=True,
+                    debate_team__team=self, win=True)
+            if excludes_iron_person_results(self.tournament):
+                scores = scores.filter(counted_result_q('', 'debate_team__side'))
+            self._wins_count = scores.count()
             return self._wins_count
 
     @property
@@ -381,10 +385,13 @@ class Team(models.Model):
         try:
             return self._points
         except AttributeError:
+            from results.ironperson import excludes_iron_person_results
             from standings.teams import PointsMetricAnnotator
+            annotator = PointsMetricAnnotator()
+            annotator.exclude_iron_person_results = excludes_iron_person_results(self.tournament)
             self._points = self.__class__.objects.filter(
                 id=self.id,
-            ).aggregate(p=Coalesce(PointsMetricAnnotator().get_annotation(), Value(0)))['p']
+            ).aggregate(p=Coalesce(annotator.get_annotation(), Value(0)))['p']
             return self._points
 
     @cached_property

@@ -156,7 +156,7 @@ class MultiRoundEditDebateAdjudicatorsView(BaseEditDebateOrPanelAdjudicatorsView
         ).select_related('round__tournament', 'venue').prefetch_related(*prefetches)
 
         if self.prefetch_teams:
-            populate_win_counts([dt.team for debate in draw for dt in debate.debateteam_set.all()])
+            populate_win_counts([dt.team for debate in draw for dt in debate.debateteam_set.all()], for_draw=True)
         return draw
 
 

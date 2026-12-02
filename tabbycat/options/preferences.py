@@ -147,12 +147,19 @@ class BallotIntroduction(LongStringPreference):
 
 
 @tournament_preferences_registry.register
-class TeamScoreIncludesGhost(BooleanPreference):
-    help_text = _("If checked, all speaker scores, including for duplicate speeches, will be counted for team scores")
-    verbose_name = _("Team score includes ghosts")
+class IronPersonBehaviour(ChoicePreference):
+    help_text = _("How duplicate (iron-person) speeches count towards team scores and margins. "
+        "Duplicate speeches never count towards speaker standings, and the winner is always "
+        "taken from the ballot. Ballots already entered are recalculated only when they are resaved.")
+    verbose_name = _("Iron person behaviour")
     section = scoring
-    name = 'teamscore_includes_ghosts'
-    default = True
+    name = 'iron_person_behaviour'
+    choices = (
+        ('count', _("Count duplicate speeches normally")),
+        ('exclude', _("Don't count duplicate speeches")),
+        ('minimum', _("Count duplicate speeches at the minimum score")),
+    )
+    default = 'count'
 
 
 # ==============================================================================
@@ -864,6 +871,17 @@ class StandingsMissedReplies(IntegerPreference):
     section = standings
     name = 'standings_missed_replies'
     default = -1
+
+
+@tournament_preferences_registry.register
+class ExcludeIronPersonResults(BooleanPreference):
+    help_text = _("If checked, a team that had a duplicate (iron-person) speech in a preliminary round gets "
+        "no win, points or ballots from that round in the standings, breaks and season breaks. The draw "
+        "still counts them. Team speaker scores are unaffected. Byes always count.")
+    verbose_name = _("Exclude iron-person rounds from wins and ballots")
+    section = standings
+    name = 'exclude_iron_person_results'
+    default = False
 
 
 @tournament_preferences_registry.register

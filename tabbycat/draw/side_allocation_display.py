@@ -50,7 +50,8 @@ def get_team_navigation(tournament, selected_round, teams):
 
     try:
         extra_metrics = [key for key in ("wins", "num_adjs", "speaks_sum") if key not in metrics]
-        generator = TeamStandingsGenerator(metrics, ("rank",) if metrics else (), extra_metrics=extra_metrics, tiebreak="shortname")
+        generator = TeamStandingsGenerator(metrics, ("rank",) if metrics else (), extra_metrics=extra_metrics, tiebreak="shortname",
+                                           for_draw=True)
         ranked_teams = tournament.team_set.filter(id__in=[team.id for team in teams]).exclude(type=Team.TYPE_BYE)
         standings = list(generator.generate(ranked_teams, round=previous_round))
     except StandingsError:

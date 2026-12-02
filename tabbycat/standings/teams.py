@@ -10,6 +10,7 @@ from django.db.models import Avg, Count, F, FloatField, PositiveIntegerField, Pr
 from django.db.models.functions import Cast, NullIf, Round as RoundScore
 from django.utils.translation import gettext_lazy as _
 
+from results.ironperson import counted_result_q
 from results.models import TeamScore
 from tournaments.models import Round
 
@@ -88,6 +89,11 @@ class TeamScoreQuerySetMetricAnnotator(QuerySetMetricAnnotator):
 
     exclude_unconfirmed = True
 
+    # Metrics counting wins, points or ballots. These skip iron-person rounds
+    # when the generator sets `exclude_iron_person_results` (see
+    # results/ironperson.py).
+    affected_by_iron_person = False
+
     def get_field(self):
         """Subclasses with complicated fields override this method."""
         return 'debateteam__teamscore__' + self.field
@@ -105,6 +111,8 @@ class TeamScoreQuerySetMetricAnnotator(QuerySetMetricAnnotator):
             annotation_filter &= Q(debateteam__teamscore__ballot_submission__confirmed=True)
         if self.where_value is not None:
             annotation_filter &= Q(**{self.get_where_field(): self.where_value})
+        if self.affected_by_iron_person and self.exclude_iron_person_results:
+            annotation_filter &= counted_result_q('debateteam__teamscore__', 'debateteam__side')
         return annotation_filter
 
     def get_annotation(self, round=None):
@@ -116,6 +124,7 @@ class TeamScoreQuerySetMetricAnnotator(QuerySetMetricAnnotator):
 
 class PointsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     """Metric annotator for total number of points."""
+    affected_by_iron_person = True
     key = "points"
     name = _("points")
     abbr = _("Pts")
@@ -130,6 +139,7 @@ class PointsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
 
 class WinsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     """Metric annotator for total number of wins."""
+    affected_by_iron_person = True
     key = "wins"
     name = _("wins")
     abbr = _("Wins")
@@ -260,6 +270,7 @@ class BaseDrawStrengthMetricAnnotator(BaseMetricAnnotator):
         opponent_annotator = self.opponent_annotator()
         # Round the final draw strength, not the individual opponents' totals.
         opponent_annotator.round_value = False
+        opponent_annotator.exclude_iron_person_results = self.exclude_iron_person_results
         opp_metric_queryset = opponent_annotator.get_annotated_queryset(
                 queryset[0].tournament.team_set.all(), round)
         opp_metric_queryset_teams = {team.id: team for team in opp_metric_queryset}
@@ -383,6 +394,7 @@ class NumberOfAdjudicatorsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     abbr = _("Ballots")
     choice_name = _("votes/ballots carried")
     function = Sum
+    affected_by_iron_person = True
 
     def __init__(self, adjs_per_debate=3):
         self.adjs_per_debate = adjs_per_debate
@@ -405,6 +417,7 @@ class NumberOfAdjudicatorsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
 
 class NumberOfFirstsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     key = "firsts"
+    affected_by_iron_person = True
     name = _("number of firsts")
     abbr = _("1sts")
 
@@ -415,6 +428,7 @@ class NumberOfFirstsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
 
 class NumberOfSecondsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     key = "seconds"
+    affected_by_iron_person = True
     name = _("number of seconds")
     abbr = _("2nds")
 
@@ -425,6 +439,7 @@ class NumberOfSecondsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
 
 class NumberOfThirdsMetricAnnotator(TeamScoreQuerySetMetricAnnotator):
     key = "thirds"
+    affected_by_iron_person = True
     name = _("number of thirds")
     abbr = _("3rds")
 
@@ -466,6 +481,8 @@ class WhoBeatWhomMetricAnnotator(RepeatedMetricAnnotator):
 
         if round is not None:
             ts = ts.filter(debate_team__debate__round__seq__lte=round.seq)
+        if self.exclude_iron_person_results:
+            ts = ts.filter(counted_result_q('', 'debate_team__side'))
 
         ts = ts.aggregate(Sum('points'))
         logger.info("who beat whom, %s %s vs %s %s: %s",

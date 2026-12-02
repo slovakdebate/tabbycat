@@ -6,6 +6,8 @@ import random
 from django.db.models import Q
 from django.utils.translation import gettext as _
 
+from results.ironperson import excludes_iron_person_results
+
 from .metrics import metricgetter, QuerySetMetricAnnotator, RepeatedMetricAnnotator
 
 logger = logging.getLogger(__name__)
@@ -291,6 +293,9 @@ class BaseStandingsGenerator:
         "tiebreak": "random",
         "rank_filter": (None, None),  # (Field name, Min value)
         "include_filter": None,  # not currently used by other code,
+        # True when the standings are used to make the draw: iron-person
+        # rounds then still count towards wins, points and ballots.
+        "for_draw": False,
     }
 
     TIEBREAK_FUNCTIONS = {
@@ -331,6 +336,23 @@ class BaseStandingsGenerator:
         if self.options["include_filter"]:
             standings.filter(self.options["include_filter"])
 
+    @staticmethod
+    def _infer_tournament(queryset):
+        instance = queryset.first()
+        if instance is None:
+            return None
+        tournament = getattr(instance, 'tournament', None)
+        if tournament is None and getattr(instance, 'team', None) is not None:
+            tournament = instance.team.tournament
+        return tournament
+
+    def _set_iron_person_exclusion(self, tournament):
+        """Tells the metric annotators whether to skip the wins, points and
+        ballots of iron-person rounds (see results/ironperson.py)."""
+        exclude = not self.options["for_draw"] and excludes_iron_person_results(tournament)
+        for annotator in self.metric_annotators:
+            annotator.exclude_iron_person_results = exclude
+
     def get_rank_filter(self):
         return lambda info: info.metrics[self.options["rank_filter"][0]] >= self.options["rank_filter"][1]
 
@@ -347,6 +369,8 @@ class BaseStandingsGenerator:
         tournament = tournament or getattr(round, 'tournament', None)
         rank_filter = self.get_rank_filter() if self.options["rank_filter"][0] is not None else None
         standings = Standings(queryset, rank_filter=rank_filter)
+
+        self._set_iron_person_exclusion(tournament or self._infer_tournament(queryset))
 
         # The original queryset might have filtered out information relevant to
         # calculating the metrics (e.g., if it filters teams by participation in

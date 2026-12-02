@@ -210,14 +210,6 @@ msgstr "Akýkoľvek vysvetľujúci text k formuláru ballotu, napr. bodovacia š
 msgid "Ballot introduction/explanation"
 msgstr "Úvod/vysvetlenie ballotu"
 
-#: options/preferences.py:151
-msgid "If checked, all speaker scores, including for duplicate speeches, will be counted for team scores"
-msgstr "Ak je zaškrtnuté, všetky rečnícke body vrátane duplicitných rečí sa zarátajú do tímového skóre"
-
-#: options/preferences.py:152
-msgid "Team score includes ghosts"
-msgstr "Tímové skóre zahŕňa duplikáty"
-
 #: options/preferences.py:159 options/templates/preferences_index.html:20
 msgid "Draw Rules"
 msgstr "Pravidlá pairingu"
@@ -2340,3 +2332,31 @@ msgstr "Nastavenia turnaja uložené podľa prednastavenia %(name)s."
 #: options/preferences.py
 msgid "Assessors on panel members whose base score is below their assessor level"
 msgstr "Posudzovatelia na členov panelu so základným skóre nižším, než je ich úroveň posudzovateľa"
+
+#: options/preferences.py
+msgid "How duplicate (iron-person) speeches count towards team scores and margins. Duplicate speeches never count towards speaker standings, and the winner is always taken from the ballot. Ballots already entered are recalculated only when they are resaved."
+msgstr "Ako sa duplicitné (iron-person) reči započítavajú do tímového skóre a rozdielu skóre. Duplicitné reči sa nikdy nezapočítavajú do poradia rečníkov a víťaz sa vždy berie z ballotu. Už zadané ballots sa prepočítajú až po ich opätovnom uložení."
+
+#: options/preferences.py
+msgid "Iron person behaviour"
+msgstr "Správanie iron-person rečí"
+
+#: options/preferences.py
+msgid "Count duplicate speeches normally"
+msgstr "Započítať duplicitné reči normálne"
+
+#: options/preferences.py
+msgid "Don't count duplicate speeches"
+msgstr "Nezapočítať duplicitné reči"
+
+#: options/preferences.py
+msgid "Count duplicate speeches at the minimum score"
+msgstr "Započítať duplicitné reči minimálnym skóre"
+
+#: options/preferences.py
+msgid "If checked, a team that had a duplicate (iron-person) speech in a preliminary round gets no win, points or ballots from that round in the standings, breaks and season breaks. The draw still counts them. Team speaker scores are unaffected. Byes always count."
+msgstr "Ak je zaškrtnuté, tím, ktorý mal v predkole duplicitnú (iron-person) reč, nedostane z daného kola žiadnu výhru, body ani ballots do poradia, postupov ani sezónnych postupov. Pri pairingu sa však stále započítajú. Tímové rečnícke skóre sa nemení. Voľné kolá (bye) sa vždy započítajú."
+
+#: options/preferences.py
+msgid "Exclude iron-person rounds from wins and ballots"
+msgstr "Nezapočítať iron-person kolá do výhier a ballots"
