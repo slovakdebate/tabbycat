@@ -9,10 +9,12 @@ from django.utils.translation import gettext as _
 from django.views.i18n import JavaScriptCatalog
 
 import tournaments.views
+from tournaments.easter_egg import hide_in_admin, konami_view
 from importer.views import LoadDemoView
 from users.views import BlankSiteStartView
 
 admin.autodiscover()
+hide_in_admin(admin.site)
 
 # ==============================================================================
 # Base Patterns
@@ -100,6 +102,11 @@ urlpatterns = [
     # DebateXML to results workbook converter
     path('converter/',
         include('xmlconverter.urls')),
+
+    # ↑↑↓↓←→←→BA
+    path('konami/',
+        konami_view,
+        name='konami'),
 
     # Tournament URLs
     path('<slug:tournament_slug>/',

@@ -42,7 +42,7 @@ class TournamentAPIMixin(APILogActionMixin):
     @property
     def tournament(self):
         if not hasattr(self, "_tournament"):
-            self._tournament = get_object_or_404(Tournament, slug=self.kwargs['tournament_slug'])
+            self._tournament = get_object_or_404(Tournament.all_objects, slug=self.kwargs['tournament_slug'])
         return self._tournament
 
     def lookup_kwargs(self):

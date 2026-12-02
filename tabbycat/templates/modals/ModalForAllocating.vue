@@ -171,6 +171,23 @@ const id = 'confirmAllocateModal'
                   </div>
                   <label class="col-sm-9 col-form-label">{{ gettext('Do not allocate trainees') }}</label>
                 </div>
+                <div
+                  v-if="!settings.draw_rules__no_trainee_position"
+                  class="form-group row"
+                >
+                  <div class="col-sm-3">
+                    <input
+                      v-model="settings.draw_rules__trainees_to_assessors_only"
+                      type="checkbox"
+                      class="form-control"
+                    >
+                  </div>
+                  <label class="col-sm-9 col-form-label">
+                    {{ gettext(`Assign trainees only to assessors — trainees go only to rooms with
+                                         someone who can assess them, preferring assessors they
+                                         have not had before`) }}
+                  </label>
+                </div>
                 <div class="form-group row">
                   <div class="col-sm-3">
                     <input

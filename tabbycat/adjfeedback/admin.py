@@ -82,8 +82,9 @@ class RoundListFilter(admin.SimpleListFilter):
     parameter_name = "round"
 
     def lookups(self, request, model_admin):
-        from tournaments.models import Round
-        return [(str(r.id), "[{}] {}".format(r.tournament.short_name, r.name)) for r in Round.objects.all()]
+        from tournaments.models import Round, Tournament
+        rounds = Round.objects.filter(tournament__in=Tournament.objects.all())  # respects hidden tournaments
+        return [(str(r.id), "[{}] {}".format(r.tournament.short_name, r.name)) for r in rounds]
 
     def queryset(self, request, queryset):
         return queryset.filter(source_team__debate__round_id=self.value()) | queryset.filter(source_adjudicator__debate__round_id=self.value())

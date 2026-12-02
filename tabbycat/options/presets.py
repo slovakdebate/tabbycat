@@ -547,6 +547,7 @@ class SDLFormatPreferences(PreferencesPreset):
     draw_rules__draw_skip_adj_checkins         = False
     draw_rules__no_panellist_position          = False
     draw_rules__no_trainee_position            = False
+    draw_rules__trainees_to_assessors_only     = True
     draw_rules__bye_team_results               = 'average'
     draw_rules__bye_team_selection             = 'middle_odd_bracket'
     draw_rules__max_times_on_one_side          = 0

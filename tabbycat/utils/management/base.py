@@ -70,7 +70,7 @@ class TournamentCommand(BaseCommand):
             bad_slugs = list()
             for slug in options["tournament_selection"]:
                 try:
-                    tournament = Tournament.objects.get(slug=slug)
+                    tournament = Tournament.all_objects.get(slug=slug)
                 except Tournament.DoesNotExist:
                     bad_slugs.append(slug)
                     continue

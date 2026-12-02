@@ -67,7 +67,7 @@ class TournamentFromUrlMixin:
             return cached_tournament
 
         # and if it was in neither place, retrieve the object
-        tournament = get_object_or_404(Tournament, slug=slug)
+        tournament = get_object_or_404(Tournament.all_objects, slug=slug)
         cache.set(key, tournament, None)
         self._tournament_from_url = tournament
         return tournament

@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/vue';
 import { createIcons } from 'lucide'
 import { icons } from '../icons.js'
 import 'bootstrap' // Import bootstrap javascript plugins
+import './konami.js'
 const $ = window.jQuery
 
 // Generic Templates

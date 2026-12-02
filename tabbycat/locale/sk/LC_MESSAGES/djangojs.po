@@ -938,3 +938,10 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 
 #~ msgid "✓ All"
 #~ msgstr "✓ Všetky"
+
+#: templates/modals/ModalForAllocating.vue
+msgid ""
+"Assign trainees only to assessors — trainees go only to rooms with\n"
+"                                         someone who can assess them, preferring assessors they\n"
+"                                         have not had before"
+msgstr "Prideľovať shadows iba posudzovateľom — shadows pôjdu iba do miestností s niekým, kto ich môže posúdiť, prednostne k posudzovateľom, ktorých ešte nemali"

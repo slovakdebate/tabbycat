@@ -248,6 +248,11 @@ class HistoryInfo:
         covered by this object."""
         return (adj1.id, adj2.id) in self.adjadjhistories
 
+    def adj_adj_rounds(self, adj1, adj2):
+        """Returns the list of round `seq`s in which the adjudicators judged
+        together, in the history covered by this object."""
+        return self.adjadjhistories.get((adj1.id, adj2.id), [])
+
     def serialized_by_participant(self) -> Tuple[Dict[int, TeamConflicts], Dict[int, AdjudicatorConflicts]]:
         """Returns a tuple of two dicts, mapping primary keys of teams and
         adjudicators respectively to a two-key dict

@@ -101,6 +101,14 @@ def expected_feedback_targets(debateadj, feedback_paths=None, debate=None):
     return targets
 
 
+def can_assess(assessor, adj):
+    """Returns True if `assessor` is expected to assess `adj`, i.e. `assessor`
+    has an assessor level and `adj`'s base score is below it."""
+    if assessor.id == adj.id or assessor.assessor_level is None or adj.base_score is None:
+        return False
+    return adj.base_score < assessor.assessor_level
+
+
 def assessor_feedback_targets(source_id, adjs_with_positions):
     """Returns the (adj, pos) pairs that the adjudicator with id `source_id` is
     expected to assess: everyone else on the panel whose base score is below
@@ -110,8 +118,7 @@ def assessor_feedback_targets(source_id, adjs_with_positions):
     source = next((adj for adj, _ in adjs_with_positions if adj.id == source_id), None)
     if source is None or source.assessor_level is None:
         return []
-    return [(adj, pos) for adj, pos in adjs_with_positions
-            if adj.id != source_id and adj.base_score is not None and adj.base_score < source.assessor_level]
+    return [(adj, pos) for adj, pos in adjs_with_positions if can_assess(source, adj)]
 
 
 def get_feedback_overview(t, adjudicators):

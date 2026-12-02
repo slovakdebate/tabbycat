@@ -46,7 +46,7 @@ class DebateMiddleware(object):
                 request.tournament = cached_tournament_object
             else:
                 request.tournament = get_object_or_404(
-                    Tournament,
+                    Tournament.all_objects,
                     slug=view_kwargs['tournament_slug'])
                 cache.set(cached_key, request.tournament, None)
 
