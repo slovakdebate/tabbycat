@@ -102,14 +102,14 @@ def _scrub_form_class(form_class):
     if form_class is None or getattr(form_class, '_easter_egg_scrubbed', False):
         return form_class
 
-    def __init__(self, *args, **kwargs):
+    def scrubbing_init(self, *args, **kwargs):
         form_class.__init__(self, *args, **kwargs)
         for field in self.fields.values():
             queryset = getattr(field, 'queryset', None)
             if queryset is not None:
                 field.queryset = hide_secret(queryset)
 
-    return type(form_class.__name__, (form_class,), {'__init__': __init__, '_easter_egg_scrubbed': True})
+    return type(form_class.__name__, (form_class,), {'__init__': scrubbing_init, '_easter_egg_scrubbed': True})
 
 
 def _patch_inline(inline):

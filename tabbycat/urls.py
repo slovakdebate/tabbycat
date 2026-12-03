@@ -9,8 +9,8 @@ from django.utils.translation import gettext as _
 from django.views.i18n import JavaScriptCatalog
 
 import tournaments.views
-from tournaments.easter_egg import hide_in_admin, konami_view
 from importer.views import LoadDemoView
+from tournaments.easter_egg import hide_in_admin, konami_view
 from users.views import BlankSiteStartView
 
 admin.autodiscover()
