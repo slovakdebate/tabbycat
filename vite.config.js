@@ -35,7 +35,9 @@ module.exports = defineConfig(({ command }) => {
     build: {
       outDir: '../static/vue',
       emptyOutDir: true,
-      sourcemap: true,
+      // Source maps roughly double the build's memory use, which is more than the
+      // production server has spare. Set VITE_SOURCEMAP=1 to build them.
+      sourcemap: process.env.VITE_SOURCEMAP === '1',
       rollupOptions: {
         input: {
           app: path.resolve(templatesRoot, 'js-bundles/main.js'),

@@ -15,20 +15,23 @@ RUN apt-get update
 RUN apt-get install -y curl nginx gettext
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 
-# Copy all our files into the baseimage and cd to that directory
 WORKDIR /tcd
-COPY . /tcd/
-
-RUN nvm install && nvm use
 
 # Set git to use HTTPS (SSH is often blocked by firewalls)
 RUN git config --global url."https://".insteadOf git://
 
-# Install our node/python requirements
+# Install our node/python requirements from their manifests only, before
+# copying the rest of the code, so these layers stay cached until the
+# dependencies themselves change (rather than being redone on every commit)
+COPY .nvmrc package.json package-lock.json Pipfile Pipfile.lock /tcd/
+RUN nvm install && nvm use
 RUN pip install --upgrade pip
 RUN pip install pipenv
 RUN pipenv install --system --deploy
 RUN npm ci
+
+# Copy all our files into the baseimage
+COPY . /tcd/
 
 # Compile all the static files
 # compilejsi18n must run before `npm run build` (its cp-i18n step copies
