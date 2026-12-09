@@ -457,3 +457,28 @@ msgstr "Prihlásení všetci postupujúci rozhodcovia."
 #: availability/views.py:343
 msgid "Checked in all teams, adjudicators and rooms from previous round."
 msgstr "Prihlásené všetky tímy, rozhodcovia a miestnosti z predchádzajúceho kola."
+
+#: availability/views.py
+msgid "Trainee: marked as always trainee"
+msgstr "Shadow: označený ako vždy shadow"
+
+#: availability/views.py
+#, python-format
+msgid "Trainee: score %(score).1f is below the minimum voting score of %(min)s"
+msgstr "Shadow: skóre %(score).1f je pod minimálnym skóre na hlasovanie %(min)s"
+
+#: availability/views.py
+msgid "Trainee"
+msgstr "Shadow"
+
+#: availability/views.py
+msgid "Below the minimum score to vote, or marked as always trainee"
+msgstr "Pod minimálnym skóre na hlasovanie alebo označený ako vždy shadow"
+
+#: availability/views.py
+msgid "Score"
+msgstr "Skóre"
+
+#: availability/views.py
+msgid "Score used by the auto-allocator this round (base score weighted with feedback)"
+msgstr "Skóre, podľa ktorého auto-alokátor v tomto kole radí rozhodcov (základné skóre vážené feedbackom)"

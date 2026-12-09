@@ -421,3 +421,28 @@ msgstr ""
 #: availability/views.py:343
 msgid "Checked in all teams, adjudicators and rooms from previous round."
 msgstr ""
+
+#: availability/views.py
+msgid "Trainee: marked as always trainee"
+msgstr ""
+
+#: availability/views.py
+#, python-format
+msgid "Trainee: score %(score).1f is below the minimum voting score of %(min)s"
+msgstr ""
+
+#: availability/views.py
+msgid "Trainee"
+msgstr ""
+
+#: availability/views.py
+msgid "Below the minimum score to vote, or marked as always trainee"
+msgstr ""
+
+#: availability/views.py
+msgid "Score"
+msgstr ""
+
+#: availability/views.py
+msgid "Score used by the auto-allocator this round (base score weighted with feedback)"
+msgstr ""
