@@ -10,7 +10,7 @@ from django.db.models.functions import Coalesce
 from django.http import JsonResponse
 from django.utils.html import escape
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy, ngettext
+from django.utils.translation import gettext_lazy, ngettext, pgettext
 from django.views.generic.base import TemplateView, View
 
 from actionlog.mixins import LogActionMixin
@@ -20,6 +20,7 @@ from checkins.utils import get_checkins
 from draw.generator.utils import partial_break_round_split
 from draw.models import Debate
 from participants.models import Adjudicator, Team
+from participants.prefetch import populate_feedback_scores
 from tournaments.mixins import RoundMixin
 from tournaments.models import Round
 from users.permissions import Permission
@@ -260,11 +261,50 @@ class AvailabilityTypeAdjudicatorView(AvailabilityTypeBase):
     update_view = 'availability-update-adjudicators'
 
     def get_queryset(self):
-        return super().get_queryset().select_related('checkin_identifier')
+        return super().get_queryset().select_related('checkin_identifier', 'tournament')
+
+    def add_description_columns(self, table, adjudicators):
+        table.add_adjudicator_columns(adjudicators)
+
+        feedback_weight = self.round.feedback_weight
+        populate_feedback_scores(adjudicators)
+        scores = [adj.weighted_score(feedback_weight) for adj in adjudicators]
+
+        self.add_score_column(table, scores)
+        self.add_trainee_column(table, adjudicators, scores)
 
     @staticmethod
-    def add_description_columns(table, adjudicators):
-        table.add_adjudicator_columns(adjudicators)
+    def add_score_column(table, scores):
+        """Weighted score (base score blended with feedback for this round),
+        the same value the auto-allocator ranks adjudicators by."""
+        table.add_column({'key': 'score', 'title': _("Score"),
+            'tooltip': _("Score used by the auto-allocator this round (base score weighted with feedback)")},
+            [{'text': "%.1f" % score, 'sort': score, 'export': score} for score in scores])
+
+    def add_trainee_column(self, table, adjudicators, scores):
+        """Marks adjudicators the auto-allocator won't give a voting position:
+        those whose weighted score is under the minimum voting score, and
+        those flagged as always trainee. Mirrors the rule in
+        adjallocation/allocators/hungarian.py."""
+        min_voting_score = self.tournament.pref('adj_min_voting_score')
+
+        cells = []
+        for adj, score in zip(adjudicators, scores):
+            if adj.trainee:
+                tooltip = _("Trainee: marked as always trainee")
+            elif score < min_voting_score:
+                tooltip = _("Trainee: score %(score).1f is below the minimum voting score of %(min)s") % {
+                    'score': score, 'min': min_voting_score}
+            else:
+                tooltip = None
+            cells.append({
+                'text': pgettext("trainee icon", "Ⓣ") if tooltip else '',
+                'tooltip': tooltip or '',
+                'sort': 1 if tooltip else 2,
+                'export': bool(tooltip),
+            })
+        table.add_column({'key': 'voting-trainee', 'title': _("Trainee"),
+            'tooltip': _("Below the minimum score to vote, or marked as always trainee")}, cells)
 
     @staticmethod
     def annotate_checkins(queryset, t):
