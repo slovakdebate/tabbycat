@@ -87,7 +87,7 @@ jobs:
       run: python tabbycat/manage.py makemigrations --check --dry-run
     - name: Run tests
       working-directory: tabbycat
-      run: python manage.py test -v 2 --parallel auto --timing --top-level-directory=. --exclude-tag=selenium
+      run: python manage.py test -v 2 --top-level-directory=. --exclude-tag=selenium
 
   build-docker-dev:
 
