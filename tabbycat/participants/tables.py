@@ -36,14 +36,20 @@ class TeamResultTableBuilder(TabbycatTableBuilder):
 
     def add_speaker_scores_column(self, teamscores):
         unredact = self.admin and has_permission(self.user, Permission.VIEW_ANONYMOUS, self.tournament)
-        data = [{
-            'text': ", ".join([metricformat(ss.score) for ss in ts.debate_team.speaker_scores]) or "—",
-            'tooltip': "<br>".join([
-                "%s for %s" % (metricformat(ss.score), escape_if_unsafe(
-                    ss.speaker.name if unredact else ss.speaker.get_public_name(self.tournament)))
-                for ss in ts.debate_team.speaker_scores
-            ]),
-        } for ts in teamscores]
+        # Weighted ballots store the weighted sum; divide like the speaker standings do
+        weighted = self.tournament.pref('adjudicator_weighting') == 'weighted-to-three'
+        data = []
+        for ts in teamscores:
+            divisor = (ts.votes_possible or 1) if weighted else None
+            scores = [(metricformat(ss.score / divisor if divisor else ss.score), ss.speaker) for ss in ts.debate_team.speaker_scores]
+            data.append({
+                'text': ", ".join([score for score, _speaker in scores]) or "—",
+                'tooltip': "<br>".join([
+                    "%s for %s" % (score, escape_if_unsafe(
+                        speaker.name if unredact else speaker.get_public_name(self.tournament)))
+                    for score, speaker in scores
+                ]),
+            })
         header = {'key': 'speaks', 'tooltip': _("Speaker scores<br>(in speaking order)"), 'text': _("Speaks")}
         self.add_column(header, data)
 
