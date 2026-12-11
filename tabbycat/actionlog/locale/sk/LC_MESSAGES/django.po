@@ -72,23 +72,23 @@ msgstr "Sada ballotov označená ako prijatá"
 
 #: actionlog/models.py:37
 msgid "Confirmed ballot set"
-msgstr "Potvrdený set ballotov"
+msgstr "Potvrdená sada ballotov"
 
 #: actionlog/models.py:38
 msgid "Created ballot set"
-msgstr "Vytvorený set ballotov"
+msgstr "Vytvorená sada ballotov"
 
 #: actionlog/models.py:39
 msgid "Discarded ballot set"
-msgstr "Set ballotov bol zahodený"
+msgstr "Zahodená sada ballotov"
 
 #: actionlog/models.py:40
 msgid "Edited ballot set"
-msgstr "Set ballotov bol upravený"
+msgstr "Upravená sada ballotov"
 
 #: actionlog/models.py:41
 msgid "Submitted ballot set from the public form"
-msgstr "Sada hlasovacích lístkov odoslaná z verejného formulára"
+msgstr "Sada ballotov odoslaná z verejného formulára"
 
 #: actionlog/models.py:42
 msgid "Edited break categories"
@@ -321,7 +321,7 @@ msgstr "Vytvorený rečník/rečníčka"
 
 #: actionlog/models.py:98
 msgid "Deleted speaker"
-msgstr "Vymazaný rečník"
+msgstr "Vymazaný rečník/rečníčka"
 
 #: actionlog/models.py:99
 msgid "Edited speaker"
@@ -421,15 +421,15 @@ msgstr "Vymazaný tím"
 
 #: actionlog/models.py:123
 msgid "Deleted adjudicator"
-msgstr "Vymazaný rozhodca"
+msgstr "Vymazaný rozhodca/rozhodkyňa"
 
 #: actionlog/models.py:124
 msgid "Created schedule event"
-msgstr "Vytvorená udalosť rozvrhu"
+msgstr "Vytvorená udalosť harmonogramu"
 
 #: actionlog/models.py:125
 msgid "Edited schedule event"
-msgstr "Upravená udalosť rozvrhu"
+msgstr "Upravená udalosť harmonogramu"
 
 #: actionlog/models.py:128
 msgid "API"
@@ -490,4 +490,4 @@ msgstr ""
 
 #: actionlog/models.py:207
 msgid "anonymous"
-msgstr "anonymné"
+msgstr "anonymný"

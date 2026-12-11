@@ -32,7 +32,7 @@ msgstr "Nahraj export Tabbycat DebateXML. Konvertor vráti XLSX zošit s výsled
 
 #: xmlconverter/forms.py:21
 msgid "Please upload an XML file."
-msgstr "Nahrajte prosím XML súbor."
+msgstr "Nahraj XML súbor."
 
 #: xmlconverter/forms.py:24
 #, python-format
@@ -45,7 +45,7 @@ msgstr "Používateľ"
 
 #: xmlconverter/forms.py:35 xmlconverter/templates/xmlconverter/access.html:49
 msgid "Permissions"
-msgstr "Povolenia"
+msgstr "Oprávnenia"
 
 #: xmlconverter/models.py:9
 msgid "use converter"
@@ -61,7 +61,7 @@ msgstr "používateľ"
 
 #: xmlconverter/models.py:15
 msgid "permission"
-msgstr "povolenie"
+msgstr "oprávnenie"
 
 #: xmlconverter/models.py:19
 msgid "global converter permission"
@@ -105,7 +105,7 @@ msgstr "Konvertovať DebateXML"
 
 #: xmlconverter/templates/xmlconverter/index.html:14
 msgid "Upload a Tabbycat DebateXML export and download an SDA-style XLSX results workbook."
-msgstr "Nahrajte export Tabbycat DebateXML a stiahnite XLSX zošit s výsledkami vo formáte SDA."
+msgstr "Nahraj export Tabbycat DebateXML a stiahni XLSX zošit s výsledkami vo formáte SDA."
 
 #: xmlconverter/templates/xmlconverter/index.html:19
 msgid "Return to Site Tools"
@@ -125,7 +125,7 @@ msgstr "Konvertor"
 
 #: xmlconverter/views.py:46
 msgid "This file could not be converted. Please make sure it is a valid Tabbycat DebateXML export."
-msgstr "Tento súbor sa nepodarilo konvertovať. Uistite sa, že ide o platný export Tabbycat DebateXML."
+msgstr "Tento súbor sa nepodarilo konvertovať. Skontroluj, či ide o platný export Tabbycat DebateXML."
 
 #: xmlconverter/views.py:81
 #, python-format

@@ -27,11 +27,11 @@ msgstr "Počet základných kôl"
 
 #: tournaments/forms.py:37
 msgid "Number of teams in the open break"
-msgstr "Počet tímov v open breaku"
+msgstr "Počet postupujúcich tímov v kategórii Open"
 
 #: tournaments/forms.py:38
 msgid "Leave blank if there are no break rounds."
-msgstr "Nechaj prázdne, ak nebudú žiadne breakové kolá."
+msgstr "Nechaj prázdne, ak turnaj nebude mať vyraďovacie kolá."
 
 #: tournaments/forms.py:46
 msgid "Did you agree with their decision?"
@@ -84,7 +84,7 @@ msgstr "Verejné nastavenia"
 
 #: tournaments/forms.py:117
 msgid "Show non-sensitive information on the public-facing side of this site, like draws (once released) and the motions of previous rounds"
-msgstr "Zobrazovať necitlivé informácie na verejnej časti stránky, napríklad pairingy po zverejnení a tézy z predchádzajúcich kôl"
+msgstr "Zobrazovať na verejnej časti stránky informácie, ktoré nie sú citlivé, napríklad pairingy (po zverejnení) a tézy z predchádzajúcich kôl"
 
 #: tournaments/forms.py:122
 msgid "Participant Data Entry"
@@ -92,11 +92,11 @@ msgstr "Zadávanie údajov účastníkmi"
 
 #: tournaments/forms.py:123
 msgid "Whether participants can submit ballots and feedback themselves, and how they do so"
-msgstr "Či môžu účastníci sami odosielať balloty a spätnú väzbu, a akým spôsobom"
+msgstr "Či a akým spôsobom môžu účastníci sami odosielať balloty a spätnú väzbu"
 
 #: tournaments/forms.py:130
 msgid "<strong>Tabulation:</strong> [list tabulation staff here]<br /><strong>Equity:</strong> [list equity members here]<br /><strong>Organisation:</strong> [list organising committee members here]<br /><strong>Adjudication:</strong> [list chief adjudicators here]"
-msgstr "<strong>Tab:</strong> [sem uveď tab tím]<br /><strong>Equity:</strong> [sem uveď equity tím]<br /><strong>Organizácia:</strong> [sem uveď organizačný tím]<br /><strong>Adjudication:</strong> [sem uveď chief adjudicators]"
+msgstr "<strong>Tab:</strong> [sem uveď tab tím]<br /><strong>Equity:</strong> [sem uveď equity tím]<br /><strong>Organizácia:</strong> [sem uveď organizačný tím]<br /><strong>Rozhodovanie:</strong> [sem uveď hlavných rozhodcov/rozhodkyne]"
 
 #: tournaments/forms.py:175
 msgid "Parallel preliminary panels per schedule slot"
@@ -126,7 +126,7 @@ msgstr "Všetky vyraďovacie kolá v kategórii %(category)s boli dokončené"
 
 #: tournaments/forms.py:272
 msgid "If the current round is a preliminary round, this field must be blank."
-msgstr "Ak je aktuálne kolo základné kolo, toto pole musí zostať prázdne."
+msgstr "Ak je aktuálne kolo základné, toto pole musí zostať prázdne."
 
 #: tournaments/forms.py:278
 msgid "If all preliminary rounds have been completed, this field is required."
@@ -143,7 +143,7 @@ msgstr "Kolo"
 
 #: tournaments/forms.py:332 tournaments/models.py:728
 msgid "If the event belongs to a specific round, which round"
-msgstr "Ak udalosť patrí ku konkrétnemu kolu, ku ktorému kolu"
+msgstr "Kolo, ku ktorému udalosť patrí (ak patrí ku konkrétnemu kolu)"
 
 #: tournaments/mixins.py:110
 #, python-format
@@ -161,7 +161,7 @@ msgstr "Bol/a si presmerovaný/á na túto stránku pre problém s tým, ako sú
 
 #: tournaments/mixins.py:138
 msgid "There's a problem with how teams are assigned to sides in a debate. The tab director will need to resolve this issue."
-msgstr "Je tu problém s tým, ako sú tímom v debate pridelené strany. Tento problém musí vyriešiť tab director."
+msgstr "Vyskytol sa problém s tým, ako sú tímom v debate pridelené strany. Musí ho vyriešiť tab director."
 
 #: tournaments/mixins.py:237 tournaments/templates/round_complete_check.html:8
 #, python-format
@@ -287,7 +287,7 @@ msgstr "Potvrdené"
 
 #: tournaments/models.py:381
 msgid "Teams released"
-msgstr "tímy zverejnené"
+msgstr "Tímy zverejnené"
 
 #: tournaments/models.py:382
 msgid "Released"
@@ -295,23 +295,23 @@ msgstr "Zverejnené"
 
 #: tournaments/models.py:385
 msgid "Not released"
-msgstr "nezverejnené"
+msgstr "Nezverejnené"
 
 #: tournaments/models.py:386
 msgid "Info-slides released"
-msgstr "info-slides zverejnené"
+msgstr "Info-slides zverejnené"
 
 #: tournaments/models.py:387
 msgid "Motions released"
-msgstr "tézy zverejnené"
+msgstr "Tézy zverejnené"
 
 #: tournaments/models.py:393
 msgid "A number that determines the order of the round, should count consecutively from 1 for the first round"
-msgstr "Číslo, ktoré určuje poradie kola; malo by ísť za sebou od 1 pre prvé kolo"
+msgstr "Číslo, ktoré určuje poradie kola; kolá sa číslujú postupne od 1"
 
 #: tournaments/models.py:395
 msgid "schedule group"
-msgstr "skupina rozvrhu"
+msgstr "skupina harmonogramu"
 
 #: tournaments/models.py:396
 msgid "Rounds in the same schedule slot (e.g. parallel panels A/B) share this value. Defaults to the sequence number when each slot has only one round."
@@ -323,7 +323,7 @@ msgstr "dokončené"
 
 #: tournaments/models.py:400
 msgid "True if the round is over, which normally means all results have been entered and confirmed"
-msgstr "Platí, ak sa kolo skončilo; zvyčajne to znamená, že všetky výsledky boli zadané a potvrdené"
+msgstr "Zaškrtnuté, ak sa kolo skončilo; zvyčajne to znamená, že všetky výsledky sú zadané a potvrdené"
 
 #: tournaments/models.py:402
 msgid "e.g. \"Round 1\""
@@ -355,11 +355,11 @@ msgstr "Ktorú metódu pairingu použiť"
 
 #: tournaments/models.py:412
 msgid "break category"
-msgstr "breaková kategória"
+msgstr "postupová kategória"
 
 #: tournaments/models.py:413
 msgid "If elimination round, which break category"
-msgstr "Ak ide o vyraďovacie kolo, ktorá breaková kategória"
+msgstr "Ak ide o vyraďovacie kolo, do ktorej postupovej kategórie patrí"
 
 #: tournaments/models.py:416
 msgid "draw status"
@@ -376,7 +376,7 @@ msgstr "váha spätnej väzby"
 #: tournaments/models.py:422
 #, no-python-format
 msgid "The extent to which each adjudicator's overall score depends on feedback vs their base score. At 0, it is 100% drawn from their base score, at 1 it is 100% drawn from feedback."
-msgstr "Miera, do akej celkové skóre rozhodcu/rozhodkyne závisí od spätnej väzby oproti základnému skóre. Pri hodnote 0 vychádza na 100 % zo základného skóre, pri hodnote 1 na 100 % zo spätnej väzby."
+msgstr "Určuje, nakoľko celkové skóre rozhodcu/rozhodkyne závisí od spätnej väzby a nakoľko od základného skóre. Pri hodnote 0 vychádza na 100 % zo základného skóre, pri hodnote 1 na 100 % zo spätnej väzby."
 
 #. Translators: A silent round is a round for which results are not disclosed once the round is over.
 #: tournaments/models.py:425
@@ -421,11 +421,11 @@ msgstr "Typ pairingu „Vyraďovacie“ je určený iba pre vyraďovacie kolá, 
 
 #: tournaments/models.py:456
 msgid "An elimination round must have a break category and preliminary round must not."
-msgstr "Vyraďovacie kolo musí mať breakovú kategóriu a základné kolo ju mať nesmie."
+msgstr "Vyraďovacie kolo musí mať postupovú kategóriu, základné kolo ju mať nesmie."
 
 #: tournaments/models.py:459
 msgid "Break category must be for the same tournament."
-msgstr "Breaková kategória musí patriť k rovnakému turnaju."
+msgstr "Postupová kategória musí patriť k rovnakému turnaju."
 
 #: tournaments/models.py:704
 msgid "Check-in"
@@ -457,7 +457,7 @@ msgstr "Jedlo/prestávka"
 
 #: tournaments/models.py:711
 msgid "Break announcement"
-msgstr "Oznámenie breaku"
+msgstr "Vyhlásenie postupujúcich"
 
 #: tournaments/models.py:712
 msgid "Award ceremony"
@@ -597,7 +597,7 @@ msgstr "Krok %(step)s z %(total)s: formát a párovanie"
 #: tournaments/templates/create_tournament.html:80
 #, python-format
 msgid "Step %(step)s of %(total)s: round robin preliminary setup"
-msgstr "Krok %(step)s z %(total)s: nastavenie základných kôl každý s každým"
+msgstr "Krok %(step)s z %(total)s: nastavenie základných kôl systémom každý s každým"
 
 #: tournaments/templates/create_tournament.html:89
 msgctxt "button"
@@ -614,7 +614,7 @@ msgstr "Zrušiť a vrátiť sa na domovskú stránku"
 
 #: tournaments/templates/fix_debate_teams.html:6
 msgid "Debate Team Missing"
-msgstr "Chýba debatný tím"
+msgstr "Chýba tím v debate"
 
 #: tournaments/templates/fix_debate_teams.html:16
 msgid "Tabbycat always requires that, in every debate, one and only one team is assigned to each side. When that is not the case, this error occurs. Usually, this is the result of debates having been manually edited."
@@ -691,7 +691,7 @@ msgstr "Ak ťa systém stále presmerúva na túto stránku a nevieš prečo, ko
 #: tournaments/templates/public_tournament_index.html:16
 #, python-format
 msgid "Welcome to %(tournament)s"
-msgstr "Vitaj na %(tournament)s"
+msgstr "Vitajte na turnaji %(tournament)s"
 
 #: tournaments/templates/public_tournament_index.html:25
 msgid "There is currently no public information available for this tournament."
@@ -776,7 +776,7 @@ msgstr "Poradie tímov"
 #: tournaments/templates/public_tournament_index.html:165
 #, python-format
 msgid "%(category)s Break"
-msgstr "Break kategórie %(category)s"
+msgstr "Postupujúci v kategórii %(category)s"
 
 #: tournaments/templates/public_tournament_index.html:171
 #, python-format
@@ -785,11 +785,11 @@ msgstr "Pavúk kategórie %(category)s"
 
 #: tournaments/templates/public_tournament_index.html:181
 msgid "Breaking Adjudicators"
-msgstr "Breakujúci rozhodcovia/rozhodkyne"
+msgstr "Postupujúci rozhodcovia/rozhodkyne"
 
 #: tournaments/templates/public_tournament_index.html:187
 msgid "Diversity"
-msgstr "Diversity"
+msgstr "Diverzita"
 
 #: tournaments/templates/public_tournament_index.html:193
 msgid "Participants"
@@ -797,7 +797,7 @@ msgstr "Účastníci"
 
 #: tournaments/templates/public_tournament_index.html:199
 msgid "Institutions"
-msgstr "Inštitúcie"
+msgstr "Debatné kluby"
 
 #: tournaments/templates/public_tournament_index.html:205
 msgid "Feedback Progress"
@@ -814,7 +814,7 @@ msgstr "Zadať spätnú väzbu"
 
 #: tournaments/templates/public_tournament_index.html:240
 msgid "Register Institution"
-msgstr "Registrovať inštitúciu"
+msgstr "Registrovať debatný klub"
 
 #: tournaments/templates/public_tournament_index.html:246
 msgid "Register Open Team"
@@ -835,11 +835,11 @@ msgstr "Harmonogram je v časovej zóne: %(schedule_timezone_label)s"
 
 #: tournaments/templates/public_tournament_schedule.html:9
 msgid "Download the iCalendar file to add these events to your calendar app."
-msgstr "Stiahnite súbor iCalendar a pridajte tieto udalosti do svojej kalendárovej aplikácie."
+msgstr "Súbor iCalendar umožňuje pridať tieto udalosti do kalendárovej aplikácie."
 
 #: tournaments/templates/public_tournament_schedule.html:17
 msgid "Add schedule to calendar"
-msgstr "Pridať rozvrh do kalendára"
+msgstr "Pridať harmonogram do kalendára"
 
 #: tournaments/templates/round_complete_check.html:4
 #: tournaments/templates/round_complete_check.html:6
@@ -902,7 +902,7 @@ msgstr[3] "Nasledujúce predchádzajúce kolá ešte neboli dokončené: %(prior
 #: tournaments/templates/round_complete_check.html:90
 #, python-format
 msgid "All ballots from %(round)s are confirmed. You should be good to go!"
-msgstr "Všetky balloty z %(round)s sú potvrdené. Malo by byť všetko pripravené!"
+msgstr "Všetky balloty z %(round)s sú potvrdené. Môžeš pokračovať!"
 
 #: tournaments/templates/round_complete_check.html:96
 #, python-format
@@ -1006,7 +1006,7 @@ msgstr "(neaktívne)"
 #: tournaments/templates/site_index.html:84
 #: tournaments/templates/site_tools.html:4 tournaments/views.py:143
 msgid "Site tools"
-msgstr "Nástroje stránky"
+msgstr "Správa webu"
 
 #: tournaments/templates/site_index.html:85
 msgid "Tournaments, imports, breaks, exports and operations"
@@ -1037,7 +1037,7 @@ msgstr "Nový turnaj"
 
 #: tournaments/templates/site_tools.html:128
 msgid "Create a new Tabbycat tournament from a preset."
-msgstr "Vytvor nový turnaj v Tabbycate podľa predvoleného nastavenia."
+msgstr "Vytvor nový turnaj v Tabbycate zo šablóny."
 
 #: tournaments/templates/site_tools.html:135 tournaments/views.py:237
 msgid "Tournament categories"
@@ -1061,7 +1061,7 @@ msgstr "Postupy a exporty"
 
 #: tournaments/templates/site_tools.html:160
 msgid "Break management"
-msgstr "Správa breaku"
+msgstr "Správa postupov"
 
 #: tournaments/templates/site_tools.html:161
 msgid "Manage seasons, leagues, snapshots and break rankings."
@@ -1093,7 +1093,7 @@ msgstr "Správa Django"
 
 #: tournaments/templates/site_tools.html:198
 msgid "Open the database administration area."
-msgstr "Otvor oblasť správy databázy."
+msgstr "Otvor správu databázy."
 
 #: tournaments/templates/site_tools.html:205
 msgid "Test email"
@@ -1118,11 +1118,11 @@ msgstr "Usporiadať domovskú stránku"
 
 #: tournaments/templates/tournament_category_manage.html:14
 msgid "Build folders and subfolders, then drag tournaments and folders into place — just like a file browser. Nothing is saved until you click Save layout."
-msgstr "Vytvorte priečinky a podpriečinky a presuňte turnaje aj priečinky na požadované miesta — podobne ako v správcovi súborov. Zmeny sa uložia až po kliknutí na Uložiť usporiadanie."
+msgstr "Vytvor priečinky a podpriečinky a presuň turnaje aj priečinky na požadované miesto — podobne ako v správcovi súborov. Zmeny sa uložia až po kliknutí na Uložiť usporiadanie."
 
 #: tournaments/templates/tournament_category_manage.html:19
 msgid "Return to Site Tools"
-msgstr "Späť na nástroje stránky"
+msgstr "Späť do Správy webu"
 
 #: tournaments/templates/tournament_index.html:11
 #, python-format
@@ -1169,7 +1169,7 @@ msgstr "Na pridanie úvodných dát použi jednoduchý importér."
 #: tournaments/templates/tournament_index.html:69
 #, python-format
 msgid "Mark participants as available to prepare a draw for %(round)s"
-msgstr "Označ účastníkov ako dostupných, aby sa dal pripraviť pairing pre %(round)s"
+msgstr "Označ účastníkov ako dostupných, aby bolo možné pripraviť pairing pre %(round)s"
 
 #: tournaments/templates/tournament_index.html:79
 #, python-format
@@ -1198,11 +1198,11 @@ msgstr "Verejná sekcia pre <strong>%(tn)s</strong>"
 
 #: tournaments/templates/tournament_schedule_edit.html:15
 msgid "View Public Schedule"
-msgstr "Zobraziť verejný rozvrh"
+msgstr "Zobraziť verejný harmonogram"
 
 #: tournaments/templates/tournament_schedule_edit.html:22
 msgid "Events are grouped by day and ordered by start time. Drag an event into another row's time slot to reorder it."
-msgstr "Udalosti sú zoskupené podľa dní a zoradené podľa času začiatku. Poradie zmeníte presunutím udalosti do časového bloku iného riadka."
+msgstr "Udalosti sú zoskupené podľa dní a zoradené podľa času začiatku. Poradie zmeníš presunutím udalosti do časového bloku iného riadka."
 
 #: tournaments/templates/tournament_schedule_edit.html:38
 msgid "Save Schedule"
@@ -1427,7 +1427,7 @@ msgstr "K%(slot)-d%(panel)s"
 
 #: tournaments/utils.py:170
 msgid "bye"
-msgstr "stojí"
+msgstr "bye"
 
 #: tournaments/utils.py:172 tournaments/utils.py:179
 #, python-format
@@ -1436,19 +1436,19 @@ msgstr "Tím %d"
 
 #: tournaments/views.py:277
 msgid "The layout data was malformed. Please reload the page and try again."
-msgstr "Údaje usporiadania mali neplatný formát. Obnovte stránku a skúste to znova."
+msgstr "Údaje usporiadania mali neplatný formát. Obnov stránku a skús to znova."
 
 #: tournaments/views.py:299
 msgid "The category data was malformed. Please reload and try again."
-msgstr "Údaje kategórií mali neplatný formát. Obnovte stránku a skúste to znova."
+msgstr "Údaje kategórií mali neplatný formát. Obnov stránku a skús to znova."
 
 #: tournaments/views.py:306
 msgid "A category referenced a parent that no longer exists. Please reload and try again."
-msgstr "Kategória odkazovala na nadradenú kategóriu, ktorá už neexistuje. Obnovte stránku a skúste to znova."
+msgstr "Kategória odkazovala na nadradenú kategóriu, ktorá už neexistuje. Obnov stránku a skús to znova."
 
 #: tournaments/views.py:314
 msgid "Categories can't be placed inside themselves."
-msgstr "Kategórie nemožno umiestniť do seba samých."
+msgstr "Kategóriu nemožno vložiť samu do seba."
 
 #: tournaments/views.py:344
 msgid "Every category needs a name."
@@ -1457,11 +1457,11 @@ msgstr "Každá kategória musí mať názov."
 #: tournaments/views.py:357 tournaments/views.py:372
 #, python-format
 msgid "The slug \"%(slug)s\" is already in use."
-msgstr "Identifikátor „%(slug)s“ sa už používa."
+msgstr "Slug „%(slug)s“ sa už používa."
 
 #: tournaments/views.py:363
 msgid "A category was changed by someone else. Please reload and try again."
-msgstr "Kategóriu zmenil niekto iný. Obnovte stránku a skúste to znova."
+msgstr "Kategóriu zmenil niekto iný. Obnov stránku a skús to znova."
 
 #: tournaments/views.py:525
 #, python-format
@@ -1471,12 +1471,12 @@ msgstr "%(round)s bolo označené ako tiché."
 #: tournaments/views.py:527
 #, python-format
 msgid "%(round)s has been unmarked as silent."
-msgstr "Pri %(round)s bolo zrušené označenie ako tiché."
+msgstr "%(round)s už nie je označené ako tiché."
 
 #: tournaments/views.py:545
 #, python-format
 msgid "%(round)s has been marked as completed. All rounds are now completed, so you're done with the tournament! Congratulations!"
-msgstr "%(round)s bolo označené ako dokončené. Všetky kolá sú teraz dokončené, takže turnaj je hotový. Gratulujem!"
+msgstr "%(round)s bolo označené ako dokončené. Všetky kolá sú teraz dokončené, takže turnaj je hotový. Gratulujeme!"
 
 #: tournaments/views.py:551
 #, python-format
@@ -1486,7 +1486,7 @@ msgstr "%(round)s bolo označené ako dokončené. To bolo posledné kolo v tejt
 #: tournaments/views.py:564
 #, python-format
 msgid "%(round)s has been marked as completed. You've made it to the end of the preliminary rounds! Congratulations! The next step is to generate the break."
-msgstr "%(round)s bolo označené ako dokončené. Dostali sme sa na koniec základných kôl. Gratulujem! Ďalším krokom je vygenerovať break."
+msgstr "%(round)s bolo označené ako dokončené. Dostali sme sa na koniec základných kôl. Gratulujeme! Ďalším krokom je vygenerovať postup."
 
 #: tournaments/views.py:570
 #, python-format
@@ -1530,7 +1530,7 @@ msgstr "Harmonogram turnaja"
 #: tournaments/views.py:967
 #, python-format
 msgid "%(tournament)s Schedule"
-msgstr "Rozvrh turnaja %(tournament)s"
+msgstr "Harmonogram turnaja %(tournament)s"
 
 #~ msgid "Category"
 #~ msgstr "Kategória"

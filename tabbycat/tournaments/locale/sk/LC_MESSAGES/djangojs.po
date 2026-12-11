@@ -50,23 +50,23 @@ msgstr "Vymazať tento priečinok?"
 
 #: tournaments/templates/CategoryFolder.vue:144
 msgid "Public"
-msgstr "Verejné"
+msgstr "Verejný"
 
 #: tournaments/templates/CategoryFolder.vue:144
 msgid "Private"
-msgstr "Súkromná"
+msgstr "Súkromný"
 
 #: tournaments/templates/CategoryFolder.vue:151
 msgid "Active"
-msgstr "Aktívna"
+msgstr "Aktívny"
 
 #: tournaments/templates/CategoryFolder.vue:151
 msgid "Hidden"
-msgstr "Skryté"
+msgstr "Skrytý"
 
 #: tournaments/templates/CategoryFolder.vue:181
 msgid "Slug (public URL)"
-msgstr "Identifikátor (verejná URL)"
+msgstr "Slug (verejná URL)"
 
 #: tournaments/templates/CategoryFolder.vue:186
 msgid "Description"
@@ -74,7 +74,7 @@ msgstr "Popis"
 
 #: tournaments/templates/CategoryFolder.vue:196
 msgid "Empty — drag folders or tournaments here."
-msgstr "Prázdne — presuňte sem priečinky alebo turnaje."
+msgstr "Prázdne — presuň sem priečinky alebo turnaje."
 
 #: tournaments/templates/CategoryManagerContainer.vue:65
 msgid "Discard all unsaved changes?"
@@ -104,9 +104,7 @@ msgstr "Nezaradené turnaje"
 msgid ""
 "Tournaments here appear directly on the homepage. Drop one onto a folder to "
 "file it away."
-msgstr ""
-"Tieto turnaje sa zobrazujú priamo na domovskej stránke. Presunutím do "
-"priečinka ich zaradíte."
+msgstr "Tieto turnaje sa zobrazujú priamo na domovskej stránke. Presunutím do priečinka ich zaradíš."
 
 #: tournaments/templates/CategoryManagerContainer.vue:133
 msgid "Every tournament is filed into a folder."
@@ -118,9 +116,7 @@ msgstr "Priečinky"
 
 #: tournaments/templates/CategoryManagerContainer.vue:143
 msgid "No folders yet. Click “New folder” to create one."
-msgstr ""
-"Zatiaľ tu nie sú žiadne priečinky. Vytvorte ich kliknutím na „Nový "
-"priečinok“."
+msgstr "Zatiaľ tu nie sú žiadne priečinky. Nový vytvoríš kliknutím na „Nový priečinok“."
 
 #: tournaments/templates/CategoryManagerContainer.vue:148
 msgid "No folders or tournaments match your search."
@@ -136,7 +132,7 @@ msgstr "Neuložené zmeny."
 
 #: tournaments/templates/ScheduleEditorContainer.vue:148
 msgid "New schedule day"
-msgstr "Nový deň rozvrhu"
+msgstr "Nový deň harmonogramu"
 
 #: tournaments/templates/ScheduleEditorContainer.vue:167
 msgid "Add day"
@@ -187,15 +183,15 @@ msgstr "Zatiaľ tu nie sú žiadne udalosti"
 
 #: tournaments/templates/ScheduleEditorContainer.vue:237
 msgid "Choose a date above to start building the schedule."
-msgstr "Vyberte dátum vyššie a začnite zostavovať rozvrh."
+msgstr "Vyber dátum vyššie a začni zostavovať harmonogram."
 
 #: tournaments/templates/ScheduleEditorEventRow.vue:229
 msgid "Leave blank to show"
-msgstr "Ponechajte prázdne, ak chcete zobraziť"
+msgstr "Nechaj prázdne, ak chceš zobraziť"
 
 #: tournaments/templates/TournamentOverviewContainer.vue:82
 msgid "Ballots Status"
-msgstr "Status ballotov"
+msgstr "Stav ballotov"
 
 #: tournaments/templates/TournamentOverviewContainer.vue:99
 msgid "No Results Yet"
@@ -227,11 +223,11 @@ msgstr "Chýba dátum"
 
 #: tournaments/templates/useScheduleEditor.js:84
 msgid "Correct the start time below"
-msgstr "Opravte čas začiatku nižšie"
+msgstr "Oprav čas začiatku nižšie"
 
 #: tournaments/templates/useScheduleEditor.js:103
 msgid "Check time"
-msgstr "Skontrolujte čas"
+msgstr "Skontroluj čas"
 
 #: tournaments/templates/useScheduleEditor.js:114
 #, javascript-format

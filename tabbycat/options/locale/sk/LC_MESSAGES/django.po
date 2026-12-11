@@ -39,11 +39,15 @@ msgstr "Intermediate 1 alebo 2 vyžadujú vopred priradené strany"
 
 #: options/forms.py:57
 msgid "Draw strength pullups require 'Minimum cost matching (including pullups)' as the conflict avoidance method"
-msgstr "Pullup podľa sily pairingu vyžaduje 'Párovania minimálnych nákladov (vrátane pullupu)' ako metódu vyhýbania sa konfliktom"
+msgstr ""
+"Pullup podľa sily pairingu vyžaduje ako metódu vyhýbania sa konfliktom "
+"„Párovanie s minimálnymi nákladmi (vrátane pullupov)“"
 
 #: options/forms.py:60
 msgid "Intermediate-type pullups require 'One-up-one-down' as the conflict avoidance method"
-msgstr "Pullup medzikošového typu vyžaduje 'One-up-one-down' ako metódu vyhýbania sa konfliktom"
+msgstr ""
+"Pullup medzikošového typu vyžaduje ako metódu vyhýbania sa konfliktom "
+"„One-up-one-down“"
 
 #: options/forms.py:64
 msgid "Four-team formats require consensus ballots"
@@ -272,7 +276,9 @@ msgstr "Vyhýbať sa rovnakej inštitúcii"
 
 #: options/preferences.py:229
 msgid "If checked, the draw will try to avoid having teams see each other twice. Minimum cost matching never pairs teams that have met before."
-msgstr "Ak je táto možnosť zapnutá, žrebovanie sa pokúsi zabrániť opakovaným stretnutiam tímov. Minimalizácia nákladov nikdy nespáruje tímy, ktoré sa už stretli."
+msgstr ""
+"Ak je zaškrtnuté, pairing sa pokúsi zabrániť opakovaným stretnutiam tímov. "
+"Párovanie s minimálnymi nákladmi nikdy nespáruje tímy, ktoré sa už stretli."
 
 #: options/preferences.py:231
 msgid "Avoid team history"
@@ -280,7 +286,9 @@ msgstr "Vyhýbať sa histórii tímu"
 
 #: options/preferences.py:239
 msgid "Penalty applied by conflict avoidance method for teams being in a pullup many times. Leave 0 for no penalty."
-msgstr "Penalizácia metódy vyhýbania sa konfliktom za opakované pullup tímov. Nechaj 0 pre žiadnu penalizáciu."
+msgstr ""
+"Penalizácia metódy vyhýbania sa konfliktom za opakovaný pullup tímu. "
+"Hodnota 0 znamená bez penalizácie."
 
 #: options/preferences.py:240
 msgid "Previously saw pullup penalty"
@@ -288,7 +296,9 @@ msgstr "Penalizácia za predchádzajúci pullup"
 
 #: options/preferences.py:248
 msgid "Penalty applied by minimum cost matching to prefer pairings that balance sides."
-msgstr "Penalizácia párovacieho algoritmu minimálnych nákladov na uprednostnenie pairingov, ktoré vyvážia strany."
+msgstr ""
+"Penalizácia, ktorou párovanie s minimálnymi nákladmi uprednostňuje pairingy "
+"s vyváženými stranami."
 
 #: options/preferences.py:249
 msgid "Side balance penalty"
@@ -296,7 +306,9 @@ msgstr "Penalizácia za nevyváženie strán"
 
 #: options/preferences.py:257
 msgid "Penalty applied by minimum cost matching to prefer pairings that follow the draw pairing method."
-msgstr "Penalizácia párovacieho algoritmu minimálnych nákladov na uprednostnenie pairingov zodpovedajúcich metóde pairingu."
+msgstr ""
+"Penalizácia, ktorou párovanie s minimálnymi nákladmi uprednostňuje pairingy "
+"zodpovedajúce zvolenej metóde pairingu."
 
 #: options/preferences.py:258
 msgid "Pairing deviation penalty"
@@ -304,7 +316,11 @@ msgstr "Penalizácia za odchýlku pairingu"
 
 #: options/preferences.py:266
 msgid "Hard preference applied by minimum cost matching to disallow pairings where a team would debate                   more than this many times on the same side. WARNING: if you set this to a low value, the draw                   algorithm may be unable to find a valid draw."
-msgstr "Pevné obmedzenie párovacieho algoritmu minimálnych nákladov zakazujúce pairingy, pri ktorých by tím debatoval viac ako toľkokrát na rovnakej strane. POZOR: ak nastavíš nízku hodnotu, algoritmus pairingu nemusí byť schopný nájsť platný pairing."
+msgstr ""
+"Pevné obmedzenie pri párovaní s minimálnymi nákladmi: zakáže pairingy, v "
+"ktorých by tím debatoval na rovnakej strane viac ako tento počet krát. "
+"POZOR: ak nastavíš nízku hodnotu, algoritmus pairingu nemusí nájsť platný "
+"pairing."
 
 #: options/preferences.py:269
 msgid "Maximum number of times per side"
@@ -432,15 +448,19 @@ msgstr "One-up-one-down"
 
 #: options/preferences.py:349
 msgid "Minimum cost matching (pullups determined beforehand)"
-msgstr "Párovania minimálnych nákladov (pullup určený vopred)"
+msgstr "Párovanie s minimálnymi nákladmi (pullupy určené vopred)"
 
 #: options/preferences.py:350
 msgid "Minimum cost matching (including pullups)"
-msgstr "Párovania minimálnych nákladov (vrátane pullupu)"
+msgstr "Párovanie s minimálnymi nákladmi (vrátane pullupov)"
 
 #: options/preferences.py:357
 msgid "If using pull-ups, restrict which teams can be pulled up. Two-team formats only. Has no effect on BP, intermediate brackets, or minimum cost matching including pullups (graph_one), which uses odd bracket resolution instead."
-msgstr "Pri presunoch nahor obmedzí výber tímov, ktoré možno presunúť. Platí iba pre formáty s dvoma tímami. Nemá vplyv na BP, medziskupiny ani minimalizáciu nákladov vrátane presunov (graph_one), ktorá používa nastavenie riešenia nepárnych skupín."
+msgstr ""
+"Pri pullupoch obmedzí, ktoré tímy možno pullupnúť. Platí iba pre formáty s "
+"dvoma tímami. Nemá vplyv na BP, medzikošové párovania ani párovanie s "
+"minimálnymi nákladmi vrátane pullupov (graph_one), ktoré namiesto toho "
+"používa metódu riešenia nepárnych košov."
 
 #: options/preferences.py:360
 msgid "Pullup restriction"
@@ -464,7 +484,13 @@ msgstr "Vybrať z tímov s najnižšou silou pairingu podľa rečníckych bodov"
 
 #: options/preferences.py:374
 msgid "Penalty applied when determining which teams to pull up (for minimum cost matching). In BP, added to position costs when a team is placed above its points bracket; teams with fewer prior pull-ups are preferred. Set high enough to take precedence over side balance (e.g. 100000 with the default position cost exponent). Leave 0 for no preference."
-msgstr "Penalizácia pri výbere tímov na presun do vyššej bodovej skupiny pri párovaní s minimálnymi nákladmi. V BP sa pripočíta k nákladom pozície, ak tím hrá nad svojou bodovou skupinou; uprednostnia sa tímy s menším počtom predchádzajúcich presunov. Nastavte dostatočne vysokú hodnotu, ak má mať prednosť pred vyvážením strán (napr. 100000 pri predvolenom exponente nákladov pozície). Hodnota 0 znamená bez preferencie."
+msgstr ""
+"Penalizácia pri výbere tímov na pullup (pri párovaní s minimálnymi "
+"nákladmi). V BP sa pripočíta k nákladom pozície, ak tím hrá nad svojím "
+"bodovým košom; uprednostnia sa tímy s menším počtom predchádzajúcich "
+"pullupov. Nastav dostatočne vysokú hodnotu, aby mala prednosť pred "
+"vyvážením strán (napr. 100000 pri predvolenom exponente nákladov pozície). "
+"Hodnota 0 znamená bez preferencie."
 
 #: options/preferences.py:378
 msgid "Pullup penalty"
@@ -472,15 +498,21 @@ msgstr "Penalizácia za pullup"
 
 #: options/preferences.py:386
 msgid "Penalty applied by minimum cost matching (including pullups) for pairing teams from different wins brackets. Scaled by the square of the bracket gap and the largest pull-up bucket or pairing deviation penalty. Leave at 0 to disable."
-msgstr "Penalizácia pri minimalizácii nákladov vrátane presunov za párovanie tímov z rôznych skupín podľa počtu výhier. Zohľadňuje druhú mocninu rozdielu skupín a najväčšiu penalizáciu presunu alebo odchýlky párovania. Hodnota 0 ju vypne."
+msgstr ""
+"Penalizácia pri párovaní s minimálnymi nákladmi (vrátane pullupov) za "
+"spárovanie tímov z rôznych košov podľa počtu výhier. Násobí sa druhou "
+"mocninou rozdielu košov a najväčšou penalizáciou za pullup alebo za "
+"odchýlku pairingu. Hodnota 0 ju vypne."
 
 #: options/preferences.py:389
 msgid "Cross-bracket penalty"
-msgstr "Penalizácia párovania medzi skupinami"
+msgstr "Penalizácia párovania medzi košmi"
 
 #: options/preferences.py:397
 msgid "In BP, how pullups are distributed. Only \"Anywhere\" is WUDC-compliant."
-msgstr "V BP, ako sa pullup tímy rozdeľujú. Len 'Kdekoľvek' je v súlade s pravidlami WUDC."
+msgstr ""
+"Spôsob rozdelenia pullupnutých tímov v BP. Len „Kdekoľvek v koši“ je v "
+"súlade s pravidlami WUDC."
 
 #: options/preferences.py:398
 msgid "BP pullup distribution"
@@ -496,7 +528,9 @@ msgstr "Všetci v rovnakej miestnosti (nie je v súlade s WUDC)"
 
 #: options/preferences.py:410
 msgid "In BP, which position cost function to use (see documentation for details)"
-msgstr "V BP, ktorú funkciu nákladov na pozíciu použiť (podrobnosti nájdeš v dokumentácii)"
+msgstr ""
+"Ktorú funkciu nákladov na pozíciu použiť v BP (podrobnosti nájdeš v "
+"dokumentácii)"
 
 #: options/preferences.py:411
 msgid "BP position cost"
@@ -532,7 +566,9 @@ msgstr "Exponent nákladov na pozíciu v BP"
 
 #: options/preferences.py:448
 msgid "In BP, which method to use to solve the assignment problem. Only Hungarian with preshuffling is WUDC-compliant."
-msgstr "V BP, ktorú metódu použiť na riešenie problému priradenia. Len maďarský algoritmus s predsortovaním je v súlade s WUDC."
+msgstr ""
+"Ktorú metódu použiť v BP na riešenie problému priradenia. Len maďarský "
+"algoritmus s predbežným zamiešaním je v súlade s WUDC."
 
 #: options/preferences.py:450
 msgid "BP assignment method"
@@ -544,7 +580,7 @@ msgstr "Maďarský algoritmus (nie je v súlade s WUDC)"
 
 #: options/preferences.py:455
 msgid "Hungarian algorithm with preshuffling"
-msgstr "Maďarský algoritmus s predsortovaním"
+msgstr "Maďarský algoritmus s predbežným zamiešaním"
 
 #: options/preferences.py:462
 msgid "Automatically make all adjudicators available for all rounds"
@@ -552,11 +588,11 @@ msgstr "Automaticky sprístupniť všetkých rozhodcov/rozhodkyne pre všetky ko
 
 #: options/preferences.py:463
 msgid "Skip adjudicator check-ins"
-msgstr "Preskočiť registráciu rozhodcov/rozhodkýň"
+msgstr "Preskočiť potvrdenie príchodu rozhodcov/rozhodkýň"
 
 #: options/preferences.py:471
 msgid "Hide panellist positions in the UI (and don't allocate them)"
-msgstr "Skryť pozície panelistov v rozhraní (a nepridzovať ich)"
+msgstr "Skryť pozície panelistov v rozhraní (a neprideľovať ich)"
 
 #: options/preferences.py:472
 msgid "No panellist adjudicators"
@@ -564,7 +600,7 @@ msgstr "Žiadni panelisti"
 
 #: options/preferences.py:480
 msgid "Hide trainee positions in the UI (and don't allocate them)"
-msgstr "Skryť pozície shadowov v rozhraní (a nepridzovať ich)"
+msgstr "Skryť pozície shadowov v rozhraní (a neprideľovať ich)"
 
 #: options/preferences.py:481
 msgid "No trainee adjudicators"
@@ -580,7 +616,7 @@ msgstr "Výsledky tímov s bye"
 
 #: options/preferences.py:495
 msgid "Treat bye teams as absent"
-msgstr "Zaobchádzať s bye tímami ako s neprítomné"
+msgstr "Zaobchádzať s bye tímami ako s neprítomnými"
 
 #: options/preferences.py:496
 msgid "Attribute a win to bye teams, without speaks"
@@ -592,7 +628,9 @@ msgstr "Priradiť bye tímom výhru, balloty a priebežné priemerné body"
 
 #: options/preferences.py:504
 msgid "If creating a draw with an uneven number of teams, how to decide who gets the bye (won't be allocated)"
-msgstr "Ak je pairing vytváraný pre nepárny počet tímov, ako rozhodnúť, ktorý tím dostane bye (nebude zaradený do pairingu)"
+msgstr ""
+"Ak sa pairing vytvára pre nepárny počet tímov, ako určiť, ktorý tím dostane "
+"bye (nebude zaradený do pairingu)"
 
 #: options/preferences.py:506
 msgid "Bye team selection method"
@@ -612,11 +650,14 @@ msgstr "Vybrať tímy s najnižším poradím"
 
 #: options/preferences.py:513
 msgid "Choose the unmatched team in the final odd bracket"
-msgstr "Vybrať nepárovaný tím v poslednom nepárnom koši"
+msgstr "Vybrať nespárovaný tím v poslednom nepárnom koši"
 
 #: options/preferences.py:520
 msgid "A limit for the side imbalance, where a pairing will not be made if that requires a team to debate more times on one side than the selected number. For use with the graph generator, with 0 as disabled."
-msgstr "Limit pre nevyváženie strán — pairing nebude vytvorený, ak by si tím vyžadoval debatovaťna jednej strane viac ako tento počet krát. Určené pre generátor grafov, 0 znamená vypnuté."
+msgstr ""
+"Limit nevyváženia strán – pairing sa nevytvorí, ak by tím musel debatovať "
+"na jednej strane viac ako tento počet krát. Určené pre grafový generátor, 0 "
+"znamená vypnuté."
 
 #: options/preferences.py:522
 msgid "Maximum allowed side imbalance"
@@ -700,15 +741,17 @@ msgstr "Povoliť všetkých hlasujúcich rozhodcov, ale očakávať iba vyhlasuj
 
 #: options/preferences.py:587
 msgid "Allow all adjudicators (including trainees), but only expect the orallist"
-msgstr "Povoliť všetkých rozhodcov (vrátane tieňových), ale očakávať iba vyhlasujúceho rozhodcu"
+msgstr ""
+"Povoliť všetkých rozhodcov (vrátane shadowov), ale očakávať iba "
+"vyhlasujúceho rozhodcu"
 
 #: options/preferences.py:588
 msgid "All voting adjudicators (excluding trainees)"
-msgstr "Všetkých hlasujúcich rozhodcov (bez tieňových)"
+msgstr "Všetkých hlasujúcich rozhodcov (bez shadowov)"
 
 #: options/preferences.py:589
 msgid "All adjudicators (including trainees)"
-msgstr "Všetkých rozhodcov (vrátane tieňových)"
+msgstr "Všetkých rozhodcov (vrátane shadowov)"
 
 #: options/preferences.py:590
 msgid "No one"
@@ -744,7 +787,9 @@ msgstr "Zobraziť chýbajúce tímové feedbacky na súkromných URL"
 
 #: options/preferences.py:627
 msgid "Show feedback your team still needs to submit below Debates on each speaker’s private URL page."
-msgstr "Zobraziť feedbacky, ktoré váš tím ešte musí odovzdať, pod Debatami na stránke súkromnej URL každého rečníka."
+msgstr ""
+"Na stránke súkromnej URL každého rečníka zobraziť pod Debatami feedbacky, "
+"ktoré tím ešte musí odovzdať."
 
 #: options/preferences.py:635
 msgid "Show unexpected feedback submissions in participants pages"
@@ -752,7 +797,9 @@ msgstr "Zobraziť neočakávané odoslania spätnej väzby na stránkach účast
 
 #: options/preferences.py:636
 msgid "Displays unexpected feedback with a question mark symbol; only relevant if public participants and feedback progress are both enabled"
-msgstr "Zobrazuje neočakávanú spätnú väzbu so symbolom otáznika; relevantné len ak sú zapnutí verejní účastníci aj sledovanie pokroku spätnej väzby"
+msgstr ""
+"Zobrazuje neočakávanú spätnú väzbu so symbolom otáznika; má význam, len ak "
+"je zapnutá verejná stránka účastníkov aj sledovanie pokroku spätnej väzby"
 
 #: options/preferences.py:644
 msgid "Show if an adjudicator is a trainee (unaccredited)"
@@ -796,7 +843,10 @@ msgstr "Formát sólovej reči"
 
 #: options/preferences.py:698
 msgid "Whether panels submit a ballot each or a single ballot for a debate during the preliminary rounds. Note: BP must use one per debate."
-msgstr "Či panely odovzdávajú každý vlastný ballot alebo jeden spoločný ballot na debatu počas predkôl. Poznámka: BP musí používať jeden ballot na debatu."
+msgstr ""
+"Či v predkolách odovzdáva každý člen panelu vlastný ballot, alebo panel "
+"odovzdá jeden spoločný ballot za debatu. Poznámka: BP musí používať jeden "
+"ballot na debatu."
 
 #: options/preferences.py:699
 msgid "Ballots per debate, preliminary rounds"
@@ -812,7 +862,10 @@ msgstr "Konsenzuálny ballot (jeden ballot na debatu)"
 
 #: options/preferences.py:711
 msgid "Whether panels submit a ballot each or a single ballot for a debate during the elimination rounds. Note: BP must use one per debate."
-msgstr "Či panely odovzdávajú každý vlastný ballot alebo jeden spoločný ballot na debatu počas vyraďovacích kôl. Poznámka: BP musí používať jeden ballot na debatu."
+msgstr ""
+"Či vo vyraďovacích kolách odovzdáva každý člen panelu vlastný ballot, alebo "
+"panel odovzdá jeden spoločný ballot za debatu. Poznámka: BP musí používať "
+"jeden ballot na debatu."
 
 #: options/preferences.py:712
 msgid "Ballots per debate, elimination rounds"
@@ -820,7 +873,9 @@ msgstr "Balloty na debatu, vyraďovacie kolá"
 
 #: options/preferences.py:724
 msgid "How adjudicator votes and aggregated scores are weighted in per-adjudicator ballots."
-msgstr "Ako sa váhujú hlasy rozhodcov/rozhodkýň a súhrnné body v ballotoch na rozhodcu/rozhodkyňu."
+msgstr ""
+"Ako sa váhujú hlasy rozhodcov/rozhodkýň a súhrnné body v individuálnych "
+"ballotoch rozhodcov/rozhodkýň."
 
 #: options/preferences.py:725
 msgid "Adjudicator weighting"
@@ -836,11 +891,13 @@ msgstr "Váhovanie na tri hlasy"
 
 #: options/preferences.py:737
 msgid "Whether adjudicator(s) must select the winning team in their ballot, and how it should be treated. Note: Not supported in BP."
-msgstr "Či rozhodca/rozhodkyne musí/musia vybrať víťazný tím vo svojom ballote a ako sa to má spracovať. Poznámka: V BP nie je podporované."
+msgstr ""
+"Či musia rozhodcovia/rozhodkyne vo svojom ballote vybrať víťazný tím a ako "
+"sa s tým má zaobchádzať. Poznámka: V BP nie je podporované."
 
 #: options/preferences.py:738
 msgid "Winner Declaration in ballot(s)"
-msgstr "Vyhlásenie víťaza v ballot(och)"
+msgstr "Výber víťaza v ballote"
 
 #: options/preferences.py:742
 msgid "Do not require separate winner selection"
@@ -916,7 +973,9 @@ msgstr "Či obmedziť záverečné reči len na rečníkov/rečníčky, ktorí/�
 
 #: options/preferences.py:805
 msgid "Require reply speaker to have given a substantive speech"
-msgstr "Vyžadovať, aby rečník/rečníčka záverečnej reči predniesol/preniesla substantívnu reč"
+msgstr ""
+"Vyžadovať, aby rečník/rečníčka záverečnej reči predniesol/predniesla "
+"substantívnu reč"
 
 #: options/preferences.py:813
 msgid "Whether and how to use speech ranks within a debate"
@@ -936,7 +995,9 @@ msgstr "Čas na prípravu"
 
 #: options/preferences.py:837
 msgid "Whether there should be an option in ballot forms to mark a team as having forfeitted a round, rendering the debate win/loss without speaker scores"
-msgstr "Či majú balloty obsahovať možnosť označiť tím ako vzdávajúci kolo, čím sa debata rozhodne bez rečníckych bodov"
+msgstr ""
+"Či má ballot obsahovať možnosť označiť, že tím kolo vzdal; debata sa potom "
+"rozhodne bez rečníckych bodov"
 
 #: options/preferences.py:839
 msgid "Enable forfeits"
@@ -1000,7 +1061,8 @@ msgstr "Zverejnenie tabu"
 
 #: options/preferences.py:941
 msgid "Enables public display of the team tab. Intended for use after the tournament."
-msgstr "Zapína verejné zobrazenie tímu tabu. Určené na použitie po turnaji."
+msgstr ""
+"Zapína verejné zobrazenie tímového tabu. Určené na použitie po turnaji."
 
 #: options/preferences.py:942
 msgid "Release team tab to public"
@@ -1040,11 +1102,13 @@ msgstr "Zverejniť tab záverečných rečí"
 
 #: options/preferences.py:986
 msgid "Enables public display of the per-criterion speaker tabs, e.g. a tab of the top speakers by 'Style'. Intended for use after the tournament."
-msgstr "Sprístupní verejné rebríčky rečníkov podľa jednotlivých kritérií, napríklad podľa štýlu. Určené na použitie po skončení turnaja."
+msgstr ""
+"Sprístupní verejné taby rečníkov podľa jednotlivých kritérií, napríklad "
+"podľa štýlu. Určené na použitie po skončení turnaja."
 
 #: options/preferences.py:987
 msgid "Release score criteria tabs to public"
-msgstr "Zverejniť rebríčky podľa hodnotiacich kritérií"
+msgstr "Zverejniť taby podľa hodnotiacich kritérií"
 
 #: options/preferences.py:995
 msgid "Only show scores for the top X repliers in the public tab (set to 0 to show all repliers)."
@@ -1100,7 +1164,9 @@ msgstr "Zverejniť balloty"
 
 #: options/preferences.py:1065
 msgid "This releases all the results for all rounds (including silent and break rounds). Do so only after the tournament is finished!"
-msgstr "Toto zverejní všetky výsledky pre všetky kolá (vrátane tichých a postupových kôl). Urob to len po skončení turnaja!"
+msgstr ""
+"Toto zverejní výsledky všetkých kôl (vrátane tichých a vyraďovacích). Urob "
+"to až po skončení turnaja!"
 
 #: options/preferences.py:1066
 msgid "Release all round results to public"
@@ -1167,7 +1233,7 @@ msgstr "Vyžadovať heslo pri odosielaní"
 
 #: options/preferences.py:1134
 msgid "Value of the password required for public submissions, if passwords are required"
-msgstr "Hodnota hesla vyžadovaného pri verejných odoslaniach, ak sú heslá povinné"
+msgstr "Heslo vyžadované pri verejnom odosielaní (ak sú heslá povinné)"
 
 #: options/preferences.py:1135
 msgid "Password for public submission"
@@ -1175,7 +1241,7 @@ msgstr "Heslo pre verejné odosielanie"
 
 #: options/preferences.py:1145
 msgid "Bypasses double checking by setting ballots to be automatically confirmed"
-msgstr "Obíde dvojitú kontrolu nastavením ballotov na automatické potvrdenie"
+msgstr "Balloty sa potvrdia automaticky, bez dvojitej kontroly"
 
 #: options/preferences.py:1146
 msgid "Bypass double checking"
@@ -1191,7 +1257,10 @@ msgstr "Vynútiť slepé potvrdenia"
 
 #: options/preferences.py:1163
 msgid "Whether assistants can access pages that can reveal matchups and motions ahead of public release (these pages are useful for displaying draws/motions to the public and for printing ballots)."
-msgstr "Či môžu asistenti pristupovať na stránky, ktoré môžu odhaliť pairingy a tézy pred verejným zverejnením (tieto stránky sú užitočné na zobrazovanie pairingov/téz verejnosti a tlač ballotov)."
+msgstr ""
+"Či môžu asistenti pristupovať na stránky, ktoré môžu odhaliť pairingy a "
+"tézy ešte pred zverejnením (tieto stránky sú užitočné na premietanie "
+"pairingov/téz a tlač ballotov)."
 
 #: options/preferences.py:1166
 msgid "Assistant user access"
@@ -1215,31 +1284,37 @@ msgstr "Žiadny prístup"
 
 #: options/preferences.py:1180
 msgid "Whether participants can check themselves in/out through their private URL."
-msgstr "Či sa môžu účastníci registrovať/odhlásiť cez svoju súkromnú URL."
+msgstr ""
+"Či si môžu účastníci sami potvrdiť alebo zrušiť príchod cez svoju súkromnú "
+"URL."
 
 #: options/preferences.py:1181
 msgid "Participant self-checkin"
-msgstr "Samoregistrácia účastníkov"
+msgstr "Potvrdenie príchodu účastníkmi"
 
 #: options/preferences.py:1189
 msgid "The amount of time (in hours) before a speaker or adjudicator's check-in event expires"
-msgstr "Čas (v hodinách), po ktorom vyprší registračná udalosť rečníka/rečníčky alebo rozhodcu/rozhodkyne"
+msgstr ""
+"Čas (v hodinách), po ktorom vyprší potvrdenie príchodu rečníka/rečníčky "
+"alebo rozhodcu/rozhodkyne"
 
 #: options/preferences.py:1192
 msgid "Check-In Window (People)"
-msgstr "Okno registrácie (osoby)"
+msgstr "Platnosť príchodu (osoby)"
 
 #: options/preferences.py:1198
 msgid "The amount of time (in hours) before a room's check-in event expires"
-msgstr "Čas (v hodinách), po ktorom vyprší registračná udalosť miestnosti"
+msgstr "Čas (v hodinách), po ktorom vyprší potvrdenie príchodu miestnosti"
 
 #: options/preferences.py:1201
 msgid "Check-In Window (Rooms)"
-msgstr "Okno registrácie (miestnosti)"
+msgstr "Platnosť príchodu (miestnosti)"
 
 #: options/preferences.py:1207
 msgid "Whether the printed scoresheets should show the 'circle digits' prompt to help check bad handwriting"
-msgstr "Či by mali tlačené ballotsheety zobrazovať výzvu na 'zakrúžkovanie číslic' na kontrolu nečitateľného rukopisu"
+msgstr ""
+"Či majú tlačené balloty zobrazovať výzvu na „zakrúžkovanie číslic“ na "
+"kontrolu nečitateľného písma"
 
 #: options/preferences.py:1208
 msgid "Ballot Digit Checks"
@@ -1247,23 +1322,28 @@ msgstr "Kontrola číslic v ballote"
 
 #: options/preferences.py:1216
 msgid "The location to return scoresheets to, printed on pre-printed ballots. Set to 'TBA' to hide."
-msgstr "Miesto návratu ballotsheeetov, vytlačené na vopred vytlačených ballotoch. Nastav na 'TBA' pre skrytie."
+msgstr ""
+"Miesto, kam treba odovzdať balloty; tlačí sa na vopred vytlačené balloty. "
+"Nastav na „TBA“, ak ho chceš skryť."
 
 #: options/preferences.py:1217
 msgid "Score return location"
-msgstr "Miesto návratu bodových listov"
+msgstr "Miesto odovzdania ballotov"
 
 #: options/preferences.py:1225
 msgid "The location to return feedback to, printed on pre-printed feedback forms. Set to 'TBA' to hide."
-msgstr "Miesto návratu spätnej väzby, vytlačené na vopred vytlačených formulároch spätnej väzby. Nastav na 'TBA' pre skrytie."
+msgstr ""
+"Miesto, kam treba odovzdať spätnú väzbu; tlačí sa na vopred vytlačené "
+"formuláre spätnej väzby. Nastav na „TBA“, ak ho chceš skryť."
 
 #: options/preferences.py:1226
 msgid "Feedback return location"
-msgstr "Miesto návratu spätnej väzby"
+msgstr "Miesto odovzdania spätnej väzby"
 
 #: options/preferences.py:1234
 msgid "Lets debates have their status as postponed, as to not block draw generation."
-msgstr "Umožňuje nastaviť stav debaty ako odloženú, aby nebránil generovaniu pairingu."
+msgstr ""
+"Umožňuje označiť debatu ako odloženú, aby nebránila generovaniu pairingu."
 
 #: options/preferences.py:1235
 msgid "Enable postponements"
@@ -1275,11 +1355,13 @@ msgstr "Každý hlasujúci rozhodca/rozhodkyňa odošle samostatný ballot."
 
 #: options/preferences.py:1244
 msgid "Individual voting ballots"
-msgstr "Individuálne hlasovanie v ballotoch"
+msgstr "Individuálne hlasovacie balloty"
 
 #: options/preferences.py:1252
 msgid "Optional downloadable ballot file format for private URL ballot views."
-msgstr "Voliteľný formát súboru ballotu na stiahnutie pre zobrazenia ballotu cez súkromnú URL."
+msgstr ""
+"Voliteľný formát súboru ballotu na stiahnutie pri zobrazení ballotu cez "
+"súkromnú URL."
 
 #: options/preferences.py:1253
 msgid "Ballot export format"
@@ -1287,11 +1369,13 @@ msgstr "Formát exportu ballotu"
 
 #: options/preferences.py:1258 options/presets.py:759
 msgid "JDL 1st Category"
-msgstr "JDL 1. Kategória"
+msgstr "JDL 1. kategória"
 
 #: options/preferences.py:1265
 msgid "Allow a solo adjudicator (no panel) to declare their own decision as a 2:1 split rather than unanimous, per Karl Popper rules."
-msgstr "Povoliť jedinému rozhodcovi debaty označiť svoje rozhodnutie ako 2 : 1 namiesto jednomyseľného rozhodnutia podľa pravidiel formátu Karl Popper."
+msgstr ""
+"Povoliť jedinému rozhodcovi (bez panelu) označiť svoje rozhodnutie ako 2 : "
+"1 namiesto jednomyseľného, podľa pravidiel formátu Karl Popper."
 
 #: options/preferences.py:1267
 msgid "Allow self-split ballots for solo adjudicators"
@@ -1347,15 +1431,19 @@ msgstr "Zapnúť verejné zobrazenie informácií o diverzite"
 
 #: options/preferences.py:1322
 msgid "Enables the public page showing checkin statuses for individuals, institutions, and teams. Note that this page can be slow when used at very large tournaments."
-msgstr "Zapína verejnú stránku zobrazujúcu stav registrácie osôb, inštitúcií a tímov. Táto stránka môže byť na veľkých turnajoch pomalá."
+msgstr ""
+"Zapína verejnú stránku so stavom príchodov osôb, inštitúcií a tímov. Na "
+"veľmi veľkých turnajoch môže byť táto stránka pomalá."
 
 #: options/preferences.py:1325
 msgid "Enable public view of the checkin statuses"
-msgstr "Zapnúť verejné zobrazenie stavu registrácie"
+msgstr "Zapnúť verejné zobrazenie stavu príchodov"
 
 #: options/preferences.py:1333
 msgid "If the participants list is enabled, displays break category eligibility on that page"
-msgstr "Ak je zoznam účastníkov zapnutý, zobrazuje oprávnenosť pre postupové kategórie na tej stránke"
+msgstr ""
+"Ak je zoznam účastníkov zapnutý, zobrazí na ňom oprávnenosť pre postupové "
+"kategórie"
 
 #: options/preferences.py:1334
 msgid "Show break categories on participants page"
@@ -1399,7 +1487,7 @@ msgstr "Zapnúť verejné zobrazenie výsledkov"
 
 #: options/preferences.py:1374
 msgid "Enables the public page showing motions that have been explicitly released to the public"
-msgstr "Zapína verejnú stránku so tézami, ktoré boli explicitne zverejnené"
+msgstr "Zapína verejnú stránku s tézami, ktoré boli výslovne zverejnené"
 
 #: options/preferences.py:1375
 msgid "Enable public view of motions"
@@ -1407,7 +1495,9 @@ msgstr "Zapnúť verejné zobrazenie téz"
 
 #: options/preferences.py:1383
 msgid "Enables the public page showing team standings, showing wins only (not speaker scores or ranking)"
-msgstr "Zapína verejnú stránku s poradím tímov, zobrazujúcou len výhry (nie rečnícke body ani poradie)"
+msgstr ""
+"Zapína verejnú stránku s poradím tímov, ktorá zobrazuje len výhry (nie "
+"rečnícke body ani poradie)"
 
 #: options/preferences.py:1384
 msgid "Enable public view of team standings"
@@ -1431,7 +1521,10 @@ msgstr "Zverejniť postup tímov"
 
 #: options/preferences.py:1410
 msgid "How many metrics from the team standings precedence to show on the public break page. For example, 2 shows only the first two metrics set in Standings. Use 0 to hide all metrics, or -1 to show all of them."
-msgstr "Koľko metrík z prednosti poradia tímov zobraziť na verejnej stránke postupu. Napríklad 2 zobrazí len prvé dve metriky nastavené v Poradí. Nastav 0 pre skrytie všetkých metrík alebo -1 pre zobrazenie všetkých."
+msgstr ""
+"Koľko metrík z prednosti poradia tímov zobraziť na verejnej stránke "
+"postupu. Napríklad 2 zobrazí len prvé dve metriky nastavené v Poradí. "
+"Hodnota 0 skryje všetky metriky, -1 zobrazí všetky."
 
 #: options/preferences.py:1413
 msgid "Number of metrics to show on public break page"
@@ -1483,7 +1576,9 @@ msgstr "Možnosti rozhrania"
 
 #: options/preferences.py:1475
 msgid "If showing results to public, show splitting adjudicators in them"
-msgstr "Ak sa výsledky zobrazujú verejnosti, zobraziť nesúhlasiacich rozhodcov/rozhodkyne"
+msgstr ""
+"Ak sa výsledky zobrazujú verejnosti, zobraziť v nich aj nesúhlasiacich "
+"rozhodcov/rozhodkyne"
 
 #: options/preferences.py:1476
 msgid "Show splitting adjudicators"
@@ -1551,7 +1646,7 @@ msgstr "Zobraziť inštitúcie rozhodcov/rozhodkýň"
 
 #: options/preferences.py:1542
 msgid "Enables a hover element on every team's name showing that team's speakers"
-msgstr "Zapína prvok pri prechode kurzorom na každý názov tímu zobrazujúci rečníkov/rečníčky tímu"
+msgstr "Po prejdení kurzorom na názov tímu sa zobrazia jeho rečníci/rečníčky"
 
 #: options/preferences.py:1543
 msgid "Show speakers in draw"
@@ -1623,7 +1718,8 @@ msgstr "Predmet e-mailu potvrdenia ballotu"
 
 #: options/preferences.py:1622
 msgid "The message body for emails sent to adjudicators with their submitted ballot."
-msgstr "Telo správy e-mailov odosielaných rozhodcom/rozhodkyniam s ich odoslaným ballotom."
+msgstr ""
+"Text e-mailu odosielaného rozhodcom/rozhodkyniam s ich odoslaným ballotom."
 
 #: options/preferences.py:1623
 msgid "Ballot receipt message"
@@ -1643,7 +1739,8 @@ msgstr "Zapnúť tézy"
 
 #: options/preferences.py:1767
 msgid "Whether the printed scoresheets should hide the text of motions (even if they have been entered and released)"
-msgstr "Či by mali tlačené bodové listy skryť text téz (aj keď boli zadané a zverejnené)"
+msgstr ""
+"Či majú tlačené balloty skryť text téz (aj keď boli zadané a zverejnené)"
 
 #: options/preferences.py:1768
 msgid "Ballot Hide Motions"
@@ -1651,15 +1748,17 @@ msgstr "Skryť tézy v ballote"
 
 #: options/preferences.py:1776
 msgid "Enables the motion veto field on ballots, to track veto statistics"
-msgstr "Zapína pole veta tézy v ballotoch na sledovanie štatistík veta"
+msgstr "Zapína v ballotoch pole na veto tézy na sledovanie štatistík vetovania"
 
 #: options/preferences.py:1777
 msgid "Motion vetoes"
-msgstr "Vetá téz"
+msgstr "Vetovanie téz"
 
 #: options/preferences.py:1785
 msgid "If showing results to public, show which motions were selected in the record"
-msgstr "Ak sa výsledky zobrazujú verejnosti, zobraziť, ktoré tézy boli vybrané v zázname"
+msgstr ""
+"Ak sa výsledky zobrazujú verejnosti, zobraziť v zázname, ktoré tézy boli "
+"vybrané"
 
 #: options/preferences.py:1786
 msgid "Show motions in results"
@@ -1675,15 +1774,15 @@ msgstr "Poradie zobrazenia téz"
 
 #: options/preferences.py:1799
 msgid "Earliest round first"
-msgstr "Najskôr najstaršie kolo"
+msgstr "Od prvého kola"
 
 #: options/preferences.py:1800
 msgid "Latest round first"
-msgstr "Najskôr posledné kolo"
+msgstr "Od posledného kola"
 
 #: options/preferences.py:1807
 msgid "Whether motions can be reused from one round to another."
-msgstr "Či môžu byť tézy opätovne použité z jedného kola do ďalšieho."
+msgstr "Či možno tézy opätovne použiť v ďalšom kole."
 
 #: options/preferences.py:1808
 msgid "Allow motion reuse"
@@ -1735,7 +1834,7 @@ msgstr "Prispôsobiteľné polia tímu"
 
 #: options/preferences.py:1851
 msgid "Prefix name with institution"
-msgstr "Predradiť názov inštitúciou"
+msgstr "Pridať pred názov inštitúciu"
 
 #: options/preferences.py:1852
 msgid "Break categories"
@@ -1779,7 +1878,7 @@ msgstr "Telefónne číslo"
 
 #: options/preferences.py:1882 options/preferences.py:1898
 msgid "Gender"
-msgstr "Rod"
+msgstr "Pohlavie"
 
 #: options/preferences.py:1883
 msgid "Public speaker categories"
@@ -1811,7 +1910,9 @@ msgstr "Zapnúť inštitucionálnu registráciu účastníkov"
 
 #: options/preferences.py:1923
 msgid "Whether to require institutions to declare the number of teams and adjudicators it wishes to send with approval required before registering."
-msgstr "Či vyžadovať, aby inštitúcie pred registráciou deklarovali počet tímov a rozhodcov/rozhodkýň, ktoré chcú vyslať, pričom je potrebné schválenie."
+msgstr ""
+"Či vyžadovať, aby inštitúcie pred registráciou nahlásili počet tímov a "
+"rozhodcov/rozhodkýň, ktorých chcú vyslať, a čakali na schválenie."
 
 #: options/preferences.py:1924
 msgid "Use participant slots"
@@ -1863,11 +1964,11 @@ msgstr "Emoji"
 
 #: options/preferences.py:1975
 msgid "Last names (e.g. 'Jones & Smith')"
-msgstr "Priezviská (napr. 'Jones & Smith')"
+msgstr "Priezviská (napr. „Jones & Smith“)"
 
 #: options/preferences.py:1982
 msgid "Should registration be confirmed by tournament staff"
-msgstr "Má byť registrácia potvrdená personálom turnaja"
+msgstr "Má registráciu potvrdzovať personál turnaja"
 
 #: options/preferences.py:1983
 msgid "Registration confirmation"
@@ -1911,23 +2012,30 @@ msgstr "Správa registračného formulára tímu"
 
 #: options/preferences.py:2029
 msgid "Subject line for the email sent when an institution registers. Body can use {{ USER }} and {{ URL }} (coach's landing page)."
-msgstr "Predmet e-mailu odoslaného pri registrácii inštitúcie. Telo môže použiť {{ USER }} a {{ URL }} (vstupná stránka kouča)."
+msgstr ""
+"Predmet e-mailu odoslaného pri registrácii inštitúcie. V texte možno použiť "
+"{{ USER }} a {{ URL }} (vstupná stránka kouča)."
 
 #: options/preferences.py:2030
 msgid "Institution registration email subject"
-msgstr "Predmet e-mailu registrácie inštitúcie"
+msgstr "Predmet e-mailu pri registrácii inštitúcie"
 
 #: options/preferences.py:2038
 msgid "Body of the email sent when an institution registers. Available: {{ USER }}, {{ URL }}."
-msgstr "Telo e-mailu odoslaného pri registrácii inštitúcie. Dostupné: {{ USER }}, {{ URL }}."
+msgstr ""
+"Text e-mailu odoslaného pri registrácii inštitúcie. Dostupné: {{ USER }}, "
+"{{ URL }}."
 
 #: options/preferences.py:2039
 msgid "Institution registration email body"
-msgstr "Telo e-mailu registrácie inštitúcie"
+msgstr "Text e-mailu pri registrácii inštitúcie"
 
 #: options/preferences.py:2049
 msgid "Subject line when participant slots are allocated. Body can use {{ USER }}, {{ TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ INSTITUTION }}."
-msgstr "Predmet e-mailu pri pridelení miest účastníkov. Telo môže použiť {{ USER }}, {{ TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ INSTITUTION }}."
+msgstr ""
+"Predmet e-mailu pri pridelení miest účastníkom. V texte možno použiť {{ "
+"USER }}, {{ TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ "
+"INSTITUTION }}."
 
 #: options/preferences.py:2050
 msgid "Slots allocated email subject"
@@ -1935,11 +2043,13 @@ msgstr "Predmet e-mailu o pridelených miestach"
 
 #: options/preferences.py:2058
 msgid "Body of the email when participant slots are allocated. Available: {{ USER }}, {{ TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ INSTITUTION }}."
-msgstr "Telo e-mailu pri pridelení miest účastníkov. Dostupné: {{ USER }}, {{ TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ INSTITUTION }}."
+msgstr ""
+"Text e-mailu pri pridelení miest účastníkom. Dostupné: {{ USER }}, {{ "
+"TEAMS_ALLOCATED }}, {{ ADJUDICATORS_ALLOCATED }}, {{ INSTITUTION }}."
 
 #: options/preferences.py:2059
 msgid "Slots allocated email body"
-msgstr "Telo e-mailu o pridelených miestach"
+msgstr "Text e-mailu o pridelených miestach"
 
 #: options/presets.py:52
 msgid "Enable Public Information"
@@ -1951,7 +2061,7 @@ msgstr "Vypnúť verejné informácie"
 
 #: options/presets.py:171
 msgid "Australs Rules"
-msgstr "Australs pravidlá"
+msgstr "Pravidlá Australs"
 
 #: options/presets.py:172
 msgid "3 vs 3 with replies, chosen motions, intermediate brackets, one-up-one-down. Compliant with AIDA rules."
@@ -1959,7 +2069,7 @@ msgstr "3 vs 3 so záverečnými rečami, vybranými tézami, medzikošovými p�
 
 #: options/presets.py:211
 msgid "British Parliamentary Rules"
-msgstr "British Parliamentary pravidlá"
+msgstr "Pravidlá British Parliamentary"
 
 #: options/presets.py:212
 msgid "2 vs 2 vs 2 vs 2. Compliant with WUDC rules."
@@ -1967,7 +2077,7 @@ msgstr "2 vs 2 vs 2 vs 2. V súlade s pravidlami WUDC."
 
 #: options/presets.py:259
 msgid "Canadian Parliamentary Rules"
-msgstr "Canadian Parliamentary pravidlá"
+msgstr "Pravidlá Canadian Parliamentary"
 
 #: options/presets.py:261
 msgid "2 vs 2 with replies (unscored) and POIs. May require additional configuration depending on regional variations."
@@ -1975,11 +2085,13 @@ msgstr "2 vs 2 so záverečnými rečami (bez bodov) a POI. Môže vyžadovať �
 
 #: options/presets.py:284
 msgid "Australian Easters Rules"
-msgstr "Australian Easters pravidlá"
+msgstr "Pravidlá Australian Easters"
 
 #: options/presets.py:286
 msgid "3 vs 3 without replies, set motions, novices, intermediate bubbles, one-up-one-down. Compliant with AIDA rules."
-msgstr "3 vs 3 bez záverečných rečí, stanovené tézy, nováčikovia, medzikošové bubliny, one-up-one-down. V súlade s pravidlami AIDA."
+msgstr ""
+"3 vs 3 bez záverečných rečí, so stanovenými tézami, nováčikmi, "
+"medzikošovými bublinami, one-up-one-down. V súlade s pravidlami AIDA."
 
 #: options/presets.py:304
 msgid "2 vs 2 Impromptu"
@@ -1987,7 +2099,9 @@ msgstr "2 vs 2 Impromptu"
 
 #: options/presets.py:306
 msgid "2 vs 2 with replies, chosen motions, chosen sides, and novice statuses."
-msgstr "2 vs 2 so záverečnými rečami, vybranými tézami, vybranými stranami a štatútmi nováčikov."
+msgstr ""
+"2 vs 2 so záverečnými rečami, vybranými tézami, vybranými stranami a "
+"označením nováčikov."
 
 #: options/presets.py:331
 msgid "3 vs 3 Prepared"
@@ -1995,23 +2109,29 @@ msgstr "3 vs 3 Prepared"
 
 #: options/presets.py:333
 msgid "3 vs 3 with preallocated sides, publicly displayed sides and motions, and novice statuses."
-msgstr "3 vs 3 s vopred priradenými stranami, verejne zobrazenými stranami a tézami a štatútmi nováčikov."
+msgstr ""
+"3 vs 3 s vopred priradenými stranami, verejne zobrazenými stranami a tézami "
+"a označením nováčikov."
 
 #: options/presets.py:360
 msgid "UADC Rules"
-msgstr "UADC pravidlá"
+msgstr "Pravidlá UADC"
 
 #: options/presets.py:362
 msgid "3 vs 3 with replies, chosen motions, and all adjudicators can receive feedback from teams."
-msgstr "3 vs 3 so záverečnými rečami, vybranými tézami a všetci rozhodcovia/rozhodkyne môžu dostávať spätnú väzbu od tímov."
+msgstr ""
+"3 vs 3 so záverečnými rečami a vybranými tézami; spätnú väzbu od tímov môžu "
+"dostávať všetci rozhodcovia/rozhodkyne."
 
 #: options/presets.py:399
 msgid "WSDC Rules"
-msgstr "WSDC pravidlá"
+msgstr "Pravidlá WSDC"
 
 #: options/presets.py:401
 msgid "3 vs 3 with replies, chosen motions, prop/opp side labels, and all adjudicators can receive feedback from teams."
-msgstr "3 vs 3 so záverečnými rečami, vybranými tézami, označeniami strán prop/opp a všetci rozhodcovia/rozhodkyne môžu dostávať spätnú väzbu od tímov."
+msgstr ""
+"3 vs 3 so záverečnými rečami, vybranými tézami a označením strán prop/opp; "
+"spätnú väzbu od tímov môžu dostávať všetci rozhodcovia/rozhodkyne."
 
 #: options/presets.py:461
 msgid "Replace score criteria with the WSDC criteria"
@@ -2019,7 +2139,7 @@ msgstr "Nahradiť hodnotiace kritériá kritériami WSDC"
 
 #: options/presets.py:505
 msgid "SDL Format"
-msgstr "SDL Formát"
+msgstr "Formát SDL"
 
 #: options/presets.py:507
 msgid "3 vs 3 with replies and cross-examinations, pre-allocated sides, private URL ballot entry, and SDL standings and draw rules."
@@ -2035,7 +2155,9 @@ msgstr "2 vs 2 so záverečnými rečami, bez krížových výsluchov, s vopred 
 
 #: options/presets.py:760
 msgid "One-speaker JDL format with one team per room, no opponent, pre-allocated affirmative/negative sides, and score-based standings."
-msgstr "Jednorečnícky formát JDL s jedným tímom v miestnosti, bez súpera, s vopred priradenými kladnými/zápornými stranami a poradím založeným na bodoch."
+msgstr ""
+"Formát JDL s jedným rečníkom, jedným tímom v miestnosti, bez súpera, s "
+"vopred priradenou kladnou/zápornou stranou a poradím podľa bodov."
 
 #: options/presets.py:787
 msgid "Non-league tournaments (GJH Open, MDIK Open)"
@@ -2047,7 +2169,7 @@ msgstr "Formát SDL bez krížových výsluchov, určený pre neligové turnaje 
 
 #: options/presets.py:795
 msgid "APDA Rules"
-msgstr "APDA pravidlá"
+msgstr "Pravidlá APDA"
 
 #: options/presets.py:797
 msgid "2 vs 2 with speech rankings and byes"
@@ -2071,7 +2193,9 @@ msgstr "Každý s každým (britský parlamentný formát)"
 
 #: options/presets.py:866
 msgid "BP with preset balanced round-robin tables for 16 or 28 teams. Assign every team a unique seed from 1 to n before drawing."
-msgstr "BP s prednastavenými vyváženými rozpismi každý s každým pre 16 alebo 28 tímov. Pred párovaním priraďte každému tímu jedinečné nasadenie od 1 do n."
+msgstr ""
+"BP s prednastavenými vyváženými rozpismi každý s každým pre 16 alebo 28 "
+"tímov. Pred párovaním priraď každému tímu jedinečné nasadenie od 1 do n."
 
 #: options/presets.py:876
 msgid "Public Speaking"
@@ -2079,7 +2203,8 @@ msgstr "Verejné rečníctvo"
 
 #: options/presets.py:878
 msgid "Arbitrary number of teams per room, one speech each, no team points"
-msgstr "Ľubovolný počet tímov v miestnosti, každý jednu reč, žiadne tímové body"
+msgstr ""
+"Ľubovoľný počet tímov v miestnosti, každý jednu reč, žiadne tímové body"
 
 #: options/presets.py:893
 msgid "Set all preliminary draws to random (no power-pairing)"
@@ -2144,7 +2269,7 @@ msgstr "Počet rečí v debate, spôsob voľby tézy a či sa používajú záve
 
 #: options/templates/preferences_index.html:31
 msgid "How teams and speakers are ranked in the released tabs"
-msgstr "Ako sú tímy a rečníci/rečníčky zoradení v zverejnených taboch"
+msgstr "Ako sú tímy a rečníci/rečníčky zoradení vo zverejnených taboch"
 
 #: options/templates/preferences_index.html:36
 msgid "How adjudicators are ranked and who can submit feedback"
@@ -2160,11 +2285,13 @@ msgstr "Ako sa môžu účastníci registrovať na turnaj"
 
 #: options/templates/preferences_index.html:57
 msgid "When to release a public tab is made visible and what data it shows"
-msgstr "Kedy sa zverejní verejný tab a aké dáta zobrazuje"
+msgstr "Kedy sa tab zverejní a aké dáta zobrazuje"
 
 #: options/templates/preferences_index.html:62
 msgid "How ballots, feedback, and check-ins are entered, including online submission options"
-msgstr "Ako sa zadávajú balloty, spätná väzba a registrácie vrátane možností online odosielania"
+msgstr ""
+"Ako sa zadávajú balloty, spätná väzba a príchody vrátane možností online "
+"odosielania"
 
 #: options/templates/preferences_index.html:67
 msgid "What information the site displays on the publicly accessible pages"
@@ -2176,7 +2303,9 @@ msgstr "Drobné úpravy informácií zobrazovaných rozhraním"
 
 #: options/templates/preferences_index.html:77
 msgid "Configures sending notifications, such as emails confirming ballot submissions or team points"
-msgstr "Konfiguruje odosielanie notifikácií, napríklad e-mailov potvrdzujúcich odoslanie ballotov alebo tímové body"
+msgstr ""
+"Konfiguruje odosielanie notifikácií, napríklad e-mailov s potvrdením "
+"odoslaného ballotu alebo s tímovými bodmi"
 
 #: options/templates/preferences_index.html:89
 msgid "Manually Set Current Round"
@@ -2184,7 +2313,10 @@ msgstr "Ručne nastaviť aktuálne kolo"
 
 #: options/templates/preferences_index.html:90
 msgid "Tabbycat will prompt you to advance the current round on each round's results page. However, if there are special circumstances that require you to override this and set the current round to something else, use this page."
-msgstr "Tabbycat ťa vyzve na postup do ďalšieho kola na stránke výsledkov každého kola. Ak však nastanú špeciálne okolnosti, ktoré vyžadujú prepísanie a nastavenie iného aktuálneho kola, použi túto stránku."
+msgstr ""
+"Tabbycat ťa na stránke výsledkov každého kola vyzve, aby si posunul/a "
+"aktuálne kolo. Ak však za mimoriadnych okolností potrebuješ nastaviť iné "
+"aktuálne kolo, použi túto stránku."
 
 #: options/templates/preferences_index.html:94
 msgid "Set Round Weights for Tapered Scoring"
@@ -2192,7 +2324,9 @@ msgstr "Nastaviť váhy kôl pre stupňované bodovanie"
 
 #: options/templates/preferences_index.html:95
 msgid "Rounds can be weighted so that certain rounds are worth more team points."
-msgstr "Kolám možno priradiť váhy, takže niektoré kolá sú hodnotné viac tímových bodov."
+msgstr ""
+"Kolám možno priradiť váhy, aby sa za niektoré kolá udeľovalo viac tímových "
+"bodov."
 
 #: options/templates/preferences_index.html:99
 msgid "Criterion Management"
@@ -2200,7 +2334,9 @@ msgstr "Správa kritérií"
 
 #: options/templates/preferences_index.html:100
 msgid "Create and edit ballot criteria for substantives, replies, and cross-examinations."
-msgstr "Vytvoriť a upraviť kritériá ballotu pre vecné reči, záverečné reči a krížové výsluchy."
+msgstr ""
+"Vytvoriť a upraviť kritériá ballotu pre substantívne reči, záverečné reči a "
+"krížové výsluchy."
 
 #: options/templates/preferences_index.html:104
 msgid "Invite User to Create an Account"
@@ -2208,7 +2344,9 @@ msgstr "Pozvať používateľa na vytvorenie účtu"
 
 #: options/templates/preferences_index.html:105
 msgid "Users can be created through an invitation link sent to their email, with associated permissions."
-msgstr "Používatelia môžu byť vytvorení prostredníctvom pozývacieho odkazu zaslaného na ich e-mail s pridruženými oprávneniami."
+msgstr ""
+"Používateľov možno vytvoriť cez pozývací odkaz zaslaný na ich e-mail spolu "
+"s priradenými oprávneniami."
 
 #: options/templates/preferences_index.html:110
 msgid "User Roles and Permissions"
@@ -2224,7 +2362,10 @@ msgstr "Prednastavenia"
 
 #: options/templates/preferences_index.html:120
 msgid "These show changes to your configuration for common situations and debate formats. You may apply these settings or modify them for your tournament directly on the preset's page."
-msgstr "Tieto zobrazujú zmeny konfigurácie pre bežné situácie a debatné formáty. Tieto nastavenia môžeš použiť alebo upraviť pre svoj turnaj priamo na stránke prednastavenia."
+msgstr ""
+"Prednastavenia ukazujú zmeny konfigurácie pre bežné situácie a debatné "
+"formáty. Môžeš ich použiť alebo upraviť pre svoj turnaj priamo na stránke "
+"prednastavenia."
 
 #: options/templates/preferences_index.html:129
 #, python-format
@@ -2266,19 +2407,23 @@ msgstr[3] "Týchto %(counter)s nastavení sa nezmení"
 
 #: options/templates/preset_edit.html:44
 msgid "Preset actions already in effect"
-msgstr "Už vykonané nastavenia predvoľby"
+msgstr "Úkony prednastavenia, ktoré už platia"
 
 #: options/templates/preset_edit.html:47
 msgid "The tournament already matches these parts of the preset. They will not run again when you save."
-msgstr "Turnaj už zodpovedá týmto častiam predvoľby. Pri uložení sa nevykonajú znova."
+msgstr ""
+"Turnaj už zodpovedá týmto častiam prednastavenia. Pri uložení sa znova "
+"nevykonajú."
 
 #: options/templates/preset_edit.html:67
 msgid "Preset actions to apply when you save"
-msgstr "Úkony predvoľby, ktoré sa vykonajú pri uložení"
+msgstr "Úkony prednastavenia, ktoré sa vykonajú pri uložení"
 
 #: options/templates/preset_edit.html:70
 msgid "These options are not tournament preferences; they adjust other data (for example rounds). Uncheck any you do not want applied."
-msgstr "Tieto možnosti nie sú nastaveniami turnaja; upravujú iné údaje (napríklad kolá). Zrušte označenie tých, ktoré nechcete vykonať."
+msgstr ""
+"Tieto možnosti nie sú nastaveniami turnaja; upravujú iné údaje (napríklad "
+"kolá). Zruš označenie tých, ktoré nechceš použiť."
 
 #: options/templates/preset_edit.html:96
 msgid "Apply Changes"
@@ -2286,7 +2431,10 @@ msgstr "Použiť zmeny"
 
 #: options/templates/preset_edit.html:97
 msgid "Presets are provided as a convenience only and may not be up to date with a debating format's rules or the expectations of your circuit. Please double-check everything to ensure it matches your needs."
-msgstr "Prednastavenia sú poskytované len pre pohodlie a nemusia byť aktuálne s pravidlami debatného formátu alebo očakávaniami tvojho okruhu. Skontroluj všetko, aby si sa uistil/-a, že zodpovedá tvojim potrebám."
+msgstr ""
+"Prednastavenia sú len pomôckou a nemusia zodpovedať aktuálnym pravidlám "
+"debatného formátu ani zvyklostiam tvojho okruhu. Všetko si skontroluj, aby "
+"zodpovedalo tvojim potrebám."
 
 #: options/utils.py:58
 #, python-format
@@ -2335,7 +2483,11 @@ msgstr "Posudzovatelia na členov panelu so základným skóre nižším, než j
 
 #: options/preferences.py
 msgid "How duplicate (iron-person) speeches count towards team scores and margins. Duplicate speeches never count towards speaker standings, and the winner is always taken from the ballot. Ballots already entered are recalculated only when they are resaved."
-msgstr "Ako sa duplicitné (iron-person) reči započítavajú do tímového skóre a rozdielu skóre. Duplicitné reči sa nikdy nezapočítavajú do poradia rečníkov a víťaz sa vždy berie z ballotu. Už zadané ballots sa prepočítajú až po ich opätovnom uložení."
+msgstr ""
+"Ako sa duplicitné (iron-person) reči započítavajú do tímového skóre a "
+"rozdielu skóre. Duplicitné reči sa nikdy nezapočítavajú do poradia rečníkov "
+"a víťaz sa vždy berie z ballotu. Už zadané balloty sa prepočítajú až po ich "
+"opätovnom uložení."
 
 #: options/preferences.py
 msgid "Iron person behaviour"
@@ -2355,16 +2507,24 @@ msgstr "Započítať duplicitné reči minimálnym skóre"
 
 #: options/preferences.py
 msgid "If checked, a team that had a duplicate (iron-person) speech in a preliminary round gets no win, points or ballots from that round in the standings, breaks and season breaks. The draw still counts them. Team speaker scores are unaffected. Byes always count."
-msgstr "Ak je zaškrtnuté, tím, ktorý mal v predkole duplicitnú (iron-person) reč, nedostane z daného kola žiadnu výhru, body ani ballots do poradia, postupov ani sezónnych postupov. Pri pairingu sa však stále započítajú. Tímové rečnícke skóre sa nemení. Voľné kolá (bye) sa vždy započítajú."
+msgstr ""
+"Ak je zaškrtnuté, tím, ktorý mal v predkole duplicitnú (iron-person) reč, "
+"nedostane z daného kola žiadnu výhru, body ani balloty do poradia, postupov "
+"ani sezónnych postupov. Pri pairingu sa však stále započítajú. Tímové "
+"rečnícke skóre sa nemení. Bye sa vždy započíta."
 
 #: options/preferences.py
 msgid "Exclude iron-person rounds from wins and ballots"
-msgstr "Nezapočítať iron-person kolá do výhier a ballots"
+msgstr "Nezapočítať iron-person kolá do výhier a ballotov"
 
 #: options/preferences.py
 msgid "When auto-allocating, only place trainees in rooms where someone on the panel can assess them (has an assessor level above the trainee's base score), and avoid repeating the same assessor for a trainee where possible"
-msgstr "Pri automatickom prideľovaní dávať shadows iba do miestností, kde ich niekto z panelu môže posúdiť (má úroveň posudzovateľa vyššiu, než je základné skóre shadowa), a podľa možnosti sa vyhýbať tomu, aby shadowa posudzoval ten istý posudzovateľ opakovane"
+msgstr ""
+"Pri automatickom prideľovaní dávať shadowov iba do miestností, kde ich "
+"niekto z panelu môže posúdiť (má úroveň posudzovateľa vyššiu, než je "
+"základné skóre shadowa), a podľa možnosti sa vyhýbať tomu, aby shadowa "
+"posudzoval ten istý posudzovateľ opakovane"
 
 #: options/preferences.py
 msgid "Assign trainees only to assessors"
-msgstr "Prideľovať shadows iba posudzovateľom"
+msgstr "Prideľovať shadowov iba posudzovateľom"

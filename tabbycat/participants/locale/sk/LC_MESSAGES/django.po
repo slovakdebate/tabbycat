@@ -21,16 +21,16 @@ msgstr ""
 
 #: participants/admin.py:143
 msgid "Create institution conflict"
-msgstr "Vytvoriť konflikt s inštitúciou"
+msgstr "Vytvoriť konflikt s debatným klubom"
 
 #: participants/admin.py:144
 msgid "Automatically create a conflict between the selected institution and this participant."
-msgstr "Automaticky vytvoriť konflikt medzi vybranou inštitúciou a týmto účastníkom."
+msgstr "Automaticky vytvoriť konflikt medzi vybraným debatným klubom a týmto účastníkom."
 
 #: participants/admin.py:196
 #, python-format
 msgid "The team can't be in a break category of a different tournament. Please remove: %(category)s"
-msgstr "Tím nemôže byť zaradený do kategórie prestávky iného turnaja. Prosím, odstráňte: %(category)s"
+msgstr "Tím nemôže byť zaradený do postupovej kategórie iného turnaja. Odober: %(category)s"
 
 #: participants/admin.py:237
 msgid "Emoji & Code"
@@ -112,7 +112,7 @@ msgstr "Celé meno rečníka"
 #: participants/forms.py:15
 #, python-format
 msgid "You must type '%(name)s' exactly to confirm deletion."
-msgstr "Na potvrdenie vymazania musíte presne napísať „%(name)s“."
+msgstr "Na potvrdenie vymazania musíš presne napísať „%(name)s“."
 
 #: participants/models.py:24
 msgid "Unconfirmed"
@@ -138,7 +138,7 @@ msgstr "regióny"
 #. Translators: Change the examples to institutions native to your language; keep consistent between strings
 #: participants/models.py:48
 msgid "The institution's full name, e.g., \"University of Cambridge\", \"Victoria University of Wellington\""
-msgstr "Celý názov debatného klubu, napr. „Maginov debatný a intelektúalny klub“, „Gymnázium Jozefa Gregora Tajovského“"
+msgstr "Celý názov debatného klubu, napr. „Maginov debatný a intelektuálny klub“, „Gymnázium Jozefa Gregora Tajovského“"
 
 #: participants/models.py:50
 msgid "code"
@@ -156,12 +156,12 @@ msgstr "debatný klub"
 
 #: participants/models.py:67
 msgid "institutions"
-msgstr "debatne kluby"
+msgstr "debatné kluby"
 
 #: participants/models.py:75 participants/models.py:109
 #: participants/models.py:252 participants/models.py:470
 msgid "tournament"
-msgstr "turnaje"
+msgstr "turnaj"
 
 #: participants/models.py:81
 msgid "Team slots requested"
@@ -173,7 +173,7 @@ msgstr "Pridelené tímové sloty"
 
 #: participants/models.py:86
 msgid "Adjudicator slots requested"
-msgstr "Požadovane rozhodcovské sloty"
+msgstr "Požadované rozhodcovské sloty"
 
 #: participants/models.py:90
 msgid "Adjudicator slots allocated"
@@ -185,7 +185,7 @@ msgstr "turnajový debatný klub"
 
 #: participants/models.py:101
 msgid "tournament institutions"
-msgstr "turnajové debatne kluby"
+msgstr "turnajové debatné kluby"
 
 #. Translators: Translate ESL to the acronym for "<target language> as a second/foreign language", not "English"
 #: participants/models.py:113
@@ -203,7 +203,7 @@ msgstr "Slug pre URL, napr. „novice“, „esl“"
 
 #: participants/models.py:119
 msgid "sequence number"
-msgstr "poradove cislo"
+msgstr "poradové číslo"
 
 #: participants/models.py:120
 msgid "The order in which the categories are displayed"
@@ -215,15 +215,15 @@ msgstr "limit"
 
 #: participants/models.py:123
 msgid "At most this many speakers will be shown on the public tab for this category, or use 0 for no limit"
-msgstr "Najviac toľkoto rečníkov sa zobrazí na verejnom tabe tejto kategórie; 0 známená bez limitu"
+msgstr "Maximálny počet rečníkov zobrazených vo verejnom tabe tejto kategórie; 0 znamená bez limitu"
 
 #: participants/models.py:125
 msgid "public"
-msgstr "verejne"
+msgstr "verejná"
 
 #: participants/models.py:126
 msgid "If checked, this category will be included in the speaker category tabs shown to the public"
-msgstr "Ak je zaškrtnuté, kategória bude zahrnutá v kategóriách rečníkov zobrazovaných verejnosti"
+msgstr "Ak je zaškrtnuté, táto kategória sa zobrazí medzi verejnými tabmi kategórií rečníkov"
 
 #: participants/models.py:134
 msgid "speaker category"
@@ -251,11 +251,11 @@ msgstr "telefón"
 
 #: participants/models.py:151
 msgid "anonymous"
-msgstr "anonymne"
+msgstr "anonymný"
 
 #: participants/models.py:152
 msgid "Anonymous persons will have their name and team redacted on public tab releases"
-msgstr "Anonymným osobám bude pri verejných zverejneniach tabu skryté meno a tím"
+msgstr "Anonymným osobám sa vo verejnom tabe skryje meno aj tím"
 
 #: participants/models.py:154 participants/models.py:239
 msgid "code name"
@@ -323,7 +323,7 @@ msgstr "celý názov/prípona"
 
 #: participants/models.py:234
 msgid "Do not include institution name (see \"uses institutional prefix\" below)"
-msgstr "Neuvádzajte názov inštitúcie (pozri „používa predponu inštitúcie“ nižšie)"
+msgstr "Neuvádzaj názov klubu (pozri „Používa klubový prefix“ nižšie)"
 
 #: participants/models.py:236
 msgid "short name/suffix"
@@ -331,7 +331,7 @@ msgstr "krátky názov/prípona"
 
 #: participants/models.py:237
 msgid "The decoded name shown in the draw, not including institution name (see \"uses institutional prefix\" below)"
-msgstr "V pairingu sa zobrazuje dekódované meno bez názvu inštitúcie (pozri nižšie „používa predponu inštitúcie“)"
+msgstr "Dekódovaný názov zobrazený v pairingu, bez názvu klubu (pozri „Používa klubový prefix“ nižšie)"
 
 #: participants/models.py:240
 msgid "Name used to obscure institutional identity on public-facing pages"
@@ -343,11 +343,11 @@ msgstr "krátky názov"
 
 #: participants/models.py:244
 msgid "The decoded name shown in the draw, including institution name. (This is autogenerated.)"
-msgstr "Dekódovaný názov zobrazený v drawe"
+msgstr "Dekódovaný názov zobrazený v pairingu vrátane názvu klubu. Generuje sa automaticky."
 
 #: participants/models.py:246
 msgid "long name"
-msgstr "dlhy názov"
+msgstr "dlhý názov"
 
 #: participants/models.py:247
 msgid "The full name of the team, including institution name. (This is autogenerated.)"
@@ -355,7 +355,7 @@ msgstr "Celý názov tímu vrátane názvu klubu. Generuje sa automaticky."
 
 #: participants/models.py:254
 msgid "Uses institutional prefix"
-msgstr "Pouziva klubovy prefix"
+msgstr "Používa klubový prefix"
 
 #: participants/models.py:255
 msgid "If ticked, a team called \"1\" from Victoria will be shown as \"Victoria 1\""
@@ -387,11 +387,11 @@ msgstr "swing"
 
 #: participants/models.py:279
 msgid "composite"
-msgstr "kompozitny"
+msgstr "kompozitný"
 
 #: participants/models.py:280
 msgid "bye"
-msgstr "stojí"
+msgstr "bye"
 
 #: participants/models.py:283
 msgid "type"
@@ -411,19 +411,19 @@ msgstr "Či registrácia tímu bola potvrdená organizátormi turnaja"
 
 #: participants/models.py:311 participants/models.py:435
 msgid "team"
-msgstr "tým"
+msgstr "tím"
 
 #: participants/models.py:312
 msgid "teams"
-msgstr "týmy"
+msgstr "tímy"
 
 #: participants/models.py:418
 msgid "Teams must have an institution if they are using the institutional prefix."
-msgstr "Tímy musía mať debatný klub, ak používajú klubový prefix."
+msgstr "Tímy musia mať debatný klub, ak používajú klubový prefix."
 
 #: participants/models.py:420
 msgid "Teams must have a full name if they don't use the institutional prefix."
-msgstr "Tímy musía mať celý názov, ak nepoužívajú klubový prefix."
+msgstr "Tímy musia mať celý názov, ak nepoužívajú klubový prefix."
 
 #: participants/models.py:440
 msgid "speaker"
@@ -439,7 +439,7 @@ msgstr "Rozhodcovia nepriradení k žiadnemu turnaju môžu byť zdieľaní medz
 
 #: participants/models.py:473
 msgid "base score"
-msgstr "zakladne skóre"
+msgstr "základné skóre"
 
 #: participants/models.py:482
 msgid "team conflicts"
@@ -447,7 +447,7 @@ msgstr "tímové konflikty"
 
 #: participants/models.py:486
 msgid "adjudicator conflicts"
-msgstr "rozhodcovske konflikty"
+msgstr "rozhodcovské konflikty"
 
 #: participants/models.py:489
 msgid "always trainee"
@@ -459,7 +459,7 @@ msgstr "Ak je zaškrtnuté, tento rozhodca nikdy nebude automaticky pridelený n
 
 #: participants/models.py:492
 msgid "breaking"
-msgstr "breakujuci"
+msgstr "postupujúci"
 
 #: participants/models.py:494
 msgid "independent"
@@ -507,7 +507,7 @@ msgstr "Výhry po tejto debate"
 
 #: participants/tables.py:47
 msgid "Speaker scores<br>(in speaking order)"
-msgstr "Rečnícke body<br>(v poradi rečí)"
+msgstr "Rečnícke body<br>(v poradí rečí)"
 
 #: participants/tables.py:47
 msgid "Speaks"
@@ -545,7 +545,7 @@ msgstr "Člen/ka adjudication core"
 #: participants/templates/adjudicator_registration_card.html:38
 #: participants/templates/team_registration_card.html:100
 msgid "Institution:"
-msgstr "Inštitúcia:"
+msgstr "Debatný klub:"
 
 #: participants/templates/adjudicator_registration_card.html:42
 #: participants/templates/team_registration_card.html:104
@@ -564,7 +564,7 @@ msgstr "Klubová príslušnosť rozhodcov nie je na tomto turnaji verejná."
 #: participants/templates/adjudicator_registration_card.html:62
 #: participants/templates/team_registration_card.html:122
 msgid "Custom Questions:"
-msgstr "Vlastne otazky:"
+msgstr "Vlastné otázky:"
 
 #: participants/templates/adjudicator_registration_card.html:78
 #: participants/templates/team_registration_card.html:176
@@ -608,27 +608,27 @@ msgstr ", "
 #: participants/templates/adjudicator_registration_card.html:94
 #: participants/templates/team_registration_card.html:185
 msgid "Adjudicator Conflicts:"
-msgstr "Rozhodcovske konflikty:"
+msgstr "Rozhodcovské konflikty:"
 
 #: participants/templates/adjudicator_registration_card.html:108
 #: participants/templates/team_registration_card.html:196
 msgid "Room Constraints:"
-msgstr "Obmedzenia miestnosťi:"
+msgstr "Obmedzenia miestnosti:"
 
 #: participants/templates/admin/participants/delete_debateteam_warning.html:7
 #, python-format
 msgid "<strong>Warning:</strong> If there are “debate team” objects in the above list, <strong>you probably shouldn't delete this %(object_name)s</strong>."
-msgstr "<strong>Upozornenie:</strong> Ak sa v zozname vyššie nachádzajú objekty „debate team”, <strong>pravdepodobne by si nemal/a vymazať tento %(object_name)s</strong>."
+msgstr "<strong>Upozornenie:</strong> Ak sa v zozname vyššie nachádzajú objekty „debate team“, <strong>pravdepodobne by si nemal/a vymazať tento %(object_name)s</strong>."
 
 #: participants/templates/admin/participants/delete_debateteam_warning.html:14
 #, python-format
 msgid "<strong>Warning:</strong> If there are “debate team” objects in the above list, <strong>you probably shouldn't delete the selected %(objects_name)s</strong>."
-msgstr "<strong>Upozornenie:</strong> Ak sa v zozname vyššie nachádzajú objekty „debate team”, <strong>pravdepodobne by si nemal/a vymazať vybrané %(objects_name)s</strong>."
+msgstr "<strong>Upozornenie:</strong> Ak sa v zozname vyššie nachádzajú objekty „debate team“, <strong>pravdepodobne by si nemal/a vymazať vybrané %(objects_name)s</strong>."
 
 #. Translators: This follows the above sentence in the same paragraph.
 #: participants/templates/admin/participants/delete_debateteam_warning.html:21
 msgid "This is especially the case if any team that would be deleted has already participated in a debate. If a team already has a result entered for it, deleting the team also deletes those results, <strong>which normally breaks the tab</strong>, even if you think you don't need those results anymore. If a team has debated and is withdrawing from the tournament, you should <strong>not</strong> delete it. Just mark the team inactive under the “Availability” section of the Tabbycat admin area."
-msgstr "To platí najmä v prípade, ak sa niektorý z tímov, ktorý by mal byť vymazaný, už zúčastnil debaty. Ak má tím už zaznamenaný výsledok, jeho vymazaním sa vymažú aj tieto výsledky, <strong>čo zvyčajne naruší fungovanie tabu</strong>, aj keď si myslíte, že tieto výsledky už nepotrebujete. Ak tím absolvoval debatu a stahuje sa z turnaja, nemali by ste ho <strong>vymazať</strong>. Stačí označiť tím ako neaktívny v sekcii „Dostupnosť“ v administrátorskej oblasti Tabbycat."
+msgstr "Platí to najmä vtedy, ak sa niektorý z tímov, ktoré by sa vymazali, už zúčastnil debaty. Ak má tím zadaný výsledok, jeho vymazaním sa vymažú aj tieto výsledky, <strong>čo zvyčajne pokazí tab</strong>, aj keď si myslíš, že tieto výsledky už nepotrebuješ. Ak tím už debatoval a sťahuje sa z turnaja, <strong>nevymazávaj</strong> ho. Stačí ho označiť ako neaktívny v sekcii „Dostupnosť“ v administrácii Tabbycatu."
 
 #: participants/templates/admin/participants/delete_debateteam_warning.html:33
 msgid "Note that deleting an institution also deletes all teams from that institution."
@@ -637,12 +637,12 @@ msgstr "Pozor, vymazanie debatného klubu vymaže aj všetky tímy z tohto klubu
 #: participants/templates/admin/participants/delete_debateteam_warning.html:41
 #, python-format
 msgid "If you're very sure about deleting this %(object_name)s, please delete the above objects first, and be sure to heed the warning that you will see on the “debate team” objects page before proceeding."
-msgstr "Ak si ste naozaj istí, že chcete tento objekt %(object_name)s odstrániť, najskôr odstráňte uvedené objekty a pred pokračovaním si pozorne prečítajte varovanie, ktoré sa zobrazí na stránke objektov „debate team“."
+msgstr "Ak si naozaj istý/á, že chceš tento objekt %(object_name)s vymazať, najskôr vymaž uvedené objekty a pred pokračovaním si pozorne prečítaj varovanie, ktoré sa zobrazí na stránke objektov „debate team“."
 
 #: participants/templates/admin/participants/delete_debateteam_warning.html:47
 #, python-format
 msgid "If you're very sure about deleting these %(objects_name)s, please delete the above objects first, and be sure to heed the warning that you will see on the “debate team” objects page before proceeding."
-msgstr "Ak si ste naozaj istí, že chcete tieto %(objects_name)s odstrániť, najskôr odstráňte uvedené objekty a pred pokračovaním si pozorne prečítajte varovanie, ktoré sa zobrazí na stránke objektov „debate team“."
+msgstr "Ak si naozaj istý/á, že chceš tieto %(objects_name)s vymazať, najskôr vymaž uvedené objekty a pred pokračovaním si pozorne prečítaj varovanie, ktoré sa zobrazí na stránke objektov „debate team“."
 
 #: participants/templates/current_round/common.html:6
 #, python-format
@@ -651,7 +651,7 @@ msgstr "Kolo začína o %(start_time)s"
 
 #: participants/templates/current_round/common.html:15
 msgid "Teams:"
-msgstr "Týmy:"
+msgstr "Tímy:"
 
 #: participants/templates/current_round/common.html:25
 msgid "The adjudicators for this debate have not yet been released."
@@ -683,7 +683,7 @@ msgstr "Tejto debate nie sú priradení žiadni panelisti/panelistky ani shadows
 
 #: participants/templates/current_round/common.html:59
 msgid "Motions are not released to public."
-msgstr "Tézy nie sú zverejnené verejnosti."
+msgstr "Tézy nie sú verejné."
 
 #: participants/templates/current_round/common.html:63
 msgid "Motion:"
@@ -700,37 +700,37 @@ msgstr "Tézy"
 
 #: participants/templates/current_round/common.html:91
 msgid "The motion(s) for this round haven't yet been released."
-msgstr "Téza/tézy pre toto kolo este neboli zverejnené."
+msgstr "Téza/tézy pre toto kolo ešte neboli zverejnené."
 
 #: participants/templates/current_round/round_adj.html:14
 #, python-format
 msgid "%(adjudicator)s is the <strong>chair</strong> adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "%(adjudicator)s je <strong>chair</strong> a rozhoduje %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "%(adjudicator)s je <strong>chair</strong> a rozhoduje debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:18
 #, python-format
 msgid "You are the <strong>chair</strong> adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "Si <strong>chair</strong> a rozhoduješ %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "Si <strong>chair</strong> a rozhoduješ debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:24
 #, python-format
 msgid "%(adjudicator)s is a <strong>%(type)s</strong> adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "%(adjudicator)s je <strong>%(type)s</strong> a rozhoduje %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "%(adjudicator)s je <strong>%(type)s</strong> a rozhoduje debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:28
 #, python-format
 msgid "You are a <strong>%(type)s</strong> adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "Si <strong>%(type)s</strong> a rozhoduješ %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "Si <strong>%(type)s</strong> a rozhoduješ debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:34
 #, python-format
 msgid "%(adjudicator)s is adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "%(adjudicator)s rozhoduje %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "%(adjudicator)s rozhoduje debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:38
 #, python-format
 msgid "You are adjudicating %(team)s on the <strong>%(side)s</strong> side in <strong>%(room)s</strong>."
-msgstr "Rozhoduješ %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
+msgstr "Rozhoduješ debatu tímu %(team)s na strane <strong>%(side)s</strong> v <strong>%(room)s</strong>."
 
 #: participants/templates/current_round/round_adj.html:53
 #, python-format
@@ -919,7 +919,7 @@ msgstr "Vyzerá to, že nie sú definované žiadne kategórie rečníkov. Ak ch
 
 #: participants/templates/feedback_progress_panel.html:10
 msgid "Feedback Returns"
-msgstr "Vrátené späťne vazby"
+msgstr "Odovzdaná spätná väzba"
 
 #: participants/templates/feedback_progress_panel.html:18
 #, python-format
@@ -929,7 +929,7 @@ msgstr "Odoslal/a spätnú väzbu pre <strong>%(adjudicator)s</strong>"
 #: participants/templates/feedback_progress_panel.html:26
 #, python-format
 msgid "Has not submitted feedback for one of: <strong>%(adjudicators)s</strong> (whoever gave the oral adjudication)"
-msgstr "Neodoslal/a spätnú väzbu pre jedného z: <strong>%(adjudicators)s</strong>"
+msgstr "Neodoslal/a spätnú väzbu pre jedného z: <strong>%(adjudicators)s</strong> (pre toho, kto zdôvodňoval rozhodnutie)"
 
 #: participants/templates/feedback_progress_panel.html:31
 #, python-format
@@ -938,7 +938,7 @@ msgstr "Neodoslal/a spätnú väzbu pre <strong>%(adjudicator)s</strong>"
 
 #: participants/templates/feedback_progress_panel.html:39
 msgid "More feedback submissions than expected for this debate:"
-msgstr "Viac odovzdani späťnej vazby, nez sa očakávalo pre tuto debatu:"
+msgstr "Viac odovzdaní spätnej väzby, než sa pre túto debatu očakávalo:"
 
 #: participants/templates/feedback_progress_panel.html:48
 #, python-format
@@ -961,11 +961,11 @@ msgstr "V tomto kole"
 
 #: participants/templates/in_this_round.html:16
 msgid "(Not Released to Public)"
-msgstr "(Nezverejnené verejnosti)"
+msgstr "(Nezverejnené)"
 
 #: participants/templates/in_this_round.html:24
 msgid "Room TBA"
-msgstr "Miestnosť TBA"
+msgstr "Miestnosť bude oznámená"
 
 #: participants/templates/in_this_round.html:32
 #, python-format
@@ -1007,10 +1007,10 @@ msgstr[3] "Vyzerá to, že %(team)s súťaží v %(ndebates)s debatách v tomto 
 #, python-format
 msgid "It looks like you are competing in %(ndebates)s debate this round."
 msgid_plural "It looks like you are competing in %(ndebates)s debates this round."
-msgstr[0] "Zdá sa, že v tomto kole súťažíte v %(ndebates)s debate."
-msgstr[1] "Zdá sa, že v tomto kole súťažíte v %(ndebates)s debatách."
-msgstr[2] "Zdá sa, že v tomto kole súťažíte v %(ndebates)s debatách."
-msgstr[3] "Zdá sa, že v tomto kole súťažíte v %(ndebates)s debatách."
+msgstr[0] "Zdá sa, že v tomto kole súťažíš v %(ndebates)s debate."
+msgstr[1] "Zdá sa, že v tomto kole súťažíš v %(ndebates)s debatách."
+msgstr[2] "Zdá sa, že v tomto kole súťažíš v %(ndebates)s debatách."
+msgstr[3] "Zdá sa, že v tomto kole súťažíš v %(ndebates)s debatách."
 
 #: participants/templates/in_this_round.html:96
 msgid "If this is an error, please contact a tab director immediately."
@@ -1047,15 +1047,15 @@ msgstr "Pravidlo rozhodcov"
 
 #: participants/templates/participants_subnav.html:23
 msgid "Emails have already been sent."
-msgstr "E-maily uz boli odoslané."
+msgstr "E-maily už boli odoslané."
 
 #: participants/templates/participants_subnav.html:27
 msgid "Email Team Registrations"
-msgstr "Poslať tímové registracie e-mailom"
+msgstr "Poslať registrácie tímov e-mailom"
 
 #: participants/templates/participants_subnav.html:34 participants/views.py:197
 msgid "Code Names"
-msgstr "Kódové mena"
+msgstr "Kódové mená"
 
 #: participants/templates/participants_subnav.html:39
 #: participants/templates/speaker_categories_edit.html:4
@@ -1069,12 +1069,12 @@ msgstr "Oprávnenosť rečníkov"
 
 #: participants/templates/speaker_categories_edit.html:16
 msgid "Speaker categories allow category-specific speaker tabs to be produced, <i>e.g.</i>, for novice or ESL categories. On this page, you can define what speaker categories exist. After you've defined the categories, you can set speaker eligibility on the Speaker Eligibility page."
-msgstr "Kategórie rečníkov umožňujú vytvoriť kategóriové taby rečníkov, napríklad pre novice alebo ESL kategórie."
+msgstr "Kategórie rečníkov umožňujú vytvoriť samostatné taby rečníkov pre jednotlivé kategórie, napríklad pre novice alebo ESL. Na tejto stránke môžeš definovať, aké kategórie rečníkov existujú. Po ich definovaní môžeš nastaviť oprávnenosť rečníkov na stránke Oprávnenosť rečníkov."
 
 #: participants/templates/speaker_categories_edit.html:23
 #, python-format
 msgid "If you want to delete speaker categories, use the <a href=\"%(edit_db_url)s\" class=\"alert-link\">Edit Database</a> area."
-msgstr "Ak chcete odstrániť kategórie rečníkov, použite sekciu <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
+msgstr "Ak chceš odstrániť kategórie rečníkov, použi sekciu <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
 
 #: participants/templates/speaker_categories_edit.html:29
 msgid "Save Speaker Categories"
@@ -1093,7 +1093,7 @@ msgstr "Späť na záznam tímu"
 #: participants/templates/speaker_confirm_delete.html:16
 #, python-format
 msgid "Do you really want to delete <strong>%(name)s</strong> from %(team)s? This will permanently remove the speaker and <strong>cannot be undone</strong>. Any ballot scores attributed to this speaker will also be deleted."
-msgstr "Naozaj chcete vymazať rečníka <strong>%(name)s</strong> z tímu %(team)s? Rečník bude natrvalo odstránený a <strong>tento krok sa nedá vrátiť späť</strong>. Vymažú sa aj všetky jeho body z hlasovacích lístkov."
+msgstr "Naozaj chceš vymazať rečníka <strong>%(name)s</strong> z tímu %(team)s? Rečník bude natrvalo odstránený a <strong>tento krok sa nedá vrátiť späť</strong>. Vymažú sa aj všetky jeho body z ballotov."
 
 #: participants/templates/speaker_confirm_delete.html:27
 #, python-format
@@ -1147,7 +1147,7 @@ msgstr "Rečníci/rečníčky:"
 
 #: participants/templates/team_registration_card.html:77
 msgid "Eligible for break categories:"
-msgstr "Oprávnený/á pre postupové kategórie:"
+msgstr "Oprávnený pre postupové kategórie:"
 
 #: participants/templates/team_registration_card.html:86
 msgid "Speaker categories:"
@@ -1168,7 +1168,7 @@ msgstr "Rozhodcovia"
 
 #: participants/views.py:65
 msgid "Speakers"
-msgstr "Rečník"
+msgstr "Rečníci"
 
 #: participants/views.py:97
 msgid "Institutions"
@@ -1238,7 +1238,7 @@ msgstr "Kódové meno"
 
 #: participants/views.py:226
 msgid "Team Registration"
-msgstr "Registracia tímov"
+msgstr "Registrácia tímov"
 
 #: participants/views.py:234
 msgid "recipient team short name"
@@ -1266,7 +1266,7 @@ msgstr "zoznam rečníkov tímu príjemcu"
 
 #: participants/views.py:240
 msgid "recipient team institution name"
-msgstr "názov inštitúcie tímu príjemcu"
+msgstr "názov klubu tímu príjemcu"
 
 #: participants/views.py:312
 msgid "Results"
@@ -1274,7 +1274,7 @@ msgstr "Výsledky"
 
 #: participants/views.py:345
 msgid "Previous Rounds"
-msgstr "Predchádzajúce kola"
+msgstr "Predchádzajúce kolá"
 
 #: participants/views.py:397
 #, python-format
@@ -1311,7 +1311,7 @@ msgstr[3] "Uložené kategórie: %(list)s"
 
 #: participants/views.py:535
 msgid "No changes were made to the categories."
-msgstr "V kategóriach neboli vykonane žiadne zmeny."
+msgstr "V kategóriách neboli vykonané žiadne zmeny."
 
 #: participants/views.py:548
 msgid "Speaker Category Eligibility"
@@ -1340,4 +1340,4 @@ msgstr "úroveň posudzovateľa"
 
 #: participants/models.py
 msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
-msgstr "Nechajte prázdne, ak tento rozhodca nie je posudzovateľ. Od posudzovateľa sa očakáva spätná väzba na rozhodcov v jeho paneli, ktorých základné skóre je nižšie ako táto úroveň, ak je konfigurácia spätnej väzby nastavená na posudzovateľov."
+msgstr "Nechaj prázdne, ak tento rozhodca nie je posudzovateľ. Posudzovateľ má dávať spätnú väzbu rozhodcom vo svojom paneli, ktorých základné skóre je nižšie ako táto úroveň (ak je spätná väzba nastavená na posudzovateľov)."

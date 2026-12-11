@@ -58,7 +58,7 @@ msgstr "Tlačiteľné %(sheet)s URL adresy"
 
 #: printing/templates/randomised_url_sheets.html:13
 msgid "This page is designed to be printed as double-sided A4 sheets, with the outside facing side showing the participant name and the inside facing side showing the URL. Use CTRL-P to print; for best results use Chrome."
-msgstr "Táto stránka je navrhnutá na tlač ako obojstranné listy A4 — vonkajšia strana zobrazuje meno účastníka a vnútorná strana URL adresu. Na tlač použi CTRL-P; pre najlepšie výsledky použite Chrome."
+msgstr "Táto stránka je určená na obojstrannú tlač na listy A4 — na vonkajšej strane je meno účastníka, na vnútornej URL adresa. Na tlač použi CTRL-P; najlepšie výsledky dosiahneš v Chrome."
 
 #: printing/templates/randomised_url_sheets.html:27
 #: printing/templates/randomised_url_sheets.html:31
@@ -89,7 +89,7 @@ msgstr "Nie sú k dispozícii žiadne balloty — možno pairing pre toto kolo e
 
 #: printing/templates/scoresheet_list.html:40
 msgid "Edit Ballot Motions"
-msgstr "Upraviť tézy ballotov"
+msgstr "Upraviť tézy na ballotoch"
 
 #: printing/templates/scoresheet_list.html:42
 msgid "&times;"
@@ -97,7 +97,7 @@ msgstr "&times;"
 
 #: printing/templates/scoresheet_list.html:47
 msgid "Editing motions here will not save them permanently — it will only update the text used in the printed ballots below. This can be useful if using placeholder motions (to ensure confidentiality) in Tabbycat, but you still want to print ballots with correct motions."
-msgstr "Úprava tém tu ich neuloží natrvalo — aktualizuje iba text použitý v tlačených ballotoch nižšie. Môže to byť užitočné, ak v Tabbycat používaš zástupné tézy (kvôli zachovaniu dôvernosti), ale chceš tlačiť balloty so správnymi tézami."
+msgstr "Úpravy téz sa tu neuložia natrvalo — zmení sa iba text v tlačených ballotoch nižšie. Hodí sa to, ak v Tabbycate používaš zástupné tézy (kvôli zachovaniu dôvernosti), ale chceš tlačiť balloty so správnymi tézami."
 
 #: printing/templates/scoresheet_list.html:55
 msgid "Motion"
@@ -105,11 +105,11 @@ msgstr "Téza"
 
 #: printing/templates/scoresheet_list.html:59
 msgid "Changes to motions will update in the displayed ballots automatically"
-msgstr "Zmeny tém sa automaticky prejavia v zobrazených ballotoch"
+msgstr "Zmeny téz sa automaticky prejavia v zobrazených ballotoch"
 
 #: printing/templates/scoresheet_list.html:71
 msgid "Speeches are x minutes, the speaker score range is from x to x. You have x minutes to form an adjudication."
-msgstr "Prejav trvá x minút, rozsah rečníckych bodov je od x do x. Na rozhodnutie máš x minút."
+msgstr "Reč trvá x minút, rečnícke body sú v rozsahu od x do x. Na rozhodnutie máš x minút."
 
 #: printing/views.py:37
 msgid "Overall Score"

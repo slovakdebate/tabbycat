@@ -33,7 +33,7 @@ msgstr "Rečník/rečníčka"
 
 #: utils/admin.py:56 utils/tables.py:580
 msgid "Tournament"
-msgstr "Turnaje"
+msgstr "Turnaj"
 
 #: utils/admin.py:63 utils/tables.py:1060
 msgid "Side"
@@ -121,7 +121,7 @@ msgstr "%(team)s – bez výsledku"
 #: utils/tables.py:402
 #, python-format
 msgid "%(team)s placed %(place)s"
-msgstr "%(team)s skoncil na %(place)s. mieste"
+msgstr "%(team)s skončil na %(place)s. mieste"
 
 #: utils/tables.py:412
 #, python-format
@@ -131,7 +131,7 @@ msgstr "%(team)s postupuje"
 #: utils/tables.py:417
 #, python-format
 msgid "%(team)s was eliminated"
-msgstr "%(team)s bol vyradeny"
+msgstr "%(team)s bol vyradený"
 
 #: utils/tables.py:430
 msgid "View/edit debate ballot"
@@ -143,7 +143,7 @@ msgstr "Zobraziť ballot debaty"
 
 #: utils/tables.py:447 utils/tables.py:1082
 msgid "Bye"
-msgstr "Stojí"
+msgstr "Bye"
 
 #: utils/tables.py:448 utils/tables.py:452
 msgid "Team was given a bye"
@@ -240,7 +240,7 @@ msgstr "Nezávislý rozhodca"
 
 #: utils/tables.py:643
 msgid "Always Trainee"
-msgstr "Vždy Shadow"
+msgstr "Vždy shadow"
 
 #: utils/tables.py:679
 msgid "self-declared split"
@@ -265,12 +265,12 @@ msgstr "Kategória"
 #: utils/tables.py:841
 #, python-format
 msgid "This room %(predicate)s."
-msgstr "Tato miestnosť %(predicate)s."
+msgstr "Táto miestnosť %(predicate)s."
 
 #: utils/tables.py:843
 #, python-format
 msgid "This room %(predicates)s, and %(last_predicate)s."
-msgstr "Tato miestnosť %(predicates)s a %(last_predicate)s."
+msgstr "Táto miestnosť %(predicates)s a %(last_predicate)s."
 
 #: utils/tables.py:858
 msgid "Room"
@@ -308,7 +308,7 @@ msgstr "Potvrdený ballot"
 
 #: utils/tables.py:977
 msgid "No ballot"
-msgstr "Žiadnt ballot"
+msgstr "Žiadny ballot"
 
 #: utils/tables.py:979 utils/tables.py:1013
 msgid "No scores"
@@ -316,7 +316,7 @@ msgstr "Žiadne body"
 
 #: utils/tables.py:982 utils/tables.py:1021 utils/tables.py:1036
 msgid "View Ballot"
-msgstr "Zobraziť Ballot"
+msgstr "Zobraziť ballot"
 
 #: utils/tables.py:990
 msgid "The ballot you submitted"
@@ -324,11 +324,11 @@ msgstr "Ballot, ktorý si odoslal/a"
 
 #: utils/tables.py:991
 msgid "No Ballot"
-msgstr "Žiadny Ballot"
+msgstr "Žiadny ballot"
 
 #: utils/tables.py:995
 msgid "View/Edit Ballot"
-msgstr "Zobraziť/Upraviť Ballot"
+msgstr "Zobraziť/upraviť ballot"
 
 #: utils/tables.py:1044
 msgid "Result"
@@ -341,19 +341,19 @@ msgstr "TBC"
 
 #: utils/tables.py:1084
 msgid "Team was given a bye this round"
-msgstr "Tím v tomto kole stojí"
+msgstr "Tím mal v tomto kole bye"
 
 #: utils/tables.py:1116
 msgid "Team iron-personed this round and the last."
-msgstr "Tím mal iron-person (duplicitnú, dvojformát) reč v tomto aj minulom kole."
+msgstr "Tím mal v tomto aj v minulom kole iron-person (duplicitnú) reč."
 
 #: utils/tables.py:1119
 msgid "Team iron-personed this round."
-msgstr "Tím mal iron-person (duplicitnú, dvojformát) reč v tomto kole."
+msgstr "Tím mal v tomto kole iron-person (duplicitnú) reč."
 
 #: utils/tables.py:1122
 msgid "Team iron-personed last round."
-msgstr "Tím mal iron-person (duplicitnú, dvojformát) reč v minulom kole."
+msgstr "Tím mal v minulom kole iron-person (duplicitnú) reč."
 
 #: utils/tables.py:1139 utils/tables.py:1140
 #, python-format
@@ -370,7 +370,7 @@ msgstr "Odložiť"
 
 #: utils/tables.py:1171
 msgid "Event"
-msgstr "Událosť"
+msgstr "Udalosť"
 
 #: utils/tables.py:1185
 msgid "Start Time"
@@ -382,4 +382,4 @@ msgstr "Koniec"
 
 #: utils/views.py:38
 msgid "Whoops! You're not meant to type that URL into your browser."
-msgstr "Ups! Tuto URL nemás zadavat priamo do prehliadaca."
+msgstr "Ups! Táto URL nie je určená na priame zadanie do prehliadača."

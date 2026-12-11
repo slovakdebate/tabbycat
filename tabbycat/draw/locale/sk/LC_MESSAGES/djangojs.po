@@ -46,7 +46,7 @@ msgstr "Debatný klub"
 msgid ""
 "Note: You should almost certainly not being using this page once results\n"
 "                               have been released. Be sure to fill all gaps before leaving."
-msgstr "Poznámka: po zverejnení výsledkov by si túto stránku takmer určite nemal/a používať. Pred odchodom sa uisti, že si vyplnil/a všetky medzery."
+msgstr "Poznámka: po zverejnení výsledkov by si túto stránku takmer určite nemal/a používať. Pred odchodom sa uisti, že si vyplnil/a všetky prázdne miesta."
 
 #: draw/templates/side_allocations.js:45
 msgid "Z–A"
@@ -58,11 +58,11 @@ msgstr "A–Z"
 
 #: draw/templates/side_allocations.js:46
 msgid "Lowest bracket first"
-msgstr "Najnižšia skupina ako prvá"
+msgstr "Najnižší kôš ako prvý"
 
 #: draw/templates/side_allocations.js:46
 msgid "Highest bracket first"
-msgstr "Najvyššia skupina ako prvá"
+msgstr "Najvyšší kôš ako prvý"
 
 #: draw/templates/side_allocations.js:68
 msgid "Unranked"
@@ -86,4 +86,4 @@ msgstr "Uložené."
 
 #: draw/templates/side_allocations.js:166
 msgid "Could not save the side. Try again."
-msgstr "Stranu sa nepodarilo uložiť. Skúste to znova."
+msgstr "Stranu sa nepodarilo uložiť. Skús to znova."

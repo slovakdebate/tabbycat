@@ -98,7 +98,7 @@ msgstr "Momentálne nemáš potvrdený príchod."
 
 #: privateurls/templates/private_url_landing.html:110
 msgid "Show barcode for check-in"
-msgstr "Zobraziť čiarový kód pre check-in"
+msgstr "Zobraziť čiarový kód na potvrdenie príchodu"
 
 #: privateurls/templates/private_url_landing.html:122
 #, python-format
@@ -173,16 +173,33 @@ msgstr "Nižšie sú uvedené súkromné URL adresy pre odosielanie ballotov a/a
 
 #: privateurls/templates/private_urls.html:19
 msgid "Private URLs are used to allow participants to submit ballots and/or feedback online. You should use them if you have a means of distributing crazy-looking URLs to participants, and are too worried about fraud to use a publicly accessible page where <em>anyone</em> can enter <em>any</em> submission. The URLs will look something like this:"
-msgstr "Súkromné URL adresy slúžia na to, aby účastníci mohli odosielať balloty a/alebo spätnú väzbu online. Mali by ste ich používať, ak máte možnosť distribuovať účastníkom URL adresy, ktoré vyzerajú podozrivo, a máte príliš veľké obavy z podvodov na to, aby ste použili verejne prístupnú stránku, kde <em>ktokoľvek</em> môže zadať <em>akýkoľvek</em> príspevok. URL adresy budú vyzerať približne takto:"
+msgstr ""
+"Súkromné URL adresy umožňujú účastníkom odosielať balloty a/alebo spätnú "
+"väzbu online. Použi ich, ak máš ako rozdať účastníkom zložito vyzerajúce "
+"URL adresy a obávaš sa podvodov natoľko, že nechceš použiť verejne "
+"prístupnú stránku, kde môže <em>ktokoľvek</em> zadať <em>čokoľvek</em>. URL "
+"adresy budú vyzerať približne takto:"
 
 #: privateurls/templates/private_urls.html:31
 msgid "Anyone with the URL can access the relevant data entry page. The idea is that it's hard to guess another key (the random-looking string), so you should make each URL accessible only to the participant in question. <a href=\"https://tabbycat.readthedocs.io/en/latest/features/data-entry.html#private-urls\"> Read more about private URLs.</a>"
-msgstr "K stránke na zadávanie údajov má prístup každý, kto pozná príslušnú URL adresu. Myšlienka spočíva v tom, že je ťažké uhádnuť kľúč URL adresy (náhodne vyzerajúci reťazec), preto by ste mali zabezpečiť, aby každá URL adresa bola prístupná len príslušnému účastníkovi. <a href=\"https://tabbycat.readthedocs.io/en/latest/features/data-entry.html#private-urls\"> Prečítajte si viac o súkromných URL adresách.</a>"
+msgstr ""
+"K príslušnej stránke na zadávanie údajov má prístup každý, kto pozná jej "
+"URL adresu. Ide o to, že cudzí kľúč (náhodne vyzerajúci reťazec) je ťažké "
+"uhádnuť, preto by mala byť každá URL adresa prístupná len príslušnému "
+"účastníkovi. <a "
+"href=\"https://tabbycat.readthedocs.io/en/latest/features/data-entry.html#private-urls\"> "
+"Prečítaj si viac o súkromných URL adresách.</a>"
 
 #: privateurls/templates/private_urls.html:47
 #, python-format
 msgid "Neither <strong>participant ballot submissions</strong>, <strong>participant feedback submissions</strong>, nor <strong>participant self-checkins</strong> are configured to be from private URLs. Any generated URLs will not be useful unless you configure those settings accordingly on the <a href=\"%(data_entry_options_url)s\">tournament configuration page</a>."
-msgstr "Ani <strong>odovzdané balloty účastníkov</strong>, <strong>spätná väzba od účastníkov</strong>, ani <strong>samostatné príchody účastníkov</strong> nie sú nastavené tak, aby využívali súkromné URL adries. Žiadne vygenerované URL adresy nebudú funkčné, pokiaľ tieto nastavenia zodpovedajúcim spôsobom nenastavíte na <a href=\"%(data_entry_options_url)s\">konfiguračnej stránke turnaja</a>."
+msgstr ""
+"Ani <strong>odosielanie ballotov účastníkmi</strong>, ani "
+"<strong>odosielanie spätnej väzby účastníkmi</strong>, ani "
+"<strong>potvrdzovanie príchodu účastníkmi</strong> nie je nastavené na "
+"súkromné URL. Vygenerované URL adresy nebudú na nič, kým tieto nastavenia "
+"neupravíš na <a href=\"%(data_entry_options_url)s\">stránke konfigurácie "
+"turnaja</a>."
 
 #: privateurls/templates/private_urls.html:67
 msgid "There are no private URLs assigned."
@@ -206,7 +223,7 @@ msgstr "Tlačiť URL rozhodcov"
 
 #: privateurls/templates/private_urls_nav.html:22
 msgid "All reachable participants have already been sent their private URLs."
-msgstr "Všem dosažitelným účastníkům již byly rozeslány jejich soukromé URL."
+msgstr "Všetkým dosiahnuteľným účastníkom už boli rozoslané ich súkromné URL."
 
 #: privateurls/templates/private_urls_nav.html:24
 msgid "Email URLs"
@@ -223,7 +240,7 @@ msgstr "Vygenerovať URL"
 
 #: privateurls/templates/private_urls_nav.html:38
 msgid "All participants already have private URLs."
-msgstr "Všetci účastníci uź majú súkromnú URL."
+msgstr "Všetci účastníci už majú súkromnú URL."
 
 #: privateurls/views.py:80 privateurls/views.py:189
 msgid "no URL"
@@ -235,7 +252,7 @@ msgstr "URL"
 
 #: privateurls/views.py:104
 msgid "Speakers"
-msgstr "Rečník"
+msgstr "Rečníci"
 
 #: privateurls/views.py:107
 msgid "Team"
@@ -247,25 +264,31 @@ msgstr "Rozhodcovia"
 
 #: privateurls/views.py:141
 msgid "All participants already have private URLs. If you want to delete them, use the Edit Database area."
-msgstr "Všetci používatelia už majú svoju súkromnú URL. Ak si ich želáte vymazať, upravte databázu."
+msgstr ""
+"Všetci účastníci už majú súkromnú URL. Ak ich chceš vymazať, použi sekciu "
+"Upraviť databázu."
 
 #: privateurls/views.py:148
 #, python-format
 msgid "A private URL was generated for %(nblank_people)d person."
 msgid_plural "Private URLs were generated for all %(nblank_people)d people."
-msgstr[0] "Soukromá URL byla vygenerována pro %(nblank_people)d osobu."
-msgstr[1] "Soukromé URL byly vygenerovány pro všechny %(nblank_people)d osoby."
-msgstr[2] "Soukromé URL byly vygenerovány pro všech %(nblank_people)d osob."
-msgstr[3] "Soukromé URL byly vygenerovány pro všech %(nblank_people)d osob."
+msgstr[0] "Súkromná URL bola vygenerovaná pre %(nblank_people)d osobu."
+msgstr[1] "Súkromné URL boli vygenerované pre všetky %(nblank_people)d osoby."
+msgstr[2] "Súkromné URL boli vygenerované pre všetkých %(nblank_people)d osôb."
+msgstr[3] "Súkromné URL boli vygenerované pre všetkých %(nblank_people)d osôb."
 
 #: privateurls/views.py:153
 #, python-format
 msgid "The already-existing private URL for %(nexisting_people)d person was left intact."
 msgid_plural "The already-existing private URLs for %(nexisting_people)d people were left intact."
-msgstr[0] "Již existující soukromá URL pro %(nexisting_people)d osobu byla ponechána nedotčená."
-msgstr[1] "Již existující soukromé URL pro %(nexisting_people)d osoby byly ponechány nedotčené."
-msgstr[2] "Již existující soukromé URL pro %(nexisting_people)d osob byly ponechány nedotčené."
-msgstr[3] "Již existující soukromé URL pro %(nexisting_people)d osob byly ponechány nedotčené."
+msgstr[0] ""
+"Už existujúca súkromná URL pre %(nexisting_people)d osobu zostala nezmenená."
+msgstr[1] ""
+"Už existujúce súkromné URL pre %(nexisting_people)d osoby zostali nezmenené."
+msgstr[2] ""
+"Už existujúce súkromné URL pre %(nexisting_people)d osôb zostali nezmenené."
+msgstr[3] ""
+"Už existujúce súkromné URL pre %(nexisting_people)d osôb zostali nezmenené."
 
 #: privateurls/views.py:174
 msgid "recipient private URL"

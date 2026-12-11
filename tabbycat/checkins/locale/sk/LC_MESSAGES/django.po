@@ -24,7 +24,7 @@ msgstr "Typ"
 
 #: checkins/admin.py:47
 msgid "Checkin time"
-msgstr "Čas registrácie"
+msgstr "Čas príchodu"
 
 #: checkins/apps.py:7
 msgid "Check-Ins"
@@ -206,7 +206,7 @@ msgstr "Identifikátory"
 
 #: checkins/views.py:310
 msgid "Could not check you in as you do not have an identifying code — your tab director may need to make you an identifier."
-msgstr "Nepodarilo sa potvrdiť tvoju prítomnosť, pretože nemáš identifikačný kód. Vedúci tabu ti možno musí vytvoriť identifikátor."
+msgstr "Nepodarilo sa potvrdiť tvoju prítomnosť, pretože nemáš identifikačný kód. Vedúci tabu ti možno bude musieť vytvoriť identifikátor."
 
 #: checkins/views.py:321
 msgid "You have revoked your check-in."
@@ -222,4 +222,4 @@ msgstr "Ups! Vyzerá to, že už máš potvrdenú prítomnosť."
 
 #: checkins/views.py:333
 msgid "You are now checked in."
-msgstr "Vaša prítomnosť bola potvrdená."
+msgstr "Tvoja prítomnosť bola potvrdená."

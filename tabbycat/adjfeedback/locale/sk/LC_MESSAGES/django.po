@@ -12,12 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
-"Language-tím: Slovak\n"
-"posledné-Translator: \n"
-"X-Criadokdin-File: /develop/tabbycat/adjspätná väzba/locale/en/LC_správaS/django.po\n"
-"X-Criadokdin-Language: sk\n"
-"X-Criadokdin-Project: tabbycat\n"
-"X-Criadokdin-Project-ID: 364715\n"
 "X-Generator: Poedit 3.7\n"
 
 #: adjfeedback/admin.py:44
@@ -50,8 +44,8 @@ msgid "1 feedback submission was marked as confirmed. Note that this may have ca
 msgid_plural "%(count)d feedback submissions were marked as confirmed. Note that this may have caused other feedback submissions to be marked as unconfirmed."
 msgstr[0] "1 odoslanie spätnej väzby bolo označené ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
 msgstr[1] "%(count)d odoslania spätnej väzby boli označené ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
-msgstr[2] "%(count)d odoslaní spätnej väzby boli označené ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
-msgstr[3] "%(count)d odoslaní spätnej väzby boli označené ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
+msgstr[2] "%(count)d odoslaní spätnej väzby bolo označených ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
+msgstr[3] "%(count)d odoslaní spätnej väzby bolo označených ako potvrdené. Upozorňujeme, že to mohlo spôsobiť, že iné odoslania spätnej väzby boli označené ako nepotvrdené."
 
 #: adjfeedback/admin.py:153
 #, python-format
@@ -59,35 +53,35 @@ msgid "1 feedback submission was not marked as confirmed, probably because other
 msgid_plural "%(count)d feedback submissions were not marked as confirmed, probably because other feedback submissions that conflict with them were also marked as confirmed."
 msgstr[0] "1 odoslanie spätnej väzby nebolo označené ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s ním v konflikte, boli tiež označené ako potvrdené."
 msgstr[1] "%(count)d odoslania spätnej väzby neboli označené ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s nimi v konflikte, boli tiež označené ako potvrdené."
-msgstr[2] "%(count)d odoslaní spätnej väzby neboli označené ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s nimi v konflikte, boli tiež označené ako potvrdené."
-msgstr[3] "%(count)d odoslaní spätnej väzby neboli označené ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s nimi v konflikte, boli tiež označené ako potvrdené."
+msgstr[2] "%(count)d odoslaní spätnej väzby nebolo označených ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s nimi v konflikte, boli tiež označené ako potvrdené."
+msgstr[3] "%(count)d odoslaní spätnej väzby nebolo označených ako potvrdené, pravdepodobne preto, že iné odoslania spätnej väzby, ktoré sú s nimi v konflikte, boli tiež označené ako potvrdené."
 
 #: adjfeedback/admin.py:168
 #, python-format
 msgid "1 feedback submission was marked as unconfirmed."
 msgid_plural "%(count)d feedback submissions were marked as unconfirmed."
-msgstr[0] "1 odoslanie spätnej väzby bolo označené as nepotvrdené."
-msgstr[1] "%(count)d odoslania spätnej väzby boli označené as nepotvrdené."
-msgstr[2] "%(count)d odoslania spätnej väzby boli označené as nepotvrdené."
-msgstr[3] "%(count)d odoslania spätnej väzby boli označené as nepotvrdené."
+msgstr[0] "1 odoslanie spätnej väzby bolo označené ako nepotvrdené."
+msgstr[1] "%(count)d odoslania spätnej väzby boli označené ako nepotvrdené."
+msgstr[2] "%(count)d odoslaní spätnej väzby bolo označených ako nepotvrdené."
+msgstr[3] "%(count)d odoslaní spätnej väzby bolo označených ako nepotvrdené."
 
 #: adjfeedback/admin.py:180
 #, python-format
 msgid "1 feedback submission is now ignored."
 msgid_plural "%(count)d feedback submissions are now ignored."
-msgstr[0] "1 odoslanie spätnej väzby je now ignorované."
-msgstr[1] "%(count)d odoslania spätnej väzby sú now ignorované."
-msgstr[2] "%(count)d odoslania spätnej väzby sú now ignorované."
-msgstr[3] "%(count)d odoslania spätnej väzby sú now ignorované."
+msgstr[0] "1 odoslanie spätnej väzby sa teraz ignoruje."
+msgstr[1] "%(count)d odoslania spätnej väzby sa teraz ignorujú."
+msgstr[2] "%(count)d odoslaní spätnej väzby sa teraz ignoruje."
+msgstr[3] "%(count)d odoslaní spätnej väzby sa teraz ignoruje."
 
 #: adjfeedback/admin.py:192
 #, python-format
 msgid "1 feedback submission is now recognized."
 msgid_plural "%(count)d feedback submissions are now recognized."
-msgstr[0] "1 odoslanie spätnej väzby je now uznané."
-msgstr[1] "%(count)d odoslania spätnej väzby sú now uznané."
-msgstr[2] "%(count)d odoslania spätnej väzby sú now uznané."
-msgstr[3] "%(count)d odoslania spätnej väzby sú now uznané."
+msgstr[0] "1 odoslanie spätnej väzby sa teraz opäť započítava."
+msgstr[1] "%(count)d odoslania spätnej väzby sa teraz opäť započítavajú."
+msgstr[2] "%(count)d odoslaní spätnej väzby sa teraz opäť započítava."
+msgstr[3] "%(count)d odoslaní spätnej väzby sa teraz opäť započítava."
 
 #: adjfeedback/apps.py:7
 msgid "Adjudicator Feedback"
@@ -117,7 +111,7 @@ msgstr "Toto pole je povinné."
 #: adjfeedback/forms.py:85
 #, python-format
 msgid "Overall score (%(min)d=worst; %(max)d=best)*"
-msgstr "Overall skóre (%(min)d=worst; %(max)d=best)*"
+msgstr "Celkové skóre (%(min)d = najhoršie; %(max)d = najlepšie)*"
 
 #: adjfeedback/forms.py:97
 msgid "Ignored"
@@ -140,7 +134,7 @@ msgstr "-- Rozhodcovia/rozhodkyne --"
 
 #: adjfeedback/forms.py:193
 msgid "Adjudicator this feedback is about"
-msgstr "Rozhodca/rozhodkyňa toto spätná väzba je about"
+msgstr "Rozhodca/rozhodkyňa, ktorého sa spätná väzba týka"
 
 #: adjfeedback/forms.py:219
 #, python-format
@@ -150,12 +144,12 @@ msgstr "%(name)s"
 #: adjfeedback/forms.py:225
 #, python-format
 msgid "%(name)s (chair gave oral)"
-msgstr "%(name)s (chair gave oral)"
+msgstr "%(name)s (chair vyhlásil/a rozhodnutie)"
 
 #: adjfeedback/forms.py:227
 #, python-format
 msgid "%(name)s (panellist gave oral as chair rolled)"
-msgstr "%(name)s (panelista/panelistka gave oral as chair rolled)"
+msgstr "%(name)s (rozhodnutie vyhlásil/a panelista/panelistka, chair bol/a prehlasovaný/á)"
 
 #: adjfeedback/forms.py:321
 #, python-format
@@ -170,7 +164,7 @@ msgstr "Tento riadok (pre %(adjudicator)s) mal príliš veľa stĺpcov"
 #: adjfeedback/forms.py:339
 #, python-format
 msgid "There are several adjudicators called \"%(adjudicator)s\", so you can't use the bulk importer to update their score. Please do so in the Feedback Overview page instead."
-msgstr "Je tu viacero rozhodcovia/rozhodkyne nazvané \"%(adjudicator)s\", so Môžeš't použiť bulk importovaťer na aktualizovať ich skóre. Prosím do so v Spätná väzba Overview stránka namiesto toho."
+msgstr "Existuje viacero rozhodcov s menom \"%(adjudicator)s\", takže ich skóre nemôžeš aktualizovať hromadným importom. Urob to radšej na stránke Prehľad spätnej väzby."
 
 #: adjfeedback/forms.py:345
 #, python-format
@@ -184,7 +178,7 @@ msgstr "Skóre pre %(adjudicator)s, „%(score)s“, nie je číslo"
 
 #: adjfeedback/forms.py:368
 msgid "There were no scores to import."
-msgstr "Neboli dostupné žiadne skóre na importovať."
+msgstr "Neboli zadané žiadne skóre na import."
 
 #: adjfeedback/models.py:16 adjfeedback/models.py:66
 msgid "adjudicator"
@@ -208,7 +202,7 @@ msgstr "história základného skóre rozhodcu"
 
 #: adjfeedback/models.py:25
 msgid "adjudicator base score histories"
-msgstr "rozhodca/rozhodkyňa základné skóre - história"
+msgstr "histórie základného skóre rozhodcov"
 
 #: adjfeedback/models.py:34
 msgid "reference"
@@ -216,7 +210,7 @@ msgstr "referencia"
 
 #: adjfeedback/models.py:35
 msgid "Code-compatible reference, e.g., \"agree_with_decision\""
-msgstr "Code-compatible reference, napr., \"agree_with_decision\""
+msgstr "Referencia použiteľná v kóde, napr. \"agree_with_decision\""
 
 #: adjfeedback/models.py:38
 msgid "from adjudicator"
@@ -224,7 +218,7 @@ msgstr "od rozhodcu/rozhodkyne"
 
 #: adjfeedback/models.py:39
 msgid "Adjudicators should be asked this question (about other adjudicators)"
-msgstr "Rozhodcovia/rozhodkyne má be asked toto question (about ostatné rozhodcovia/rozhodkyne)"
+msgstr "Túto otázku dostanú rozhodcovia (o iných rozhodcoch)"
 
 #: adjfeedback/models.py:41
 msgid "from team"
@@ -232,15 +226,15 @@ msgstr "od tímu"
 
 #: adjfeedback/models.py:42
 msgid "Teams should be asked this question"
-msgstr "Tímy má be asked toto question"
+msgstr "Túto otázku dostanú tímy"
 
 #: adjfeedback/models.py:45
 msgid "adjudicator feedback question"
-msgstr "rozhodca/rozhodkyňa spätná väzba question"
+msgstr "otázka spätnej väzby na rozhodcov"
 
 #: adjfeedback/models.py:46
 msgid "adjudicator feedback questions"
-msgstr "rozhodca/rozhodkyňa spätná väzba questions"
+msgstr "otázky spätnej väzby na rozhodcov"
 
 #: adjfeedback/models.py:76 adjfeedback/views.py:851
 msgid "ignored"
@@ -252,11 +246,11 @@ msgstr "Či má spätná väzba ovplyvniť skóre rozhodcu/rozhodkyne"
 
 #: adjfeedback/models.py:85
 msgid "adjudicator feedback"
-msgstr "spätná väzba rozhodcu/rozhodkyne"
+msgstr "spätná väzba na rozhodcu/rozhodkyňu"
 
 #: adjfeedback/models.py:86
 msgid "adjudicator feedbacks"
-msgstr "spätné väzby rozhodcov"
+msgstr "spätné väzby na rozhodcov"
 
 #: adjfeedback/models.py:141
 msgid "Either the source adjudicator or source team wasn't specified."
@@ -276,11 +270,11 @@ msgstr "Rozhodca/rozhodkyňa túto debatu nevidel/a."
 
 #: adjfeedback/tables.py:19
 msgid "Whether the adj is marked as breaking (click to mark)"
-msgstr "Či je rozhodca/rozhodkyňa označený/á ako breakujúci/a (kliknutím označíš)"
+msgstr "Či je rozhodca/rozhodkyňa označený/á ako postupujúci/a (kliknutím označíš)"
 
 #: adjfeedback/tables.py:36
 msgid "Whether the adj tests other adjs (click to mark). Adjudication core members are always testers"
-msgstr "Či rozhodca testuje ostatných rozhodcov (kliknutím označíte). Členovia rozhodcovského jadra sú vždy testujúci"
+msgstr "Či rozhodca testuje ostatných rozhodcov (kliknutím označíš). Členovia rozhodcovského jadra sú vždy testujúci"
 
 #: adjfeedback/tables.py:47
 msgid "On the adjudication core, so always a tester"
@@ -292,7 +286,7 @@ msgstr "N/A"
 
 #: adjfeedback/tables.py:65
 msgid "Current weighted score"
-msgstr "Aktuálne weighted skóre"
+msgstr "Aktuálne vážené skóre"
 
 #: adjfeedback/tables.py:70
 msgid "This adjudicator's current rating."
@@ -300,11 +294,11 @@ msgstr "Aktuálne skóre rozhodcu/rozhodkyne."
 
 #: adjfeedback/tables.py:78
 msgid "Base score result"
-msgstr "Základné skóre výsledok"
+msgstr "Výsledok základného skóre"
 
 #: adjfeedback/tables.py:85
 msgid "Click to edit base score"
-msgstr "Klikni pre úpravu základného skóre"
+msgstr "Kliknutím upravíš základné skóre"
 
 #: adjfeedback/tables.py:91
 msgid "Assigned base score"
@@ -320,11 +314,11 @@ msgstr "Priemer spätnej väzby tohto rozhodcu/tejto rozhodkyne"
 
 #: adjfeedback/tables.py:115
 msgid "The current difference between an adjudicator's base score and current score"
-msgstr "Aktuálny rozdiel medzi základným skóre aktuálnym skóre rozhodcu/rozhodkyne"
+msgstr "Aktuálny rozdiel medzi základným a aktuálnym skóre rozhodcu/rozhodkyne"
 
 #: adjfeedback/tables.py:120
 msgid "The difference between this adjudicator's base score and current score"
-msgstr "Rozdiel medzi základným skóre aktuálnym skóre tohto rozhodcu/tejto rozhodkyne"
+msgstr "Rozdiel medzi základným a aktuálnym skóre tohto rozhodcu/tejto rozhodkyne"
 
 #: adjfeedback/tables.py:129
 msgid "The standard deviation of this adjudicator's current scores; with larger numbers meaning less consistent feedback scores."
@@ -353,7 +347,7 @@ msgstr[3] "Zobraziť %(count)s<br> spätných väzieb"
 
 #: adjfeedback/tables.py:185
 msgid "Unsubmitted feedback ballots"
-msgstr "Unodoslané spätná väzba balloty"
+msgstr "Neodoslané formuláre spätnej väzby"
 
 #: adjfeedback/tables.py:201
 msgid "% Submitted"
@@ -361,7 +355,7 @@ msgstr "% Odoslané"
 
 #: adjfeedback/tables.py:225
 msgid "View Missing Feedback"
-msgstr "Zobrazi? chýbajúcu spätnú väzbu"
+msgstr "Zobraziť chýbajúcu spätnú väzbu"
 
 #: adjfeedback/templates/add_feedback.html:5
 msgid "Who is the feedback from?"
@@ -386,35 +380,35 @@ msgstr "Pridať spätnú väzbu"
 
 #: adjfeedback/templates/enter_feedback.html:21
 msgid "There are no feedback options because no rounds have been released to the public yet. Check back when they have!"
-msgstr "Možnosti spätnej väzby nie sú k dispozícii, pretože zatiaľ neboli zverejnené žiadne kolá. Skúste to neskôr, keď už budú!"
+msgstr "Spätnú väzbu zatiaľ nie je možné odovzdať, pretože ešte neboli zverejnené žiadne kolá. Bude dostupná po ich zverejnení."
 
 #: adjfeedback/templates/enter_feedback.html:27
 msgid "This tournament expects you to submit feedback on the adjudicator who delivered the adjudication. You may also submit feedback on any other adjudicators available below."
-msgstr "Na tomto turnaji sa od vás očakáva spätná väzba na rozhodcu, ktorý vyhlásil výsledok. Môžete ju odovzdať aj na ktoréhokoľvek ďalšieho rozhodcu dostupného nižšie."
+msgstr "Na tomto turnaji sa očakáva spätná väzba na rozhodcu, ktorý vyhlásil rozhodnutie. Spätnú väzbu je možné odovzdať aj na ďalších rozhodcov uvedených nižšie."
 
 #: adjfeedback/templates/enter_feedback.html:29
 msgid "This tournament expects you to submit feedback on all voting adjudicators on the panel (excluding trainees)."
-msgstr "Na tomto turnaji sa od vás očakáva spätná väzba na všetkých hlasujúcich rozhodcov panelu (bez tieňových rozhodcov)."
+msgstr "Na tomto turnaji sa očakáva spätná väzba na všetkých hlasujúcich rozhodcov v paneli (okrem shadowov)."
 
 #: adjfeedback/templates/enter_feedback.html:31
 msgid "This tournament expects you to submit feedback on all of the adjudicators on the panel (including trainees)."
-msgstr "Tento turnaj očakáva spätnú väzbu na všetkých rozhodcov/rozhodkyne v paneli vrátane trainees."
+msgstr "Na tomto turnaji sa očakáva spätná väzba na všetkých rozhodcov v paneli (vrátane shadowov)."
 
 #: adjfeedback/templates/enter_feedback.html:33
 msgid "This tournament doesn't expect you to submit feedback on any of the adjudicators on the panel (including trainees)."
-msgstr "Tento turnaj neočakáva spätnú väzbu na žiadneho rozhodcu/rozhodkyňu v paneli vrátane trainees."
+msgstr "Na tomto turnaji sa neočakáva spätná väzba na žiadneho rozhodcu v paneli (vrátane shadowov)."
 
 #: adjfeedback/templates/enter_feedback.html:47
 msgid "There are some problems with this feedback submission. Please review and correct them."
-msgstr "Sú tu problémy s toto odoslanie spätnej väzby. Prosím skontrolovať correct ich."
+msgstr "V tejto spätnej väzbe sú chyby. Skontroluj ju a oprav ich."
 
 #: adjfeedback/templates/enter_feedback.html:62
 msgid "Save Feedback"
-msgstr "Save Spätná väzba"
+msgstr "Uložiť spätnú väzbu"
 
 #: adjfeedback/templates/enter_feedback.html:63
 msgid "When submitting this form your IP address will be stored for logging purposes."
-msgstr "Pri odoslani tohto formulárulára sa pre účely logovania uloží tvoja IP adresa."
+msgstr "Pri odoslaní tohto formulára sa na účely logovania uloží tvoja IP adresa."
 
 #: adjfeedback/templates/feedback_base.html:8
 msgid "Overview"
@@ -426,7 +420,7 @@ msgstr "Najnovšie"
 
 #: adjfeedback/templates/feedback_base.html:16
 msgid "Unsubmitted"
-msgstr "Neposlané"
+msgstr "Neodoslané"
 
 #: adjfeedback/templates/feedback_base.html:20
 msgid "Important"
@@ -438,11 +432,11 @@ msgstr "Komentáre"
 
 #: adjfeedback/templates/feedback_base.html:28
 msgid "By Source"
-msgstr "Podľa Zdroja"
+msgstr "Podľa zdroja"
 
 #: adjfeedback/templates/feedback_base.html:32
 msgid "By Target"
-msgstr "Podľa Cieľa"
+msgstr "Podľa cieľa"
 
 #: adjfeedback/templates/feedback_base.html:39
 msgid "Bulk Update Scores"
@@ -457,16 +451,16 @@ msgstr "Spätná väzba %(source_type)s %(source_name)s"
 #: adjfeedback/templates/feedback_by_source.html:12
 #, python-format
 msgid "%(source_name)s hasn't submitted any feedback yet."
-msgstr "%(source_name)s ešte neodoslal/a žiadnu spätná väzba yet."
+msgstr "%(source_name)s zatiaľ neodoslal/a žiadnu spätnú väzbu."
 
 #: adjfeedback/templates/feedback_by_source.html:17
 #, python-format
 msgid "%(source_name)s hasn't received any feedback yet."
-msgstr "%(source_name)s ešte nedostal/a žiadnu spätná väzba yet."
+msgstr "%(source_name)s zatiaľ nedostal/a žiadnu spätnú väzbu."
 
 #: adjfeedback/templates/feedback_card.html:8
 msgid "This is most likely because the team or adjudicator who submitted this feedback has submitted several times on the same person; or because a team has submitted feedback on multiple panellists (rather than just the orallist)."
-msgstr "Toto je pravdepodobne pretože tím alebo rozhodca/rozhodkyňa ktorý/ktorá odoslala túto spätnú väzbu poslala ju viac krát na tú istú osobu; alebo pretože tím má odoslanú spätná väzbu na niekoľko panelistov."
+msgstr "Najpravdepodobnejšie preto, že tím alebo rozhodca, ktorý túto spätnú väzbu odoslal, ju na tú istú osobu odoslal viackrát, alebo preto, že tím odoslal spätnú väzbu na viacerých panelistov (nielen na toho, kto vyhlásil rozhodnutie)."
 
 #: adjfeedback/templates/feedback_card.html:9
 msgid "Unconfirmed; will not affect this adjudicator's score."
@@ -478,15 +472,15 @@ msgstr "Táto spätná väzba je započítaná pre rozhodcu, ale neráta sa pri 
 
 #: adjfeedback/templates/feedback_card.html:15
 msgid "Ignored; will not affect this adjudicator's score."
-msgstr "Ignorované: Neovplyvní skóre rozhodcu."
+msgstr "Ignorované; neovplyvní skóre rozhodcu."
 
 #: adjfeedback/templates/feedback_card.html:20
 msgid "This feedback is submitted on an adjudicator but it looks like they have been since been removed from the debate. You should probably go to the Edit Database area and delete this feedback."
-msgstr "Táto spätná väzba je odoslaná na rozhodcu/rozhodkyňu, ale vyzerá to, že od tej doby boli z debaty odstránení/odstránené. Pravdepodobne by si mal/a prejsť do sekcie Upraviť databázu a túto spätnú väzbu vymazať."
+msgstr "Táto spätná väzba je na rozhodcu/rozhodkyňu, ktorý/á bol/a medzičasom z debaty odstránený/á. Túto spätnú väzbu by si mal/a pravdepodobne vymazať v sekcii Upraviť databázu."
 
 #: adjfeedback/templates/feedback_card.html:30
 msgid "The score given in this piece of feedback."
-msgstr "Skóre v tejto časti spätnej väzby."
+msgstr "Skóre udelené v tejto spätnej väzbe."
 
 #: adjfeedback/templates/feedback_card.html:31
 #, python-format
@@ -528,7 +522,7 @@ msgstr "Od %(source)s <span class=\"text-secondary small\">(%(relationship)s od 
 
 #: adjfeedback/templates/feedback_card.html:69
 msgid "From unknown"
-msgstr "Od neznámeho"
+msgstr "Od neznámeho zdroja"
 
 #: adjfeedback/templates/feedback_card.html:97
 #, python-format
@@ -537,7 +531,7 @@ msgstr "%(time)s"
 
 #: adjfeedback/templates/feedback_card.html:102
 msgid "Unconfirmed feedback is not counted as having been submitted and does not affect this adjudicator's score."
-msgstr "Nepotvrdené spätná väzba je nie započítané as having been odoslané does nie affect toto rozhodca/rozhodkyňa's skóre."
+msgstr "Nepotvrdená spätná väzba sa nepovažuje za odoslanú a neovplyvňuje skóre tohto rozhodcu."
 
 #: adjfeedback/templates/feedback_card.html:107
 msgid "Un-confirm"
@@ -561,37 +555,37 @@ msgstr "Ignorovať"
 
 #: adjfeedback/templates/feedback_cards_list.html:17
 msgid "No feedback has been submitted yet"
-msgstr "Žiadne spätná väzba má been odoslané yet"
+msgstr "Zatiaľ nebola odoslaná žiadna spätná väzba"
 
 #: adjfeedback/templates/feedback_overview.html:4
 #, python-format
 msgid "<span id=\"c_breaking\">%(c_breaking)s</span> marked as breaking"
-msgstr "<span id=\"c_breaking\">%(c_breaking)s</span> označené ako breaking"
+msgstr "<span id=\"c_breaking\">%(c_breaking)s</span> označených ako postupujúci"
 
 #: adjfeedback/templates/feedback_overview.html:10
 #, python-format
 msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects only chairs to submit feedback (on their panellists and trainees)."
-msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že spätnú väzbu môžu zasielať iba chairovia (o svojich členoch panelu a shadows)."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že spätnú väzbu posielajú iba chairovia (na svojich panelistov a shadowov)."
 
 #: adjfeedback/templates/feedback_overview.html:14
 #, python-format
 msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects both chairs and panellists to submit feedback on each other, and also chairs to submit feedback on trainees."
-msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že si chairovia aj členovia panelu budú navzájom poskytovať spätnú väzbu, a že chairovia budú poskytovať spätnú väzbu aj na shadows."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že si chairovia a panelisti budú navzájom posielať spätnú väzbu a že chairovia budú posielať spätnú väzbu aj na shadowov."
 
 #: adjfeedback/templates/feedback_overview.html:18
 #, python-format
 msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects both panellists and trainees to submit feedback on chairs, and chairs to submit feedback on every other member of the panel (including trainees)."
-msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že panelisti aj shadows budú posielať spätnú väzbu na chaira a že chairovia budú posielať spätnú väzbu na ostatných panelistov (vrátane shadows)."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že panelisti aj shadows budú posielať spätnú väzbu na chaira a že chairovia budú posielať spätnú väzbu na všetkých ostatných členov panelu (vrátane shadowov)."
 
 #: adjfeedback/templates/feedback_overview.html:22
 #, python-format
 msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> allows and expects all adjudicators (including trainees) to submit feedback on every other member of the panel (including trainees)."
-msgstr "Aktuálna <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje všetkým rozhodcom a rozhodkyniam (vrátane shadows) zaslať spätnú väzbu každému inému členovi komisie (vrátane shadows)."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> umožňuje a predpokladá, že všetci rozhodcovia (vrátane shadowov) budú posielať spätnú väzbu na všetkých ostatných členov panelu (vrátane shadowov)."
 
 #: adjfeedback/templates/feedback_overview.html:26
 #, python-format
 msgid "The current <a href=\"%(option_url)s\" class=\"alert-link\">feedback configuration</a> disallows adjudicators to submit feedback on other members of the panel (including trainees)."
-msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> neumožňuje hodnotiteľom posielať spätnú väzbu na ostatných členov panelu (vrátane shadows)."
+msgstr "Súčasná <a href=\"%(option_url)s\" class=\"alert-link\">konfigurácia spätnej väzby</a> neumožňuje rozhodcom posielať spätnú väzbu na ostatných členov panelu (vrátane shadowov)."
 
 #: adjfeedback/templates/feedback_overview.html:31
 msgid "Feedback is also being collected during elimination rounds. Such feedback is marked as ignored by default, so it does not count towards the scores and statistics shown on this page unless it is un-ignored."
@@ -601,10 +595,10 @@ msgstr "Spätná väzba sa zbiera aj vo vyraďovacích kolách. Predvolene sa ig
 #, python-format
 msgid "There is <strong>%(nadjs_outside_range)s adjudicator</strong> with a score <strong>outside the permitted range</strong> of adjudicator scores, which is currently set as %(min_score)s to %(max_score)s. This can cause adjudicator auto-allocation to behave in unexpected ways. If you'd like to use a wider score range, you can configure this in <a href=\"%(feedback_settings_url)s\" class=\"alert-link\"> feedback settings</a>."
 msgid_plural "There are <strong>%(nadjs_outside_range)s adjudicators</strong> with scores <strong>outside the permitted range</strong> of adjudicator scores, which is currently set as %(min_score)s to %(max_score)s. This can cause adjudicator auto-allocation to behave in unexpected ways. If you'd like to use a wider score range, you can configure this in <a href=\"%(feedback_settings_url)s\" class=\"alert-link\"> feedback settings</a>."
-msgstr[0] "Je tu <strong>%(nadjs_outside_range)s rozhodca/rozhodkyňa</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov/rozhodkýň, ktorý je momentálne nastavený ako %(min_score)s až %(max_score)s. Toto môže spôsobiť, že automatická alokácia rozhodcov/rozhodkýň bude správať sa nečakane. Ak chceš použiť širší rozsah skóre, môžeš to nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
-msgstr[1] "Sú tu <strong>%(nadjs_outside_range)s rozhodcovia/rozhodkyne</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov/rozhodkýň, ktorý je momentálne nastavený ako %(min_score)s až %(max_score)s. Toto môže spôsobiť, že automatická alokácia rozhodcov/rozhodkýň sa bude správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš to nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
-msgstr[2] "Sú tu <strong>%(nadjs_outside_range)s rozhodcovia/rozhodkyne</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov/rozhodkýň, ktorý je momentálne nastavený ako %(min_score)s až %(max_score)s. Toto môže spôsobiť, že automatická alokácia rozhodcov/rozhodkýň sa bude správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš to nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
-msgstr[3] "Sú tu <strong>%(nadjs_outside_range)s rozhodcovia/rozhodkyne</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov/rozhodkýň, ktorý je momentálne nastavený ako %(min_score)s až %(max_score)s. Toto môže spôsobiť, že automatická alokácia rozhodcov/rozhodkýň sa bude správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš to nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
+msgstr[0] "Je tu <strong>%(nadjs_outside_range)s rozhodca/rozhodkyňa</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov, ktorý je momentálne nastavený na %(min_score)s až %(max_score)s. Automatické prideľovanie rozhodcov sa preto môže správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš ho nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
+msgstr[1] "Sú tu <strong>%(nadjs_outside_range)s rozhodcovia/rozhodkyne</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov, ktorý je momentálne nastavený na %(min_score)s až %(max_score)s. Automatické prideľovanie rozhodcov sa preto môže správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš ho nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
+msgstr[2] "Je tu <strong>%(nadjs_outside_range)s rozhodcov/rozhodkýň</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov, ktorý je momentálne nastavený na %(min_score)s až %(max_score)s. Automatické prideľovanie rozhodcov sa preto môže správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš ho nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
+msgstr[3] "Je tu <strong>%(nadjs_outside_range)s rozhodcov/rozhodkýň</strong> so skóre <strong>mimo povoleného rozsahu</strong> skóre rozhodcov, ktorý je momentálne nastavený na %(min_score)s až %(max_score)s. Automatické prideľovanie rozhodcov sa preto môže správať nečakane. Ak chceš použiť širší rozsah skóre, môžeš ho nastaviť v <a href=\"%(feedback_settings_url)s\" class=\"alert-link\">nastaveniach spätnej väzby</a>."
 
 #: adjfeedback/templates/overview_breakdowns.html:13
 #, python-format
@@ -612,13 +606,13 @@ msgid "%(count)s adjudicator currently has a score equal to or above %(min)s and
 msgid_plural "%(count)s adjudicators currently have a score equal to or above %(min)s and below %(max)s. That is %(percent)s%% of the adjudicator pool."
 msgstr[0] "%(count)s rozhodca/rozhodkyňa má momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
 msgstr[1] "%(count)s rozhodcovia/rozhodkyne majú momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
-msgstr[2] "%(count)s rozhodcovia/rozhodkyne majú momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
-msgstr[3] "%(count)s rozhodcovia/rozhodkyne majú momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
+msgstr[2] "%(count)s rozhodcov/rozhodkýň má momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
+msgstr[3] "%(count)s rozhodcov/rozhodkýň má momentálne skóre rovné alebo vyššie ako %(min)s a nižšie ako %(max)s. To je %(percent)s%% zo všetkých rozhodcov/rozhodkýň."
 
 #: adjfeedback/templates/overview_breakdowns.html:27
 #, python-format
 msgid "Score Distributions (range is %(min_score)s–%(max_score)s)"
-msgstr "Skóre Distributions (rozsah je %(min_score)s–%(max_score)s)"
+msgstr "Rozdelenie skóre (rozsah %(min_score)s – %(max_score)s)"
 
 #: adjfeedback/templates/overview_breakdowns.html:43
 msgid "Base"
@@ -631,7 +625,7 @@ msgstr "Spätná väzba"
 #: adjfeedback/templates/overview_breakdowns.html:54
 #, python-format
 msgid "The proportion of an adjudicator's score determined by feedback vs the base score is set on a per-round basis. Click to edit the feedback weight for %(round)s."
-msgstr "Podiel skóre rozhodcu/rozhodkyne určený spätnou väzbou oproti základnému skóre sa nastavuje pre každé kolo zvlášť. Klikni na úpravu váhy spätnej väzby pre %(round)s."
+msgstr "Podiel skóre rozhodcu/rozhodkyne určený spätnou väzbou oproti základnému skóre sa nastavuje pre každé kolo zvlášť. Kliknutím upravíš váhu spätnej väzby pre %(round)s."
 
 #: adjfeedback/templates/overview_breakdowns.html:58
 msgid "Feedback ratings are disabled, so adjudicator scores are currently based only on base scores."
@@ -649,19 +643,19 @@ msgstr "Spätná väzba bez skóre"
 #, python-format
 msgid "There is %(c_chairs)s debate per round, so there needs to be %(c_chairs)s chair."
 msgid_plural "There are %(c_chairs)s debates per round, so there need to be %(c_chairs)s chairs."
-msgstr[0] "Je tu %(c_chairs)s debát na kolo, čiže musí byť %(c_chairs)s chair."
-msgstr[1] "Sú %(c_chairs)s debát na kolo, čiže musia byť %(c_chairs)s chairovia."
-msgstr[2] "Je %(c_chairs)s debát na kolo, čiže musí byť %(c_chairs)s chairov."
-msgstr[3] "Je %(c_chairs)s debát na kolo, čiže musí byť %(c_chairs)s chairov."
+msgstr[0] "V každom kole je %(c_chairs)s debata, takže je potrebný %(c_chairs)s chair."
+msgstr[1] "V každom kole sú %(c_chairs)s debaty, takže sú potrební %(c_chairs)s chairovia."
+msgstr[2] "V každom kole je %(c_chairs)s debát, takže je potrebných %(c_chairs)s chairov."
+msgstr[3] "V každom kole je %(c_chairs)s debát, takže je potrebných %(c_chairs)s chairov."
 
 #: adjfeedback/templates/overview_breakdowns.html:86
 #, python-format
 msgid "There is %(c_debates)s debate per round, but only %(c_chairs)s above the minimum voting score."
 msgid_plural "There are %(c_debates)s debates per round, but only %(c_chairs)s above the minimum voting score."
-msgstr[0] "Je %(c_debates)s debata, ale iba %(c_chairs)s chair nad minimálnym potrebným skóre."
-msgstr[1] "Sú %(c_debates)s debaty na kolo, ale iba %(c_chairs)s vyššie ako minimálne hlasovacie skóre."
-msgstr[2] "Je %(c_debates)s debát na kolo, ale iba %(c_chairs)s vyššie ako minimálne hlasovacie skóre."
-msgstr[3] "Je %(c_debates)s debát na kolo, ale iba %(c_chairs)s vyššie ako minimálne hlasovacie skóre."
+msgstr[0] "V každom kole je %(c_debates)s debata, ale iba %(c_chairs)s nad minimálnym skóre na hlasovanie."
+msgstr[1] "V každom kole sú %(c_debates)s debaty, ale iba %(c_chairs)s nad minimálnym skóre na hlasovanie."
+msgstr[2] "V každom kole je %(c_debates)s debát, ale iba %(c_chairs)s nad minimálnym skóre na hlasovanie."
+msgstr[3] "V každom kole je %(c_debates)s debát, ale iba %(c_chairs)s nad minimálnym skóre na hlasovanie."
 
 #: adjfeedback/templates/overview_breakdowns.html:93
 #, python-format
@@ -674,7 +668,7 @@ msgstr[3] "%(c_chairs)s chairov"
 
 #: adjfeedback/templates/overview_breakdowns.html:103
 msgid "All adjudicators with a score high enough to vote, but who aren't allocated as chairs, are allocated as panellists by the auto-allocator."
-msgstr "All rozhodcovia/rozhodkyne s skóre high dosť na vote, ale ktorý/ktorá nie sú pridelené as chairi, sú pridelené as panelista/panelistky by autoalokátor."
+msgstr "Všetkých rozhodcov so skóre dostatočným na hlasovanie, ktorí nie sú pridelení ako chairovia, pridelí automatický prideľovač ako panelistov."
 
 #: adjfeedback/templates/overview_breakdowns.html:107
 #, python-format
@@ -702,7 +696,7 @@ msgstr[3] "%(c_trainees)s shadows"
 #: adjfeedback/templates/overview_breakdowns.html:131
 #, python-format
 msgid "Auto-Allocate Distributions (%(min_voting_score)s+ to vote)"
-msgstr "Automaticky priradiť distribúcie (%(min_voting_score)s+ na hlasovanie)"
+msgstr "Rozdelenie pri automatickom prideľovaní (%(min_voting_score)s+ na hlasovanie)"
 
 #: adjfeedback/templates/overview_modals.html:10
 msgid "Change Base Score"
@@ -711,12 +705,12 @@ msgstr "Zmeniť základné skóre"
 #: adjfeedback/templates/overview_modals.html:17
 #, python-format
 msgid "The score range for adjudicators is between <strong>%(min_score)s</strong> and <strong>%(max_score)s</strong>. Decimals are permitted. This can be configured in <a href=\"%(feedback_options)s\">Feedback settings</a>."
-msgstr "Rozsah skóre pre rozhodcov/rozhodkyne je v rozmedzí <strong>%(min_score)s</strong> a <strong>%(max_score)s</strong>. Desatinné miesta sú povolené. Toto nastavenie je možné konfigurovať v <a href=\"%(feedback_options)s\">Nastaveniach spätnej väzby</a>."
+msgstr "Rozsah skóre rozhodcov je od <strong>%(min_score)s</strong> do <strong>%(max_score)s</strong>. Desatinné čísla sú povolené. Rozsah sa dá zmeniť v <a href=\"%(feedback_options)s\">nastaveniach spätnej väzby</a>."
 
 #: adjfeedback/templates/overview_modals.html:25
 #, python-format
 msgid "The minimum score require to be allocated as a panellist or chair (when using the auto-allocator) is <strong>%(min_voting_score)s</strong>. This can be configured in <a href=\"%(draw_rules)s\">Draw settings</a>."
-msgstr "Minimálne skóre potrebné na rozhodovanie alebo chairovanie (pri použití automatického prideľovača) je <strong>%(min_voting_score)s</strong>. Toto nastavenie je možné konfigurovať v <a href=\"%(draw_rules)s\">Nastaveniach párovania</a>."
+msgstr "Minimálne skóre potrebné na pridelenie ako panelista alebo chair (pri automatickom prideľovaní) je <strong>%(min_voting_score)s</strong>. Dá sa zmeniť v <a href=\"%(draw_rules)s\">nastaveniach párovania</a>."
 
 #: adjfeedback/templates/overview_modals.html:34
 msgid "Base score"
@@ -750,7 +744,7 @@ msgstr "Kto si?"
 
 #: adjfeedback/templates/public_add_feedback.html:5
 msgid "click your name or your team on this list"
-msgstr "klikni na vaše meno, alebo meno vášho tímu v zozname"
+msgstr "klikni na svoje meno alebo na svoj tím v zozname"
 
 #: adjfeedback/templates/update_adjudicator_scores.html:4
 #: adjfeedback/templates/update_adjudicator_scores.html:6
@@ -761,19 +755,19 @@ msgstr "Aktualizovať skóre rozhodcov/rozhodkýň"
 #: adjfeedback/templates/update_adjudicator_scores.html:11
 #, python-format
 msgid "There aren't any adjudicators in this tournament, so you can't update any scores. You might want to <a href=\"%(import_url)s\" class=\"alert-link\">import some adjudicators</a> first."
-msgstr "V tomto turnaji nie sú žiadni rozhodcovia, takže nemôžete aktualizovať žiadne skóre. Možno by ste mali najprv <a href=\"%(import_url)s\" class=\"alert-link\">importovať nejakých rozhodcov</a>."
+msgstr "V tomto turnaji nie sú žiadni rozhodcovia, takže nemôžeš aktualizovať žiadne skóre. Najprv <a href=\"%(import_url)s\" class=\"alert-link\">importuj rozhodcov</a>."
 
 #: adjfeedback/templates/update_adjudicator_scores.html:28
 msgid "Paste a list of adjudicators' names and their new scores, in the format: <code>adjudicator,score</code>. For example:"
-msgstr "Vložte zoznam mien porotcov a ich nových bodových hodnotení v tomto formáte: <code>rozhodca,skóre</code>. Napríklad:"
+msgstr "Vlož zoznam mien rozhodcov a ich nových skóre v tvare <code>rozhodca,skóre</code>. Napríklad:"
 
 #: adjfeedback/templates/update_adjudicator_scores.html:40
 msgid "The adjudicators' names must match their names in the tab system exactly."
-msgstr "Mená rozhodcov sa musia presne zhodovať s menami v systéme kariet."
+msgstr "Mená rozhodcov sa musia presne zhodovať s ich menami v tab systéme."
 
 #: adjfeedback/templates/update_adjudicator_scores.html:47
 msgid "There are some problems with the data on this form:"
-msgstr "Sú tu problémy s data na Tento formulárulár:"
+msgstr "V údajoch vo formulári sú tieto chyby:"
 
 #: adjfeedback/templates/update_adjudicator_scores.html:58
 msgid "Submit"
@@ -785,7 +779,7 @@ msgstr "Prehľad spätnej väzby"
 
 #: adjfeedback/views.py:155
 msgid "Find Feedback on Adjudicator"
-msgstr "Nájsť Spätnú väzba na Rozhodcu/Rozhodkyňu"
+msgstr "Nájsť spätnú väzbu na rozhodcu"
 
 #: adjfeedback/views.py:167 adjfeedback/views.py:193 adjfeedback/views.py:209
 #, python-format
@@ -793,8 +787,8 @@ msgid "%(count)d feedback"
 msgid_plural "%(count)d feedbacks"
 msgstr[0] "%(count)d spätná väzba"
 msgstr[1] "%(count)d spätné väzby"
-msgstr[2] "%(count)d spätné väzby"
-msgstr[3] "%(count)d spätné väzby"
+msgstr[2] "%(count)d spätných väzieb"
+msgstr[3] "%(count)d spätných väzieb"
 
 #: adjfeedback/views.py:171 adjfeedback/views.py:199 adjfeedback/views.py:215
 msgid "Feedbacks"
@@ -834,7 +828,7 @@ msgstr "Dôležitá spätná väzba"
 
 #: adjfeedback/views.py:314
 msgid "(rating was much higher/lower than expected)"
-msgstr "(skóre bolo oveľa vyššie/nižšie než bolo očakávané)"
+msgstr "(hodnotenie bolo oveľa vyššie/nižšie, než sa očakávalo)"
 
 #: adjfeedback/views.py:381
 msgid "A Team"
@@ -846,7 +840,7 @@ msgstr "Tím"
 
 #: adjfeedback/views.py:393 adjfeedback/views.py:411
 msgid "Institution"
-msgstr "Inštitúcia"
+msgstr "Debatný klub"
 
 #: adjfeedback/views.py:396
 msgid "An Adjudicator"
@@ -864,16 +858,16 @@ msgstr "Spätná väzba od %(source)s na %(target)s bola pridaná."
 #: adjfeedback/views.py:562
 #, python-format
 msgid "Thanks, %(source)s! Your feedback on %(target)s has been recorded."
-msgstr "Ďakujeme, %(source)s! tvoj/tvoja spätná väzba na %(target)s má bola zaznamenaná."
+msgstr "Ďakujeme, %(source)s! Tvoja spätná väzba na %(target)s bola zaznamenaná."
 
 #: adjfeedback/views.py:653
 #, python-format
 msgid "Whoops! I didn't recognise that adjudicator: %(adjudicator)s"
-msgstr "Ups! Nerozpoznal som tohto rozhodcu: %(adjudicator)s"
+msgstr "Ups! Tohto rozhodcu sa nepodarilo rozpoznať: %(adjudicator)s"
 
 #: adjfeedback/views.py:677
 msgid "Whoops! The value isn't a valid base score."
-msgstr "Ups! toto nie je platné základné skóre."
+msgstr "Ups! Táto hodnota nie je platné základné skóre."
 
 #: adjfeedback/views.py:702
 msgid "Invalid adjudicator or status."
@@ -886,7 +880,7 @@ msgstr "Váha spätnej väzby pre %(round)s bola aktualizovaná na %(weight)d%%.
 
 #: adjfeedback/views.py:753
 msgid "Feedback Progress"
-msgstr "Progres spätnej väzby"
+msgstr "Priebeh spätnej väzby"
 
 #: adjfeedback/views.py:774
 #, python-format
@@ -900,7 +894,7 @@ msgstr[3] "%(nmissing)d chýbajúcich odoslaní spätnej väzby (%(fulfilled).1f
 #: adjfeedback/views.py:822
 #, python-format
 msgid "Feedback for %(adjudicator)s from %(source)s is now %(result)s."
-msgstr "Spätná väzba pre %(adjudicator)s od %(source)s je teraz %(result)s."
+msgstr "Spätná väzba pre %(adjudicator)s od %(source)s – nový stav: %(result)s."
 
 #: adjfeedback/views.py:837
 msgid "confirmed"
@@ -908,11 +902,11 @@ msgstr "potvrdené"
 
 #: adjfeedback/views.py:837
 msgid "un-confirmed"
-msgstr "ne-potvrdené"
+msgstr "nepotvrdené"
 
 #: adjfeedback/views.py:851
 msgid "un-ignored"
-msgstr "ne-ignorované"
+msgstr "opäť započítané"
 
 #: adjfeedback/views.py:888
 #, python-format

@@ -104,7 +104,7 @@ msgstr "limit"
 
 #: breakqual/models.py:43
 msgid "At most this many teams will be shown on the public tab for this category, or use 0 for no limit"
-msgstr "Na verejnom tabe sa pre túto kategóriu zobrazí najviac toľko tímov, alebo použi 0 pre neobmedzený počet"
+msgstr "Najvyšší počet tímov, ktoré sa v tejto kategórii zobrazia na verejnom tabe; 0 znamená bez obmedzenia"
 
 #: breakqual/models.py:46
 msgid "Standard"
@@ -176,11 +176,11 @@ msgstr "Diskvalifikovaný"
 
 #: breakqual/models.py:105
 msgid "Lost coin toss"
-msgstr "Prehral žreb"
+msgstr "Prehral hod mincou"
 
 #: breakqual/models.py:106
 msgid "Withdrawn"
-msgstr "Stiahnutý"
+msgstr "Odstúpil"
 
 #: breakqual/models.py:107
 msgid "Reserve"
@@ -215,12 +215,12 @@ msgstr "Postupové kategórie"
 #: breakqual/templates/break_categories_edit.html:17
 #, python-format
 msgid "Break categories allow category-specific break rounds, <i>e.g.</i>, for novice or ESL categories. On this page, you can define what break categories exist. After you've defined the categories, the break rounds will be automatically generated, and you can set team eligibility on the <a href=\"%(eligibility_url)s\">Eligibility</a> page."
-msgstr "Postupové kategórie umožňujú kolá postupu špecifické pre kategóriu, <i>napr.</i> pre kategórie novice alebo ESL. Na tejto stránke môžeš definovať, aké postupové kategórie existujú. Po definovaní kategórií sa kolá postupu vygenerujú automaticky a oprávnenosť tímov môžeš nastaviť na stránke <a href=\"%(eligibility_url)s\">Oprávnenosť</a>."
+msgstr "Postupové kategórie umožňujú samostatné vyraďovacie kolá pre jednotlivé kategórie, <i>napr.</i> pre kategórie novice alebo ESL. Na tejto stránke môžeš definovať, aké postupové kategórie existujú. Po definovaní kategórií sa kolá postupu vygenerujú automaticky a oprávnenosť tímov môžeš nastaviť na stránke <a href=\"%(eligibility_url)s\">Oprávnenosť</a>."
 
 #: breakqual/templates/break_categories_edit.html:25
 #, python-format
 msgid "If you want to delete break categories, use the <a href=\"%(edit_db_url)s\" class=\"alert-link\">Edit Database</a> area."
-msgstr "Ak chceš vymazať postupové kategórie, použi oblasť <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
+msgstr "Ak chceš vymazať postupové kategórie, použi sekciu <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
 
 #: breakqual/templates/break_categories_edit.html:31
 msgid "Save Break Categories"
@@ -305,26 +305,26 @@ msgstr "Vygenerovať postup pre všetky kategórie"
 #: breakqual/templates/breaking_teams.html:48
 #, python-format
 msgid "There are <strong>0 teams marked as eligible</strong> for this category — you will need to <a href=\"%(url)s\" class=\"alert-link\"> add some eligible teams</a> for this break to generate correctly."
-msgstr "Pre túto kategóriu sú označené <strong>0 tímov ako oprávnených</strong> — budeš musieť <a href=\"%(url)s\" class=\"alert-link\"> pridať niektoré oprávnené tímy</a>, aby sa tento postup vygeneroval správne."
+msgstr "V tejto kategórii nie je <strong>žiadny tím označený ako oprávnený</strong> — aby sa postup vygeneroval správne, musíš <a href=\"%(url)s\" class=\"alert-link\"> pridať oprávnené tímy</a>."
 
 #: breakqual/templates/breaking_teams.html:60
 #, python-format
 msgid "This break uses the <strong>%(category)s</strong> rule — if you intended to use a different rule, you should <a href=\"%(url)s\"> edit the rule for this break category in the Edit Database area</a>, then delete and regenerate all breaks. Please double-check this before announcing the break or releasing it to the public. The code that generates the break is not robustly tested for corner cases."
-msgstr "Tento postup používa pravidlo <strong>%(category)s</strong> — ak si zamýšľal/a použiť iné pravidlo, mal/a by si <a href=\"%(url)s\"> upraviť pravidlo pre túto postupovú kategóriu v oblasti Upraviť databázu</a>, potom vymazať a znovu vygenerovať všetky postupy. Pred oznamovaním postupu alebo jeho zverejnením to skontroluj. Kód, ktorý generuje postup, nie je robustne testovaný pre okrajové prípady."
+msgstr "Tento postup používa pravidlo <strong>%(category)s</strong> — ak si zamýšľal/a použiť iné pravidlo, mal/a by si <a href=\"%(url)s\"> upraviť pravidlo pre túto postupovú kategóriu v sekcii Upraviť databázu</a> a potom vymazať a znovu vygenerovať všetky postupy. Pred oznámením postupu alebo jeho zverejnením to dôkladne skontroluj. Kód, ktorý generuje postup, nie je dôkladne otestovaný na okrajové prípady."
 
 #: breakqual/templates/breaking_teams.html:66
 #, python-format
 msgid "To edit the break use the remarks in the right-hand column. Any team with a remark will be excluded from this break (the break generator will sometimes insert its own remarks). Then, click the appropriate Save Remarks and Update button below. If you have complicated break rules (for example, if some teams are allowed to choose their preferred category) then you may have to update remarks a few times to get the correct break. As a last resort, you can <a href=\"%(url)s\"> edit the breaking teams list directly in the Edit Database area</a>."
-msgstr "Na úpravu postupu použi poznámky v pravom stĺpci. Každý tím s poznámkou bude z tohto postupu vylúčený (generátor postupu niekedy vkladá vlastné poznámky). Potom klikni na príslušné tlačidlo Uložiť poznámky a aktualizovať nižšie. Ak máš komplikované pravidlá postupu (napríklad, ak niektoré tímy môžu vybrať svoju preferovanú kategóriu), možno budeš musieť niekoľkokrát aktualizovať poznámky, aby si získal/a správny postup. Ako poslednú možnosť môžeš <a href=\"%(url)s\"> upraviť zoznam postupujúcich tímov priamo v oblasti Upraviť databázu</a>."
+msgstr "Na úpravu postupu použi poznámky v pravom stĺpci. Každý tím s poznámkou bude z tohto postupu vylúčený (generátor postupu niekedy vkladá vlastné poznámky). Potom klikni na príslušné tlačidlo Uložiť poznámky a aktualizovať nižšie. Ak máš komplikované pravidlá postupu (napríklad ak si niektoré tímy môžu vybrať preferovanú kategóriu), možno budeš musieť poznámky aktualizovať niekoľkokrát, kým dostaneš správny postup. V krajnom prípade môžeš <a href=\"%(url)s\"> upraviť zoznam postupujúcich tímov priamo v sekcii Upraviť databázu</a>."
 
 #: breakqual/templates/breaking_teams.html:76
 #, python-format
 msgid "The <strong>public breaking teams</strong> configuration setting is enabled. As soon as you click the button, the breaking teams list will be visible on the public site, before you have a chance to double-check it! It is strongly recommended that you disable this setting on the <a href=\"%(options_url)s\"> tournament configuration page</a> before generating the team breaks."
-msgstr "Nastavenie konfigurácie <strong>verejne postupujúce tímy</strong> je povolené. Hneď ako klikneš na tlačidlo, zoznam postupujúcich tímov bude viditeľný na verejnej stránke, skôr ako ho budeš mať šancu skontrolovať! Dôrazne sa odporúča vypnúť toto nastavenie na <a href=\"%(options_url)s\"> stránke konfigurácie turnaja</a> pred generovaním postupu tímov."
+msgstr "Nastavenie <strong>verejne postupujúce tímy</strong> je zapnuté. Hneď ako klikneš na tlačidlo, zoznam postupujúcich tímov sa zobrazí na verejnej stránke, skôr než ho stihneš skontrolovať! Pred generovaním postupu tímov dôrazne odporúčame toto nastavenie vypnúť na <a href=\"%(options_url)s\"> stránke konfigurácie turnaja</a>."
 
 #: breakqual/templates/breaking_teams.html:88
 msgid "The break hasn't yet been generated. Would you like to generate the break for all categories? It's safe to generate the break before all preliminary rounds are complete, if you're curious — you can regenerate it later."
-msgstr "Postup ešte nebol vygenerovaný. Chceš vygenerovať postup pre všetky kategórie? Je bezpečné vygenerovať postup pred dokončením všetkých predbežných kôl, ak ťa to zaujíma — neskôr ho môžeš znovu vygenerovať."
+msgstr "Postup ešte nebol vygenerovaný. Chceš vygenerovať postup pre všetky kategórie? Ak ťa zaujíma priebežný stav, postup môžeš bezpečne vygenerovať aj pred dokončením všetkých základných kôl — neskôr ho môžeš vygenerovať znova."
 
 #: breakqual/templates/breaking_teams.html:107
 msgid "<strong>Caution!</strong> The \"public breaking teams\" option is turned on, so the break is publicly visible. If you update the break(s), the changes will become visible <strong>immediately</strong>, <strong>without a chance for you to review them</strong>."
@@ -342,7 +342,7 @@ msgstr "Uložiť poznámky a aktualizovať postup %(category)s"
 #: breakqual/templates/breaking_teams.html:137
 #, python-format
 msgid "There are <strong>%(count)s teams marked as eligible</strong> for this category. Would you like to add more eligible teams?"
-msgstr "Pre túto kategóriu sú označené <strong>%(count)s tímy ako oprávnené</strong>. Chceš pridať ďalšie oprávnené tímy?"
+msgstr "Počet tímov označených v tejto kategórii ako oprávnené: <strong>%(count)s</strong>. Chceš pridať ďalšie oprávnené tímy?"
 
 #: breakqual/templates/breakqual_subnav.html:5
 msgid "Overview"
@@ -355,7 +355,7 @@ msgstr "Postup rozhodcov"
 #: breakqual/templates/edit_break_eligibility.html:7
 #, python-format
 msgid "It looks like there aren't any break categories are defined. If you'd like to create new break categories you'll need to first <a href=\"%(categories_url)s\" class=\"alert-link\"> add them in the Edit Database area</a>, then return to this page to set team's eligibility."
-msgstr "Zdá sa, že nie sú definované žiadne postupové kategórie. Ak chceš vytvoriť nové postupové kategórie, najprv ich budeš musieť <a href=\"%(categories_url)s\" class=\"alert-link\"> pridať v oblasti Upraviť databázu</a>, potom sa vrátiť na túto stránku a nastaviť oprávnenosť tímov."
+msgstr "Zdá sa, že nie sú definované žiadne postupové kategórie. Ak chceš vytvoriť nové postupové kategórie, najprv ich budeš musieť <a href=\"%(categories_url)s\" class=\"alert-link\"> pridať v sekcii Upraviť databázu</a>, potom sa vrátiť na túto stránku a nastaviť oprávnenosť tímov."
 
 #: breakqual/templates/public_break_index.html:4
 #: breakqual/templates/public_break_index.html:5 breakqual/views.py:74
@@ -425,7 +425,7 @@ msgstr "TOF"
 #: breakqual/utils.py:147
 #, python-format
 msgid "%s Finals"
-msgstr "%s Finále"
+msgstr "%s finále"
 
 #: breakqual/utils.py:147
 #, python-format
@@ -436,7 +436,7 @@ msgstr "%sF"
 #: breakqual/utils.py:149
 #, python-format
 msgid "%s Semifinals"
-msgstr "%s Semifinále"
+msgstr "%s semifinále"
 
 #: breakqual/utils.py:149
 #, python-format
@@ -447,7 +447,7 @@ msgstr "%sSF"
 #: breakqual/utils.py:151
 #, python-format
 msgid "%s Quarterfinals"
-msgstr "%s Štvrťfinále"
+msgstr "%s štvrťfinále"
 
 #: breakqual/utils.py:151
 #, python-format
@@ -458,7 +458,7 @@ msgstr "%sQF"
 #: breakqual/utils.py:153
 #, python-format
 msgid "%s Octofinals"
-msgstr "%s Osemfinále"
+msgstr "%s osemfinále"
 
 #: breakqual/utils.py:153
 #, python-format
@@ -469,7 +469,7 @@ msgstr "%sOF"
 #: breakqual/utils.py:155
 #, python-format
 msgid "%s Double-Octofinals"
-msgstr "%s Dvojité osemfinále"
+msgstr "%s dvojité osemfinále"
 
 #: breakqual/utils.py:155
 #, python-format
@@ -480,7 +480,7 @@ msgstr "%sDOF"
 #: breakqual/utils.py:157
 #, python-format
 msgid "%s Triple-Octofinals"
-msgstr "%s Trojité osemfinále"
+msgstr "%s trojité osemfinále"
 
 #: breakqual/utils.py:157
 #, python-format
@@ -522,12 +522,12 @@ msgstr "Upraviť poznámku"
 #: breakqual/views.py:187
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for the following break categories: %(categories)s."
-msgstr "Zmeny poznámok postupujúcich tímov uložené a postup tímov aktualizovaný pre nasledujúce postupové kategórie: %(categories)s."
+msgstr "Zmeny poznámok postupujúcich tímov boli uložené a postup tímov bol aktualizovaný pre nasledujúce postupové kategórie: %(categories)s."
 
 #: breakqual/views.py:194
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for break category %(category)s."
-msgstr "Zmeny poznámok postupujúcich tímov uložené a postup tímov aktualizovaný pre postupovú kategóriu %(category)s."
+msgstr "Zmeny poznámok postupujúcich tímov boli uložené a postup tímov bol aktualizovaný pre postupovú kategóriu %(category)s."
 
 #: breakqual/views.py:199
 msgid "Changes to breaking team remarks saved."
@@ -536,7 +536,7 @@ msgstr "Zmeny poznámok postupujúcich tímov boli uložené."
 #: breakqual/views.py:224
 #, python-format
 msgid "Teams break generated for the following break categories: %(categories)s."
-msgstr "Postup tímov vygenerovaný pre nasledujúce postupové kategórie: %(categories)s."
+msgstr "Postup tímov bol vygenerovaný pre nasledujúce postupové kategórie: %(categories)s."
 
 #: breakqual/views.py:237
 msgid "Breaking Adjudicators"
@@ -544,7 +544,7 @@ msgstr "Postupujúci rozhodcovia"
 
 #: breakqual/views.py:272
 msgid "Four-team formats require the break size to be either six times or four times a power of two."
-msgstr "Formáty pre štyri tímy vyžadujú, aby veľkosť postupu bola šesťnásobok alebo štvornásobok mocniny dvoch."
+msgstr "Vo formátoch so štyrmi tímami v debate musí byť veľkosť postupu šesťnásobkom alebo štvornásobkom mocniny dvoch."
 
 #: breakqual/views.py:314
 msgid "Break Eligibility"
@@ -553,7 +553,7 @@ msgstr "Oprávnenosť na postup"
 #: breakqual/views.py:346
 #, python-format
 msgid "%s Speakers"
-msgstr "%s Rečníci"
+msgstr "%s rečníci"
 
 #: breakqual/views.py:349
 #, python-format

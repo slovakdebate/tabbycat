@@ -12,13 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
-"Language-tím: Slovak\n"
-"Plural-formulárs: nplurals=4; plural=(n==1) ? 0: (n>=2 && n<=4) ? 1: 3;\n"
-"posledné-Translator: \n"
-"X-Criadokdin-File: /develop/tabbycat/adjallocation/locale/en/LC_správaS/django.po\n"
-"X-Criadokdin-Language: sk\n"
-"X-Criadokdin-Project: tabbycat\n"
-"X-Criadokdin-Project-ID: 364715\n"
 "X-Generator: Poedit 3.7\n"
 
 #: adjallocation/allocators/base.py:34
@@ -45,8 +38,7 @@ msgstr[1] ""
 "%(count)s skóre sú vyššie ako maximálne povolené skóre rozhodcu/rozhodkyne "
 "(%(score).1f)."
 msgstr[2] ""
-"%(count)s skóre sú vyššie ako maximálne povolené skóre rozhodcu/rozhodkyne "
-"(%(score).1f)."
+"%(count)s skóre je vyšších ako maximálne povolené skóre rozhodcu/rozhodkyne (%(score).1f)."
 
 #: adjallocation/allocators/hungarian.py:59
 #, python-format
@@ -63,8 +55,7 @@ msgstr[1] ""
 "%(count)s skóre sú nižšie ako minimálne povolené skóre rozhodcu/rozhodkyne "
 "(%(score).1f)."
 msgstr[2] ""
-"%(count)s skóre sú nižšie ako minimálne povolené skóre rozhodcu/rozhodkyne "
-"(%(score).1f)."
+"%(count)s skóre je nižších ako minimálne povolené skóre rozhodcu/rozhodkyne (%(score).1f)."
 
 #: adjallocation/allocators/hungarian.py:111
 msgid ""
@@ -73,15 +64,12 @@ msgid ""
 "panellist\" setting to something lower than at least some adjudicators' "
 "current scores, and try again."
 msgstr ""
-"Žiaden z rozhodcov nespĺňa podmienky na to, aby bol chairom alebo "
-"panelistom. Skúste zmeniť nastavenie „Minimálne skóre spätnej väzby potrebné"
-" na pridelenie funkcie chaira alebo člena panelistu“ na hodnotu nižšiu, ako "
-"sú aktuálne skóre aspoň niektorých rozhodcov, a skúste to znova."
+"Žiadny rozhodca nespĺňa podmienky na pozíciu chaira alebo panelistu. Zmeň nastavenie „Minimálne skóre spätnej väzby potrebné na pridelenie pozície chaira alebo panelistu“ na hodnotu nižšiu, ako je aktuálne skóre aspoň niektorých rozhodcov, a skús to znova."
 
 #: adjallocation/allocators/hungarian.py:119
 msgid ""
 "There are no debates for this round. Maybe you haven't created a draw yet?"
-msgstr "Nie sú žiadne debaty pre toto kolo. Možno si žiadne ešte nevytvoril?"
+msgstr "Pre toto kolo nie sú žiadne debaty. Možno si ešte nevytvoril/a pairing?"
 
 #: adjallocation/allocators/hungarian.py:166
 #, python-format
@@ -89,8 +77,7 @@ msgid ""
 "There are %(debate_count)s debates but only %(adj_count)s voting "
 "adjudicators."
 msgstr ""
-"Je tu %(debate_count)s debát, ale iba %(adj_count)s hlasujúcich "
-"rozhodcov/rozhodkýň."
+"Debát je %(debate_count)s, ale hlasujúcich rozhodcov/rozhodkýň iba %(adj_count)s."
 
 #: adjallocation/allocators/hungarian.py:172
 #, python-format
@@ -98,8 +85,7 @@ msgid ""
 "There are %(panel_debates)s panel debates but only %(panellists)s available "
 "panellists (less than %(needed)s)."
 msgstr ""
-"Je tu %(panel_debates)s panelových debát, ale iba %(panellists)s dostupných "
-"panelistov/panelistiek (menej ako %(needed)s)."
+"Panelových debát je %(panel_debates)s, ale dostupných panelistov/panelistiek iba %(panellists)s (menej ako %(needed)s)."
 
 #: adjallocation/allocators/hungarian.py:282
 #, python-format
@@ -107,8 +93,7 @@ msgid ""
 "There are %(debates_count)s debates but only %(voting_count)s voting "
 "adjudicators."
 msgstr ""
-"Je tu %(debates_count)s debát, ale iba %(voting_count)s hlasujúcich "
-"rozhodcov/rozhodkýň."
+"Debát je %(debates_count)s, ale hlasujúcich rozhodcov/rozhodkýň iba %(voting_count)s."
 
 #: adjallocation/apps.py:7
 msgid "Adjudicator Allocation"
@@ -117,22 +102,19 @@ msgstr "Alokácia rozhodcov/rozhodkýň"
 #: adjallocation/consumers.py:62
 msgid "Draw is already released, unrelease draw to redo auto-allocations."
 msgstr ""
-"Pairing je už zverejnený, zruš zverejnenie pairingu, aby si prerobil auto-"
-"priradenie."
+"Pairing je už zverejnený. Ak chceš automatické priradenie zopakovať, zruš jeho zverejnenie."
 
 #: adjallocation/consumers.py:66
 msgid "Draw is not confirmed, confirm draw to run auto-allocations."
 msgstr ""
-"Pairing nie je potvrdený, potvrď pairing, aby ste mohli spustiť auto-"
-"priradenie."
+"Pairing nie je potvrdený. Na spustenie automatického priradenia ho najprv potvrď."
 
 #: adjallocation/consumers.py:70
 msgid ""
 "Auto-allocation is disabled for solo speech formats because one adjudicator "
 "may judge multiple speeches. Assign adjudicators manually."
 msgstr ""
-"Automatická alokácia je vypnutá pre formáty so sólovou rečou, pretože jeden "
-"rozhodca môže hodnotit viacero rečí. Priraď rozhodcov manuálne."
+"Automatická alokácia je pre formáty so sólovou rečou vypnutá, pretože jeden rozhodca môže hodnotiť viacero rečí. Priraď rozhodcov ručne."
 
 #: adjallocation/consumers.py:76
 msgid "There are no preformed panels available to allocate."
@@ -140,7 +122,7 @@ msgstr "Nie sú dostupné žiadne predpripravené panely na alokáciu."
 
 #: adjallocation/consumers.py:93
 msgid "Successfully auto-allocated preformed panels to debates."
-msgstr "Úspešne automaticky pridelené predpripravené panely na debaty."
+msgstr "Predpripravené panely boli úspešne automaticky pridelené k debatám."
 
 #: adjallocation/consumers.py:119
 #, python-format
@@ -151,18 +133,15 @@ msgid_plural ""
 "Successfully auto-allocated adjudicators to debates. However, there were "
 "%(count)d warnings:"
 msgstr[0] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na debaty. avšak, there"
-" bolo upozornenie:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení k debatám. Vyskytlo sa však upozornenie:"
 msgstr[1] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na debaty. avšak, there"
-" boli %(count)d upozornenies:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení k debatám. Vyskytli sa však %(count)d upozornenia:"
 msgstr[2] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na debaty. avšak, there"
-" boli %(count)d upozornenies:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení k debatám. Vyskytlo sa však %(count)d upozornení:"
 
 #: adjallocation/consumers.py:125
 msgid "Successfully auto-allocated adjudicators to debates."
-msgstr "Úspešne automaticky pridelené rozhodcovia/rozhodkyne na debaty."
+msgstr "Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení k debatám."
 
 #: adjallocation/consumers.py:141
 msgid "There aren't any panels to fill. Create panels first."
@@ -177,44 +156,38 @@ msgid_plural ""
 "Successfully auto-allocated adjudicators to preformed panels. However, there"
 " were %(count)d warnings:"
 msgstr[0] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na preformuláred "
-"panels. avšak, there bolo upozornenie:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení do predpripravených panelov. Vyskytlo sa však upozornenie:"
 msgstr[1] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na preformuláred "
-"panels. avšak, there boli %(count)d upozornenies:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení do predpripravených panelov. Vyskytli sa však %(count)d upozornenia:"
 msgstr[2] ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na preformuláred "
-"panels. avšak, there boli %(count)d upozornenies:"
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení do predpripravených panelov. Vyskytlo sa však %(count)d upozornení:"
 
 #: adjallocation/consumers.py:171
 msgid "Successfully auto-allocated adjudicators to preformed panels."
 msgstr ""
-"Úspešne automaticky pridelené rozhodcovia/rozhodkyne na predpripravené "
-"panely."
+"Rozhodcovia/rozhodkyne boli úspešne automaticky pridelení do predpripravených panelov."
 
 #: adjallocation/consumers.py:217
 msgid ""
 "You have no break category set as 'is general' so debate importances can't "
 "be calculated."
 msgstr ""
-"Žiadna breaková kategória nemá nastavené „je všeobecná“, preto sa nedá "
-"vypočítať dôležitosť debát."
+"Žiadna postupová kategória nemá nastavené „je všeobecná“, preto nie je možné vypočítať dôležitosť debát."
 
 #: adjallocation/consumers.py:225
 msgid "Succesfully auto-prioritised debates."
-msgstr "Úspešne auto-prioritised debaty."
+msgstr "Debatám bola úspešne automaticky určená priorita."
 
 #: adjallocation/consumers.py:247
 msgid ""
 "You have no break category set as 'is general' so panel importances can't be"
 " calculated."
 msgstr ""
-"Žiadna breaková kategória nemá nastavené „je všeobecná“, preto sa nedá "
-"vypočítať dôležitosť panelov."
+"Žiadna postupová kategória nemá nastavené „je všeobecná“, preto nie je možné vypočítať dôležitosť panelov."
 
 #: adjallocation/consumers.py:256
 msgid "Succesfully auto-prioritised preformed panels."
-msgstr "Úspešne auto-prioritised predpripravené panely."
+msgstr "Predpripraveným panelom bola úspešne automaticky určená priorita."
 
 #: adjallocation/consumers.py:274
 msgid ""
@@ -229,12 +202,11 @@ msgid ""
 "The previous round's draw doesn't exist, so preformed panels can't be "
 "annotated with brackets and liveness."
 msgstr ""
-"Pairing z predchádzajúceho kola neexistuje, preto sa nemôžu predpripravené "
-"panely anotovať košmi, alebo liveliness."
+"Pairing predchádzajúceho kola neexistuje, preto predpripravené panely nemožno anotovať košmi ani liveness."
 
 #: adjallocation/consumers.py:280
 msgid "Succesfully created new preformed panels for this round."
-msgstr "Úspešne vytvorené nové predpripravené panely pre toto kolo."
+msgstr "Nové predpripravené panely pre toto kolo boli úspešne vytvorené."
 
 #: adjallocation/models.py:20
 msgid "chair"
@@ -271,7 +243,7 @@ msgstr "rozhodca debaty"
 
 #: adjallocation/models.py:38
 msgid "debate adjudicators"
-msgstr "debata rozhodcovia/rozhodkyne"
+msgstr "rozhodcovia debaty"
 
 #: adjallocation/models.py:52 adjallocation/models.py:97
 msgid "team"
@@ -279,7 +251,7 @@ msgstr "tím"
 
 #: adjallocation/models.py:56
 msgid "adjudicator-team conflict"
-msgstr "rozhodca/rozhodkyňa-tím konflikt"
+msgstr "konflikt rozhodca-tím"
 
 #: adjallocation/models.py:57
 msgid "adjudicator-team conflicts"
@@ -295,7 +267,7 @@ msgstr "rozhodca/rozhodkyňa 2"
 
 #: adjallocation/models.py:73
 msgid "adjudicator-adjudicator conflict"
-msgstr "rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikt"
+msgstr "konflikt rozhodca-rozhodca"
 
 #: adjallocation/models.py:74
 msgid "adjudicator-adjudicator conflicts"
@@ -307,7 +279,7 @@ msgstr "debatný klub"
 
 #: adjallocation/models.py:88
 msgid "adjudicator-institution conflict"
-msgstr "rozhodca/rozhodkyňa-inštitúcia konflikt"
+msgstr "konflikt rozhodca-inštitúcia"
 
 #: adjallocation/models.py:89
 msgid "adjudicator-institution conflicts"
@@ -315,7 +287,7 @@ msgstr "konflikty rozhodca-inštitúcia"
 
 #: adjallocation/models.py:103
 msgid "team-institution conflict"
-msgstr "tím-inštitúcia konflikt"
+msgstr "konflikt tím-inštitúcia"
 
 #: adjallocation/models.py:104
 msgid "team-institution conflicts"
@@ -392,7 +364,7 @@ msgstr ""
 
 #: adjallocation/templates/preformed_index.html:5 adjallocation/views.py:191
 msgid "Preformed Panels"
-msgstr "Predformulárované panely"
+msgstr "Predpripravené panely"
 
 #: adjallocation/templates/preformed_index.html:10
 msgid ""
@@ -428,8 +400,7 @@ msgid ""
 "Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> "
 "(personal)"
 msgstr ""
-"Konflikt: <strong>%(adjudicator)s</strong> <strong>%(team)s</strong> "
-"(osobný)"
+"Konflikt: <strong>%(adjudicator)s</strong> a <strong>%(team)s</strong> (osobný)"
 
 #: adjallocation/utils.py:35
 #, python-format
@@ -437,8 +408,7 @@ msgid ""
 "Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> via "
 "institution <strong>%(institution)s</strong>"
 msgstr ""
-"Konflikt: <strong>%(adjudicator)s</strong> <strong>%(team)s</strong> cez "
-"inštitúciu <strong>%(institution)s</strong>"
+"Konflikt: <strong>%(adjudicator)s</strong> a <strong>%(team)s</strong> cez inštitúciu <strong>%(institution)s</strong>"
 
 #: adjallocation/utils.py:47
 #, python-format
@@ -446,8 +416,7 @@ msgid ""
 "Conflict: <strong>%(adjudicator1)s</strong> & "
 "<strong>%(adjudicator2)s</strong> (personal)"
 msgstr ""
-"Konflikt: <strong>%(adjudicator1)s</strong> "
-"<strong>%(adjudicator2)s</strong> (osobný)"
+"Konflikt: <strong>%(adjudicator1)s</strong> a <strong>%(adjudicator2)s</strong> (osobný)"
 
 #: adjallocation/utils.py:53
 #, python-format
@@ -456,9 +425,7 @@ msgid ""
 "<strong>%(adjudicator2)s</strong> via institution "
 "<strong>%(institution)s</strong>"
 msgstr ""
-"Konflikt: <strong>%(adjudicator1)s</strong> "
-"<strong>%(adjudicator2)s</strong> cez inštitúciu "
-"<strong>%(institution)s</strong>"
+"Konflikt: <strong>%(adjudicator1)s</strong> a <strong>%(adjudicator2)s</strong> cez inštitúciu <strong>%(institution)s</strong>"
 
 #: adjallocation/views.py:42
 msgid "Male"
@@ -490,7 +457,7 @@ msgstr "Úprava panelov"
 
 #: adjallocation/views.py:174
 msgid "Return to Panels Overview"
-msgstr "Vrátiť sa na Panels Overview"
+msgstr "Späť na prehľad panelov"
 
 #: adjallocation/views.py:276
 msgid "Adjudicator-Team Conflicts"
@@ -498,27 +465,27 @@ msgstr "Konflikty rozhodca-tím"
 
 #: adjallocation/views.py:277
 msgid "Save Adjudicator-Team Conflicts"
-msgstr "Uložiť bloky rozhodca-tím"
+msgstr "Uložiť konflikty rozhodca-tím"
 
 #: adjallocation/views.py:304
 #, python-format
 msgid "Saved %(count)d adjudicator-team conflict."
 msgid_plural "Saved %(count)d adjudicator-team conflicts."
-msgstr[0] "Uložené %(count)d rozhodca/rozhodkyňa-tím konflikt."
-msgstr[1] "Uložené %(count)d rozhodca/rozhodkyňa-tím konflikty."
-msgstr[2] "Uložené %(count)d rozhodca/rozhodkyňa-tím konflikty."
+msgstr[0] "Uložený %(count)d konflikt rozhodca-tím."
+msgstr[1] "Uložené %(count)d konflikty rozhodca-tím."
+msgstr[2] "Uložených %(count)d konfliktov rozhodca-tím."
 
 #: adjallocation/views.py:310
 #, python-format
 msgid "Deleted %(count)d adjudicator-team conflict."
 msgid_plural "Deleted %(count)d adjudicator-team conflicts."
-msgstr[0] "Vymazané %(count)d rozhodca/rozhodkyňa-tím konflikt."
-msgstr[1] "Vymazané %(count)d rozhodca/rozhodkyňa-tím konflikty."
-msgstr[2] "Vymazané %(count)d rozhodca/rozhodkyňa-tím konflikty."
+msgstr[0] "Vymazaný %(count)d konflikt rozhodca-tím."
+msgstr[1] "Vymazané %(count)d konflikty rozhodca-tím."
+msgstr[2] "Vymazaných %(count)d konfliktov rozhodca-tím."
 
 #: adjallocation/views.py:315
 msgid "No changes were made to adjudicator-team conflicts."
-msgstr "Žiadne zmeny neboli spravené pre tieto konflikty."
+msgstr "V konfliktoch rozhodca-tím sa nič nezmenilo."
 
 #: adjallocation/views.py:325
 msgid "Adjudicator-Adjudicator Conflicts"
@@ -533,26 +500,26 @@ msgstr "Uložiť konflikty rozhodca-rozhodca"
 msgid "Saved %(count)d adjudicator-adjudicator conflict."
 msgid_plural "Saved %(count)d adjudicator-adjudicator conflicts."
 msgstr[0] ""
-"Uložené %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikt."
+"Uložený %(count)d konflikt rozhodca-rozhodca."
 msgstr[1] ""
-"Uložené %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikty."
+"Uložené %(count)d konflikty rozhodca-rozhodca."
 msgstr[2] ""
-"Uložené %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikty."
+"Uložených %(count)d konfliktov rozhodca-rozhodca."
 
 #: adjallocation/views.py:356
 #, python-format
 msgid "Deleted %(count)d adjudicator-adjudicator conflict."
 msgid_plural "Deleted %(count)d adjudicator-adjudicator conflicts."
 msgstr[0] ""
-"Vymazané %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikt."
+"Vymazaný %(count)d konflikt rozhodca-rozhodca."
 msgstr[1] ""
-"Vymazané %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikty."
+"Vymazané %(count)d konflikty rozhodca-rozhodca."
 msgstr[2] ""
-"Vymazané %(count)d rozhodca/rozhodkyňa-rozhodca/rozhodkyňa konflikty."
+"Vymazaných %(count)d konfliktov rozhodca-rozhodca."
 
 #: adjallocation/views.py:361
 msgid "No changes were made to adjudicator-adjudicator conflicts."
-msgstr "Žiadne zmeny neboli spravené pre tieto konflikty."
+msgstr "V konfliktoch rozhodca-rozhodca sa nič nezmenilo."
 
 #: adjallocation/views.py:371
 msgid "Adjudicator-Institution Conflicts"
@@ -560,59 +527,59 @@ msgstr "Konflikty rozhodca-inštitúcia"
 
 #: adjallocation/views.py:372
 msgid "Save Adjudicator-Institution Conflicts"
-msgstr "Uložiť konflikty rozhodca-klub"
+msgstr "Uložiť konflikty rozhodca-inštitúcia"
 
 #: adjallocation/views.py:397
 #, python-format
 msgid "Saved %(count)d adjudicator-institution conflict."
 msgid_plural "Saved %(count)d adjudicator-institution conflicts."
-msgstr[0] "Uložené %(count)d rozhodca/rozhodkyňa-inštitúcia konflikt."
-msgstr[1] "Uložené %(count)d rozhodca/rozhodkyňa-inštitúcia konflikty."
-msgstr[2] "Uložené %(count)d rozhodca/rozhodkyňa-inštitúcia konflikty."
+msgstr[0] "Uložený %(count)d konflikt rozhodca-inštitúcia."
+msgstr[1] "Uložené %(count)d konflikty rozhodca-inštitúcia."
+msgstr[2] "Uložených %(count)d konfliktov rozhodca-inštitúcia."
 
 #: adjallocation/views.py:403
 #, python-format
 msgid "Deleted %(count)d adjudicator-institution conflict."
 msgid_plural "Deleted %(count)d adjudicator-institution conflicts."
-msgstr[0] "Vymazané %(count)d rozhodca/rozhodkyňa-inštitúcia konflikt."
-msgstr[1] "Vymazané %(count)d rozhodca/rozhodkyňa-inštitúcia konflikty."
-msgstr[2] "Vymazané %(count)d rozhodca/rozhodkyňa-inštitúcia konflikty."
+msgstr[0] "Vymazaný %(count)d konflikt rozhodca-inštitúcia."
+msgstr[1] "Vymazané %(count)d konflikty rozhodca-inštitúcia."
+msgstr[2] "Vymazaných %(count)d konfliktov rozhodca-inštitúcia."
 
 #: adjallocation/views.py:408
 msgid "No changes were made to adjudicator-institution conflicts."
-msgstr "Žiadne zmeny neboli spravené pre tieto konflikty."
+msgstr "V konfliktoch rozhodca-inštitúcia sa nič nezmenilo."
 
 #: adjallocation/views.py:418
 msgid "Team-Institution Conflicts"
-msgstr "Konflikty tím-klub"
+msgstr "Konflikty tím-inštitúcia"
 
 #: adjallocation/views.py:419
 msgid "Save Team-Institution Conflicts"
-msgstr "Uložiť konflikty Tím-Klub"
+msgstr "Uložiť konflikty tím-inštitúcia"
 
 #: adjallocation/views.py:447
 #, python-format
 msgid "Saved %(count)d team-institution conflict."
 msgid_plural "Saved %(count)d team-institution conflicts."
-msgstr[0] "Uložené %(count)d tím-inštitúcia konflikt."
-msgstr[1] "Uložené %(count)d tím-inštitúcia konflikty."
-msgstr[2] "Uložené %(count)d tím-inštitúcia konflikty."
+msgstr[0] "Uložený %(count)d konflikt tím-inštitúcia."
+msgstr[1] "Uložené %(count)d konflikty tím-inštitúcia."
+msgstr[2] "Uložených %(count)d konfliktov tím-inštitúcia."
 
 #: adjallocation/views.py:453
 #, python-format
 msgid "Deleted %(count)d team-institution conflict."
 msgid_plural "Deleted %(count)d team-institution conflicts."
-msgstr[0] "Vymazané %(count)d tím-inštitúcia konflikt."
-msgstr[1] "Vymazané %(count)d tím-inštitúcia konflikty."
-msgstr[2] "Vymazané %(count)d tím-inštitúcia konflikty."
+msgstr[0] "Vymazaný %(count)d konflikt tím-inštitúcia."
+msgstr[1] "Vymazané %(count)d konflikty tím-inštitúcia."
+msgstr[2] "Vymazaných %(count)d konfliktov tím-inštitúcia."
 
 #: adjallocation/views.py:458
 msgid "No changes were made to team-institution conflicts."
-msgstr "Žiadne zmeny neboli spravené pre tieto konflikty."
+msgstr "V konfliktoch tím-inštitúcia sa nič nezmenilo."
 
 #: adjallocation/allocators/hungarian.py
 msgid "%(count)s trainee was not allocated because no room has an assessor who can assess them: %(names)s"
 msgid_plural "%(count)s trainees were not allocated because no room has an assessor who can assess them: %(names)s"
-msgstr[0] "%(count)s shadow nebol pridelený, pretože žiadna miestnosť nemá posudzovateľa, ktorý ho môže posúdiť: %(names)s"
-msgstr[1] "%(count)s shadows neboli pridelení, pretože žiadna miestnosť nemá posudzovateľa, ktorý ich môže posúdiť: %(names)s"
-msgstr[2] "%(count)s shadows neboli pridelení, pretože žiadna miestnosť nemá posudzovateľa, ktorý ich môže posúdiť: %(names)s"
+msgstr[0] "%(count)s shadow nebol pridelený, pretože v žiadnej miestnosti nie je posudzovateľ, ktorý by ho mohol hodnotiť: %(names)s"
+msgstr[1] "%(count)s shadowi neboli pridelení, pretože v žiadnej miestnosti nie je posudzovateľ, ktorý by ich mohol hodnotiť: %(names)s"
+msgstr[2] "%(count)s shadowov nebolo pridelených, pretože v žiadnej miestnosti nie je posudzovateľ, ktorý by ich mohol hodnotiť: %(names)s"

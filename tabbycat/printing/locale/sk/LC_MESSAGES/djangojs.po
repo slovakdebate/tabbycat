@@ -44,7 +44,7 @@ msgstr "Chair"
 
 #: printing/templates/PrintableDebateInfo.vue:60
 msgid "Solo Chair"
-msgstr "Samostatný Chair"
+msgstr "Solo chair"
 
 #: printing/templates/PrintableDebateInfo.vue:63
 msgid "Panellist"
@@ -73,7 +73,7 @@ msgstr "kontrola tabu"
 #: printing/templates/PrintableFeedback.vue:42
 #: printing/templates/PrintableFeedbackQuestion.vue:38
 msgid "Yes"
-msgstr "Ano"
+msgstr "Áno"
 
 #: printing/templates/PrintableFeedback.vue:48
 msgid "No, I am submitting feedback on:"
@@ -98,9 +98,7 @@ msgstr "O koľko bodov vyhrali:"
 #: printing/templates/PrintableTeamScores.vue:58
 msgid ""
 "IMPORTANT: Check and explicitly note if a speaker gives multiple speeches"
-msgstr ""
-"DÔLEŽITÉ: Skontrolujte a explicitne zaznačte, či rečník prednesie viacero "
-"rečí"
+msgstr "DÔLEŽITÉ: Skontroluj a výslovne poznač, ak rečník/rečníčka prednesie viac rečí"
 
 #: printing/templates/PrintableTeamScores.vue:75
 msgid "Score:"
@@ -112,7 +110,7 @@ msgstr "Zakrúžkuj poradie:"
 
 #: printing/templates/PrintableTeamScores.vue:125
 msgid "Total:"
-msgstr "Celkovo:"
+msgstr "Spolu:"
 
 #: printing/templates/PrintableTeamScores.vue:135
 msgid "Circle the last digit of the team's total:"

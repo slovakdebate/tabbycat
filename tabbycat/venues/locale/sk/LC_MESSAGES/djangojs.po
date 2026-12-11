@@ -44,4 +44,4 @@ msgstr "Načítavam..."
 
 #: venues/templates/ModalForAllocatingVenues.vue:44
 msgid "Auto-Allocate"
-msgstr "Automatické prideľovanie"
+msgstr "Automaticky prideliť"

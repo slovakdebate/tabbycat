@@ -54,7 +54,7 @@ msgstr "Načítavam..."
 
 #: templates/modals/ModalForAllocating.vue:87
 msgid "Smart Allocate"
-msgstr "Smart pridelenie"
+msgstr "Inteligentné pridelenie"
 
 #: templates/modals/ModalForAllocating.vue:90
 msgid ""
@@ -90,9 +90,7 @@ msgstr "Automaticky prideliť jednotlivých rozhodcov"
 
 #: templates/modals/ModalForAllocating.vue:151
 msgid "Minimum feedback score required to be a chair or panellist"
-msgstr ""
-"Minimálne skóre spätnej väzby potrebné na to, aby mohol byť chair alebo "
-"panelista"
+msgstr "Minimálne skóre spätnej väzby potrebné na pozíciu chaira alebo panelistu"
 
 #: templates/modals/ModalForAllocating.vue:162
 msgid "Do not allocate panellists"
@@ -107,25 +105,19 @@ msgid ""
 "History penalty — higher numbers will more strongly avoid\n"
 "                                         matching adjudicators to teams or panellists they have seen\n"
 "                                         before"
-msgstr ""
-"Pokuta za históriu — vyššie čísla budú silnejšie predchádzať tomu, aby "
-"rozhodcovia posudzovali tímy alebo panelistov, ktorých už videli predtým"
+msgstr "Penalizácia za históriu — čím vyššie číslo, tým dôslednejšie sa algoritmus vyhne prideleniu rozhodcov k tímom alebo panelistom, s ktorými sa už stretli"
 
 #: templates/modals/ModalForAllocating.vue:196
 msgid ""
 "Conflict penalty — higher numbers will more strongly avoid recorded "
 "conflicts"
-msgstr ""
-"Pokuta za konflikt — vyššie čísla budú silnejšie predchádzať zaznamenaným "
-"konfliktom"
+msgstr "Penalizácia za konflikt — čím vyššie číslo, tým dôslednejšie sa algoritmus vyhne zaznamenaným konfliktom"
 
 #: templates/modals/ModalForAllocating.vue:210
 msgid ""
 "Importance mismatch penalty — higher numbers will more\n"
 "                                         strongly match panel strengths to assigned importances"
-msgstr ""
-"Pokuta za nesúlad dôležitosti — vyššie čísla budú silnejšie priraďovať silu "
-"panelov k prideleným dôležitostiam"
+msgstr "Penalizácia za nesúlad dôležitosti — čím vyššie číslo, tým presnejšie sa sila panelov prispôsobí pridelenej dôležitosti debát"
 
 #: templates/modals/ModalForAllocating.vue:223
 msgid "Auto-Allocate Adjudicators"
@@ -136,10 +128,7 @@ msgid ""
 "The allocator creates stronger panels for debates that were given\n"
 "                                  higher importances. If importances have not been set it will allocate\n"
 "                                  stronger panels to debates in higher brackets."
-msgstr ""
-"Prideľovač vytvorí silnejšie panely pre debaty s vyššou dôležitosťou. Ak "
-"dôležitosti neboli nastavené, priradí silnejšie panely debatám vo vyšších "
-"košoch."
+msgstr "Algoritmus prideľovania vytvorí silnejšie panely pre debaty s vyššou dôležitosťou. Ak dôležitosti neboli nastavené, priradí silnejšie panely debatám vo vyšších košoch."
 
 #: templates/modals/ModalForCreatingPreformedPanels.vue:34
 #: templates/modals/ModalForCreatingPreformedPanels.vue:45
@@ -150,9 +139,7 @@ msgstr "Vytvoriť predpripravené panely"
 msgid ""
 "Create preformed panels by estimating the general brackets that will\n"
 "                              occur during this round."
-msgstr ""
-"Vytvor predpripravené panely odhadnutím všeobecných košov, ktoré sa vyskytnú"
-" počas tohto kola."
+msgstr "Vytvor predpripravené panely na základe odhadu košov, ktoré v tomto kole pravdepodobne vzniknú."
 
 #: templates/modals/ModalForPrioritising.vue:37
 msgid ""
@@ -169,20 +156,13 @@ msgid ""
 "                              and dead rooms (where all teams cannot break) to be meh. This is\n"
 "                              typically only useful in the very last preliminary rounds, when many\n"
 "                              teams are ruled out of the break."
-msgstr ""
-"Prioritizácia podľa liveness priradí live miestnostiam dôležitosť, bezpečným"
-" miestnostiam (kde je postup všetkých tímov zaručený) neutrálnu hodnotu a "
-"mŕtvym miestnostiam (kde žiadny tím nemôže postúpiť) nízku hodnotu. Toto je "
-"spravidla užitočné iba v posledných predkolách, keď sú mnohé tímy vylúčené z"
-" postupu."
+msgstr "Prioritizácia podľa liveness priradí live miestnostiam dôležitosť, bezpečným miestnostiam (kde je postup všetkých tímov zaručený) neutrálnu hodnotu a mŕtvym miestnostiam (kde žiadny tím nemôže postúpiť) nízku hodnotu. Spravidla je to užitočné iba v posledných základných kolách, keď sú mnohé tímy z postupu už vylúčené."
 
 #: templates/modals/ModalForPrioritising.vue:48
 msgid ""
 "Note that 'liveness' doesn't factor in special rules other than a\n"
 "                              strict mathematical break. Be sure to double-check the results"
-msgstr ""
-"Upozornenie: liveness nezohľadňuje špeciálne pravidlá okrem prísneho "
-"matematického postupu. Nezabudni si výsledky dvojito skontrolovať."
+msgstr "Upozornenie: liveness nezohľadňuje špeciálne pravidlá, iba čisto matematický postup. Výsledky si radšej ešte raz skontroluj."
 
 #: templates/modals/ModalForPrioritising.vue:57
 msgid "Assign Automatic Priorities by Bracket"
@@ -210,7 +190,7 @@ msgstr "Shard Sort"
 
 #: templates/modals/ModalForSharding.vue:156
 msgid "By "
-msgstr "Od "
+msgstr "Podľa "
 
 #: templates/modals/ModalForSharding.vue:169
 msgid "Select a count, sort, and mix to open a shard"
