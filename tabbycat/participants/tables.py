@@ -36,14 +36,20 @@ class TeamResultTableBuilder(TabbycatTableBuilder):
 
     def add_speaker_scores_column(self, teamscores):
         unredact = self.admin and has_permission(self.user, Permission.VIEW_ANONYMOUS, self.tournament)
-        data = [{
-            'text': ", ".join([metricformat(ss.score) for ss in ts.debate_team.speaker_scores]) or "—",
-            'tooltip': "<br>".join([
-                "%s for %s" % (metricformat(ss.score), escape_if_unsafe(
-                    ss.speaker.name if unredact else ss.speaker.get_public_name(self.tournament)))
-                for ss in ts.debate_team.speaker_scores
-            ]),
-        } for ts in teamscores]
+        # Weighted ballots store the weighted sum; divide like the speaker standings do
+        weighted = self.tournament.pref('adjudicator_weighting') == 'weighted-to-three'
+        data = []
+        for ts in teamscores:
+            divisor = (ts.votes_possible or 1) if weighted else None
+            scores = [(metricformat(ss.score / divisor if divisor else ss.score), ss.speaker) for ss in ts.debate_team.speaker_scores]
+            data.append({
+                'text': ", ".join([score for score, _speaker in scores]) or "—",
+                'tooltip': "<br>".join([
+                    "%s for %s" % (score, escape_if_unsafe(
+                        speaker.name if unredact else speaker.get_public_name(self.tournament)))
+                    for score, speaker in scores
+                ]),
+            })
         header = {'key': 'speaks', 'tooltip': _("Speaker scores<br>(in speaking order)"), 'text': _("Speaks")}
         self.add_column(header, data)
 
@@ -81,6 +87,8 @@ class AdjudicatorDebateTable:
         populate_confirmed_ballots(debates, motions=True, results=True)
 
         table.add_round_column([debate.round for debate in debates])
+        if table.private_url:  # keep the ballot button visible on narrow screens
+            table.add_debate_ballot_link_column(debates)
         if view.tournament.pref('teams_in_debate') == 1:
             n_cols = len(view.tournament.sides)
         else:
@@ -93,7 +101,8 @@ class AdjudicatorDebateTable:
         if table.admin or view.tournament.pref('public_motions'):
             table.add_debate_motion_column(debates)
 
-        table.add_debate_ballot_link_column(debates)
+        if not table.private_url:
+            table.add_debate_ballot_link_column(debates)
         return table
 
 
@@ -133,6 +142,8 @@ class TeamDebateTable:
 
         table.add_round_column([debate.round for debate in debates])
         table.add_debate_result_by_team_column(teamscores)
+        if table.private_url and tournament.pref('private_ballots_released'):
+            table.add_speaker_debate_ballot_link_column(debates)  # visible on narrow screens
         table.add_cumulative_team_points_column(teamscores)
         speaks_access = table.admin and has_permission(view.request.user, Permission.VIEW_SPEAKERSSTANDINGS, tournament)
         speaks_public = tournament.pref('all_results_released') and tournament.pref('speaker_tab_released') and tournament.pref('speaker_tab_limit') == 0
@@ -146,7 +157,5 @@ class TeamDebateTable:
 
         if not table.private_url:
             table.add_debate_ballot_link_column(debates)
-        elif tournament.pref('private_ballots_released'):
-            table.add_speaker_debate_ballot_link_column(debates)
 
         return table

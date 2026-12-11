@@ -240,11 +240,11 @@ msgstr "Táto stránka beží na systéme Tabbycat %(tabbycat_version)s (%(tabby
 
 #: templates/footer.html:20
 msgid "This SDA-hosted version is an unofficial modified fork maintained by <strong class=\"font-weight-bold text-dark\">Sebastian Grof</strong>. The official Tabbycat project is available at <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. See <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">Modifications</a> and <a href=\"https://github.com/slovakdebate/tabbycat\">Source Code</a>."
-msgstr "Táto SDA hostovaná verzia je neoficiálny upravený fork, ktorý spravuje <strong class=\"font-weight-bold text-dark\">Sebastian Grof</strong>. Oficiálny projekt Tabbycat je dostupný na <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. Pozrite si <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">úpravy</a> a <a href=\"https://github.com/slovakdebate/tabbycat\">zdrojový kód</a>."
+msgstr "Táto verzia je neoficiálny upravený SDA fork, ktorý spravuje <strong class=\"font-weight-bold text-dark\">Sebastian Grof</strong>. Oficiálny projekt Tabbycat je dostupný na <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. Pozrite si <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">úpravy</a> a <a href=\"https://github.com/slovakdebate/tabbycat\">zdrojový kód</a> pre informácie o tomto forku."
 
 #: templates/footer.html:25
 msgid "Tabbycat is an open-source project developed by volunteers and is free to use."
-msgstr "Tabbycat je projekt s otvoreným zdrojovým kódom, vyvíjaný dobrovoľníkmi a dostupný zadarmo."
+msgstr "Tabbycat je open-sourced projekt, vyvíjaný dobrovoľníkmi a dostupný zadarmo."
 
 #: templates/footer.html:29
 #, python-format
