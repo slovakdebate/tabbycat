@@ -29,7 +29,7 @@ msgstr "Prijímajúci"
 #. Translators: Please leave this blank, it should be left for the base Django translations.
 #: registration/form_utils.py:41
 msgid "Yes"
-msgstr "Ano"
+msgstr "Áno"
 
 #. Translators: Please leave this blank, it should be left for the base Django translations.
 #: registration/form_utils.py:43
@@ -60,7 +60,7 @@ msgstr "Debatný klub s týmto názvom je na tento turnaj už zaregistrovaný."
 
 #: registration/forms.py:63
 msgid "An institution with this abbreviation is already registered for this tournament."
-msgstr "Inštitúcia s touto skratkou je už na turnaji zaregistrovaná."
+msgstr "Debatný klub s touto skratkou je na tento turnaj už zaregistrovaný."
 
 #: registration/forms.py:106
 msgid "Name of primary contact"
@@ -84,7 +84,7 @@ msgstr "Plný seed"
 
 #: registration/forms.py:222
 msgid "A team with this name is already registered for this tournament."
-msgstr "Tím s týmto názvom je už na turnaji zaregistrovaný."
+msgstr "Tím s týmto názvom je na tento turnaj už zaregistrovaný."
 
 #: registration/forms.py:229
 msgid "Team name (excluding institution)"
@@ -322,7 +322,7 @@ msgstr "pozvánky"
 
 #: registration/models.py:171
 msgid "Pending"
-msgstr "Čaká sa"
+msgstr "Čakajúca"
 
 #: registration/models.py:172
 msgid "Approved"
@@ -453,7 +453,7 @@ msgstr "Registrovaní rozhodcovia: <strong>%(num)s</strong>"
 
 #: registration/templates/answer_tables/institutions.html:92
 msgid "Save allocations"
-msgstr "Uložiť alokácie"
+msgstr "Uložiť pridelenia"
 
 #: registration/templates/answer_tables/teams.html:9 registration/views.py:573
 #: registration/views.py:1267
@@ -575,7 +575,7 @@ msgstr "Naozaj chceš natrvalo vymazať <strong>%(name)s</strong>?"
 
 #: registration/templates/registration/adjudicator_edit.html:93
 msgid "This also removes their registration response, and cannot be undone."
-msgstr "Tým sa odstráni aj ich registračná odpoveď a túto akciu nie je možné vrátiť späť."
+msgstr "Tým sa odstráni aj odpoveď na registračný formulár a túto akciu nie je možné vrátiť späť."
 
 #: registration/templates/registration/adjudicator_edit.html:96
 #: registration/templates/registration/team_edit.html:152
@@ -742,7 +742,7 @@ msgstr "Tvoj tím %s bol zaregistrovaný!"
 
 #: registration/views.py:449
 msgid "You have been registered as an adjudicator!"
-msgstr "Bol/a si zaregistrovaný/á ako rozhodca!"
+msgstr "Bol/a si zaregistrovaný/á ako rozhodca/rozhodkyňa!"
 
 #: registration/views.py:547
 msgid "You have been registered as a speaker!"
@@ -861,11 +861,11 @@ msgstr "Pridelenia debatného klubu boli úspešne upravené"
 
 #: registration/views.py:1034
 msgid "Email Institution Coaches"
-msgstr "Poslať e-mail trénerom inštitúcií"
+msgstr "Poslať e-mail trénerom klubov"
 
 #: registration/views.py:1039
 msgid "recipient institution name"
-msgstr "názov inštitúcie príjemcu"
+msgstr "názov klubu príjemcu"
 
 #: registration/views.py:1040
 msgid "recipient contact name"
@@ -873,27 +873,27 @@ msgstr "meno kontaktnej osoby príjemcu"
 
 #: registration/views.py:1041
 msgid "teams requested by the recipient institution"
-msgstr "tímy požadované inštitúciou príjemcu"
+msgstr "tímy požadované klubom príjemcu"
 
 #: registration/views.py:1042
 msgid "teams allocated to the recipient institution"
-msgstr "tímy pridelené inštitúcii príjemcu"
+msgstr "tímy pridelené klubu príjemcu"
 
 #: registration/views.py:1043
 msgid "teams registered by the recipient institution"
-msgstr "tímy zaregistrované inštitúciou príjemcu"
+msgstr "tímy zaregistrované klubom príjemcu"
 
 #: registration/views.py:1044
 msgid "adjudicators requested by the recipient institution"
-msgstr "rozhodcovia požadovaní inštitúciou príjemcu"
+msgstr "rozhodcovia požadovaní klubom príjemcu"
 
 #: registration/views.py:1045
 msgid "adjudicators allocated to the recipient institution"
-msgstr "rozhodcovia pridelení inštitúcii príjemcu"
+msgstr "rozhodcovia pridelení klubu príjemcu"
 
 #: registration/views.py:1046
 msgid "adjudicators registered by the recipient institution"
-msgstr "rozhodcovia/rozhodkyne zaregistrovaní inštitúciou príjemcu"
+msgstr "rozhodcovia zaregistrovaní klubom príjemcu"
 
 #: registration/views.py:1047
 msgid "private institution registration link"
@@ -936,7 +936,7 @@ msgstr "V otázkach neboli vykonané žiadne zmeny."
 #: registration/views.py:1225
 #, python-format
 msgid "%s has been confirmed."
-msgstr "%s bolo potvrdené."
+msgstr "%s – registrácia potvrdená."
 
 #: registration/views.py:1247 registration/views.py:1264
 msgid "Slot transfer requests"
@@ -948,7 +948,7 @@ msgstr "Od"
 
 #: registration/views.py:1266
 msgid "To"
-msgstr "Pre"
+msgstr "Komu"
 
 #: registration/views.py:1285
 msgid "Transfer request rejected."
@@ -985,11 +985,11 @@ msgstr "Pridelení rozhodcovia"
 
 #: registration/views.py:1361
 msgid "Net new teams"
-msgstr "Čisté nové tímy"
+msgstr "Čistý prírastok tímov"
 
 #: registration/views.py:1362
 msgid "Net new adjudicators"
-msgstr "Čistí noví rozhodcovia"
+msgstr "Čistý prírastok rozhodcov"
 
 #~ msgid "Available variables"
 #~ msgstr "Dostupné premenné"

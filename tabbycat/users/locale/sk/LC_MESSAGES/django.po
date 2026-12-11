@@ -28,7 +28,7 @@ msgstr "Osobné informácie"
 
 #: users/admin.py:51 users/forms.py:334
 msgid "Permissions"
-msgstr "Povolenia"
+msgstr "Oprávnenia"
 
 #: users/admin.py:52
 msgid "Important dates"
@@ -76,7 +76,7 @@ msgstr "Postupy"
 
 #: users/forms.py:141
 msgid "Check-Ins and Private URLs"
-msgstr "Check-iny a súkromné URL"
+msgstr "Príchody a súkromné URL"
 
 #: users/forms.py:149
 msgid "Rounds and Schedule"
@@ -96,11 +96,11 @@ msgstr "E-mailové adresy"
 
 #: users/forms.py:204
 msgid "Separate multiple addresses with commas or new lines."
-msgstr "Viaceré adresy oddeľte čiarkami alebo novými riadkami."
+msgstr "Viaceré adresy oddeľ čiarkami alebo novými riadkami."
 
 #: users/forms.py:216
 msgid "Enter at least one email address."
-msgstr "Zadajte aspoň jednu e-mailovú adresu."
+msgstr "Zadaj aspoň jednu e-mailovú adresu."
 
 #: users/forms.py:223
 #, python-format
@@ -138,7 +138,7 @@ msgstr "Individuálne oprávnenia"
 
 #: users/forms.py:400
 msgid "Optional permissions granted directly to this user, in addition to their roles."
-msgstr "Voliteľné oprávnenia udelené priamo tomuto používateľovi, okrem oprávnení z ich rolí."
+msgstr "Voliteľné oprávnenia udelené priamo tomuto používateľovi nad rámec jeho rolí."
 
 #: users/groups.py:31
 msgid "Equity"
@@ -166,7 +166,7 @@ msgstr "používateľ"
 
 #: users/models.py:14
 msgid "permission"
-msgstr "povolenie"
+msgstr "oprávnenie"
 
 #: users/models.py:15 users/models.py:36
 msgid "tournament"
@@ -174,11 +174,11 @@ msgstr "turnaj"
 
 #: users/models.py:19
 msgid "user permission"
-msgstr "používateľské povolenie"
+msgstr "používateľské oprávnenie"
 
 #: users/models.py:20
 msgid "user permissions"
-msgstr "používateľské povolenia"
+msgstr "používateľské oprávnenia"
 
 #: users/models.py:35
 msgid "name"
@@ -186,7 +186,7 @@ msgstr "meno"
 
 #: users/models.py:38
 msgid "permissions"
-msgstr "povolenia"
+msgstr "oprávnenia"
 
 #: users/models.py:43 users/models.py:52
 msgid "group"
@@ -206,35 +206,35 @@ msgstr "členstvá v skupinách"
 
 #: users/permissions.py:17
 msgid "view adjudicator-team conflicts"
-msgstr "zobraziť rozhodca-tím konflikty (bloky)"
+msgstr "zobraziť konflikty rozhodca – tím (bloky)"
 
 #: users/permissions.py:18
 msgid "edit adjudicator-team conflicts"
-msgstr "upraviť rozhodca-tím konflikty (bloky)"
+msgstr "upraviť konflikty rozhodca – tím (bloky)"
 
 #: users/permissions.py:19
 msgid "view adjudicator-adjudicator conflicts"
-msgstr "zobraziť rozhodca-rozhodca konflikty (bloky)"
+msgstr "zobraziť konflikty rozhodca – rozhodca (bloky)"
 
 #: users/permissions.py:20
 msgid "edit adjudicator-adjudicator conflicts"
-msgstr "upraviť rozhodca-rozhodca konflikty (bloky)"
+msgstr "upraviť konflikty rozhodca – rozhodca (bloky)"
 
 #: users/permissions.py:21
 msgid "view adjudicator-institution conflicts"
-msgstr "zobraziť rozhodca-klub konflikty (bloky)"
+msgstr "zobraziť konflikty rozhodca – klub (bloky)"
 
 #: users/permissions.py:22
 msgid "edit adjudicator-institution conflicts"
-msgstr "upraviť rozhodca-klub konflikty (bloky)"
+msgstr "upraviť konflikty rozhodca – klub (bloky)"
 
 #: users/permissions.py:23
 msgid "view team-institution conflicts"
-msgstr "zobraziť tím-klub konflikty (bloky)"
+msgstr "zobraziť konflikty tím – klub (bloky)"
 
 #: users/permissions.py:24
 msgid "edit team-institution conflicts"
-msgstr "upraviť tím-klub konflikty (bloky)"
+msgstr "upraviť konflikty tím – klub (bloky)"
 
 #: users/permissions.py:26
 msgid "view action log entries"
@@ -374,11 +374,11 @@ msgstr "upraviť tímy v debate (pairingy)"
 
 #: users/permissions.py:65
 msgid "view debate adjudicators (allocations)"
-msgstr "zobraziť rozhodcov debát (alokácie)"
+msgstr "zobraziť rozhodcov debát (pridelenia)"
 
 #: users/permissions.py:66
 msgid "edit debate adjudicators (allocations)"
-msgstr "upraviť rozhodcov debát (alokácie)"
+msgstr "upraviť rozhodcov debát (pridelenia)"
 
 #: users/permissions.py:67
 msgid "view room allocations"
@@ -490,7 +490,7 @@ msgstr "zobraziť najnovšie poradie záverečných rečí"
 
 #: users/permissions.py:103
 msgid "view the most recent motions tab"
-msgstr "zobraziť najnovšie tézy"
+msgstr "zobraziť najnovší tab téz"
 
 #: users/permissions.py:104
 msgid "view the diversity tab"
@@ -510,7 +510,7 @@ msgstr "zobraziť spätnú väzbu"
 
 #: users/permissions.py:110
 msgid "toggle ignore feedback"
-msgstr "prepnúť ignorovať spätnú väzbu"
+msgstr "prepnúť ignorovanie spätnej väzby"
 
 #: users/permissions.py:111
 msgid "toggle confirm feedback"
@@ -566,11 +566,11 @@ msgstr "upraviť kategórie rečníkov"
 
 #: users/permissions.py:126
 msgid "view speaker eligibility"
-msgstr "zobraziť oprávnenosť rečníka"
+msgstr "zobraziť oprávnenosť rečníkov"
 
 #: users/permissions.py:127
 msgid "edit speaker eligibility"
-msgstr "upraviť oprávnenie rečníka"
+msgstr "upraviť oprávnenosť rečníkov"
 
 #: users/permissions.py:128
 msgid "view break overview"
@@ -594,7 +594,7 @@ msgstr "vytvoriť súkromné URL"
 
 #: users/permissions.py:135
 msgid "view checkins"
-msgstr "zobraziť registrácie"
+msgstr "zobraziť príchody"
 
 #: users/permissions.py:136
 msgid "edit participant check-in"
@@ -626,7 +626,7 @@ msgstr "potvrdiť kolá"
 
 #: users/permissions.py:144
 msgid "silence rounds"
-msgstr "stíšiť kolá"
+msgstr "označiť kolá ako tiché"
 
 #: users/permissions.py:146
 msgid "view email statuses"
@@ -682,11 +682,11 @@ msgstr "potvrdiť odpovede na registráciu"
 
 #: users/permissions.py:165
 msgid "edit institution slot allocations"
-msgstr "upraviť pridelené miesta inštitúcií"
+msgstr "upraviť pridelené sloty klubov"
 
 #: users/permissions.py:169
 msgid "access the assistant area"
-msgstr "prístup do oblasti asistencie"
+msgstr "prístup do asistentskej časti"
 
 #: users/templates/account_invitation_email.html:2
 msgid "Hello!"
@@ -695,11 +695,11 @@ msgstr "Ahoj!"
 #: users/templates/account_invitation_email.html:6
 #, python-format
 msgid "An administrator for the Tabbycat site hosting %(name)s has invited you to create an user account on their site, at %(protocol)s://%(domain)s."
-msgstr "Administrátor Tabbycat stránky hostujúcej %(name)s ťa pozval vytvoriť si používateľský účet na stránke %(protocol)s://%(domain)s."
+msgstr "Administrátor stránky Tabbycat, na ktorej beží %(name)s, ťa pozval na vytvorenie používateľského účtu na adrese %(protocol)s://%(domain)s."
 
 #: users/templates/account_invitation_email.html:10
 msgid "If you accept, please use the link below to activate your account"
-msgstr "Ak pozvanie prijímaš, použi odkaz nižšie na aktiváciu účtu"
+msgstr "Ak pozvanie prijímaš, aktivuj si účet pomocou odkazu nižšie"
 
 #: users/templates/account_invitation_email.html:13
 msgid "If you do not accept, there is no action to be taken."
@@ -708,11 +708,11 @@ msgstr "Ak pozvanie neprijímaš, nemusíš robiť nič."
 #: users/templates/account_invitation_subject.txt:2
 #, python-format
 msgid "Invitation to join Tabbycat site for %(name)s"
-msgstr "Pozvánka na Tabbycat stránku pre %(name)s"
+msgstr "Pozvánka na stránku Tabbycat turnaja %(name)s"
 
 #: users/templates/admin/auth/delete_user_warning.html:6
 msgid "<strong>Warning:</strong> You shouldn't delete users from the database once they've done something, because the database logs actions taken by those users, and deleting the users also deletes the related logs. If you wish to deactivate a user account, go back to edit the user, click on the “Permissions” tab, unchecked the “Active” box, and save the user."
-msgstr "<strong>Upozornenie:</strong> Nemali by ste odstraňovať používateľov z databázy, keď už niečo urobili, pretože databáza zaznamenáva akcie vykonané týmito používateľmi a odstránenie používateľov vedie aj k odstráneniu súvisiacich záznamov. Ak chcete deaktivovať používateľský účet, vráťte sa späť k úpravám používateľa, kliknite na kartu „Oprávnenia“, zrušte začiarknutie políčka „Aktívny“ a uložte používateľa."
+msgstr "<strong>Upozornenie:</strong> Používateľov, ktorí už v systéme niečo vykonali, by si nemal/a z databázy vymazávať, pretože databáza zaznamenáva ich akcie a vymazaním používateľov sa vymažú aj súvisiace záznamy. Ak chceš deaktivovať používateľský účet, vráť sa k úprave používateľa, klikni na kartu „Oprávnenia“, zruš začiarknutie políčka „Aktívny“ a používateľa ulož."
 
 #: users/templates/invite_user.html:8
 msgid "Back to Configuration"
@@ -855,7 +855,7 @@ msgstr "Zoznam prístupov používateľov"
 
 #: users/templates/role_management.html:328
 msgid "Open a user to edit roles and individual permissions."
-msgstr "Otvor používateľa, aby si mohol upraviť roly a individuálne oprávnenia."
+msgstr "Otvor používateľa a uprav jeho roly a individuálne oprávnenia."
 
 #: users/templates/role_management.html:335
 msgid "Edit"
@@ -879,7 +879,7 @@ msgstr "Zatiaľ nemá nikto prístup k turnaju."
 #: users/templates/signup.html:12
 msgctxt "page title"
 msgid "Create a new Account"
-msgstr "Vytvorte nový účet"
+msgstr "Vytvoriť nový účet"
 
 #: users/templates/signup.html:18
 msgid "Create Account"
@@ -887,12 +887,12 @@ msgstr "Vytvoriť účet"
 
 #: users/views.py:54
 msgid "Whoops! It looks like someone's already created the first user account. Please log in."
-msgstr "Ups! Vyzerá to, že niekto už vytvoril prvý používateľský účet. Prihláste sa."
+msgstr "Ups! Vyzerá to, že prvý používateľský účet už niekto vytvoril. Prihlás sa."
 
 #: users/views.py:62
 #, python-format
 msgid "Welcome! You've created an account for %s."
-msgstr "Vitajte! Vytvorili ste účet pre %s."
+msgstr "Vitaj! Vytvoril/a si účet pre %s."
 
 #: users/views.py:73
 msgid "Invite Users"

@@ -150,7 +150,7 @@ msgstr "Predvolená konfigurácia kritérií \"%(preset)s\" bola vymazaná."
 
 #: results/forms.py:49
 msgid "Tournament password"
-msgstr "Heslo pre turnaj"
+msgstr "Heslo turnaja"
 
 #: results/forms.py:55
 msgid "That password isn't correct."
@@ -175,7 +175,7 @@ msgstr "Stav debaty nemôže byť potvrdený, pokiaľ nie je potvrdený aspoň j
 
 #: results/forms.py:354
 msgid "Self-split requires an enabled solo-adjudicated voting ballot without a bye or forfeit."
-msgstr "Rozhodnutie 2:1 vyžaduje povolenú možnosť pre jediného rozhodcu pri hlasovaní, bez voľného žrebu alebo kontumácie."
+msgstr "Rozhodnutie 2 : 1 jediného rozhodcu je možné iba pri zapnutom hlasovacom ballote s jediným rozhodcom a len v debate bez bye či kontumácie."
 
 #: results/forms.py:401 results/forms.py:436
 msgid "---------"
@@ -184,7 +184,7 @@ msgstr "---------"
 #: results/forms.py:403
 #, python-format
 msgid "%(aff_team)s affirmed, %(neg_team)s negated"
-msgstr "%(aff_team)s debatoval súhlas, %(neg_team)s debatoval nesúhlas"
+msgstr "%(aff_team)s na strane súhlasu, %(neg_team)s na strane nesúhlasu"
 
 #: results/forms.py:423
 #, python-format
@@ -206,7 +206,7 @@ msgstr "Označiť reč ako duplicitnú"
 
 #: results/forms.py:677
 msgid "Only one team can forfeit"
-msgstr "Iba jeden tím sa môže vzdať"
+msgstr "Vzdať sa môže iba jeden tím"
 
 #: results/forms.py:695
 #, python-format
@@ -224,7 +224,7 @@ msgstr[3] "Zdá sa, že %(speaker)s mal/a %(count)d substantívnych rečí."
 
 #: results/forms.py:726
 msgid "The last substantive speaker and reply speaker can't be the same."
-msgstr "Posledný substantívny rečník a rečník záverečnej reči nemôžu byť rovnakí."
+msgstr "Posledný substantívny rečník a rečník záverečnej reči nemôže byť tá istá osoba."
 
 #: results/forms.py:733
 msgid "The reply speaker for this team did not give a substantive speech."
@@ -742,7 +742,7 @@ msgstr "Zobraziť pairing"
 
 #: results/templates/admin_results.html:9
 msgid "Check-In Ballots"
-msgstr "Check-in ballotov"
+msgstr "Príchody ballotov"
 
 #: results/templates/admin_results.html:16
 #, python-format
@@ -799,21 +799,21 @@ msgstr "Dokončiť kolo"
 
 #: results/templates/admin_results.html:103
 msgid "This page automatically updates with the new ballot entries and checkins as they occur. You will, however, need to reload it once all ballots are completed in order to advance the round."
-msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a check-inoch. Keď budú všetky balloty dokončené, stránku bude potrebné znovu načítať, aby bolo možné posunúť kolo ďalej."
+msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a príchodoch. Keď budú všetky balloty dokončené, stránku bude potrebné znovu načítať, aby bolo možné posunúť kolo ďalej."
 
 #: results/templates/admin_results.html:115
 #, python-format
 msgid "The following debate appears to have scoresheets from trainees: %(debates_list)s."
 msgid_plural "The following %(ndebates)s debates appear to have scoresheets from trainees: %(debates_list)s."
-msgstr[0] "Zdá sa, že nasledujúca debata má bodovací hárok od tréningového rozhodcu: %(debates_list)s."
-msgstr[1] "Zdá sa, že nasledujúce %(ndebates)s debaty majú bodovacie hárky od tréningových rozhodcov: %(debates_list)s."
-msgstr[2] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od tréningových rozhodcov: %(debates_list)s."
-msgstr[3] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od tréningových rozhodcov: %(debates_list)s."
+msgstr[0] "Zdá sa, že nasledujúca debata má bodovací hárok od shadowa: %(debates_list)s."
+msgstr[1] "Zdá sa, že nasledujúce %(ndebates)s debaty majú bodovacie hárky od shadowov: %(debates_list)s."
+msgstr[2] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od shadowov: %(debates_list)s."
+msgstr[3] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od shadowov: %(debates_list)s."
 
 #: results/templates/admin_results.html:121
 #, python-format
 msgid "This can happen if you demote a panellist to trainee after a result has been submitted for that debate. This may indicate that there is an inconsistency in results data, which may cause unexpected results (or crashes). Please consider going to the Edit Database area and deleting the offending <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"speaker scores by adj\" objects</a>, and then opening and resaving the result here."
-msgstr "Toto sa môže stať, ak po odoslaní výsledku pre danú debatu zmeníš panelistu na tréningového rozhodcu. Môže to naznačovať nekonzistentné dáta výsledkov, čo môže spôsobiť neočakávané výsledky alebo pády aplikácie. Zváž prechod do časti Upraviť databázu, vymazanie problematických objektov <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"rečnícke body podľa rozhodcu\"</a> a následné otvorenie a opätovné uloženie výsledku tu."
+msgstr "Toto sa môže stať, ak po odoslaní výsledku pre danú debatu zmeníš panelistu na shadowa. Môže to naznačovať nekonzistentné dáta výsledkov, čo môže spôsobiť neočakávané výsledky alebo pády aplikácie. Odporúčame prejsť do časti Upraviť databázu, vymazať problematické objekty <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"rečnícke body podľa rozhodcu\"</a> a potom tu výsledok otvoriť a znova uložiť."
 
 #: results/templates/admin_results.html:140
 msgid "One or more debates in this round appear to have more than one confirmed ballot submission. This can cause unexpected results (or crashes), because Tabbycat assumes that each debate has at most one confirmed ballot submission. This inconsistency can generally only arise if you manipulate the database with SQL queries directly. You'll need to find the offending debate(s) and ballot submissions yourself in the Edit Database area, or if that doesn't work, you might need to find them using SQL queries directly."
@@ -822,12 +822,12 @@ msgstr "Zdá sa, že jedna alebo viac debát v tomto kole má viac než jedno po
 #: results/templates/admin_results.html:154
 #, python-format
 msgid "This tournament's configuration is set to <strong>British Parliamentary</strong> with <strong>one ballot per voting adjudicator</strong>. This combination isn't allowed: BP tournaments must use consensus ballots. Results can't be entered while this configuration is in place. Please <a href=\"%(debate_rules_url)s\">revise this tournament's configuration</a> before you try to enter results."
-msgstr "Konfigurácia tohto turnaja je nastavená na <strong>British Parliamentary</strong> s <strong>ballotom na každého rozhodcu</strong>. Táto kombinácia nie je povolená: turnaje BP musia používať konsenzuálne balloty. Pri tejto konfigurácii nie je možné zadávať výsledky. Pred pokusom o zadanie výsledkov prosím <a href=\"%(debate_rules_url)s\">upravte konfiguráciu tohto turnaja</a>."
+msgstr "Turnaj je nastavený na formát <strong>British Parliamentary</strong> s <strong>ballotom od každého hlasujúceho rozhodcu</strong>. Táto kombinácia nie je povolená: turnaje BP musia používať konsenzuálne balloty. Kým platí toto nastavenie, výsledky nie je možné zadávať. Pred zadávaním výsledkov <a href=\"%(debate_rules_url)s\">uprav konfiguráciu turnaja</a>."
 
 #: results/templates/admin_results.html:162
 #, python-format
 msgid "Currently there are no motions entered for this round, so debate results cannot be entered. <a href=\"%(motions_url)s\" class=\"alert-link\">Add Motions.</a>"
-msgstr "Pre toto kolo momentálne nie sú zadané žiadne tézy, preto nie je možné zadať výsledky debát. <a href=\"%(motions_url)s\" class=\"alert-link\">Pridať tézu.</a>"
+msgstr "Pre toto kolo momentálne nie sú zadané žiadne tézy, preto nie je možné zadať výsledky debát. <a href=\"%(motions_url)s\" class=\"alert-link\">Pridať tézy.</a>"
 
 #: results/templates/admin_results.html:171
 #, python-format
@@ -860,7 +860,7 @@ msgstr "Tento set ballotov nemôžeš potvrdiť, pretože je pre jedného rozhod
 
 #: results/templates/assistant_enter_results.html:46
 msgid "Confirm results"
-msgstr "Potvrdit výsledky"
+msgstr "Potvrdiť výsledky"
 
 #: results/templates/assistant_enter_results.html:49
 msgid "Results are incorrect"
@@ -878,7 +878,7 @@ msgstr "Zadať výsledky"
 
 #: results/templates/assistant_results.html:12
 msgid "This page automatically updates with the new ballot entries and checkins as they occur."
-msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a check-inoch."
+msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a príchodoch."
 
 #: results/templates/assistant_results.html:16
 msgid "Currently there are no motions entered for this round, so debate results cannot be entered. Please ask an administrator to add motions."
@@ -889,7 +889,7 @@ msgstr "Pre toto kolo momentálne nie sú zadané žiadne tézy, preto nie je mo
 msgid "One debate does not have its sides confirmed. Results for this debate cannot be entered until its side allocations are marked as confirmed."
 msgid_plural "%(ndebates)s debate do not have their sides confirmed. Results for these debates cannot be entered until their side allocations are marked as confirmed."
 msgstr[0] "Jedna debata nemá potvrdené strany. Výsledky pre túto debatu nie je možné zadať, kým jej pridelenie strán nebude označené ako potvrdené."
-msgstr[1] "%(ndebates)s debaty nemájú potvrdené strany. Výsledky pre tieto debaty nie je možné zadať, kým ich pridelenia strán nebudú označené ako potvrdené."
+msgstr[1] "%(ndebates)s debaty nemajú potvrdené strany. Výsledky pre tieto debaty nie je možné zadať, kým ich pridelenie strán nebude označené ako potvrdené."
 msgstr[2] "%(ndebates)s debát nemá potvrdené strany. Výsledky pre tieto debaty nie je možné zadať, kým ich pridelenia strán nebudú označené ako potvrdené."
 msgstr[3] "%(ndebates)s debát nemá potvrdené strany. Výsledky pre tieto debaty nie je možné zadať, kým ich pridelenia strán nebudú označené ako potvrdené."
 
@@ -897,10 +897,10 @@ msgstr[3] "%(ndebates)s debát nemá potvrdené strany. Výsledky pre tieto deba
 #, python-format
 msgid "One debate has a panel with an even number of voting adjudicators. If the adjudicators split evenly, the debate will be awarded to the team for which the chair voted."
 msgid_plural "%(num_even_panel)s debates have panels with an even number of voting adjudicators. If the adjudicators split evenly, the debate will be awarded to the team for which the chair voted."
-msgstr[0] "Jedna debata má panel s párnym počtom hlasujúcich rozhodcov. Ak sa rozhodcovia rozdelia rovnomerne, debatu vyhrá tím, za ktorý hlasoval predseda panelu."
-msgstr[1] "%(num_even_panel)s debaty majú panely s párnym počtom hlasujúcich rozhodcov. Ak sa rozhodcovia rozdelia rovnomerne, debatu vyhrá tím, za ktorý hlasoval predseda panelu."
-msgstr[2] "%(num_even_panel)s debát má panely s párnym počtom hlasujúcich rozhodcov. Ak sa rozhodcovia rozdelia rovnomerne, debatu vyhrá tím, za ktorý hlasoval predseda panelu."
-msgstr[3] "%(num_even_panel)s debát má panely s párnym počtom hlasujúcich rozhodcov. Ak sa rozhodcovia rozdelia rovnomerne, debatu vyhrá tím, za ktorý hlasoval predseda panelu."
+msgstr[0] "Jedna debata má panel s párnym počtom hlasujúcich rozhodcov. Ak sa hlasy rozdelia rovnako, debatu vyhrá tím, za ktorý hlasoval chair."
+msgstr[1] "%(num_even_panel)s debaty majú panely s párnym počtom hlasujúcich rozhodcov. Ak sa hlasy rozdelia rovnako, debatu vyhrá tím, za ktorý hlasoval chair."
+msgstr[2] "%(num_even_panel)s debát má panely s párnym počtom hlasujúcich rozhodcov. Ak sa hlasy rozdelia rovnako, debatu vyhrá tím, za ktorý hlasoval chair."
+msgstr[3] "%(num_even_panel)s debát má panely s párnym počtom hlasujúcich rozhodcov. Ak sa hlasy rozdelia rovnako, debatu vyhrá tím, za ktorý hlasoval chair."
 
 #: results/templates/ballot/ballot_debate_info.html:6
 msgid "Debate Information"
@@ -932,7 +932,7 @@ msgstr "Rozdiel"
 
 #: results/templates/ballot/ballot_set.html:165
 msgid "There are some problems with this scoresheet. Please review and correct them."
-msgstr "V tomto ballote sa vyskytli chyby. Prosím, skontrolujte ho a opravte ich."
+msgstr "V tomto ballote sú chyby. Skontroluj ho a oprav ich."
 
 #: results/templates/ballot/ballot_set.html:175
 msgid "Use slider ballot UI"
@@ -962,12 +962,12 @@ msgstr "Rozhodcovský zápis"
 
 #: results/templates/ballot/ballot_set.html:207
 msgid "Solo Chair"
-msgstr "Samostatný predseda panelu"
+msgstr "Solo chair"
 
 #: results/templates/ballot/ballot_set.html:207
 #: results/templates/ballot_entry_form.html:33
 msgid "Chair"
-msgstr "Predseda panelu"
+msgstr "Chair"
 
 #: results/templates/ballot/ballot_set.html:207
 #: results/templates/ballot_entry_form.html:35
@@ -976,7 +976,7 @@ msgstr "Panelista"
 
 #: results/templates/ballot/ballot_set.html:207
 msgid "Trainee"
-msgstr "Tréningový rozhodca"
+msgstr "Shadow"
 
 #: results/templates/ballot/ballot_set.html:216
 msgid "Assign sides before entering scores"
@@ -988,7 +988,7 @@ msgstr "Celkom"
 
 #: results/templates/ballot/ballot_speaks.html:47
 msgid "Duplicate speeches are hidden from the speaker tab. If a speaker is 'iron-personing' you would typically mark only the lesser of their scores as a duplicate."
-msgstr "Duplicitné reči sú v tabe rečníkov skryté. Ak rečník robí iron-person, zvyčajne sa ako duplicitné označí iba nižšie z jeho skóre."
+msgstr "Duplicitné reči sú v tabe rečníkov skryté. Ak rečník hovorí aj za chýbajúceho kolegu (iron-person), ako duplicitné sa zvyčajne označí iba jeho nižšie skóre."
 
 #: results/templates/ballot/other_ballots_list.html:9
 #, python-format
@@ -1073,7 +1073,7 @@ msgstr "Toto rozhranie na zadávanie ballotov je v beta verzii. Ak narazíš na 
 
 #: results/templates/ballot_entry_base.html:29
 msgid "This debate has a panel with an even number of voting adjudicators. If the adjudicators split evenly, the debate will be awarded to the team for which the chair voted."
-msgstr "Táto debata má panel s párnym počtom hlasujúcich rozhodcov. Ak sa rozhodcovia rozdelia rovnomerne, debatu vyhrá tím, za ktorý hlasoval predseda panelu."
+msgstr "Táto debata má panel s párnym počtom hlasujúcich rozhodcov. Ak sa hlasy rozdelia rovnako, debatu vyhrá tím, za ktorý hlasoval chair."
 
 #: results/templates/ballot_entry_base.html:40
 #, python-format
@@ -1083,11 +1083,11 @@ msgstr "Tím %(team)s mal v minulom kole rečníkov, ktorí hovorili viackrát, 
 #: results/templates/ballot_entry_form.html:39
 #, python-format
 msgid "Scoresheet from chair %(chair)s"
-msgstr "Bodovací hárok od predsedu panelu %(chair)s"
+msgstr "Bodovací hárok od chaira %(chair)s"
 
 #: results/templates/ballot_entry_form.html:43
 msgid "Scoresheet, no chair set"
-msgstr "Bodovací hárok, predseda panelu nie je nastavený"
+msgstr "Bodovací hárok, chair nie je určený"
 
 #: results/templates/ballot_entry_form.html:64
 #, python-format
@@ -1097,7 +1097,7 @@ msgstr "Chyba v poli rečníka pre %(pos)s: %(error)s"
 #: results/templates/ballot_entry_form.html:70
 #, python-format
 msgid "Error with %(pos)s's duplicate speaker field: %(error)s"
-msgstr "Chyba v poli duplicitneho rečníka pre %(pos)s: %(error)s"
+msgstr "Chyba v poli duplicitného rečníka pre %(pos)s: %(error)s"
 
 #: results/templates/ballot_entry_form.html:76
 #, python-format
@@ -1360,7 +1360,7 @@ msgstr "Vrátiť sa na úvodnú stránku"
 
 #: results/templates/public_ballot_set.html:42
 msgid "Download ballot"
-msgstr "Stiahnuť Ballot"
+msgstr "Stiahnuť ballot"
 
 #: results/templates/public_ballot_set.html:48
 #, python-format
@@ -1622,7 +1622,7 @@ msgstr " E-mailové potvrdenia boli zaradené na odoslanie."
 #: results/views.py:588
 #, python-format
 msgid "Whoops! The debate %(debate)s doesn't have a chair, so you can't enter results for it."
-msgstr "Ups! Debata %(debate)s nemá predsedu panelu, takže pre ňu nemôžeš zadať výsledky."
+msgstr "Ups! Debata %(debate)s nemá chaira, takže pre ňu nemôžeš zadať výsledky."
 
 #: results/views.py:594
 #, python-format
@@ -1671,7 +1671,7 @@ msgstr "Vyzerá to, že si v tomto kole priradený/priradená k dvom alebo viace
 
 #: results/views.py:765
 msgid "Your debate doesn't have a chair, so you can't enter results for it. Please contact a tab room official."
-msgstr "Tvoja debata nemá predsedu panelu, takže pre ňu nemôžeš zadať výsledky. Kontaktuj prosím tab tím."
+msgstr "Tvoja debata nemá chaira, takže pre ňu nemôžeš zadať výsledky. Kontaktuj prosím tab tím."
 
 #: results/views.py:770
 msgid "It looks like the sides for this debate haven't yet been confirmed, so you can't enter results for it. Please contact a tab room official."

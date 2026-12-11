@@ -28,7 +28,7 @@ msgstr "text"
 
 #: motions/models.py:13
 msgid "The full motion e.g., \"This House would straighten all bananas\""
-msgstr "Úplné znenie tézy, napr. „Táto snemovňa by narovnala všetky banány”"
+msgstr "Úplné znenie tézy, napr. „Táto snemovňa by narovnala všetky banány“"
 
 #: motions/models.py:15
 msgid "reference"
@@ -36,7 +36,7 @@ msgstr "skratka"
 
 #: motions/models.py:16
 msgid "Shortcode for the motion, e.g., \"Bananas\""
-msgstr "Skrátený kód tézy, napr. „Banány”"
+msgstr "Skrátený kód tézy, napr. „Banány“"
 
 #: motions/models.py:18
 msgid "info slide"
@@ -80,7 +80,7 @@ msgstr "preferencia tézy tímu v debate"
 
 #: motions/models.py:60
 msgid "debate team motion preferences"
-msgstr "preferencie tém tímov v debate"
+msgstr "preferencie téz tímov v debate"
 
 #: motions/models.py:78
 msgid "round"
@@ -251,10 +251,10 @@ msgstr[3] "priemerné body na pozíciu (%(ndebates)s debát)"
 #, python-format
 msgid "%(count)s result for %(side)s (%(percentage)s%%) were for %(points)s points"
 msgid_plural "%(count)s results for %(side)s (%(percentage)s%%) were for %(points)s points"
-msgstr[0] "%(count)s výsledok pre %(side)s (%(percentage)s%%) bol za %(points)s bodov"
-msgstr[1] "%(count)s výsledky pre %(side)s (%(percentage)s%%) boli za %(points)s bodov"
-msgstr[2] "%(count)s výsledku pre %(side)s (%(percentage)s%%) bolo za %(points)s bodov"
-msgstr[3] "%(count)s výsledkov pre %(side)s (%(percentage)s%%) bolo za %(points)s bodov"
+msgstr[0] "%(count)s výsledok pre %(side)s (%(percentage)s%%) bol za %(points)s b."
+msgstr[1] "%(count)s výsledky pre %(side)s (%(percentage)s%%) boli za %(points)s b."
+msgstr[2] "%(count)s výsledku pre %(side)s (%(percentage)s%%) bolo za %(points)s b."
+msgstr[3] "%(count)s výsledkov pre %(side)s (%(percentage)s%%) bolo za %(points)s b."
 
 #: motions/templates/motion_statistics_bp_prelim.html:101
 #, python-format
@@ -273,7 +273,7 @@ msgstr[3] "%(count)s výhier %(side)s"
 
 #: motions/templates/motion_statistics_twoteam.html:53
 msgid "No teams debated this motion"
-msgstr "Žiadne tímy nedebatovali túto tézu"
+msgstr "Túto tézu nedebatoval žiadny tím"
 
 #: motions/templates/motion_statistics_twoteam.html:91
 #: motions/templates/motion_statistics_twoteam.html:98
@@ -287,7 +287,7 @@ msgstr[3] "%(count)s viet %(side)s"
 
 #: motions/templates/motion_statistics_twoteam.html:113
 msgid "No teams vetoed this motion"
-msgstr "Žiadne tímy nevetoovali túto tézu"
+msgstr "Túto tézu nevetoval žiadny tím"
 
 #: motions/templates/motions_edit.html:4 motions/templates/motions_edit.html:10
 msgid "Edit Motion"
@@ -316,10 +316,10 @@ msgstr "Použiť existujúce tézy"
 #: motions/templates/motions_edit.html:50
 msgid "The motion for this round is currently publicly displayed because it was released. Any changes made here will be publicly visible as well as soon as they are saved."
 msgid_plural "The motions for this round are currently publicly displayed because they were released. Any changes made here will be publicly visible as well as soon as they are saved."
-msgstr[0] "Téza tohto kola je momentálne verejne zobrazená, pretože bola zverejnená. Všetky zmeny vykonané tu budú verejne viditeľné ihneď po uložení."
-msgstr[1] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny vykonané tu budú verejne viditeľné ihneď po uložení."
-msgstr[2] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny vykonané tu budú verejne viditeľné ihneď po uložení."
-msgstr[3] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny vykonané tu budú verejne viditeľné ihneď po uložení."
+msgstr[0] "Téza tohto kola je momentálne verejne zobrazená, pretože bola zverejnená. Všetky zmeny, ktoré tu urobíš, budú verejne viditeľné hneď po uložení."
+msgstr[1] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny, ktoré tu urobíš, budú verejne viditeľné hneď po uložení."
+msgstr[2] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny, ktoré tu urobíš, budú verejne viditeľné hneď po uložení."
+msgstr[3] "Tézy tohto kola sú momentálne verejne zobrazené, pretože boli zverejnené. Všetky zmeny, ktoré tu urobíš, budú verejne viditeľné hneď po uložení."
 
 #: motions/templates/motions_edit.html:85
 msgid "Save Motion"
@@ -374,7 +374,7 @@ msgstr[3] "Zverejniť tézy pre %(round)s"
 
 #: motions/templates/show.html:48
 msgid "There are no motions for this round entered into Tabbycat."
-msgstr "Pre toto kolo neboli do Tabbycat zadané žiadne tézy."
+msgstr "Pre toto kolo neboli do Tabbycatu zadané žiadne tézy."
 
 #: motions/templates/show.html:77
 msgid "Release Motion"
@@ -394,7 +394,7 @@ msgstr "Tézy sú zverejnené"
 
 #: motions/templates/show.html:198
 msgid "Failed to release motions"
-msgstr "Zverejnenie tém zlyhalo"
+msgstr "Zverejnenie téz zlyhalo"
 
 #: motions/templates/show.html:223
 msgid "Info-slides are released"
@@ -406,11 +406,11 @@ msgstr "Zverejnenie info-slidov zlyhalo"
 
 #: motions/utils.py:11
 msgid "Not all latest ballots have the same motion. The correct motion must be set manually."
-msgstr "Nie všetky posledné balloty majú rovnakú tézu. Správna téza musí byť nastavená ručne."
+msgstr "Nie všetky posledné balloty majú rovnakú tézu. Správnu tézu treba nastaviť ručne."
 
 #: motions/utils.py:29
 msgid "Motion vetos are inconsistent; they must be set manually."
-msgstr "Vetá tém pre tézy sú nekonzistentné; musia byť nastavené ručne."
+msgstr "Vetá téz sú nekonzistentné; treba ich nastaviť ručne."
 
 #: motions/views.py:105
 msgid "The motion has been saved."
@@ -423,7 +423,7 @@ msgid_plural "%(count)d motions have been saved."
 msgstr[0] "%(count)d téza bola uložená."
 msgstr[1] "%(count)d tézy boli uložené."
 msgstr[2] "%(count)d tézy boli uložené."
-msgstr[3] "%(count)d tém bolo uložených."
+msgstr[3] "%(count)d téz bolo uložených."
 
 #: motions/views.py:111
 #, python-format
@@ -432,7 +432,7 @@ msgid_plural "%(count)d motions have been deleted."
 msgstr[0] "%(count)d téza bola vymazaná."
 msgstr[1] "%(count)d tézy boli vymazané."
 msgstr[2] "%(count)d tézy boli vymazané."
-msgstr[3] "%(count)d tém bolo vymazaných."
+msgstr[3] "%(count)d téz bolo vymazaných."
 
 #: motions/views.py:146
 msgid "Motions cannot be copied to the first round."
@@ -445,7 +445,7 @@ msgid_plural "Reused the %(count)d motions from the previous round."
 msgstr[0] "Téza z predošlého kola bola znovu použitá."
 msgstr[1] "%(count)d tézy z predošlého kola boli znovu použité."
 msgstr[2] "%(count)d tézy z predošlého kola boli znovu použité."
-msgstr[3] "%(count)d tém z predošlého kola bolo znovu použitých."
+msgstr[3] "%(count)d téz z predošlého kola bolo znovu použitých."
 
 #: motions/views.py:176
 #, python-format
@@ -472,9 +472,9 @@ msgstr[3] "Tézy boli zverejnené."
 msgid "Unreleased the motion."
 msgid_plural "Unreleased the motions."
 msgstr[0] "Zverejnenie tézy bolo zrušené."
-msgstr[1] "Zverejnenie tém bolo zrušené."
-msgstr[2] "Zverejnenie tém bolo zrušené."
-msgstr[3] "Zverejnenie tém bolo zrušené."
+msgstr[1] "Zverejnenie téz bolo zrušené."
+msgstr[2] "Zverejnenie téz bolo zrušené."
+msgstr[3] "Zverejnenie téz bolo zrušené."
 
 #: motions/views.py:229
 msgid "Released the info-slide."
@@ -498,4 +498,4 @@ msgstr "zoznam zverejnených téz"
 
 #: motions/views.py:271
 msgid "Motion Statistics"
-msgstr "Štatistiky tém"
+msgstr "Štatistiky téz"

@@ -32,12 +32,12 @@ msgstr "Zlúčiť ballot(y)"
 
 #: results/templates/BallotsCell.vue:106
 msgid "Add Ballot"
-msgstr "Pridať Ballot"
+msgstr "Pridať ballot"
 
 #: results/templates/ResultsStats.vue:57
 msgid "Ballot Check-Ins"
-msgstr "Registrácia ballotov"
+msgstr "Príchody ballotov"
 
 #: results/templates/ResultsStats.vue:101
 msgid "Ballot Statuses"
-msgstr "Status Ballotov"
+msgstr "Stavy ballotov"

@@ -49,7 +49,7 @@ msgstr "Nemčina"
 
 #: settings/core.py:76
 msgid "Greek"
-msgstr "gréčtina"
+msgstr "Gréčtina"
 
 #: settings/core.py:77
 msgid "English"
@@ -113,7 +113,7 @@ msgstr "Turečtina"
 
 #: settings/core.py:92
 msgid "Ukrainian"
-msgstr "ukrajinčina"
+msgstr "Ukrajinčina"
 
 #: settings/core.py:93
 msgid "Vietnamese"
@@ -181,7 +181,7 @@ msgstr "Žiadne emoji nezodpovedá vyhľadávaniu."
 
 #: templates/components/emoji-search.html:82
 msgid "Choose an emoji…"
-msgstr "Vyberte emoji…"
+msgstr "Vyber emoji…"
 
 #: templates/components/emoji-search.html:95
 msgid "(no emoji)"
@@ -209,10 +209,10 @@ msgstr "Táto stránka pre asistentov nie je pre tento turnaj zapnutá. <a href=
 #, python-format
 msgid "You're currently using %(nrows)s row in your database. If you haven't already upgraded your Heroku database to a paid tier, it's limited to a maximum of 10,000 rows. As you're close to this limit, you should <strong>not create new tournaments</strong> on this site unless and until you've <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">upgraded your database</a> to a paid tier."
 msgid_plural "You're currently using %(nrows)s rows in your database. If you haven't already upgraded your Heroku database to a paid tier, it's limited to a maximum of 10,000 rows. As you're close to this limit, you should <strong>not create new tournaments</strong> on this site unless and until you've <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">upgraded your database</a> to a paid tier."
-msgstr[0] "Momentálne používaš %(nrows)s riadok v databáze. Ak si Heroku databázu ešte neupgradoval/a na platený tier, je obmedzená na maximum 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neupgraduješ databázu</a> na platený tier."
-msgstr[1] "Momentálne používaš %(nrows)s riadky v databáze. Ak si Heroku databázu ešte neupgradoval/a na platený tier, je obmedzená na maximum 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neupgraduješ databázu</a> na platený tier."
-msgstr[2] "Momentálne používaš %(nrows)s riadkov v databáze. Ak si Heroku databázu ešte neupgradoval/a na platený tier, je obmedzená na maximum 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neupgraduješ databázu</a> na platený tier."
-msgstr[3] "Momentálne používaš %(nrows)s riadkov v databáze. Ak si Heroku databázu ešte neupgradoval/a na platený tier, je obmedzená na maximum 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neupgraduješ databázu</a> na platený tier."
+msgstr[0] "Momentálne používaš %(nrows)s riadok v databáze. Ak tvoja Heroku databáza ešte nie je na platenom pláne, je obmedzená na maximálne 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neprevedieš databázu</a> na platený plán."
+msgstr[1] "Momentálne používaš %(nrows)s riadky v databáze. Ak tvoja Heroku databáza ešte nie je na platenom pláne, je obmedzená na maximálne 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neprevedieš databázu</a> na platený plán."
+msgstr[2] "Momentálne používaš %(nrows)s riadkov v databáze. Ak tvoja Heroku databáza ešte nie je na platenom pláne, je obmedzená na maximálne 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neprevedieš databázu</a> na platený plán."
+msgstr[3] "Momentálne používaš %(nrows)s riadkov v databáze. Ak tvoja Heroku databáza ešte nie je na platenom pláne, je obmedzená na maximálne 10 000 riadkov. Keďže sa blížiš k limitu, <strong>nevytváraj nové turnaje</strong> na tejto stránke, kým <a href=\"https://devcenter.heroku.com/articles/upgrading-heroku-postgres-databases\">neprevedieš databázu</a> na platený plán."
 
 #: templates/errors/legacy_sendgrid_warning.html:11
 msgid "It looks like you're using the old SendGrid config vars on Heroku, <code>SENDGRID_USERNAME</code> and <code>SENDGRID_PASSWORD</code>. These are now deprecated (as of version 2.6), and will stop working in a future version of Tabbycat. Please change your config vars to use <code>SENDGRID_API_KEY</code> instead. For more information, please see <a href=\"https://tabbycat.readthedocs.io/en/stable/features/notifications.html#configuring-an-email-provider\"> our documentation on this topic</a>."
@@ -231,12 +231,12 @@ msgstr "Ups! Táto stránka nie je pre tento turnaj zapnutá. <a href=\"%(url)s\
 #: templates/footer.html:14
 #, python-format
 msgid "%(tournament)s runs on Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
-msgstr "%(tournament)s beží na Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
+msgstr "%(tournament)s beží na systéme Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
 
 #: templates/footer.html:16
 #, python-format
 msgid "This site runs on Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
-msgstr "Táto stránka beží na Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
+msgstr "Táto stránka beží na systéme Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
 
 #: templates/footer.html:20
 msgid "This SDA-hosted version is an unofficial modified fork maintained by <strong class=\"font-weight-bold text-dark\">Sebastian Grof</strong>. The official Tabbycat project is available at <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. See <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">Modifications</a> and <a href=\"https://github.com/slovakdebate/tabbycat\">Source Code</a>."
@@ -253,11 +253,11 @@ msgstr "Pre turnaj tejto veľkosti odporúčame <a href=\"https://opencollective
 
 #: templates/footer.html:33
 msgid "Learn more about donating."
-msgstr "Získajte viac informácií o darovaní."
+msgstr "Viac informácií o darovaní."
 
 #: templates/footer.html:36
 msgid "<a href=\"https://opencollective.com/tabbycat\">Donations to Tabbycat from individuals or organisations</a> are much appreciated and help us to continue to develop, support, and maintain Tabbycat."
-msgstr "<a href=\"https://opencollective.com/tabbycat\">Dary pre Tabbycat od jednotlivcov alebo organizácií</a> sú veľmi vítané a pomáhajú nám pokračovať v rozvoji, podpore a údržbe Tabbycat."
+msgstr "<a href=\"https://opencollective.com/tabbycat\">Dary pre Tabbycat od jednotlivcov alebo organizácií</a> sú veľmi vítané a pomáhajú nám pokračovať vo vývoji, podpore a údržbe Tabbycatu."
 
 #: templates/footer.html:44
 msgid "Still timing debates with the stopwatch app?"
@@ -274,7 +274,7 @@ msgstr "Naša organizácia"
 
 #: templates/footer.html:57
 msgid "Tabbycat is supported by the <a href=\"https://tabbycat-debate.org/\">Tabbycat Debate Association</a>, a non-profit for advancing open debate technology."
-msgstr "Tabbycat podporuje <a href=\"https://tabbycat-debate.org/\">Tabbycat Debate Association</a>, nezisková organizácia rozvíjajúca otvorené debatné technológie."
+msgstr "Tabbycat podporuje <a href=\"https://tabbycat-debate.org/\">Tabbycat Debate Association</a>, neziskovú organizáciu, ktorá rozvíja otvorené debatné technológie."
 
 #: templates/footer.html:70
 msgid "Language"
@@ -338,11 +338,11 @@ msgstr "Administrácia"
 
 #: templates/nav/admin_nav.html:51
 msgid "Assistant Area"
-msgstr "Asistencia"
+msgstr "Asistentská časť"
 
 #: templates/nav/admin_nav.html:56
 msgid "Public Area"
-msgstr "Verejný priestor"
+msgstr "Verejná časť"
 
 #: templates/nav/admin_nav.html:66 templates/nav/admin_nav.html:189
 #: templates/nav/admin_nav.html:244 templates/nav/admin_nav.html:311
@@ -372,15 +372,15 @@ msgstr "Súkromné URL"
 
 #: templates/nav/admin_nav.html:95 templates/nav/public_nav.html:201
 msgid "Schedule"
-msgstr "Rozvrh"
+msgstr "Harmonogram"
 
 #: templates/nav/admin_nav.html:99
 msgid "Emails"
-msgstr "Emaily"
+msgstr "E-maily"
 
 #: templates/nav/admin_nav.html:103
 msgid "Preformed Panels"
-msgstr "Predformované panely"
+msgstr "Predpripravené panely"
 
 #: templates/nav/admin_nav.html:107
 msgid "Export XML"
@@ -454,7 +454,7 @@ msgstr "Hľadať podľa adresáta"
 
 #: templates/nav/admin_nav.html:211
 msgid "Unsubmitted"
-msgstr "Neposlané"
+msgstr "Neodoslané"
 
 #: templates/nav/admin_nav.html:216
 msgid "Feedback Questions"
@@ -624,7 +624,7 @@ msgstr "Postup"
 
 #: templates/nav/public_nav.html:196
 msgid "Feedback Progress"
-msgstr "Progres spätnej väzby"
+msgstr "Stav spätnej väzby"
 
 #: templates/nav/public_nav.html:207 templates/nav/public_nav.html:213
 msgid "Enter Ballot"
@@ -650,12 +650,12 @@ msgstr "Administrácia pre <strong>%(tournament)s</strong>"
 #: templates/nav/top_nav_base.html:40
 #, python-format
 msgid "Assistant area for <strong>%(tournament)s</strong>"
-msgstr "Asistencia pre <strong>%(tournament)s</strong>"
+msgstr "Asistentská časť pre <strong>%(tournament)s</strong>"
 
 #: templates/nav/top_nav_base.html:49
 #, python-format
 msgid "Public area for <strong>%(tournament)s</strong>"
-msgstr "Verejný priestor pre <strong>%(tournament)s</strong>"
+msgstr "Verejná časť pre <strong>%(tournament)s</strong>"
 
 #: templates/nav/top_nav_base.html:70
 msgid "Site tools"
@@ -684,7 +684,7 @@ msgstr "Dovidenia"
 #: templates/registration/logged_out.html:12
 #, python-format
 msgid "You have been logged out. <a href=\"%(login_url)s\">Log in again?</a>"
-msgstr "Boli ste odhlásení. <a href=\"%(login_url)s\">Prihlásiť sa znovu?</a>"
+msgstr "Odhlásenie prebehlo úspešne. <a href=\"%(login_url)s\">Prihlásiť sa znovu?</a>"
 
 #: templates/registration/login.html:4
 msgctxt "page title"
@@ -702,11 +702,11 @@ msgstr "Tvoje prihlasovacie meno a heslo sa nezhodujú."
 
 #: templates/registration/login.html:46
 msgid "Your account doesn't have access to this page. To proceed, please log in with an account that has access."
-msgstr "Váš účet nemá prístup k tejto stránke. Ak chcete pokračovať, prihláste sa pomocou účtu, ktorý má prístup."
+msgstr "Tvoj účet nemá prístup k tejto stránke. Ak chceš pokračovať, prihlás sa účtom, ktorý má prístup."
 
 #: templates/registration/login.html:49
 msgid "Please log in to see this page."
-msgstr "Prihláste sa, aby ste mohli zobraziť túto stránku."
+msgstr "Na zobrazenie tejto stránky sa prihlás."
 
 #: templates/registration/password_change_done.html:4
 #: templates/registration/password_change_done.html:5
@@ -716,7 +716,7 @@ msgstr "Heslo zmenené"
 
 #: templates/registration/password_change_done.html:11
 msgid "Your password has been changed."
-msgstr "Vaše heslo bolo zmenené."
+msgstr "Tvoje heslo bolo zmenené."
 
 #: templates/registration/password_change_done.html:14
 msgid "Go to the home page"
@@ -739,7 +739,7 @@ msgstr "API token umožní externým aplikáciám pristupovať na stránku s opr
 
 #: templates/registration/password_change_form.html:28
 msgid "Please enter your old password, then enter a new one."
-msgstr "Prosím, zadajte svoje staré heslo a potom zadajte nové."
+msgstr "Zadaj svoje staré heslo a potom nové."
 
 #: templates/registration/password_change_form.html:33
 #: templates/registration/password_reset_confirm.html:25
@@ -756,11 +756,11 @@ msgstr "Zrušiť a vrátiť sa na domovskú stránku"
 #: templates/registration/password_reset_complete.html:5
 msgctxt "page title"
 msgid "Password reset complete"
-msgstr "Zmena hesla úspešná"
+msgstr "Obnovenie hesla dokončené"
 
 #: templates/registration/password_reset_complete.html:11
 msgid "Your password has been reset."
-msgstr "Vaše heslo bolo obnovené."
+msgstr "Tvoje heslo bolo obnovené."
 
 #: templates/registration/password_reset_complete.html:14
 #: templates/registration/password_reset_done.html:15
@@ -780,11 +780,11 @@ msgstr "Obnovenie hesla"
 
 #: templates/registration/password_reset_confirm.html:18
 msgid "Please enter a new password (twice):"
-msgstr "Zadajte nové heslo (dvakrát):"
+msgstr "Zadaj nové heslo (dvakrát):"
 
 #: templates/registration/password_reset_confirm.html:33
 msgid "The password reset link was invalid, possibly because it has already been used.  Please request a new password reset."
-msgstr "Odkaz na obnovenie hesla bol neplatný, pravdepodobne preto, že už bol použitý.  Požiadajte o nové obnovenie hesla."
+msgstr "Odkaz na obnovenie hesla je neplatný, pravdepodobne preto, že už bol použitý. Požiadaj o nové obnovenie hesla."
 
 #: templates/registration/password_reset_done.html:4
 #: templates/registration/password_reset_done.html:5
@@ -794,11 +794,11 @@ msgstr "E-mail na obnovenie hesla odoslaný"
 
 #: templates/registration/password_reset_done.html:11
 msgid "We've emailed you instructions for setting your password, if an account exists with the email address you entered. You should receive them shortly."
-msgstr "Ak existuje účet s e-mailovou adresou, ktorú ste zadali, zaslali sme vám e-mailom pokyny na nastavenie hesla. Mali by ste ich dostať čoskoro."
+msgstr "Ak existuje účet s e-mailovou adresou, ktorú si zadal/a, poslali sme ti e-mailom pokyny na nastavenie hesla. Mali by čoskoro prísť."
 
 #: templates/registration/password_reset_done.html:12
 msgid "If you don't receive an email, please make sure you've entered the address you registered with, and check your spam folder."
-msgstr "Ak ste e-mail nedostali, skontrolujte, či ste zadali správnu adresu, ktorú ste použili pri registrácii, a skontrolujte priečinok so spamom."
+msgstr "Ak e-mail nedostaneš, skontroluj, či si zadal/a adresu, s ktorou si sa registroval/a, a pozri sa aj do priečinka so spamom."
 
 #: templates/registration/password_reset_email.html:2
 #, python-format
@@ -813,7 +813,7 @@ msgstr "Tvoje používateľské meno je: %(user)s"
 #: templates/registration/password_reset_email.html:10
 #, python-format
 msgid "Someone asked for a password reset for the email address %(email)s on the Tabbycat site at %(protocol)s://%(domain)s."
-msgstr "Niekto požiadal o resetovanie hesla pre e-mailovú adresu %(email)s na stránke Tabbycat na adrese %(protocol)s://%(domain)s."
+msgstr "Niekto požiadal o obnovenie hesla pre e-mailovú adresu %(email)s na stránke Tabbycat na adrese %(protocol)s://%(domain)s."
 
 #: templates/registration/password_reset_email.html:14
 msgid "If this was you, follow the link below to reset your password:"
@@ -830,12 +830,12 @@ msgstr "Obnovenie hesla"
 
 #: templates/registration/password_reset_form.html:20
 msgid "Enter your email address below, and we'll email you a password reset link."
-msgstr "Zadajte nižšie svoju e-mailovú adresu a my vám zašleme odkaz na obnovenie hesla."
+msgstr "Zadaj nižšie svoju e-mailovú adresu a pošleme ti odkaz na obnovenie hesla."
 
 #: templates/registration/password_reset_form.html:25
 msgctxt "button"
 msgid "Reset my password"
-msgstr "Resetovať moje heslo"
+msgstr "Obnoviť heslo"
 
 #: templates/registration/password_reset_form.html:26
 msgid "Back to the login page"
@@ -849,11 +849,11 @@ msgstr "Obnovenie hesla na stránke Tabbycat na adrese %(domain)s"
 #: urls.py:135
 #, python-format
 msgid "Hi, %(user)s — you just logged in!"
-msgstr "Ahoj, %(user)s — práve si sa prihlásil!"
+msgstr "Ahoj, %(user)s — práve si sa prihlásil/a!"
 
 #: urls.py:138
 msgid "Welcome! You just logged in!"
-msgstr "Vitajte! Práve ste sa prihlásili!"
+msgstr "Vitaj! Práve si sa prihlásil/a!"
 
 #~ msgid "Application Programming Interface"
 #~ msgstr "Aplikačné programovacie rozhranie"

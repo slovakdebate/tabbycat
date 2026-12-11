@@ -33,7 +33,7 @@ msgstr "Používateľ"
 #: seasonbreaks/forms.py:136 seasonbreaks/templates/seasonbreaks/access.html:41
 #: seasonbreaks/views.py:125
 msgid "Permissions"
-msgstr "Povolenia"
+msgstr "Oprávnenia"
 
 #: seasonbreaks/models.py:10
 msgid "view global breaks"
@@ -53,7 +53,7 @@ msgstr "používateľ"
 
 #: seasonbreaks/models.py:17
 msgid "permission"
-msgstr "povolenie"
+msgstr "oprávnenie"
 
 #: seasonbreaks/models.py:21
 msgid "global breaks permission"
@@ -142,7 +142,7 @@ msgstr "očakávané turnaje v tejto sezóne"
 
 #: seasonbreaks/models.py:77
 msgid "Drives the best N−1 ranking rule. Leave at 0 to use the number of counting tournaments already added to this region."
-msgstr "Riadi pravidlo najlepších N−1. Nechaj na 0, ak chceš použiť počet turnajov zahrnutých do poradia už pridaných do tohto regiónu."
+msgstr "Určuje pravidlo najlepších N−1. Ak necháš 0, použije sa počet započítavaných turnajov, ktoré sú už v tomto regióne pridané."
 
 #: seasonbreaks/models.py:80
 msgid "source region"
@@ -166,7 +166,7 @@ msgstr "región"
 
 #: seasonbreaks/models.py:99
 msgid "counts for team and speaker break"
-msgstr "zahrnutý do postupu tímov a rečníkov"
+msgstr "započítava sa do postupu tímov a rečníkov"
 
 #: seasonbreaks/models.py:100
 msgid "If unchecked, this tournament only counts toward adjudicator statistics."
@@ -179,7 +179,7 @@ msgstr "zmrazené"
 #: seasonbreaks/models.py:108 seasonbreaks/models.py:182
 #: seasonbreaks/models.py:226 seasonbreaks/models.py:279
 msgid "break tournament"
-msgstr "postup turnaj"
+msgstr "postupový turnaj"
 
 #: seasonbreaks/models.py:109
 msgid "break tournaments"
@@ -262,11 +262,11 @@ msgstr "rečnícke body"
 
 #: seasonbreaks/models.py:188
 msgid "rounds debated"
-msgstr "oddebaté kolá"
+msgstr "oddebatované kolá"
 
 #: seasonbreaks/models.py:189
 msgid "debated majority of rounds"
-msgstr "oddebaté väčšina kôl"
+msgstr "oddebatovaná väčšina kôl"
 
 #: seasonbreaks/models.py:194
 msgid "break team tournament result"
@@ -278,11 +278,11 @@ msgstr "výsledky postupových tímov z turnajov"
 
 #: seasonbreaks/models.py:217
 msgid "break cutoff advancement"
-msgstr "postup na hranici breaku"
+msgstr "rozhodnutie o postupe na hranici"
 
 #: seasonbreaks/models.py:218
 msgid "break cutoff advancements"
-msgstr "postupy na hranici breaku"
+msgstr "rozhodnutia o postupe na hranici"
 
 #: seasonbreaks/models.py:231
 msgid "speeches"
@@ -382,7 +382,7 @@ msgstr "Štatistiky rozhodcov"
 
 #: seasonbreaks/templates/seasonbreaks/adjudicators.html:9
 msgid "Season totals from confirmed preliminary debates. Trainee debates are shown but excluded from totals."
-msgstr "Súčty za sezónu z potvrdených predbežných debát. Shadow debaty sú zobrazené, ale nezahrnuté do súčtov."
+msgstr "Súčty za sezónu z potvrdených debát základných kôl. Shadow debaty sú zobrazené, ale nezapočítavajú sa do súčtov."
 
 #: seasonbreaks/templates/seasonbreaks/adjudicators.html:13
 msgid "Manage adjudicator identities"
@@ -470,7 +470,7 @@ msgstr "Globálne poradie"
 
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html:10
 msgid "Live ranking across all public regions. No published snapshot required."
-msgstr "Živé poradie naprieč všetkými verejnými regiónmi. Zverejnený snapshot nie je potrebný."
+msgstr "Live poradie naprieč všetkými verejnými regiónmi. Nevyžaduje zverejnený snapshot."
 
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html:14
 msgid "Shown on public page"
@@ -480,7 +480,7 @@ msgstr "Zobrazené na verejnej stránke"
 #: seasonbreaks/templates/seasonbreaks/regions.html:74
 #: seasonbreaks/tests/test_breaks.py:124
 msgid "Hidden from public page"
-msgstr "Skryté z verejnej stránky"
+msgstr "Skryté na verejnej stránke"
 
 #: seasonbreaks/templates/seasonbreaks/identities.html:10
 #: seasonbreaks/templates/seasonbreaks/overview.html:37
@@ -722,7 +722,7 @@ msgstr "Regionálne sloty"
 
 #: seasonbreaks/templates/seasonbreaks/index.html:130
 msgid "Last published"
-msgstr "Posledný publish"
+msgstr "Naposledy publikované"
 
 #: seasonbreaks/templates/seasonbreaks/index.html:134
 #: seasonbreaks/templates/seasonbreaks/overview.html:86
@@ -731,7 +731,7 @@ msgstr "Nikdy"
 
 #: seasonbreaks/templates/seasonbreaks/index.html:139
 msgid "Open season"
-msgstr "Otvorená sezóna"
+msgstr "Otvoriť sezónu"
 
 #: seasonbreaks/templates/seasonbreaks/index.html:149
 msgid "No seasons"
@@ -886,7 +886,7 @@ msgstr "%(slots)s slotov · %(participations)s účastí"
 
 #: seasonbreaks/templates/seasonbreaks/public_season.html:23
 msgid "No regions were published in this snapshot."
-msgstr "V tomto zverejnení neboli publikované žiadne regióny."
+msgstr "V tomto snapshote neboli publikované žiadne regióny."
 
 #: seasonbreaks/templates/seasonbreaks/public_table.html:6
 #: seasonbreaks/templates/seasonbreaks/rankings.html:26
@@ -916,7 +916,7 @@ msgstr "Rečnícke body"
 
 #: seasonbreaks/templates/seasonbreaks/public_table.html:33
 msgid "No ranking rows were published in this snapshot."
-msgstr "V tomto zverejnení neboli publikované žiadne riadky poradia."
+msgstr "V tomto snapshote neboli publikované žiadne riadky poradia."
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:7
 msgid "Largest remainder calculation"
@@ -925,7 +925,7 @@ msgstr "Výpočet metódou najväčšieho zvyšku"
 #: seasonbreaks/templates/seasonbreaks/quotas.html:9
 #, python-format
 msgid "%(slots)s regional slots · %(invited)s invited teams. Raw quota, floor and remainder are shown for auditability."
-msgstr "%(slots)s regionálnych slotov · %(invited)s pozvaných tímov. Hrubá kvóta, spodný limit a zvyšok sú zobrazené na overenie."
+msgstr "%(slots)s regionálnych slotov · %(invited)s pozvaných tímov. Hrubá kvóta, celá časť a zvyšok sú zobrazené na kontrolu."
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:20
 msgid "Raw quota"
@@ -933,7 +933,7 @@ msgstr "Hrubá kvóta"
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:21
 msgid "Floor"
-msgstr "Spodný limit"
+msgstr "Celá časť"
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:22
 msgid "Remainder"
@@ -941,7 +941,7 @@ msgstr "Zvyšok"
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:23
 msgid "Allocated"
-msgstr "Pridelených"
+msgstr "Pridelené"
 
 #: seasonbreaks/templates/seasonbreaks/quotas.html:37
 #: seasonbreaks/templates/seasonbreaks/rankings.html:52
@@ -952,16 +952,18 @@ msgstr "Zatiaľ žiadne regióny."
 #, python-format
 msgid "1 final seat is tied — resolve it manually"
 msgid_plural "%(counter)s final seats are tied — resolve them manually"
-msgstr[0] "1 finálne miesto je nerozhodné — vyrieš ho manuálne"
-msgstr[1] "%(counter)s finálne miesta sú nerozhodné — vyrieš ich manuálne"
+msgstr[0] "1 posledné postupové miesto je v remíze — vyrieš ho ručne"
+msgstr[1] "%(counter)s posledné postupové miesta sú v remíze — vyrieš ich ručne"
+msgstr[2] "%(counter)s posledného postupového miesta je v remíze — vyrieš ich ručne"
+msgstr[3] "%(counter)s posledných postupových miest je v remíze — vyrieš ich ručne"
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:16
 msgid "These teams are tied on every ranking metric at the break cutoff. Tabbycat will not pick between identical records automatically — apply your league's tiebreak rule and choose who advances."
-msgstr "Tieto tímy sú zhodné vo všetkých metrikách poradia na hranici postupu. Tabbycat automaticky nevyberie medzi totožnými výsledkami — uplatni tiebreak pravidlo tvojej ligy a vyber, kto postupuje."
+msgstr "Tieto tímy sú na hranici postupu zhodné vo všetkých metrikách poradia. Tabbycat medzi rovnakými výsledkami automaticky nevyberá — uplatni pravidlo tvojej ligy na rozhodovanie remíz a vyber, kto postúpi."
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:30
 msgid "speaks"
-msgstr "reči"
+msgstr "bodov"
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:35
 msgid "Save resolution"
@@ -973,7 +975,7 @@ msgstr "Vyriešená"
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:41
 msgid "An editor must resolve this tie before it is final."
-msgstr "Redaktor musí túto remízu vyriešiť skôr, ako bude záväzná."
+msgstr "Kým remízu nevyrieši niekto s právom úprav, výsledok nie je záväzný."
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:48
 msgid "ranking"
@@ -994,7 +996,7 @@ msgstr "Oprávnení rečníci"
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:65
 msgid "Speaks"
-msgstr "Reči"
+msgstr "Body"
 
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:66
 msgid "Notes"
@@ -1036,6 +1038,8 @@ msgid "1 eligible team"
 msgid_plural "%(teams_count)s eligible teams"
 msgstr[0] "1 oprávnený tím"
 msgstr[1] "%(teams_count)s oprávnené tímy"
+msgstr[2] "%(teams_count)s oprávneného tímu"
+msgstr[3] "%(teams_count)s oprávnených tímov"
 
 #: seasonbreaks/templates/seasonbreaks/rankings.html:21
 msgid "Open full ranking"
@@ -1094,7 +1098,7 @@ msgstr "Rečníci sezóny"
 
 #: seasonbreaks/templates/seasonbreaks/speakers.html:9
 msgid "Season-level speaker identities used for eligibility checks."
-msgstr "Identity rečníkov na úrovni sezóny, použité na overenie eligibility."
+msgstr "Identity rečníkov na úrovni sezóny, používané na overenie oprávnenosti."
 
 #: seasonbreaks/templates/seasonbreaks/speakers.html:13
 msgid "Manage speaker identities"
@@ -1119,7 +1123,7 @@ msgstr "Žiadne prepojenia"
 
 #: seasonbreaks/templates/seasonbreaks/speakers.html:36
 msgid "Freeze a tournament to create speaker mappings."
-msgstr "Zmraz turnaj, aby sa dali vytvoriť mapovanie rečníkov."
+msgstr "Zmraz turnaj, aby bolo možné vytvoriť mapovanie rečníkov."
 
 #: seasonbreaks/templates/seasonbreaks/teams.html:8
 msgid "Season teams"
@@ -1127,7 +1131,7 @@ msgstr "Tímy sezóny"
 
 #: seasonbreaks/templates/seasonbreaks/teams.html:9
 msgid "Season-level team identities used for ranking and eligibility."
-msgstr "Identity tímov na úrovni sezóny, použité na poradie a eligibility."
+msgstr "Identity tímov na úrovni sezóny, používané na poradie a overenie oprávnenosti."
 
 #: seasonbreaks/templates/seasonbreaks/teams.html:13
 msgid "Manage team identities"
@@ -1173,7 +1177,7 @@ msgstr "Neligový"
 
 #: seasonbreaks/templates/seasonbreaks/tournaments.html:79
 msgid "Live"
-msgstr "Živé"
+msgstr "Live"
 
 #: seasonbreaks/templates/seasonbreaks/tournaments.html:89
 msgid "Freeze / Update"
@@ -1189,7 +1193,7 @@ msgstr "Odstrániť"
 
 #: seasonbreaks/templates/seasonbreaks/tournaments.html:103
 msgid "No tournaments are assigned to this season yet."
-msgstr "Zatiaľ nie sú pridelené žiadne turnaje tejto sezóny."
+msgstr "Tejto sezóne zatiaľ nie sú priradené žiadne turnaje."
 
 #: seasonbreaks/views.py:74 seasonbreaks/views.py:90 seasonbreaks/views.py:91
 msgid "Overview"
@@ -1245,7 +1249,7 @@ msgstr "Výpočet regionálnych slotov"
 
 #: seasonbreaks/views.py:114
 msgid "Team rankings and eligibility"
-msgstr "Poradie tímov a eligibility"
+msgstr "Poradie tímov a oprávnenosť"
 
 #: seasonbreaks/views.py:116
 msgid "Cross-region ranking preview"
@@ -1253,7 +1257,7 @@ msgstr "Náhľad poradia naprieč regiónmi"
 
 #: seasonbreaks/views.py:120
 msgid "Chair, panel and trainee statistics"
-msgstr "Chair, panel a trainee štatistiky"
+msgstr "Štatistiky chairov, panelistov a shadowov"
 
 #: seasonbreaks/views.py:122
 msgid "Settings"
@@ -1261,7 +1265,7 @@ msgstr "Nastavenia"
 
 #: seasonbreaks/views.py:124
 msgid "Public visibility, season fields and dangerous actions"
-msgstr "Verejnosť, polia sezóny a nebezpečné akcie"
+msgstr "Verejná viditeľnosť, polia sezóny a nebezpečné akcie"
 
 #: seasonbreaks/views.py:125
 msgid "Global Breaks permissions"
@@ -1298,7 +1302,7 @@ msgstr "Verejný snapshot postupov bol zverejnený."
 
 #: seasonbreaks/views.py:217
 msgid "A tie at the break cutoff is still unresolved. The affected teams are published as not advancing until an editor resolves the tie on the region ranking page and republishes."
-msgstr "Remíza na hranici postupu je stále nevyriešená. Dotknuté tímy sú zverejnené ako nepostupujúce, kým redaktor remízu nevyrieši na stránke regionálneho poradia a znova nezverejní."
+msgstr "Remíza na hranici postupu je stále nevyriešená. Dotknuté tímy sú zverejnené ako nepostupujúce, kým remízu niekto s právom úprav nevyrieši na stránke poradia regiónu a snapshot znova nezverejní."
 
 #: seasonbreaks/views.py:229
 #, python-format
@@ -1390,7 +1394,7 @@ msgstr "V tomto regióne nie je žiadna remíza na vyriešenie."
 #: seasonbreaks/views.py:690
 #, python-format
 msgid "Select exactly %(n)d team(s) to take the remaining seat(s)."
-msgstr "Vyber presne %(n)d tím(-y) na obsadenie zostávajúceho(-ich) miesta(-miest)."
+msgstr "Vyber presne toľko tímov, koľko zostáva miest: %(n)d."
 
 #: seasonbreaks/views.py:698
 msgid "The tie at the cutoff was resolved."
@@ -1437,7 +1441,7 @@ msgstr "Znova odoslať do Databázy SDA"
 
 #: seasonbreaks/views.py:220
 msgid "Publish the public snapshot before sending it to Databáza SDA."
-msgstr "Pred odoslaním do Databázy SDA najprv publikujte verejný snapshot."
+msgstr "Pred odoslaním do Databázy SDA najprv publikuj verejný snapshot."
 
 #: seasonbreaks/views.py:224
 msgid "The published snapshot was queued for sending to Databáza SDA."
@@ -1445,7 +1449,7 @@ msgstr "Publikovaný snapshot bol zaradený na odoslanie do Databázy SDA."
 
 #: seasonbreaks/views.py:226
 msgid "The snapshot could not be queued for sending. Try again later."
-msgstr "Snapshot sa nepodarilo zaradiť na odoslanie. Skúste to znova neskôr."
+msgstr "Snapshot sa nepodarilo zaradiť na odoslanie. Skús to znova neskôr."
 
 #: seasonbreaks/templates/seasonbreaks/overview.html:110
 msgid "Queued"

@@ -11,13 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language-tím: Slovak\n"
-"Plural-formulárs: nplurals=4; plural=(n==1) ? 0: (n>=2 && n<=4) ? 1: 3;\n"
-"posledné-Translator: \n"
-"X-Criadokdin-File: /develop/tabbycat/standings/locale/en/LC_správaS/django.po\n"
-"X-Criadokdin-Language: sk\n"
-"X-Criadokdin-Project: tabbycat\n"
-"X-Criadokdin-Project-ID: 364715\n"
+"Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
 "X-Generator: Poedit 3.7\n"
 
 #: standings/base.py:319
@@ -31,17 +25,17 @@ msgstr "Toto poradie by sa pridalo dvakrát:"
 #: standings/base.py:471
 #, python-format
 msgid "Unrecognized metric code: \"%(code)s\""
-msgstr "Neznámy metrický kód: „%(code)s“"
+msgstr "Neznámy kód metriky: „%(code)s“"
 
 #: standings/diversity.py:141 standings/diversity.py:176
 #: standings/diversity.py:197
 msgid "All"
-msgstr "Všetko"
+msgstr "Všetci"
 
 #: standings/diversity.py:150 standings/diversity.py:165
 #: standings/diversity.py:183 standings/diversity.py:201
 msgid "Breaking"
-msgstr "Breakujúci"
+msgstr "Postupujúci"
 
 #: standings/diversity.py:157
 #, python-format
@@ -98,7 +92,7 @@ msgstr "Priemerné hodnotenie od panelistov"
 
 #: standings/diversity.py:231
 msgid "Average Rating From Trainees"
-msgstr "Priemerné hodnotenie od trainees"
+msgstr "Priemerné hodnotenie od shadowov"
 
 #: standings/diversity.py:256
 msgid "Average Score"
@@ -184,7 +178,7 @@ msgstr "3."
 
 #: standings/speakers.py:213 standings/teams.py:382
 msgid "number of adjudicators who voted for this team"
-msgstr "počet ballotov získaných na tomto turnaji"
+msgstr "počet rozhodcov, ktorí hlasovali za tento tím"
 
 #: standings/speakers.py:214 standings/teams.py:383
 msgid "Ballots"
@@ -216,7 +210,7 @@ msgstr "počet záverečných rečí"
 
 #: standings/speakers.py:295
 msgid "trimmed mean (high-low drop)"
-msgstr "orezaný priemer (bez najvyššieho najnižšieho)"
+msgstr "orezaný priemer (bez najvyššieho a najnižšieho)"
 
 #: standings/speakers.py:296
 msgid "Trim"
@@ -261,7 +255,7 @@ msgstr "%(criterion)s – priemer"
 #: standings/speakers.py:537
 #, python-format
 msgid "The speaker standings reference unavailable score criteria: %(metrics)s. Update the speaker standings precedence and extra metrics in Setup > Standings."
-msgstr "Rebríček rečníkov odkazuje na nedostupné hodnotiace kritériá: %(metrics)s. Upravte poradie kritérií a doplnkové ukazovatele v Nastavenia > Rebríčky."
+msgstr "Rebríček rečníkov odkazuje na nedostupné hodnotiace kritériá: %(metrics)s. Uprav poradie kritérií a doplnkové ukazovatele v Nastavenia > Rebríčky."
 
 #: standings/teams.py:31
 msgid "progression through elimination rounds"
@@ -373,11 +367,11 @@ msgstr "DebPU"
 
 #: standings/teams.py:439
 msgid "number of times ironed"
-msgstr "počet dvojformulárátov"
+msgstr "počet iron-person rečí"
 
 #: standings/teams.py:440
 msgid "Irons"
-msgstr "Dvojformuláráty"
+msgstr "Iron-person"
 
 #: standings/teams.py:453
 msgid "Who-beat-whom"
@@ -393,7 +387,7 @@ msgstr "kto porazil koho"
 
 #: standings/templates/current_standings.html:6
 msgid "It also excludes results from silent rounds (if any) and from the current round."
-msgstr "Vylúčené sú tiež výsledky z uzavretých kôl (ak nejaké boli) z aktuálneho kola."
+msgstr "Vylúčené sú tiež výsledky z tichých kôl (ak nejaké sú) a z aktuálneho kola."
 
 #: standings/templates/current_standings.html:9
 #, python-format
@@ -403,12 +397,12 @@ msgstr "Tento zoznam je zoradený podľa metrík rečníckych bodov. Nezobrazuje
 #: standings/templates/current_standings.html:15
 #, python-format
 msgid "This list is sorted by team points, then alphabetically by team name. It does not indicate each team's ranking within each bracket. %(silent_round_sentence)s"
-msgstr "Tento zoznam je zoradený podľa počtu bodov tímov následne abecedne podľa názvov tímov. Neuvádza poradie jednotlivých tímov v rámci jednotlivých košov. %(silent_round_sentence)s"
+msgstr "Tento zoznam je zoradený podľa počtu bodov tímov a následne abecedne podľa názvov tímov. Neuvádza poradie jednotlivých tímov v rámci jednotlivých košov. %(silent_round_sentence)s"
 
 #: standings/templates/current_standings.html:21
 #, python-format
 msgid "This list is sorted by number of wins, then alphabetically by team name. It does not indicate each team's ranking within each bracket. %(silent_round_sentence)s"
-msgstr "Tento zoznam je zoradený podľa počtu víťazstiev následne abecedne podľa názvu tímu. Neuvádza poradie jednotlivých tímov v rámci jednotlivých košov. %(silent_round_sentence)s"
+msgstr "Tento zoznam je zoradený podľa počtu výhier a následne abecedne podľa názvu tímu. Neuvádza poradie jednotlivých tímov v rámci jednotlivých košov. %(silent_round_sentence)s"
 
 #: standings/templates/current_standings_no_round.html:6
 msgid "There aren't any rounds for which results are available."
@@ -416,12 +410,12 @@ msgstr "Nie sú k dispozícii žiadne výsledky."
 
 #: standings/templates/reply_standings.html:6
 msgid "Reply speakers are ranked by their <strong>average reply score</strong>."
-msgstr "Záverečné reči sú zoradené podľa ich <strong>priemerného skóre</strong>."
+msgstr "Rečníci záverečných rečí sú zoradení podľa <strong>priemerného skóre záverečných rečí</strong>."
 
 #: standings/templates/reply_standings.html:9
 #, python-format
 msgid "Speakers can miss up to %(count)s reply speeches before they are omitted from the replies tab."
-msgstr "Rečníci môžu vynechať až %(count)s záverečných rečí, kým nebudú odstránení z výsledkov zaverečných rečí."
+msgstr "Rečníci, ktorí vynechajú viac ako %(count)s záverečných rečí, sa vo výsledkoch záverečných rečí nezobrazia."
 
 #: standings/templates/reply_standings.html:14
 msgid "All reply speakers appear in these standings, no matter how many replies they've missed."
@@ -431,7 +425,7 @@ msgstr "Všetci rečníci záverečných rečí sa zobrazujú v tomto poradí be
 #: standings/templates/speaker_standings.html:40
 #, python-format
 msgid "These settings can be changed in the <a href=\"%(standings_config_url)s\" class=\"alert-link\">Standings section of this tournament's configuration</a>."
-msgstr "Tieto nastavenia je možné zmeniť v sekcii <a href=\"%(standings_config_url)s\" class=\"alert-link\">Tabuľka v konfigurácii tohto turnaja</a>."
+msgstr "Tieto nastavenia je možné zmeniť v sekcii <a href=\"%(standings_config_url)s\" class=\"alert-link\">Poradie v konfigurácii tohto turnaja</a>."
 
 #: standings/templates/speaker_standings.html:11
 #, python-format
@@ -440,16 +434,16 @@ msgstr "Poradie metrík rečníkov je prázdne. To znamená, že rečníci nie s
 
 #: standings/templates/speaker_standings.html:23
 msgid "Speakers are ranked by their <strong>average score</strong>."
-msgstr "Rečníci sú zoradení podľa ich <strong>priemerného skóre</strong>."
+msgstr "Rečníci sú zoradení podľa <strong>priemerného skóre</strong>."
 
 #: standings/templates/speaker_standings.html:25
 msgid "Speakers are ranked by their <strong>total score</strong>. Any speaker who misses a single debate will be severely punished in these rankings."
-msgstr "Rečníci sú zoradení podľa svojho <strong>celkového skóre</strong>. Akýkoľvek rečník, ktorý vynechá jedinú debatu, bude v tomto rebríčku výrazne potrestaný."
+msgstr "Rečníci sú zoradení podľa svojho <strong>celkového skóre</strong>. Rečník, ktorý vynechá čo i len jednu debatu, bude v tomto poradí výrazne znevýhodnený."
 
 #: standings/templates/speaker_standings.html:32
 #, python-format
 msgid "Speakers can miss up to %(count)s debates before they are omitted from the speaker tab."
-msgstr "Rečníci môžu vynechať až %(count)s debát, kým nebudú vyradení z výsledkov rečníkov."
+msgstr "Rečníci, ktorí vynechajú viac ako %(count)s debát, sa vo výsledkoch rečníkov nezobrazia."
 
 #: standings/templates/speaker_standings.html:37
 msgid "All speakers appear in these standings, no matter how many debates they've missed."
@@ -458,7 +452,7 @@ msgstr "Všetci rečníci sa zobrazujú v tomto poradí bez ohľadu na to, koľk
 #: standings/templates/speaker_standings.html:48
 #, python-format
 msgid "Enforcing the limit on the number of missed debates requires the \"number of speeches given\" metric to be included in the speaker standings calculations, so it's been automatically added. To remove this warning message, add <strong>Number of speeches given</strong> to the <strong>Speaker standings extra metrics</strong> in the <a href=\"%(standings_config_url)s\" class=\"alert-link\">Standings section of this tournament's configuration</a>."
-msgstr "Na uplatnenie obmedzenia počtu vynechaných debát je potrebné zahrnúť ukazovateľ „počet prednesených rečí“ do výpočtov rebríčka rečníkov, preto bol automaticky pridaný. Ak chcete odstrániť túto varovnú správu, pridajte <strong>Počet prednesených rečí</strong> do <strong>Dodatočné ukazovatele rebríčka rečníkov</strong> v <a href=\"%(standings_config_url)s\" class=\"alert-link\">sekcii konfigurácie rebríčkov tohto turnaja</a>."
+msgstr "Na uplatnenie obmedzenia počtu vynechaných debát je potrebné zahrnúť ukazovateľ „počet prednesených rečí“ do výpočtov rebríčka rečníkov, preto bol automaticky pridaný. Ak chceš toto upozornenie odstrániť, pridaj <strong>Počet prednesených rečí</strong> do nastavenia <strong>Dodatočné ukazovatele rebríčka rečníkov</strong> v <a href=\"%(standings_config_url)s\" class=\"alert-link\">sekcii Poradie v konfigurácii tohto turnaja</a>."
 
 #: standings/templates/standings_diversity.html:4
 #: standings/templates/standings_diversity.html:5
@@ -471,15 +465,15 @@ msgstr "Zobrazené výsledky sú uvedené bez testov štatistickej významnosti.
 
 #: standings/templates/standings_diversity.html:37
 msgid "Non-cis male identifying"
-msgstr "Muž, ktorý sa neidentakikuje ako cis"
+msgstr "Neidentifikuje sa ako cis muž"
 
 #: standings/templates/standings_diversity.html:40
 msgid "Cis-male identifying"
-msgstr "Osoba, ktorá sa identakikuje ako cis-muž"
+msgstr "Identifikuje sa ako cis muž"
 
 #: standings/templates/standings_diversity.html:43
 msgid "Unspecified/unrecorded"
-msgstr "Nešpecakikované/nezaznamenané"
+msgstr "Neuvedené/nezaznamenané"
 
 #: standings/templates/standings_index.html:5
 #: standings/templates/standings_index.html:6
@@ -560,7 +554,7 @@ msgstr "Tímy"
 #: standings/templates/standings_menu.html:17
 msgctxt "All [Teams]"
 msgid "All"
-msgstr "Všetko"
+msgstr "Všetky"
 
 #: standings/templates/standings_menu.html:25
 #: standings/templates/standings_menu.html:53
@@ -579,7 +573,7 @@ msgstr "Reči"
 #: standings/templates/standings_menu.html:45
 msgctxt "All [Speakers]"
 msgid "All"
-msgstr "Všetko"
+msgstr "Všetci"
 
 #: standings/templates/standings_menu.html:47
 msgid "Speakers "
@@ -625,11 +619,11 @@ msgstr "<p>Pri generovaní tabuľky došlo k chybe: <em>%(message)s</em></p>"
 #: standings/views.py:108
 #, python-format
 msgid "<p>You may need to double-check the <a href=\"%(standings_options_url)s\" class=\"alert-link\">standings configuration under the Setup section</a>. If this issue persists and you're not sure how to fix it, please contact the developers.</p>"
-msgstr "<p>Možno budete musieť skontrolovať <a href=\"%(standings_options_url)s\" class=\"alert-link\">nastavenia tabuľky v sekcii Nastavenia</a>. Ak tento problém pretrváva neviete, ako ho vyriešiť, kontaktujte vývojárov.</p>"
+msgstr "<p>Možno bude potrebné skontrolovať <a href=\"%(standings_options_url)s\" class=\"alert-link\">nastavenia poradia v sekcii Nastavenia</a>. Ak problém pretrváva a nevieš, ako ho vyriešiť, kontaktuj vývojárov.</p>"
 
 #: standings/views.py:116
 msgid "<p>The tab director will need to resolve this issue.</p>"
-msgstr "<p>Vedúci tabu musí vyriešiť tento problém.</p>"
+msgstr "<p>Tento problém musí vyriešiť vedúci tabu.</p>"
 
 #: standings/views.py:120
 #, python-format
@@ -688,7 +682,7 @@ msgstr "Výsledky záverečných rečí"
 #: standings/views.py:503
 #, python-format
 msgid "%(criterion)s Speaker Standings"
-msgstr "Rebríček rečníkov – %(criterion)s"
+msgstr "Poradie rečníkov – %(criterion)s"
 
 #: standings/views.py:537
 #, python-format
@@ -715,7 +709,7 @@ msgstr "Poradie tímov: %(category)s"
 #: standings/views.py:696
 #, python-format
 msgid "%(category)s Team Tab"
-msgstr "Tímový tab: %(category)s"
+msgstr "Výsledky tímov: %(category)s"
 
 #: standings/views.py:707
 msgid "Current Team Standings"
@@ -731,7 +725,7 @@ msgstr "Prehľad spätnej väzby"
 
 #: standings/views.py:820
 msgid "An adjudicator's score is determined by a customisable mix of their base score and their feedback ratings. The current mix is specified below as the 'Score Components.' Feedback ratings are determined by averaging the results of all individual pieces of feedback across all rounds. <a href='https://tabbycat.readthedocs.io/en/stable/features/adjudicator-feedback.html#how-is-an-adjudicator-s-score-determined'>Read more</a>."
-msgstr "Hodnotenie rozhodcu sa určuje na základe individuálne nastaviteľného pomeru jeho základného skóre a hodnotení spätnej väzby. Aktuálny pomer je uvedený nižšie ako „Komponenty skóre”. Hodnotenia spätnej väzby sa určujú ako priemer výsledkov všetkých jednotlivých hodnotení zo všetkých kôl. <a href=’https://tabbycat.readthedocs.io/en/stable/features/adjudicator-feedback.html#how-is-an-adjudicator-s-score-determined’>Čítaj viac</a>."
+msgstr "Hodnotenie rozhodcu sa určuje na základe individuálne nastaviteľného pomeru jeho základného skóre a hodnotení spätnej väzby. Aktuálny pomer je uvedený nižšie ako „Komponenty skóre“. Hodnotenia spätnej väzby sa určujú ako priemer výsledkov všetkých jednotlivých hodnotení zo všetkých kôl. <a href='https://tabbycat.readthedocs.io/en/stable/features/adjudicator-feedback.html#how-is-an-adjudicator-s-score-determined'>Čítaj viac</a>."
 
 #: standings/views.py:842
 msgid "round name"

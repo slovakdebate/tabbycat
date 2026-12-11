@@ -20,7 +20,7 @@ msgstr ""
 
 #: checkins/templates/CheckInScanContainer.vue:209
 msgid "Scan Using Camera"
-msgstr "Skenovanie pomocou fotoaparátu"
+msgstr "Skenovať fotoaparátom"
 
 #: checkins/templates/CheckInScanContainer.vue:216
 msgid "Stop Camera Scan"
@@ -32,7 +32,7 @@ msgstr "Zapnúť zvuky"
 
 #: checkins/templates/CheckInStatusContainer.vue:96
 msgid "Anonymous (due to team codes)"
-msgstr "Anonymné (kvôli tímovým kódom)"
+msgstr "Anonymný (kvôli kódovým menám tímov)"
 
 #: checkins/templates/CheckInStatusContainer.vue:96
 msgid "Anon"
@@ -44,7 +44,7 @@ msgstr "Nezávislý"
 
 #: checkins/templates/CheckInStatusContainer.vue:216 checkins/templates/CheckInStatusContainer.vue:222
 msgid "Unaffiliated"
-msgstr "Nezávislý"
+msgstr "Bez klubu"
 
 #: checkins/templates/CheckInStatusContainer.vue:264 checkins/templates/CheckInStatusContainer.vue:270
 msgid "No Category"
@@ -52,7 +52,7 @@ msgstr "Bez kategórie"
 
 #: checkins/templates/CheckInStatusContainer.vue:301 checkins/templates/CheckInStatusContainer.vue:323
 msgid "Not Checked In"
-msgstr "Neprihlásený"
+msgstr "Nepotvrdený príchod"
 
 #: checkins/templates/CheckInStatusContainer.vue:489
 msgid "result"
@@ -80,7 +80,7 @@ msgstr "Poradie"
 
 #: checkins/templates/CheckInStatusContainer.vue:585
 msgid "No matching rooms found."
-msgstr "Nenašli sa žiadne zodpovedajúce mietnosti."
+msgstr "Nenašli sa žiadne zodpovedajúce miestnosti."
 
 #: checkins/templates/CheckInStatusContainer.vue:591
 msgid "No matching people found."
@@ -88,7 +88,7 @@ msgstr "Nenašli sa žiadne zodpovedajúce osoby."
 
 #: checkins/templates/CheckInStatusContainer.vue:594
 msgid "This page will live-update with new check-ins as they occur although the initial list may be up to a minute old."
-msgstr "Táto stránka sa bude aktualizovať v reálnom čase s novými registráciami, ako sa budú vyskytovať, hoci počiatočný zoznam môže byť starý až jednu minútu."
+msgstr "Táto stránka sa priebežne aktualizuje o nové príchody, úvodný zoznam však môže byť až minútu starý."
 
 #: checkins/templates/CheckInStatusContainer.vue:613
 msgid "✓ All"

@@ -34,7 +34,7 @@ msgstr "Tento riadok (pre %(institution)s) mal príliš veľa stĺpcov"
 
 #: importer/forms.py:73
 msgid "There were no institutions to import."
-msgstr "Neboli žiadne inštitúcie na import."
+msgstr "Nenašli sa žiadne inštitúcie na import."
 
 #: importer/forms.py:78
 #, python-format
@@ -51,11 +51,11 @@ msgstr "Región"
 
 #: importer/forms.py:93
 msgid "Enter an existing region name, or a new name to create a region."
-msgstr "Zadajte názov existujúceho regiónu alebo nový názov na vytvorenie regiónu."
+msgstr "Zadaj názov existujúceho regiónu alebo nový názov, ak chceš región vytvoriť."
 
 #: importer/forms.py:130
 msgid "There were no rooms to import."
-msgstr "Neboli žiadne miestnosti na import."
+msgstr "Nenašli sa žiadne miestnosti na import."
 
 #: importer/forms.py:135
 #, python-format
@@ -92,7 +92,7 @@ msgstr "Pridať pred názov tímu názov inštitúcie?"
 
 #: importer/forms.py:240
 msgid "Do not include institution name (check the \"Prefix team name with institution name?\" field instead)"
-msgstr "Nezahŕňaj názov inštitúcie (namiesto toho zaškrtni pole „Pridať pred názov tímu názov inštitúcie?”)"
+msgstr "Nezahŕňaj názov inštitúcie (namiesto toho zaškrtni pole „Pridať pred názov tímu názov inštitúcie?“)"
 
 #: importer/forms.py:249
 msgid "(Not applicable to unaffiliated teams)"
@@ -139,11 +139,11 @@ msgstr "%(email)s nie je platná e-mailová adresa."
 
 #: importer/forms.py:308
 msgid "There are more email addresses than speakers."
-msgstr "Je tu viac e-mailových adries než rečníkov."
+msgstr "E-mailových adries je viac ako rečníkov."
 
 #: importer/forms.py:350
 msgid "Every team in a single tournament from the same institution must have a different name. Please correct the duplicate data."
-msgstr "Každý tím v rámci jedného turnaja z rovnakej inštitúcie musí mať jedinečný názov. Oprav duplicitné údaje."
+msgstr "Tímy z rovnakej inštitúcie musia mať v rámci turnaja rôzne názvy. Oprav duplicitné údaje."
 
 #: importer/forms.py:362
 msgid "Rating"
@@ -167,19 +167,19 @@ msgstr "%(name)s (%(code)s)"
 #, python-format
 msgid "Sorry, you can only import up to %(max_allowed)d team at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgid_plural "Sorry, you can only import up to %(max_allowed)d teams at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
-msgstr[0] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tím. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[1] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímy. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[2] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímu. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[3] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímov. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[0] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tím. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[1] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímy. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[2] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímu. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[3] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d tímov. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
 
 #: importer/forms.py:443
 #, python-format
 msgid "Sorry, you can only import up to %(max_allowed)d adjudicator at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgid_plural "Sorry, you can only import up to %(max_allowed)d adjudicators at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
-msgstr[0] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcu. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[1] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcov. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[2] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcu. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
-msgstr[3] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcov. (Tieto čísla momentálne dávajú dokopy %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[0] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcu. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[1] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcov. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[2] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcu. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
+msgstr[3] "Prepáč, naraz môžeš importovať najviac %(max_allowed)d rozhodcov. (Momentálne ich je spolu %(given)d.) Skús rozdeliť import na menšie časti."
 
 #: importer/forms.py:458
 msgid "XML"
@@ -203,7 +203,7 @@ msgstr "Váha rozhodcov/rozhodkýň"
 
 #: importer/forms.py:466
 msgid "Use archive setting (Tabbycat default if the archive does not say)"
-msgstr "Použiť nastavenie archívu (predvolené Tabbycat, ak archív nešpecifikuje)"
+msgstr "Použiť nastavenie z archívu (ak ho archív neuvádza, predvolené nastavenie Tabbycat)"
 
 #: importer/forms.py:467
 msgid "Tabbycat default"
@@ -215,7 +215,7 @@ msgstr "Vážené na tri hlasy"
 
 #: importer/forms.py:472
 msgid "Choose how per-adjudicator ballots should be aggregated. For old SDA XML archives from weighted tournaments, choose \"Weighted to three votes\"."
-msgstr "Vyber, ako sa majú agregovať balloty jednotlivých rozhodcov. Pre staré SDA XML archívy z vážených turnajov zvol „Vážené na tri hlasy\"."
+msgstr "Vyber, ako sa majú agregovať balloty jednotlivých rozhodcov. Pre staré SDA XML archívy z vážených turnajov zvoľ „Vážené na tri hlasy“."
 
 #: importer/forms.py:489
 msgid "Provide XML text or upload an XML file."
@@ -308,7 +308,7 @@ msgstr "Pred pridaním rozhodcov musíš <a href=\"%(import_institutions_url)s\"
 
 #: importer/templates/simple_import_adjudicators_numbers.html:23
 msgid "Specify the number of new adjudicators to add per institution. In the next step you can specify their names and ratings."
-msgstr "Zadaj počet nových rozhodcov na pridanie pre každú inštitúciu. V ďalšom kroku môžeš zadať ich mená a hodnotenia."
+msgstr "Zadaj, koľko nových rozhodcov chceš pridať za každú inštitúciu. V ďalšom kroku môžeš zadať ich mená a hodnotenia."
 
 #: importer/templates/simple_import_adjudicators_numbers.html:27
 msgid "You can add up to 198 adjudicators at a time. If you have more than 198 adjudicators, split them into chunks. (Please don't try to add more than 198 in one go; the system will crash, and you will lose data.)"
@@ -327,7 +327,7 @@ msgstr "Jednoduchý import"
 
 #: importer/templates/simple_import_index.html:9
 msgid "There are <a href=\"https://tabbycat.readthedocs.io/en/stable/use/importing-data.html\" target=\"_blank\">several ways to import data into Tabbycat</a>. Which one is best depends on the size of your tournament and your technical background. This <strong>simple importer</strong> is the easiest to use and works well for small- and medium-sized tournaments."
-msgstr "Existuje <a href=\"https://tabbycat.readthedocs.io/en/stable/use/importing-data.html\" target=\"_blank\">niekoľko spôsobov, ako importovať dáta do Tabbycat</a>. Ktorý je najvhodnejší závisí od veľkosti tvojho turnaja a technických znalostí. Tento <strong>jednoduchý import</strong> je najľahší na použitie a funguje dobre pre malé a stredné turnaje."
+msgstr "Existuje <a href=\"https://tabbycat.readthedocs.io/en/stable/use/importing-data.html\" target=\"_blank\">niekoľko spôsobov, ako importovať dáta do Tabbycat</a>. Ktorý je najvhodnejší, závisí od veľkosti turnaja a tvojich technických znalostí. Tento <strong>jednoduchý import</strong> je najľahší na použitie a funguje dobre pre malé a stredné turnaje."
 
 #: importer/templates/simple_import_index.html:16
 msgid "Add Institutions"
@@ -392,7 +392,7 @@ msgstr "Uložiť všetky inštitúcie"
 #: importer/templates/simple_import_institutions_raw.html:30
 #: importer/templates/simple_import_venues_raw.html:30
 msgid "There are some problems with the data on this form:"
-msgstr "V údajoch tohto formulára sú niektoré problémy:"
+msgstr "Údaje v tomto formulári obsahujú chyby:"
 
 #: importer/templates/simple_import_institutions_raw.html:41
 #: importer/templates/simple_import_venues_raw.html:41
@@ -427,7 +427,7 @@ msgstr "Pred pridaním tímov musíš <a href=\"%(import_institutions_url)s\" cl
 
 #: importer/templates/simple_import_teams_numbers.html:24
 msgid "Specify the number of new teams to add per institution. In the next step you can specify team and speaker names."
-msgstr "Zadaj počet nových tímov na pridanie pre každú inštitúciu. V ďalšom kroku môžeš zadať názvy tímov a mená rečníkov."
+msgstr "Zadaj, koľko nových tímov chceš pridať za každú inštitúciu. V ďalšom kroku môžeš zadať názvy tímov a mená rečníkov."
 
 #: importer/templates/simple_import_teams_numbers.html:28
 msgid "You can add up to 141 teams at a time. If you have more than 141 teams, split them into chunks. (Please don't try to add more than 141 in one go; the system will crash, and you will lose data.)"
@@ -496,11 +496,11 @@ msgstr[3] "Pridaných %(count)d rozhodcov."
 
 #: importer/views.py:244
 msgid "<p>There were one or more errors creating the demo tournament. Before retrying, please delete the existing demo tournament <strong>and</strong> the institutions in the Edit Database Area.</p><p><i>Technical information: The errors are as follows:</i></p>"
-msgstr "<p>Pri vytváraní ukážkového turnaja nastala jedna alebo viac chýb. Pred ďalším pokusom vymaž existujúci ukážkový turnaj <strong>a</strong> inštitúcie v oblasti Upraviť databázu.</p><p><i>Technické informácie: Chyby sú nasledovné:</i></p>"
+msgstr "<p>Pri vytváraní ukážkového turnaja nastala jedna alebo viac chýb. Pred ďalším pokusom vymaž existujúci ukážkový turnaj <strong>a</strong> inštitúcie v sekcii Upraviť databázu.</p><p><i>Technické informácie: Chyby sú nasledovné:</i></p>"
 
 #: importer/views.py:252
 msgid "Created new demo tournament. You can now configure it below."
-msgstr "Vytvorený nový ukážkový turnaj. Môžeš ho teraz nakonfigurovať nižšie."
+msgstr "Ukážkový turnaj bol vytvorený. Nižšie ho môžeš nakonfigurovať."
 
 #: importer/views.py:273
 msgid "Tournament archive has been imported."

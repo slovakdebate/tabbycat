@@ -24,7 +24,7 @@ msgstr "Typ"
 
 #: checkins/admin.py:47
 msgid "Checkin time"
-msgstr "Čas registrácie"
+msgstr "Čas príchodu"
 
 #: checkins/apps.py:7
 msgid "Check-Ins"
@@ -155,12 +155,12 @@ msgstr "Prítomnosť nie je potvrdená; nebol priradený žiadny čiarový kód"
 #: checkins/utils.py:72
 #, python-format
 msgid "checked in at %(time)s"
-msgstr "prítomnosť potvrdená o %(time)s"
+msgstr "príchod potvrdený o %(time)s"
 
 #: checkins/utils.py:84
 #, python-format
 msgid "%(speaker)s checked in at %(time)s."
-msgstr "%(speaker)s má potvrdenú prítomnosť o %(time)s."
+msgstr "%(speaker)s má potvrdený príchod o %(time)s."
 
 #: checkins/utils.py:86
 #, python-format
@@ -206,20 +206,20 @@ msgstr "Identifikátory"
 
 #: checkins/views.py:310
 msgid "Could not check you in as you do not have an identifying code — your tab director may need to make you an identifier."
-msgstr "Nepodarilo sa potvrdiť tvoju prítomnosť, pretože nemáš identifikačný kód. Vedúci tabu ti možno musí vytvoriť identifikátor."
+msgstr "Nepodarilo sa potvrdiť tvoj príchod, pretože nemáš identifikačný kód. Vedúci tabu ti možno bude musieť vytvoriť identifikátor."
 
 #: checkins/views.py:321
 msgid "You have revoked your check-in."
-msgstr "Zrušil/a si svoje potvrdenie prítomnosti."
+msgstr "Zrušil/a si potvrdenie svojho príchodu."
 
 #: checkins/views.py:323
 msgid "Whoops! Looks like your check-in was already revoked."
-msgstr "Ups! Vyzerá to, že tvoje potvrdenie prítomnosti už bolo zrušené."
+msgstr "Ups! Vyzerá to, že potvrdenie tvojho príchodu už bolo zrušené."
 
 #: checkins/views.py:327
 msgid "Whoops! Looks like you're already checked in."
-msgstr "Ups! Vyzerá to, že už máš potvrdenú prítomnosť."
+msgstr "Ups! Vyzerá to, že už máš potvrdený príchod."
 
 #: checkins/views.py:333
 msgid "You are now checked in."
-msgstr "Vaša prítomnosť bola potvrdená."
+msgstr "Tvoj príchod bol potvrdený."

@@ -94,19 +94,19 @@ msgstr "Žiadne miestnosti nie sú označené ako dostupné. Pairing môžeš vy
 
 #: availability/templates/availability_index.html:78
 msgid "There aren't enough rooms marked as available for the number of debates &mdash; the draw may not generate properly."
-msgstr "Nie je dostatok miestností označených ako dostupné pre počet debát &mdash; pairing sa nemusí vygenerovať správne."
+msgstr "Na daný počet debát nie je dosť miestností označených ako dostupných &mdash; pairing sa nemusí vygenerovať správne."
 
 #: availability/templates/availability_index.html:83
 msgid "There aren't enough adjudicators marked as available for the number of debates &mdash; the draw may not generate properly."
-msgstr "Nie je dostatok rozhodcov označených ako dostupní pre počet debát &mdash; pairing sa nemusí vygenerovať správne."
+msgstr "Na daný počet debát nie je dosť rozhodcov označených ako dostupných &mdash; pairing sa nemusí vygenerovať správne."
 
 #: availability/templates/availability_index.html:88
 msgid "There is an uneven number of teams marked as available &mdash; the draw may not generate properly."
-msgstr "Nepárny počet tímov je označených ako dostupné &mdash; pairing sa nemusí vygenerovať správne."
+msgstr "Ako dostupný je označený nepárny počet tímov &mdash; pairing sa nemusí vygenerovať správne."
 
 #: availability/templates/availability_index.html:93
 msgid "The number of teams marked as available is not a multiple of 4 &mdash; the draw may not generate properly."
-msgstr "Počet tímov označených ako dostupné nie je násobkom 4 &mdash; pairing sa nemusí vygenerovať správne."
+msgstr "Počet tímov označených ako dostupných nie je násobkom 4 &mdash; pairing sa nemusí vygenerovať správne."
 
 #: availability/templates/availability_index.html:113
 #, python-format
@@ -130,22 +130,22 @@ msgstr "Toto je prvé kolo, ale jeho typ pairingu je <strong>%(draw_type)s</stro
 #: availability/templates/availability_index.html:169
 #, python-format
 msgid "This is an elimination round, but it doesn't have a break category. Elimination rounds must be associated with a break category. Please <a href=\"%(change_round_url)s\" class=\"alert-link\"> set this round's break category in the Edit Database area.</a>"
-msgstr "Toto je vyraďovacie kolo, ale nemá priradenú postupovú kategóriu. Vyraďovacie kolá musia mať priradenú postupovú kategóriu. Prosím <a href=\"%(change_round_url)s\" class=\"alert-link\"> nastav postupovú kategóriu tohto kola v oblasti Upraviť databázu.</a>"
+msgstr "Toto je vyraďovacie kolo, ale nemá priradenú postupovú kategóriu. Vyraďovacie kolá musia mať priradenú postupovú kategóriu. Prosím, <a href=\"%(change_round_url)s\" class=\"alert-link\"> nastav postupovú kategóriu tohto kola v oblasti Upraviť databázu.</a>"
 
 #: availability/templates/availability_index.html:181
 #, python-format
 msgid "This is an elimination round, but its draw type is <strong>%(draw_type)s</strong>. The draw type of all elimination rounds must be \"Elimination\". Please <a href=\"%(change_round_url)s\" class=\"alert-link\"> change this round's draw type in the Edit Database area.</a>"
-msgstr "Toto je vyraďovacie kolo, ale jeho typ pairingu je <strong>%(draw_type)s</strong>. Typ pairingu všetkých vyraďovacích kôl musí byť „Vyraďovací”. Prosím <a href=\"%(change_round_url)s\" class=\"alert-link\"> zmeň typ pairingu tohto kola v oblasti Upraviť databázu.</a>"
+msgstr "Toto je vyraďovacie kolo, ale jeho typ pairingu je <strong>%(draw_type)s</strong>. Typ pairingu všetkých vyraďovacích kôl musí byť „Vyraďovací“. Prosím, <a href=\"%(change_round_url)s\" class=\"alert-link\"> zmeň typ pairingu tohto kola v oblasti Upraviť databázu.</a>"
 
 #: availability/templates/availability_index.html:194
 #, python-format
 msgid "There don't appear to be any teams breaking in the %(break_category)s Break. Have you <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> generated the break for the %(break_category)s Break</a> yet?"
-msgstr "Zdá sa, že žiadne tímy nepostupujú cez %(break_category)s postup. Vygeneroval si už <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> postup pre %(break_category)s</a>?"
+msgstr "Zdá sa, že v kategórii %(break_category)s nepostupuje žiadny tím. Vygeneroval/a si už <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> postup pre kategóriu %(break_category)s</a>?"
 
 #: availability/templates/availability_index.html:206
 #, python-format
 msgid "There's only one team breaking in the %(break_category)s Break. You can't generate an elimination round draw with only one team &mdash; you might like to <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> review the break for the %(break_category)s Break</a>."
-msgstr "Cez %(break_category)s postup postupuje len jeden tím. Vyraďovacie kolo s jediným tímom nie je možné vygenerovať &mdash; možno si chceš <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> skontrolovať postup pre %(break_category)s</a>."
+msgstr "V kategórii %(break_category)s postupuje len jeden tím. Vyraďovacie kolo s jediným tímom nie je možné vygenerovať &mdash; možno si chceš <a href=\"%(breakqual_teams_url)s\" class=\"alert-link\"> skontrolovať postup pre kategóriu %(break_category)s</a>."
 
 #: availability/templates/availability_index.html:223
 msgid "One or more teams have a <strong>seed</strong> assigned, but this round's draw type is not <strong>Seeded</strong>."
@@ -174,11 +174,11 @@ msgstr "Zrušiť výber"
 
 #: availability/templates/base_availability.html:40
 msgid "Check-Ins"
-msgstr "Prihlásenia"
+msgstr "Príchody"
 
 #: availability/templates/base_availability.html:41
 msgid "Check In All Breaking"
-msgstr "Prihlásiť všetkých postupujúcich"
+msgstr "Potvrdiť príchod všetkým postupujúcim"
 
 #: availability/templates/base_availability.html:42
 msgid "Copy from Previous"
@@ -210,11 +210,11 @@ msgstr "Dostupnosť tímov nie je potrebné nastavovať"
 
 #: availability/templates/checkin_progress.html:49
 msgid "There is an uneven number of teams marked as available for this round."
-msgstr "Pre toto kolo je označený nepárny počet tímov ako dostupných."
+msgstr "Pre toto kolo je ako dostupný označený nepárny počet tímov."
 
 #: availability/templates/checkin_progress.html:53
 msgid "The number of teams marked as available for this round is not a multiple of 4."
-msgstr "Počet tímov označených ako dostupné pre toto kolo nie je násobkom 4."
+msgstr "Počet tímov označených pre toto kolo ako dostupných nie je násobkom 4."
 
 #: availability/templates/checkin_progress.html:59
 msgid "Edit team availability"
@@ -224,10 +224,10 @@ msgstr "Upraviť dostupnosť tímov"
 #, python-format
 msgid "One adjudicator does not have an associated tournament. Set their 'Tournament' field in the Edit Database area if you want them to be marked as available."
 msgid_plural "%(count)s adjudicators do not have an associated tournament. Set their 'Tournament' field in the Edit Database area if you want them to be marked as available."
-msgstr[0] "Jeden rozhodca nemá priradený turnaj. Nastav pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby bol označený ako dostupný."
-msgstr[1] "%(count)s rozhodcovia nemajú priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
-msgstr[2] "%(count)s rozhodcovia nemajú priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
-msgstr[3] "%(count)s rozhodcov nemá priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
+msgstr[0] "Jeden rozhodca nemá priradený turnaj. Nastav pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby bol označený ako dostupný."
+msgstr[1] "%(count)s rozhodcovia nemajú priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
+msgstr[2] "%(count)s rozhodcovia nemajú priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
+msgstr[3] "%(count)s rozhodcov nemá priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označení ako dostupní."
 
 #: availability/templates/checkin_progress.html:77
 #, python-format
@@ -323,10 +323,10 @@ msgstr[3] "Nasledujúcich %(count)s miestností, ktoré boli dostupné v minulom
 #, python-format
 msgid "One room does not have an associated tournament. Set its 'Tournament' field in the Edit Database area if you want it to be marked as available."
 msgid_plural "%(count)s rooms do not have an associated tournament. Set their 'Tournament' field in the Edit Database area if you want them to be marked as available."
-msgstr[0] "Jedna miestnosť nemá priradený turnaj. Nastav jej pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby bola označená ako dostupná."
-msgstr[1] "%(count)s miestnosti nemajú priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
-msgstr[2] "%(count)s miestnosti nemajú priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
-msgstr[3] "%(count)s miestností nemá priradený turnaj. Nastav ich pole „Turnaj” v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
+msgstr[0] "Jedna miestnosť nemá priradený turnaj. Nastav jej pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby bola označená ako dostupná."
+msgstr[1] "%(count)s miestnosti nemajú priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
+msgstr[2] "%(count)s miestnosti nemajú priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
+msgstr[3] "%(count)s miestností nemá priradený turnaj. Nastav ich pole „Turnaj“ v oblasti Upraviť databázu, ak chceš, aby boli označené ako dostupné."
 
 #: availability/templates/checkin_progress.html:170
 msgid "Mark rooms as available"
@@ -386,10 +386,10 @@ msgstr[3] "%(ndebating)d postupujúcich tímov debatuje v tomto kole"
 #, python-format
 msgid "; %(nbypassing)d team is bypassing it"
 msgid_plural "; %(nbypassing)d teams are bypassing it"
-msgstr[0] "; %(nbypassing)d tím ho obchádza"
-msgstr[1] "; %(nbypassing)d tímy ho obchádzajú"
-msgstr[2] "; %(nbypassing)d tímy ho obchádzajú"
-msgstr[3] "; %(nbypassing)d tímov ho obchádza"
+msgstr[0] "; %(nbypassing)d tím ho preskakuje"
+msgstr[1] "; %(nbypassing)d tímy ho preskakujú"
+msgstr[2] "; %(nbypassing)d tímy ho preskakujú"
+msgstr[3] "; %(nbypassing)d tímov ho preskakuje"
 
 #. Translators: nadvancing in this string is always at least 2
 #: availability/views.py:161
@@ -412,7 +412,7 @@ msgstr "Aktívny v %(prev_round)s"
 
 #: availability/views.py:218
 msgid "Checked-In"
-msgstr "Prihlásený"
+msgstr "Príchod potvrdený"
 
 #: availability/views.py:233
 msgid "Team Availability"
@@ -448,15 +448,15 @@ msgstr "Aktualizácia niektorých alebo všetkých dostupností zlyhala kvôli c
 
 #: availability/views.py:328
 msgid "Checked in all teams, adjudicators and rooms."
-msgstr "Prihlásené všetky tímy, rozhodcovia a miestnosti."
+msgstr "Potvrdený príchod všetkých tímov, rozhodcov a miestností."
 
 #: availability/views.py:335
 msgid "Checked in all breaking adjudicators."
-msgstr "Prihlásení všetci postupujúci rozhodcovia."
+msgstr "Potvrdený príchod všetkých postupujúcich rozhodcov."
 
 #: availability/views.py:343
 msgid "Checked in all teams, adjudicators and rooms from previous round."
-msgstr "Prihlásené všetky tímy, rozhodcovia a miestnosti z predchádzajúceho kola."
+msgstr "Potvrdený príchod všetkých tímov, rozhodcov a miestností z predchádzajúceho kola."
 
 #: availability/views.py
 msgid "Trainee: marked as always trainee"

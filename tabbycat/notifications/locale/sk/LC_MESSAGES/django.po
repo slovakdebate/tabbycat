@@ -126,7 +126,7 @@ msgstr "pairing tímov zverejnený"
 
 #: notifications/models.py:58
 msgid "institution registration"
-msgstr "registrácia inštitúcie"
+msgstr "registrácia klubu"
 
 #: notifications/models.py:59
 msgid "participant slots allocated"
@@ -138,7 +138,7 @@ msgstr "pozvánka používateľa"
 
 #: notifications/models.py:61
 msgid "custom institution message"
-msgstr "vlastná správa inštitúcii"
+msgstr "vlastná správa pre klub"
 
 #: notifications/models.py:62
 msgid "custom message"
@@ -162,7 +162,7 @@ msgstr "šablóna predmetu"
 
 #: notifications/models.py:77
 msgid "body template"
-msgstr "šablóna tela správy"
+msgstr "šablóna textu správy"
 
 #: notifications/models.py:80
 msgid "bulk notification"
@@ -238,7 +238,7 @@ msgstr "účastník"
 
 #: notifications/models.py:138
 msgid "The participant (adjudicator or speaker) who owns this device"
-msgstr "Účastník (rozhodca alebo rečník), ktorý vlastní toto zariadenie"
+msgstr "Účastník (rozhodca alebo rečník), ktorému patrí toto zariadenie"
 
 #: notifications/models.py:144
 msgid "language"
@@ -272,7 +272,7 @@ msgstr "Dostupné premenné"
 
 #: notifications/templates/email_participants.html:35
 msgid "You can personalise the subject and message using the variables below. They are replaced per recipient when the email is sent."
-msgstr "Predmet a správu môžete prispôsobiť pomocou premenných uvedených nižšie. Pri odoslaní e-mailu sa nahradia údajmi konkrétneho príjemcu."
+msgstr "Predmet a správu môžeš prispôsobiť pomocou premenných uvedených nižšie. Pri odoslaní e-mailu sa nahradia údajmi konkrétneho príjemcu."
 
 #: notifications/templates/email_participants.html:51
 msgid "Arithmetic (for pricing, etc.)"
@@ -280,7 +280,7 @@ msgstr "Výpočty (napríklad pre ceny)"
 
 #: notifications/templates/email_participants.html:53
 msgid "Use the <code>calc</code> tag for calculations with <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>:"
-msgstr "Na výpočty s <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> použite značku <code>calc</code>:"
+msgstr "Na výpočty s <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> použi značku <code>calc</code>:"
 
 #: notifications/templates/email_participants.html:92
 msgid "Send Message(s)"
@@ -288,7 +288,7 @@ msgstr "Odoslať správu/správy"
 
 #: notifications/templates/email_statuses.html:10
 msgid "Emails can be sent by Tabbycat for a variety of purposes. Emails are sent when specific preferences are enabled (i.e. enabling Ballot Receipts) or through actions available on specific pages (i.e. the Draw Display page for matchups; or the Participants page for team registration). This page shows the status of previously-sent emails."
-msgstr "Tabbycat môže posielať e-maily na rôzne účely. E-maily sa odosielajú pri aktivácii určitých nastavení (napr. Potvrdenia ballotov) alebo prostredníctvom akcií na konkrétnych stránkach (napr. stránka zobrazenia pairingu pre zápasy alebo stránka Účastníci pre registráciu tímu). Táto stránka zobrazuje stav predtým odoslaných e-mailov."
+msgstr "Tabbycat môže posielať e-maily na rôzne účely. E-maily sa odosielajú pri zapnutí určitých nastavení (napr. Potvrdenia ballotov) alebo cez akcie na konkrétnych stránkach (napr. na stránke zobrazenia pairingu pre zápasy alebo na stránke Účastníci pre registráciu tímov). Táto stránka zobrazuje stav už odoslaných e-mailov."
 
 #: notifications/templates/notifications_nav.html:5 notifications/views.py:89
 msgid "Email Statuses"
@@ -351,12 +351,12 @@ msgstr "%(tournament)s %(round)s @ %(room)s"
 #: notifications/utils.py:157
 #, python-format
 msgid "<li>%(side)s: %(team)s (%(points)d points with %(speaks)s total speaks)"
-msgstr "<li>%(side)s: %(team)s (%(points)d bodov s celkovým skóre %(speaks)s)"
+msgstr "<li>%(side)s: %(team)s (body: %(points)d, rečnícke body spolu: %(speaks)s)"
 
 #: notifications/utils.py:160
 #, python-format
 msgid "<li>%(side)s: %(team)s (%(points)s - %(speaks)s total speaks)"
-msgstr "<li>%(side)s: %(team)s (%(points)s - celkové skóre %(speaks)s)"
+msgstr "<li>%(side)s: %(team)s (%(points)s – rečnícke body spolu: %(speaks)s)"
 
 #: notifications/utils.py:161
 msgid "Win"

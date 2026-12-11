@@ -44,7 +44,7 @@ msgstr "Výsledky rečníkov"
 
 #: participants/templates/DiversityContainer.vue:75
 msgid "speakers with gender data"
-msgstr "výsledky rečníkov s údajmi o pohlaví"
+msgstr "rečníci s údajmi o rode"
 
 #: participants/templates/DiversityContainer.vue:77
 msgid "speaker scores analysed"
@@ -60,7 +60,7 @@ msgstr "Žiadne informácie o pozícii"
 
 #: participants/templates/DiversityContainer.vue:156
 msgid "Adjudicator Results"
-msgstr "Výsledky rozhodcu"
+msgstr "Výsledky rozhodcov"
 
 #: participants/templates/DiversityContainer.vue:160
 msgid "adjudicators with gender data"
