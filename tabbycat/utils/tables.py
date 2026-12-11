@@ -48,6 +48,11 @@ def escape_if_unsafe(s):
     return s if type(s) is SafeString else escape(s)
 
 
+def _ballot_button(text):
+    """Private URL ballot links look like a button so people see they can tap it."""
+    return '<span class="btn btn-outline-primary btn-sm">%s</span>' % text
+
+
 class BaseTableBuilder:
     """Class for building tables that can be easily inserted into Vue tables,
     Designed to be used with VueTableTemplateView.
@@ -979,9 +984,10 @@ class TabbycatTableBuilder(BaseTableBuilder):
                 ballot_links_data.append(_("No scores"))
             else:
                 ballot_links_data.append({
-                    'text': _("View Ballot"),
+                    'text': _ballot_button(_("View Ballot")),
                     'link': reverse_round(
                         'speaker-results-privateurl-scoresheet', debate.round, kwargs={'url_key': self.private_url_key}),
+                    'class': 'no-wrap',
                 })
         self.add_column(ballot_links_header, ballot_links_data)
 
@@ -1017,10 +1023,10 @@ class TabbycatTableBuilder(BaseTableBuilder):
                     if self.tournament.pref('teams_in_debate') == 1:
                         view_name = 'results-privateurl-scoresheet-view-debate'
                         view_kwargs['debate_id'] = debate.id
-                    ballot_links_data.append({
-                        'text': no_ballot if debate.is_bye else _("View Ballot"),
-                        'link': None if debate.is_bye else reverse_round(
-                            view_name, debate.round, kwargs=view_kwargs),
+                    ballot_links_data.append(no_ballot if debate.is_bye else {
+                        'text': _ballot_button(_("View Ballot")),
+                        'link': reverse_round(view_name, debate.round, kwargs=view_kwargs),
+                        'class': 'no-wrap',
                     })
             self.add_column(ballot_links_header, ballot_links_data)
 
