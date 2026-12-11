@@ -52,7 +52,7 @@ msgstr "Bez kategórie"
 
 #: checkins/templates/CheckInStatusContainer.vue:301 checkins/templates/CheckInStatusContainer.vue:323
 msgid "Not Checked In"
-msgstr "Nepotvrdená prítomnosť"
+msgstr "Nepotvrdený príchod"
 
 #: checkins/templates/CheckInStatusContainer.vue:489
 msgid "result"

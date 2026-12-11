@@ -36,7 +36,7 @@ msgstr "Pridať ballot"
 
 #: results/templates/ResultsStats.vue:57
 msgid "Ballot Check-Ins"
-msgstr "Registrácia ballotov"
+msgstr "Príchody ballotov"
 
 #: results/templates/ResultsStats.vue:101
 msgid "Ballot Statuses"

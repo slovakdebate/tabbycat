@@ -391,7 +391,7 @@ msgstr "kompozitný"
 
 #: participants/models.py:280
 msgid "bye"
-msgstr "bye"
+msgstr "stojí"
 
 #: participants/models.py:283
 msgid "type"

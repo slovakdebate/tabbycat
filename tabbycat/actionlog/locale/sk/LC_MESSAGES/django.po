@@ -127,16 +127,16 @@ msgstr ""
 #: actionlog/models.py:50
 msgid "Generated check in identifiers for adjudicators"
 msgstr ""
-"Vygenerované identifikátory kontroly prítomnosti pre rozhodcov/rozhodkyne"
+"Vygenerované identifikátory príchodu pre rozhodcov/rozhodkyne"
 
 #: actionlog/models.py:51
 msgid "Generated check in identifiers for speakers"
 msgstr ""
-"Vygenerované identifikátory kontroly prítomnosti pre rečníkov/rečníčky"
+"Vygenerované identifikátory príchodu pre rečníkov/rečníčky"
 
 #: actionlog/models.py:52
 msgid "Generated check in identifiers for rooms"
-msgstr "Vygenerované identifikátory kontroly prítomnosti pre miestnosti"
+msgstr "Vygenerované identifikátory príchodu pre miestnosti"
 
 #: actionlog/models.py:53
 msgid "Edited adjudicator-adjudicator conflicts"

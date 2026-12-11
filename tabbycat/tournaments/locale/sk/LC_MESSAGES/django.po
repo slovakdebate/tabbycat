@@ -429,7 +429,7 @@ msgstr "Postupová kategória musí patriť k rovnakému turnaju."
 
 #: tournaments/models.py:704
 msgid "Check-in"
-msgstr "Check-in"
+msgstr "Príchod"
 
 #: tournaments/models.py:705
 msgid "Briefing"
@@ -759,7 +759,7 @@ msgstr "Harmonogram"
 
 #: tournaments/templates/public_tournament_index.html:134
 msgid "Check-Ins"
-msgstr "Check-iny"
+msgstr "Príchody"
 
 #: tournaments/templates/public_tournament_index.html:140
 msgid "Results"
@@ -1427,7 +1427,7 @@ msgstr "K%(slot)-d%(panel)s"
 
 #: tournaments/utils.py:170
 msgid "bye"
-msgstr "bye"
+msgstr "stojí"
 
 #: tournaments/utils.py:172 tournaments/utils.py:179
 #, python-format

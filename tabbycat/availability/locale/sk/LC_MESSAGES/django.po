@@ -174,11 +174,11 @@ msgstr "Zrušiť výber"
 
 #: availability/templates/base_availability.html:40
 msgid "Check-Ins"
-msgstr "Prihlásenia"
+msgstr "Príchody"
 
 #: availability/templates/base_availability.html:41
 msgid "Check In All Breaking"
-msgstr "Prihlásiť všetkých postupujúcich"
+msgstr "Potvrdiť príchod všetkým postupujúcim"
 
 #: availability/templates/base_availability.html:42
 msgid "Copy from Previous"
@@ -412,7 +412,7 @@ msgstr "Aktívny v %(prev_round)s"
 
 #: availability/views.py:218
 msgid "Checked-In"
-msgstr "Prihlásený"
+msgstr "Príchod potvrdený"
 
 #: availability/views.py:233
 msgid "Team Availability"
@@ -448,15 +448,15 @@ msgstr "Aktualizácia niektorých alebo všetkých dostupností zlyhala kvôli c
 
 #: availability/views.py:328
 msgid "Checked in all teams, adjudicators and rooms."
-msgstr "Prihlásené všetky tímy, rozhodcovia a miestnosti."
+msgstr "Potvrdený príchod všetkých tímov, rozhodcov a miestností."
 
 #: availability/views.py:335
 msgid "Checked in all breaking adjudicators."
-msgstr "Prihlásení všetci postupujúci rozhodcovia."
+msgstr "Potvrdený príchod všetkých postupujúcich rozhodcov."
 
 #: availability/views.py:343
 msgid "Checked in all teams, adjudicators and rooms from previous round."
-msgstr "Prihlásené všetky tímy, rozhodcovia a miestnosti z predchádzajúceho kola."
+msgstr "Potvrdený príchod všetkých tímov, rozhodcov a miestností z predchádzajúceho kola."
 
 #: availability/views.py
 msgid "Trainee: marked as always trainee"

@@ -218,11 +218,11 @@ msgstr "Prevziať z príchodov"
 
 #: templates/tables/CheckboxTablesContainer.vue:191
 msgid " Set Checked-In as Available"
-msgstr " Označiť prítomných ako dostupných"
+msgstr " Označiť tých s potvrdeným príchodom ako dostupných"
 
 #: templates/tables/CheckboxTablesContainer.vue:197
 msgid " Set Not Checked-In as Unavailable"
-msgstr " Označiť neprítomných ako nedostupných"
+msgstr " Označiť tých bez potvrdeného príchodu ako nedostupných"
 
 #: templates/components/AdjudicatorStatusBadges.vue
 msgid "Participating remotely"

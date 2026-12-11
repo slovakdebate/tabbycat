@@ -20,8 +20,8 @@
   django.catalog = django.catalog || {};
   
   const newcatalog = {
-    " Set Checked-In as Available": " Ozna\u010di\u0165 pr\u00edtomn\u00fdch ako dostupn\u00fdch",
-    " Set Not Checked-In as Unavailable": " Ozna\u010di\u0165 nepr\u00edtomn\u00fdch ako nedostupn\u00fdch",
+    " Set Checked-In as Available": " Ozna\u010di\u0165 t\u00fdch s potvrden\u00fdm pr\u00edchodom ako dostupn\u00fdch",
+    " Set Not Checked-In as Unavailable": " Ozna\u010di\u0165 t\u00fdch bez potvrden\u00e9ho pr\u00edchodu ako nedostupn\u00fdch",
     "%(sel)s of %(cnt)s selected": [
       "%(sel)s z %(cnt)s vybran\u00e9",
       "%(sel)s z %(cnt)s vybran\u00e9",
@@ -69,7 +69,7 @@
     "Auto-allocate will remove adjudicators from all debates\n        and create new panels in their place.": "Automatick\u00e9 pridelenie odstr\u00e1ni rozhodcov zo v\u0161etk\u00fdch deb\u00e1t a vytvor\u00ed nov\u00e9 panely na ich mieste.",
     "Available %s": "Dostupn\u00e9 %s",
     "A\u2013Z": "A\u2013Z",
-    "Ballot Check-Ins": "Registr\u00e1cia ballotov",
+    "Ballot Check-Ins": "Pr\u00edchody ballotov",
     "Ballot Statuses": "Stavy ballotov",
     "Ballots Status": "Stav ballotov",
     "By ": "Pod\u013ea ",
@@ -170,7 +170,7 @@
     "No schedule events yet": "Zatia\u013e tu nie s\u00fa \u017eiadne udalosti",
     "No, I am submitting feedback on:": "Nie, odosielam sp\u00e4tn\u00fa v\u00e4zbu na:",
     "Noon": "Poludnie",
-    "Not Checked In": "Nepotvrden\u00e1 pr\u00edtomnos\u0165",
+    "Not Checked In": "Nepotvrden\u00fd pr\u00edchod",
     "Note that 'liveness' doesn't factor in special rules other than a\n                              strict mathematical break. Be sure to double-check the results": "Upozornenie: liveness nezoh\u013ead\u0148uje \u0161peci\u00e1lne pravidl\u00e1, iba \u010disto matematick\u00fd postup. V\u00fdsledky si rad\u0161ej e\u0161te raz skontroluj.",
     "Note: You are %s hour ahead of server time.": [
       "Pozn\u00e1mka: Ste %s hodinu pred \u010dasom servera.",

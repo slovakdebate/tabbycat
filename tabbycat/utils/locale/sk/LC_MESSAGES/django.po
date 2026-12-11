@@ -143,7 +143,7 @@ msgstr "Zobraziť ballot debaty"
 
 #: utils/tables.py:447 utils/tables.py:1082
 msgid "Bye"
-msgstr "Bye"
+msgstr "Stojí"
 
 #: utils/tables.py:448 utils/tables.py:452
 msgid "Team was given a bye"
@@ -341,7 +341,7 @@ msgstr "TBC"
 
 #: utils/tables.py:1084
 msgid "Team was given a bye this round"
-msgstr "Tím mal v tomto kole bye"
+msgstr "Tím v tomto kole stojí"
 
 #: utils/tables.py:1116
 msgid "Team iron-personed this round and the last."

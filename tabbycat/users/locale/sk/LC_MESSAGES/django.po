@@ -76,7 +76,7 @@ msgstr "Postupy"
 
 #: users/forms.py:141
 msgid "Check-Ins and Private URLs"
-msgstr "Check-iny a súkromné URL"
+msgstr "Príchody a súkromné URL"
 
 #: users/forms.py:149
 msgid "Rounds and Schedule"

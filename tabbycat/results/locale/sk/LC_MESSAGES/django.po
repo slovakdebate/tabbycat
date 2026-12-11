@@ -742,7 +742,7 @@ msgstr "Zobraziť pairing"
 
 #: results/templates/admin_results.html:9
 msgid "Check-In Ballots"
-msgstr "Check-in ballotov"
+msgstr "Príchody ballotov"
 
 #: results/templates/admin_results.html:16
 #, python-format
@@ -799,7 +799,7 @@ msgstr "Dokončiť kolo"
 
 #: results/templates/admin_results.html:103
 msgid "This page automatically updates with the new ballot entries and checkins as they occur. You will, however, need to reload it once all ballots are completed in order to advance the round."
-msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a check-inoch. Keď budú všetky balloty dokončené, stránku bude potrebné znovu načítať, aby bolo možné posunúť kolo ďalej."
+msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a príchodoch. Keď budú všetky balloty dokončené, stránku bude potrebné znovu načítať, aby bolo možné posunúť kolo ďalej."
 
 #: results/templates/admin_results.html:115
 #, python-format
@@ -878,7 +878,7 @@ msgstr "Zadať výsledky"
 
 #: results/templates/assistant_results.html:12
 msgid "This page automatically updates with the new ballot entries and checkins as they occur."
-msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a check-inoch."
+msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a príchodoch."
 
 #: results/templates/assistant_results.html:16
 msgid "Currently there are no motions entered for this round, so debate results cannot be entered. Please ask an administrator to add motions."
