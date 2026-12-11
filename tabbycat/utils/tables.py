@@ -50,7 +50,7 @@ def escape_if_unsafe(s):
 
 def _ballot_button(text):
     """Private URL ballot links look like a button so people see they can tap it."""
-    return '<span class="btn btn-primary btn-sm">%s</span>' % text
+    return '<span class="btn btn-outline-primary btn-sm">%s</span>' % text
 
 
 class BaseTableBuilder:
