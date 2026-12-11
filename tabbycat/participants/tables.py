@@ -87,6 +87,8 @@ class AdjudicatorDebateTable:
         populate_confirmed_ballots(debates, motions=True, results=True)
 
         table.add_round_column([debate.round for debate in debates])
+        if table.private_url:  # keep the ballot button visible on narrow screens
+            table.add_debate_ballot_link_column(debates)
         if view.tournament.pref('teams_in_debate') == 1:
             n_cols = len(view.tournament.sides)
         else:
@@ -99,7 +101,8 @@ class AdjudicatorDebateTable:
         if table.admin or view.tournament.pref('public_motions'):
             table.add_debate_motion_column(debates)
 
-        table.add_debate_ballot_link_column(debates)
+        if not table.private_url:
+            table.add_debate_ballot_link_column(debates)
         return table
 
 
@@ -139,6 +142,8 @@ class TeamDebateTable:
 
         table.add_round_column([debate.round for debate in debates])
         table.add_debate_result_by_team_column(teamscores)
+        if table.private_url and tournament.pref('private_ballots_released'):
+            table.add_speaker_debate_ballot_link_column(debates)  # visible on narrow screens
         table.add_cumulative_team_points_column(teamscores)
         speaks_access = table.admin and has_permission(view.request.user, Permission.VIEW_SPEAKERSSTANDINGS, tournament)
         speaks_public = tournament.pref('all_results_released') and tournament.pref('speaker_tab_released') and tournament.pref('speaker_tab_limit') == 0
@@ -152,7 +157,5 @@ class TeamDebateTable:
 
         if not table.private_url:
             table.add_debate_ballot_link_column(debates)
-        elif tournament.pref('private_ballots_released'):
-            table.add_speaker_debate_ballot_link_column(debates)
 
         return table
