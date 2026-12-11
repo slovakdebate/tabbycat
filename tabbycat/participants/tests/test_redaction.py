@@ -71,7 +71,7 @@ class RecordRedactionTests(SimpleTestCase):
             table.add_speaker_debate_ballot_link_column(debates)
         self.assertEqual(table.data[0][0], {'text': 'No ballot'})
         cell = table.data[1][0]
-        self.assertIn('btn btn-primary btn-sm', cell['text'])
+        self.assertIn('btn btn-outline-primary btn-sm', cell['text'])
         self.assertEqual(cell['link'], '/x/')
         self.assertEqual(cell['class'], 'no-wrap')
 
