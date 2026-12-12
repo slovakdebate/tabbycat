@@ -1,7 +1,15 @@
 {% extends "tables/base_vue_table.html" %}
 {% load debate_tags i18n %}
 
-{% block page-subnav-sections %}<div class="btn-group flex-wrap"></div>{% endblock %}
+{% block page-subnav-sections %}
+<div class="btn-group flex-wrap">
+  {% if request.GET.emails == "1" %}
+    <a class="btn btn-outline-primary" href="?">{% trans "Hide emails" %}</a>
+  {% else %}
+    <a class="btn btn-outline-primary" href="?emails=1">{% trans "Show emails" %}</a>
+  {% endif %}
+</div>
+{% endblock %}
 {% block page-subnav-actions %}
 <div class="btn-group flex-wrap">
   <div class="btn btn-outline-primary disabled">{% trans "Questions for" %}</div>

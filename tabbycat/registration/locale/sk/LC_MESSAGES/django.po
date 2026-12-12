@@ -1014,3 +1014,11 @@ msgstr "Čistý prírastok rozhodcov"
 
 #~ msgid "alternative syntax"
 #~ msgstr "alternatívny zápis"
+
+#: registration/templates/answer_tables/teams.html
+msgid "Hide emails"
+msgstr "Skryť e-maily"
+
+#: registration/templates/answer_tables/teams.html
+msgid "Show emails"
+msgstr "Zobraziť e-maily"
