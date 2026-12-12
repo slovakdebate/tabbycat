@@ -1122,11 +1122,18 @@ class TeamRegistrationTableView(TournamentMixin, AdministratorMixin, VueTableTem
 
         handle_question_columns(table, teams)
 
-        for i in range(self.tournament.pref('speakers_in_team')):
-            table.add_column({'key': 'spk-%d' % i, 'title': _("Speaker %d") % (i+1,)}, [get_speaker(team, i).name for team in teams])
-            table.add_column({'key': 'email-%d' % i, 'title': _("Email")}, [get_speaker(team, i).email for team in teams])
+        # Teams may register more speakers than the pref (e.g. reserves); show them all
+        n_speakers = max([self.tournament.pref('speakers_in_team')] + [len(team.speakers) for team in teams])
+        show_emails = self.request.GET.get('emails') == '1'
+        for i in range(n_speakers):
+            speakers = [get_speaker(team, i) for team in teams]
+            table.add_column({'key': 'spk-%d' % i, 'title': _("Speaker %d") % (i+1,)}, [
+                {'text': s.name, 'link': 'mailto:%s' % s.email} if s.email and not show_emails else s.name
+                for s in speakers])
+            if show_emails:
+                table.add_column({'key': 'email-%d' % i, 'title': _("Email")}, [s.email for s in speakers])
 
-            handle_question_columns(table, [get_speaker(team, i) for team in teams], questions=spk_questions, suffix=i)
+            handle_question_columns(table, speakers, questions=spk_questions, suffix=i)
 
         return table
 
