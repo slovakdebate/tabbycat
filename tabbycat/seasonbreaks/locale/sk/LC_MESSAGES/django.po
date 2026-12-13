@@ -1458,3 +1458,31 @@ msgstr "Zaradené"
 #: seasonbreaks/templates/seasonbreaks/overview.html:114
 msgid "Sent"
 msgstr "Odoslané"
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speaker ranking"
+msgstr "Poradie rečníkov"
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Live speaker ranking from each speaker's best N−1 frozen counting tournaments in public regions (same rule as teams), by total, then average, then trimmed total. Reply speeches are not included. Admin only."
+msgstr "Live poradie rečníkov z ich N−1 najlepších zmrazených započítavaných turnajov vo verejných regiónoch (rovnaké pravidlo ako pri tímoch), podľa súčtu, potom priemeru, potom orezaného súčtu. Replikové prejavy sa nezapočítavajú. Len pre adminov."
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speaker"
+msgstr "Rečník"
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Average"
+msgstr "Priemer"
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speeches"
+msgstr "Prejavy"
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "No speaker scores from frozen tournaments yet."
+msgstr "Zatiaľ nie sú žiadne rečnícke skóre zo zmrazených turnajov."
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Trimmed total"
+msgstr "Orezaný súčet"

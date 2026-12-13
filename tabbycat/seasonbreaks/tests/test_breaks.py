@@ -3,12 +3,15 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils.translation import gettext as _
 
-from participants.models import Team
-from tournaments.models import Tournament
+from draw.models import Debate, DebateTeam
+from draw.types import DebateSide
+from participants.models import Speaker, Team
+from results.models import BallotSubmission, SpeakerScore
+from tournaments.models import Round, Tournament
 
-from ..models import (BreakCutoffAdvancement, BreakLeague, BreakRegion, BreakSeason, BreakSpeaker, BreakSpeakerTournamentParticipation, BreaksPermission, BreakTeam, BreakTeamLink,
+from ..models import (BreakCutoffAdvancement, BreakLeague, BreakRegion, BreakSeason, BreakSpeaker, BreakSpeakerLink, BreakSpeakerTournamentParticipation, BreaksPermission, BreakTeam, BreakTeamLink,
                       BreakTeamTournamentResult, BreakTournament, GlobalBreaksPermission)
-from ..services import calculate_rankings, calculate_region_quotas, prune_unused_break_identities, publish_public_breaks_snapshot, reassign_break_team_link
+from ..services import calculate_global_speaker_ranking, calculate_rankings, calculate_region_quotas, prune_unused_break_identities, publish_public_breaks_snapshot, reassign_break_team_link
 
 
 class BreaksPermissionTests(TestCase):
@@ -505,6 +508,52 @@ class BreaksCalculationTests(TestCase):
         response = self.client.get(url)
         self.assertEqual([row['team'] for row in response.context['rows']], ['East A'])
         self.assertNotContains(response, 'West A')
+
+    def test_global_speaker_ranking_uses_best_n_minus_one_tournaments_and_tiebreaks(self):
+        def speak(break_tournament, speaker_name, scores, identity=None):
+            tournament = break_tournament.tournament
+            team = Team.objects.create(tournament=tournament, reference=speaker_name, short_reference=speaker_name)
+            speaker = Speaker.objects.create(team=team, name=speaker_name)
+            identity = identity or BreakSpeaker.objects.create(season=self.season, name=speaker_name)
+            BreakSpeakerLink.objects.create(season=self.season, break_speaker=identity, speaker=speaker)
+            rnd, _ = Round.objects.get_or_create(tournament=tournament, seq=1, defaults={'stage': Round.Stage.PRELIMINARY})
+            debate = Debate.objects.create(round=rnd)
+            debate_team = DebateTeam.objects.create(debate=debate, team=team, side=DebateSide.AFF)
+            ballot = BallotSubmission.objects.create(debate=debate, confirmed=True)
+            for position, score in scores:
+                SpeakerScore.objects.create(ballot_submission=ballot, debate_team=debate_team,
+                                            speaker=speaker, score=score, position=position)
+            return identity
+
+        for bt in (self.bt_w1, self.bt_w2, self.bt_e1):
+            bt.frozen_at = '2026-01-01T00:00Z'
+            bt.save(update_fields=['frozen_at'])
+        unfrozen = BreakTournament.objects.create(
+            season=self.season, region=self.west, seq=5,
+            tournament=Tournament.objects.create(name='West 3', short_name='W3', slug='w3'))
+        anna = speak(self.bt_w1, 'Anna', [(1, 80), (4, 40)])  # position 4 = reply, ignored
+        speak(self.bt_e1, 'Anna E', [(1, 76)], identity=anna)  # same season identity
+        speak(self.bt_w2, 'Anna W2', [(1, 70)], identity=anna)  # 3rd-best tournament, dropped
+        speak(self.bt_e1, 'Boris', [(1, 79), (2, 75), (3, 81)])
+        speak(self.bt_e1, 'Cyril', [(1, 50), (2, 50), (3, 56)])  # ties Anna on total, lower average
+        speak(unfrozen, 'Unfrozen', [(1, 99)])
+        speak(self.bt_open, 'Open', [(1, 99)])  # not counting
+
+        rows = calculate_global_speaker_ranking(self.season)
+        self.assertEqual([(r['speaker'], r['total'], r['trimmed_total'], r['speeches']) for r in rows], [
+            ('Boris', 235.0, 79.0, 3),
+            ('Anna', 156.0, 156.0, 2),
+            ('Cyril', 156.0, 50.0, 3),
+        ])
+        self.assertEqual(rows[1]['average'], 78.0)
+        self.assertEqual(rows[1]['region'], 'East, West')
+        self.assertEqual(rows[1]['participations'], 3)
+
+        # West expects 4 tournaments -> best 3 count, so Anna's 70 is added back.
+        self.west.expected_tournaments = 4
+        self.west.save(update_fields=['expected_tournaments'])
+        anna_row = next(r for r in calculate_global_speaker_ranking(self.season) if r['speaker'] == 'Anna')
+        self.assertEqual((anna_row['total'], anna_row['speeches']), (226.0, 3))
 
 
 class BreakCutoffTieTests(TestCase):
