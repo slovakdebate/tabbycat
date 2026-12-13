@@ -1486,3 +1486,7 @@ msgstr "Zatiaľ nie sú žiadne rečnícke skóre zo zmrazených turnajov."
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html
 msgid "Trimmed total"
 msgstr "Orezaný súčet"
+
+#: seasonbreaks/views.py
+msgid "Cross-region speaker ranking"
+msgstr "Poradie rečníkov naprieč regiónmi"

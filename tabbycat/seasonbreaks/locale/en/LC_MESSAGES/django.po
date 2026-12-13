@@ -1482,3 +1482,7 @@ msgstr ""
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html
 msgid "Trimmed total"
 msgstr ""
+
+#: seasonbreaks/views.py
+msgid "Cross-region speaker ranking"
+msgstr ""

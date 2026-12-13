@@ -549,11 +549,43 @@ class BreaksCalculationTests(TestCase):
         self.assertEqual(rows[1]['region'], 'East, West')
         self.assertEqual(rows[1]['participations'], 3)
 
+        self.assertEqual([(r['rank'], r['tied']) for r in rows], [(1, False), (2, False), (3, False)])
+
         # West expects 4 tournaments -> best 3 count, so Anna's 70 is added back.
         self.west.expected_tournaments = 4
         self.west.save(update_fields=['expected_tournaments'])
         anna_row = next(r for r in calculate_global_speaker_ranking(self.season) if r['speaker'] == 'Anna')
         self.assertEqual((anna_row['total'], anna_row['speeches']), (226.0, 3))
+
+    def test_global_speaker_ranking_shares_rank_on_full_tie_and_has_own_page(self):
+        self.bt_w1.frozen_at = '2026-01-01T00:00Z'
+        self.bt_w1.save(update_fields=['frozen_at'])
+        rnd = Round.objects.create(tournament=self.tournament_w1, seq=1, stage=Round.Stage.PRELIMINARY)
+        for name, score in [('Top', 80), ('Eva', 76), ('Adam', 76), ('Last', 70)]:
+            team = Team.objects.create(tournament=self.tournament_w1, reference=name, short_reference=name)
+            speaker = Speaker.objects.create(team=team, name=name)
+            BreakSpeakerLink.objects.create(season=self.season, speaker=speaker,
+                                            break_speaker=BreakSpeaker.objects.create(season=self.season, name=name))
+            debate = Debate.objects.create(round=rnd)
+            debate_team = DebateTeam.objects.create(debate=debate, team=team, side=DebateSide.AFF)
+            ballot = BallotSubmission.objects.create(debate=debate, confirmed=True)
+            SpeakerScore.objects.create(ballot_submission=ballot, debate_team=debate_team,
+                                        speaker=speaker, score=score, position=1)
+
+        rows = calculate_global_speaker_ranking(self.season)
+        self.assertEqual([(r['speaker'], r['rank'], r['tied']) for r in rows], [
+            ('Top', 1, False), ('Adam', 2, True), ('Eva', 2, True), ('Last', 4, False),
+        ])
+
+        user = get_user_model().objects.create_user(username='breaks-spk', password='pw')
+        GlobalBreaksPermission.objects.create(user=user, permission=BreaksPermission.VIEW)
+        self.client.force_login(user)
+        response = self.client.get(reverse('seasonbreaks-speaker-ranking', kwargs={'season_slug': self.season.slug}))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<td>2=</td>', count=2)
+        self.assertContains(response, '<td>4</td>')
+        global_page = self.client.get(reverse('seasonbreaks-global-ranking', kwargs={'season_slug': self.season.slug}))
+        self.assertNotIn('speaker_rows', global_page.context)
 
 
 class BreakCutoffTieTests(TestCase):
