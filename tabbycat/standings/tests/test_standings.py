@@ -12,8 +12,8 @@ from draw.types import DebateSide
 from options.presets import SDLFormatPreferences
 from participants.models import Adjudicator, Institution, Speaker, Team
 from results.bye_scores import refresh_bye_ballots, refresh_forfeit_ballots, sync_forfeit_ballot
-from results.utils import readable_ballotsub_result
 from results.models import BallotSubmission, CrossExamination, CrossExaminationScore, SpeakerScore, TeamScore
+from results.utils import readable_ballotsub_result
 from tournaments.models import Round, Tournament
 from utils.tables import TabbycatTableBuilder
 from utils.tests import suppress_logs
