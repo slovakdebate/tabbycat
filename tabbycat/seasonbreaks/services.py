@@ -730,9 +730,20 @@ def calculate_global_speaker_ranking(season: BreakSeason, regions=None) -> list[
             'speeches': len(speeches),
             'participations': len(entry['tournaments']),
         })
+
+    def performance(row):
+        return (row['total'], row['average'], row['trimmed_total'])
+
     rows.sort(key=lambda row: (-row['total'], -row['average'], -row['trimmed_total'], row['speaker']))
-    for rank, row in enumerate(rows, start=1):
-        row['rank'] = rank
+    # Speakers equal on all three metrics share a rank, shown as "2=", and the
+    # next rank skips ahead, as in Tabbycat's standings.
+    counts = defaultdict(int)
+    for row in rows:
+        counts[performance(row)] += 1
+    for index, row in enumerate(rows):
+        same_as_previous = index and performance(row) == performance(rows[index - 1])
+        row['rank'] = rows[index - 1]['rank'] if same_as_previous else index + 1
+        row['tied'] = counts[performance(row)] > 1
     return rows
 
 

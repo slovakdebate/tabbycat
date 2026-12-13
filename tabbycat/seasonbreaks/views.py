@@ -82,6 +82,7 @@ def season_tabs(season):
         (_("Quotas"), reverse('seasonbreaks-quotas', kwargs={'season_slug': season.slug}), 'quotas'),
         (_("Rankings"), reverse('seasonbreaks-rankings', kwargs={'season_slug': season.slug}), 'rankings'),
         (_("Global ranking"), reverse('seasonbreaks-global-ranking', kwargs={'season_slug': season.slug}), 'global-ranking'),
+        (_("Speaker ranking"), reverse('seasonbreaks-speaker-ranking', kwargs={'season_slug': season.slug}), 'speaker-ranking'),
         (_("Adjudicators"), reverse('seasonbreaks-adjudicators', kwargs={'season_slug': season.slug}), 'adjudicators'),
         (_("Access"), reverse('seasonbreaks-access'), 'access'),
     ]
@@ -116,6 +117,8 @@ def season_nav_groups(season):
                 _("Team rankings and eligibility")),
             (_("Global ranking"), reverse('seasonbreaks-global-ranking', kwargs={'season_slug': season.slug}),
                 'global-ranking', _("Cross-region ranking preview")),
+            (_("Speaker ranking"), reverse('seasonbreaks-speaker-ranking', kwargs={'season_slug': season.slug}),
+                'speaker-ranking', _("Cross-region speaker ranking")),
         ]),
         ('adjudicators', _("Adjudicators"), reverse('seasonbreaks-adjudicators', kwargs={'season_slug': season.slug}), [
             (_("Adjudicators"), reverse('seasonbreaks-adjudicators', kwargs={'season_slug': season.slug}), 'adjudicators',
@@ -726,8 +729,16 @@ class SeasonGlobalRankingView(SeasonMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         kwargs['rows'] = calculate_global_ranking(self.season)
-        kwargs['speaker_rows'] = calculate_global_speaker_ranking(self.season)
         kwargs['active_tab'] = 'global-ranking'
+        return super().get_context_data(**kwargs)
+
+
+class SeasonSpeakerRankingView(SeasonMixin, TemplateView):
+    template_name = 'seasonbreaks/speaker_ranking.html'
+
+    def get_context_data(self, **kwargs):
+        kwargs['speaker_rows'] = calculate_global_speaker_ranking(self.season)
+        kwargs['active_tab'] = 'speaker-ranking'
         return super().get_context_data(**kwargs)
 
 
