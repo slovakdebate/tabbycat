@@ -20,4 +20,45 @@
       {% include "seasonbreaks/public_table.html" with rows=rows include_region=True %}
     </div>
   </div>
+
+  <div class="card mt-4">
+    <div class="card-header">
+      <h4 class="mb-0">{% trans "Speaker ranking" %}</h4>
+      <span class="text-muted small">
+        {% trans "Live speaker ranking from each speaker's best N−1 frozen counting tournaments in public regions (same rule as teams), by total, then average, then trimmed total. Reply speeches are not included. Admin only." %}
+      </span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <thead>
+          <tr>
+            <th>{% trans "Rank" %}</th>
+            <th>{% trans "Speaker" %}</th>
+            <th>{% trans "Region" %}</th>
+            <th class="text-right">{% trans "Total" %}</th>
+            <th class="text-right">{% trans "Average" %}</th>
+            <th class="text-right">{% trans "Trimmed total" %}</th>
+            <th class="text-right">{% trans "Speeches" %}</th>
+            <th class="text-right">{% trans "Participations" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in speaker_rows %}
+            <tr>
+              <td>{{ row.rank }}</td>
+              <td>{{ row.speaker }}</td>
+              <td>{{ row.region }}</td>
+              <td class="text-right">{{ row.total|floatformat:"-2" }}</td>
+              <td class="text-right">{{ row.average|floatformat:2 }}</td>
+              <td class="text-right">{{ row.trimmed_total|floatformat:"-2" }}</td>
+              <td class="text-right">{{ row.speeches }}</td>
+              <td class="text-right">{{ row.participations }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="8" class="text-muted">{% trans "No speaker scores from frozen tournaments yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
 {% endblock %}

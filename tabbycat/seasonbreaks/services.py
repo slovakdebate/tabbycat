@@ -492,20 +492,27 @@ def _team_eligible_speakers(team: BreakTeam, region: BreakRegion) -> list[str]:
     )
 
 
+def _region_required_tournaments(season: BreakSeason, region: BreakRegion) -> int:
+    """N-1, the number of best results that count in a region.
+
+    N is the number of tournaments the region is expected to run this season
+    (set per region). Falling back to the count of counting tournaments
+    already added keeps the old behaviour for regions that leave it at 0.
+    Using the expected N lets the best N-1 rule produce a meaningful live
+    ranking before every tournament has been frozen.
+    """
+    expected_tournaments = region.expected_tournaments or BreakTournament.objects.filter(
+        season=season, region=region, counts_for_break=True,
+    ).count()
+    return max(expected_tournaments - 1, 0)
+
+
 def calculate_rankings(season: BreakSeason) -> dict[int, list[dict]]:
     quotas = {quota.region.id: quota.allocated for quota in calculate_region_quotas(season)}
     rankings = {}
 
     for region in season.regions.all():
-        # N is the number of tournaments the region is expected to run this
-        # season (set per region). Falling back to the count of counting
-        # tournaments already added keeps the old behaviour for regions that
-        # leave it at 0. Using the expected N lets the best N-1 rule produce a
-        # meaningful live ranking before every tournament has been frozen.
-        expected_tournaments = region.expected_tournaments or BreakTournament.objects.filter(
-            season=season, region=region, counts_for_break=True,
-        ).count()
-        required_tournaments = max(expected_tournaments - 1, 0)
+        required_tournaments = _region_required_tournaments(season, region)
         result_limit = required_tournaments if required_tournaments else None
 
         team_ids = BreakTeamTournamentResult.objects.filter(
@@ -660,6 +667,73 @@ def calculate_global_ranking(season: BreakSeason, regions=None) -> list[dict]:
     if regions is None:
         regions = list(season.regions.filter(public_visible=True))
     return _global_ranking_rows(calculate_rankings(season), regions)
+
+
+def _trimmed_total(scores: list[float]) -> float:
+    """Total minus the highest and lowest speech; plain total for <= 2 speeches.
+
+    Same rule as standings' TrimmedTotalSpeakerScoreMetricAnnotator.
+    """
+    total = sum(scores)
+    return total - max(scores) - min(scores) if len(scores) > 2 else total
+
+
+def calculate_global_speaker_ranking(season: BreakSeason, regions=None) -> list[dict]:
+    """Live speaker ranking across frozen counting tournaments in public regions.
+
+    Scores are read from confirmed prelim ballots (freezing stores no speaker
+    scores) and merged per season speaker identity. Like Tabbycat's speaker
+    tab, ghost (iron-person duplicate) and reply speeches are left out.
+    Like teams, only a speaker's best N-1 tournaments (by tournament total)
+    count, N-1 being the largest among the regions they spoke in (0 = all).
+    Ranked by total, then average, then trimmed total.
+    """
+    if regions is None:
+        regions = list(season.regions.filter(public_visible=True))
+    break_tournaments = BreakTournament.objects.filter(
+        season=season, region__in=regions, counts_for_break=True, frozen_at__isnull=False,
+    ).select_related('tournament', 'region')
+    limits = {region.id: _region_required_tournaments(season, region) for region in regions}
+
+    # break_speaker_id -> {'speaker': name, 'tournaments': {break_tournament: [scores]}}
+    speakers = {}
+    for break_tournament in break_tournaments:
+        tournament = break_tournament.tournament
+        scores = SpeakerScore.objects.filter(
+            ballot_submission__confirmed=True,
+            ballot_submission__discarded=False,
+            debate_team__debate__round__tournament=tournament,
+            debate_team__debate__round__stage=Round.Stage.PRELIMINARY,
+            ghost=False,
+            position__lte=tournament.last_substantive_position,
+            speaker__break_links__season=season,
+        ).exclude(debate_team__side=DebateSide.BYE).values_list(
+            'speaker__break_links__break_speaker_id', 'speaker__break_links__break_speaker__name', 'score')
+        for break_speaker_id, name, score in scores:
+            entry = speakers.setdefault(break_speaker_id, {'speaker': name, 'tournaments': defaultdict(list)})
+            entry['tournaments'][break_tournament].append(float(score))
+
+    rows = []
+    for entry in speakers.values():
+        best = sorted(entry['tournaments'].items(),
+                      key=lambda item: (sum(item[1]), sum(item[1]) / len(item[1])), reverse=True)
+        limit = max(limits[bt.region_id] for bt in entry['tournaments'])
+        counted = best[:limit] if limit else best
+        speeches = [score for _, scores in counted for score in scores]
+        total = sum(speeches)
+        rows.append({
+            'speaker': entry['speaker'],
+            'region': ", ".join(sorted({bt.region.name for bt, _ in counted})),
+            'total': total,
+            'average': total / len(speeches),
+            'trimmed_total': _trimmed_total(speeches),
+            'speeches': len(speeches),
+            'participations': len(entry['tournaments']),
+        })
+    rows.sort(key=lambda row: (-row['total'], -row['average'], -row['trimmed_total'], row['speaker']))
+    for rank, row in enumerate(rows, start=1):
+        row['rank'] = rank
+    return rows
 
 
 def build_public_breaks_snapshot(season: BreakSeason, published_at=None) -> dict:

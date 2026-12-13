@@ -1454,3 +1454,31 @@ msgstr ""
 #: seasonbreaks/templates/seasonbreaks/overview.html:114
 msgid "Sent"
 msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speaker ranking"
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Live speaker ranking from each speaker's best N−1 frozen counting tournaments in public regions (same rule as teams), by total, then average, then trimmed total. Reply speeches are not included. Admin only."
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speaker"
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Average"
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Speeches"
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "No speaker scores from frozen tournaments yet."
+msgstr ""
+
+#: seasonbreaks/templates/seasonbreaks/global_ranking.html
+msgid "Trimmed total"
+msgstr ""
