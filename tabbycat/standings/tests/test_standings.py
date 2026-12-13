@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from django.db import connection
 from django.test import SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
+from django.utils import translation
 
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate, DebateTeam
@@ -11,6 +12,7 @@ from draw.types import DebateSide
 from options.presets import SDLFormatPreferences
 from participants.models import Adjudicator, Institution, Speaker, Team
 from results.bye_scores import refresh_bye_ballots, refresh_forfeit_ballots, sync_forfeit_ballot
+from results.utils import readable_ballotsub_result
 from results.models import BallotSubmission, CrossExamination, CrossExaminationScore, SpeakerScore, TeamScore
 from tournaments.models import Round, Tournament
 from utils.tables import TabbycatTableBuilder
@@ -696,7 +698,7 @@ class TestByeAverageScores(TestCase):
         aff_dt = DebateTeam.objects.create(debate=debate, team=aff_team, side=DebateSide.AFF)
         neg_dt = DebateTeam.objects.create(debate=debate, team=neg_team, side=DebateSide.NEG)
         ballotsub = BallotSubmission.objects.create(debate=debate, confirmed=True, forfeit=True)
-        sync_forfeit_ballot(ballotsub, forfeiting_side)
+        sync_forfeit_ballot(ballotsub, forfeiting_side if isinstance(forfeiting_side, set) else {forfeiting_side})
         return debate, ballotsub, aff_dt, neg_dt
 
     def test_first_round_bye_uses_global_defaults(self):
@@ -964,6 +966,23 @@ class TestByeAverageScores(TestCase):
         self.assertFalse(loser_score.win)
         self.assertTrue(all(score == 0 for score in loser_speakers.values()))
         self.assertEqual(0, loser_cross_total)
+
+    def test_double_forfeit_zeroes_both_teams_and_survives_refresh(self):
+        _, ballotsub, aff_dt, neg_dt = self._add_forfeit_debate(
+            1, self.team1, self.team2, {DebateSide.AFF, DebateSide.NEG})
+        refresh_forfeit_ballots(self.tournament)
+
+        for dt in (aff_dt, neg_dt):
+            teamscore = TeamScore.objects.get(ballot_submission=ballotsub, debate_team=dt)
+            self.assertFalse(teamscore.win)
+            self.assertEqual(0, teamscore.points)
+            self.assertEqual(0, teamscore.score)
+            self.assertTrue(all(ss.score == 0 for ss in SpeakerScore.objects.filter(ballot_submission=ballotsub, debate_team=dt)))
+
+        result = ballotsub.result
+        self.assertIsNone(result.winning_team())
+        with translation.override('en'):
+            self.assertEqual("Double forfeit", readable_ballotsub_result(result)[0])
 
     def test_forfeit_winner_uses_running_average_and_loser_counts_zeroes(self):
         self._add_real_debate(

@@ -169,25 +169,24 @@ def refresh_single_bye_ballot(
     return ballotsub
 
 
-def sync_forfeit_ballot(ballotsub, forfeiting_side):
+def sync_forfeit_ballot(ballotsub, forfeiting_sides):
+    """Writes synthetic scores for a forfeit. `forfeiting_sides` is a set of
+    sides; if it holds both sides it's a double forfeit and both teams lose."""
     debate = ballotsub.debate
     tournament = debate.round.tournament
     debateteams = {
         dt.side: dt for dt in debate.debateteam_set.select_related('team')
     }
+    forfeiting_sides = set(forfeiting_sides)
 
-    if forfeiting_side not in debateteams or len(debateteams) != 2:
+    if not forfeiting_sides or not forfeiting_sides <= set(debateteams) or len(debateteams) != 2:
         logger.warning(
-            "Can't synthesize forfeit scores for debate %s with sides %s and forfeiter %s",
+            "Can't synthesize forfeit scores for debate %s with sides %s and forfeiters %s",
             debate.id,
             sorted(debateteams),
-            forfeiting_side,
+            sorted(forfeiting_sides),
         )
         return ballotsub
-
-    winning_side = next(side for side in debateteams if side != forfeiting_side)
-    winning_dt = debateteams[winning_side]
-    forfeiting_dt = debateteams[forfeiting_side]
 
     criteria = list(tournament.scorecriterion_set.order_by('seq'))
     crosses = list(tournament.crossexamination_set.order_by('seq'))
@@ -196,93 +195,70 @@ def sync_forfeit_ballot(ballotsub, forfeiting_side):
     positions = list(tournament.positions)
     uses_speaker_scores = _round_uses_speaker_scores(debate.round, tournament)
 
-    winner_lineup = _existing_or_default_lineup(
-        ballotsub,
-        winning_dt,
-        positions,
-        reply_position,
-        using_replies,
-    )
-    forfeiting_lineup = _existing_or_default_lineup(
-        ballotsub,
-        forfeiting_dt,
-        positions,
-        reply_position,
-        using_replies,
-    )
-
-    winner_averages = _calculate_running_bye_averages(
-        winning_dt,
-        lineup=winner_lineup,
-        criteria=criteria,
-        crosses=crosses,
-        positions=positions,
-        reply_position=reply_position,
-        using_replies=using_replies,
-    )
-    winner_cross_scores, winner_cross_total = _calculate_running_cross_score_averages(
-        winning_dt,
-        crosses=crosses,
-        derived_cross_total=winner_averages['cross_raw_total'],
-    )
-
-    winner_team_total = winner_averages['team_speech_raw_total'] + winner_cross_total
+    # Winner gets running averages (like a bye); forfeiters get zeros.
+    synced = []
+    for side, dt in debateteams.items():
+        lineup = _existing_or_default_lineup(ballotsub, dt, positions, reply_position, using_replies)
+        if side in forfeiting_sides:
+            synced.append(dict(
+                dt=dt, lineup=lineup, points=0, win=False, score=0, votes_given=0,
+                speaker_scores={position: 0 for position in positions},
+                cross_scores={cross.id: 0 for cross in crosses},
+            ))
+            continue
+        averages = _calculate_running_bye_averages(
+            dt,
+            lineup=lineup,
+            criteria=criteria,
+            crosses=crosses,
+            positions=positions,
+            reply_position=reply_position,
+            using_replies=using_replies,
+        )
+        cross_scores, cross_total = _calculate_running_cross_score_averages(
+            dt,
+            crosses=crosses,
+            derived_cross_total=averages['cross_raw_total'],
+        )
+        synced.append(dict(
+            dt=dt, lineup=lineup, points=1, win=True,
+            score=averages['team_speech_raw_total'] + cross_total, votes_given=BYE_BALLOTS,
+            speaker_scores=averages['speaker_raw_scores'], cross_scores=cross_scores,
+        ))
 
     with transaction.atomic():
         _clear_auto_result_details(ballotsub)
 
-        _sync_team_score(
-            ballotsub,
-            winning_dt,
-            points=1,
-            win=True,
-            margin=None,
-            score=winner_team_total,
-            votes_given=BYE_BALLOTS,
-            votes_possible=BYE_BALLOTS,
-        )
-        _sync_team_score(
-            ballotsub,
-            forfeiting_dt,
-            points=0,
-            win=False,
-            margin=None,
-            score=0,
-            votes_given=0,
-            votes_possible=BYE_BALLOTS,
-        )
+        for item in synced:
+            _sync_team_score(
+                ballotsub,
+                item['dt'],
+                points=item['points'],
+                win=item['win'],
+                margin=None,
+                score=item['score'],
+                votes_given=item['votes_given'],
+                votes_possible=BYE_BALLOTS,
+            )
 
         if not uses_speaker_scores:
             return ballotsub
 
-        _sync_speaker_scores(
-            ballotsub,
-            winning_dt,
-            lineup=winner_lineup,
-            positions=positions,
-            reply_position=reply_position,
-            scores_by_position=winner_averages['speaker_raw_scores'],
-        )
-        _sync_speaker_scores(
-            ballotsub,
-            forfeiting_dt,
-            lineup=forfeiting_lineup,
-            positions=positions,
-            reply_position=reply_position,
-            scores_by_position={position: 0 for position in positions},
-        )
-        _sync_cross_scores(
-            ballotsub,
-            winning_dt,
-            crosses=crosses,
-            scores_by_cross_id=winner_cross_scores,
-        )
-        _sync_cross_scores(
-            ballotsub,
-            forfeiting_dt,
-            crosses=crosses,
-            scores_by_cross_id={cross.id: 0 for cross in crosses},
-        )
+        for item in synced:
+            _sync_speaker_scores(
+                ballotsub,
+                item['dt'],
+                lineup=item['lineup'],
+                positions=positions,
+                reply_position=reply_position,
+                scores_by_position=item['speaker_scores'],
+            )
+            _sync_cross_scores(
+                ballotsub,
+                item['dt'],
+                crosses=crosses,
+                scores_by_cross_id=item['cross_scores'],
+            )
 
     return ballotsub
 
@@ -304,11 +280,11 @@ def refresh_forfeit_ballots(tournament, ballotsubs=None):
 
     with transaction.atomic():
         for ballotsub in ballotsubs_qs:
-            forfeiting_side = _infer_forfeiting_side(ballotsub)
-            if forfeiting_side is None:
+            forfeiting_sides = _infer_forfeiting_sides(ballotsub)
+            if not forfeiting_sides:
                 logger.warning("Couldn't infer forfeiting side for ballot submission %s", ballotsub.id)
                 continue
-            sync_forfeit_ballot(ballotsub, forfeiting_side)
+            sync_forfeit_ballot(ballotsub, forfeiting_sides)
 
 
 def _clear_bye_ballot(debate):
@@ -385,24 +361,24 @@ def _bye_score_multiplier(round, tournament):
     return 1.0
 
 
-def _infer_forfeiting_side(ballotsub):
-    losing_side = ballotsub.teamscore_set.filter(
+def _infer_forfeiting_sides(ballotsub):
+    losing_sides = set(ballotsub.teamscore_set.filter(
         win=False,
-    ).values_list('debate_team__side', flat=True).first()
-    if losing_side is not None:
-        return losing_side
+    ).values_list('debate_team__side', flat=True))
+    if losing_sides:
+        return losing_sides
 
     winning_side = ballotsub.teamscore_set.filter(
         win=True,
     ).values_list('debate_team__side', flat=True).first()
     if winning_side is None:
-        return None
+        return set()
 
     debate_sides = list(ballotsub.debate.debateteam_set.values_list('side', flat=True))
     if len(debate_sides) != 2:
-        return None
+        return set()
 
-    return next((side for side in debate_sides if side != winning_side), None)
+    return {side for side in debate_sides if side != winning_side}
 
 
 def _clear_auto_result_details(ballotsub):

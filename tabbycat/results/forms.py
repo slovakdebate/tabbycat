@@ -523,7 +523,7 @@ class BaseBallotSetForm(BaseResultForm):
     # --------------------------------------------------------------------------
 
     def save_ballot(self):
-        forfeit_side = self._selected_forfeit_side() if hasattr(self, '_selected_forfeit_side') else None
+        forfeit_sides = self._selected_forfeit_sides() if hasattr(self, '_selected_forfeit_sides') else set()
 
         # 4. Save the sides
         if self.choosing_sides:
@@ -550,9 +550,12 @@ class BaseBallotSetForm(BaseResultForm):
         # 6. Save participant fields
         self.save_participant_fields(self.result)
 
-        self.result.save()
-        if forfeit_side is not None:
-            sync_forfeit_ballot(self.ballotsub, forfeit_side)
+        # A double forfeit has no winner, so the result object can't be saved;
+        # sync_forfeit_ballot() writes both teams' scores directly instead.
+        if forfeit_sides != set(self.sides):
+            self.result.save()
+        if forfeit_sides:
+            sync_forfeit_ballot(self.ballotsub, forfeit_sides)
 
     # --------------------------------------------------------------------------
     # Template access methods
@@ -591,13 +594,10 @@ class ScoresMixin:
     def _has_forfeit_fields(self):
         return len(self.sides) == 2 and self.tournament.pref('enable_forfeits')
 
-    def _selected_forfeit_side(self):
+    def _selected_forfeit_sides(self):
         if not self._has_forfeit_fields():
-            return None
-        for side in self.sides:
-            if self.cleaned_data.get(self._fieldname_forfeit(side), False):
-                return side
-        return None
+            return set()
+        return {side for side in self.sides if self.cleaned_data.get(self._fieldname_forfeit(side), False)}
 
     def create_participant_fields(self):
         if self._has_forfeit_fields():
@@ -639,6 +639,10 @@ class ScoresMixin:
         debate. Making this its own function allows subclasses to extend this so
         that it can use the same DebateResult as the super class."""
         initial = {}
+        if self.ballotsub.forfeit and not result.get_winner():  # double forfeit
+            for side in self.sides:
+                initial[self._fieldname_forfeit(side)] = True
+            return initial
         if not result.is_voting and all(result.teamscore_field_score(side) is None for side in self.sides) and result.get_winner():
             forfeiter = next(iter(set(self.sides) - result.get_winner()))
             initial[self._fieldname_forfeit(forfeiter)] = True
@@ -672,9 +676,7 @@ class ScoresMixin:
         if None in teams:
             logger.warning("Team identities not found")
 
-        if count := [cleaned_data.get(self._fieldname_forfeit(side), False) for side in self.sides].count(True):
-            if count > 1:
-                self.add_error(None, forms.ValidationError(_("Only one team can forfeit"), code='multi_forfeit'))
+        if any(cleaned_data.get(self._fieldname_forfeit(side), False) for side in self.sides):
             return
 
         for side, team in zip(self.sides, teams):
@@ -790,11 +792,11 @@ class ScoresMixin:
 
     def save_participant_fields(self, result):
         self.ballotsub.forfeit = False
-        forfeit_side = self._selected_forfeit_side()
-        if forfeit_side is not None:
+        forfeit_sides = self._selected_forfeit_sides()
+        if forfeit_sides:
             self.ballotsub.forfeit = True
             result = ConsensusDebateResult(self.ballotsub, criteria=self.criteria)
-            result.set_winners(set(self.sides) - {forfeit_side})
+            result.set_winners(set(self.sides) - forfeit_sides)
 
             self.result = result
             return

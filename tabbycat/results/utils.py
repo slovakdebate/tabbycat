@@ -46,6 +46,9 @@ def readable_ballotsub_result(debateresult):
             dt = next(iter(debateresult.debateteams.values()))
             result_winner = _("%(team)s as %(side)s") % get_display_name(dt, t, use_codes)
             result = ""
+        elif t.pref('teams_in_debate') == 2 and debateresult.ballotsub.forfeit and debateresult.winning_dt() is None:
+            result_winner = _("Double forfeit")
+            result = ", ".join(format_dt(dt, t, use_codes) for dt in debateresult.debateteams.values())
         elif t.pref('teams_in_debate') == 2:
             result_winner = _("%(team)s (%(side)s) won") % get_display_name(debateresult.winning_dt(), t, use_codes)
             # Translators: The team here is the losing team

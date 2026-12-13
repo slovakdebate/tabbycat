@@ -199,8 +199,8 @@ msgstr ""
 msgid "Mark as a duplicate speech"
 msgstr ""
 
-#: results/forms.py:677
-msgid "Only one team can forfeit"
+#: results/utils.py:50
+msgid "Double forfeit"
 msgstr ""
 
 #: results/forms.py:695
