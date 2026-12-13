@@ -15,7 +15,8 @@ from .forms import BreakAdjudicatorForm, BreakLeagueForm, BreakRegionForm, Break
 from .models import (BreakAdjudicator, BreakAdjudicatorLink, BreakAdjudicatorTournamentStats, BreakCutoffAdvancement, BreakLeague, BreakRegion, BreakSeason, BreakSpeakerLink, BreaksPermission,
                      BreakTeam, BreakTeamLink, BreakTournament, GlobalBreaksPermission)
 from .permissions import has_breaks_permission
-from .services import (calculate_global_ranking, calculate_global_speaker_ranking, calculate_rankings, calculate_region_quotas, freeze_break_tournament, prune_all_unused_break_identities, prune_unused_break_identities,
+from .services import (calculate_global_ranking, calculate_global_speaker_ranking,
+                       calculate_rankings, calculate_region_quotas, freeze_break_tournament, prune_all_unused_break_identities, prune_unused_break_identities,
                        publish_public_breaks_snapshot, queue_season_breaks_dr_export, reassign_break_adjudicator_link, reassign_break_speaker_link, reassign_break_team_link,
                        season_has_unresolved_cutoff_tie, season_summary)
 
