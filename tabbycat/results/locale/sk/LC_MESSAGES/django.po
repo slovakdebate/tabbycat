@@ -204,9 +204,9 @@ msgstr "Víťaz"
 msgid "Mark as a duplicate speech"
 msgstr "Označiť reč ako duplicitnú"
 
-#: results/forms.py:677
-msgid "Only one team can forfeit"
-msgstr "Vzdať sa môže iba jeden tím"
+#: results/utils.py:50
+msgid "Double forfeit"
+msgstr "Obojstranná kontumácia"
 
 #: results/forms.py:695
 #, python-format

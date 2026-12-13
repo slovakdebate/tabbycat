@@ -347,13 +347,14 @@ function set_whole_number_total_validity(input) {
 }
 
 function block_has_missing_scores(block) {
+  // Disabled inputs (e.g. on a forfeit) aren't submitted, so they can't be missing
   const criteriaInputs = [...block.querySelectorAll('.criterion input.js-slider-source-number')];
   if (criteriaInputs.length > 0) {
-    return criteriaInputs.some((input) => input.dataset.required !== 'false' && input.value === '');
+    return criteriaInputs.some((input) => !input.disabled && input.dataset.required !== 'false' && input.value === '');
   }
 
   const totalInput = block.querySelector('.ballot-total-field input.js-slider-source-number');
-  return !!(totalInput && totalInput.value === '');
+  return !!(totalInput && !totalInput.disabled && totalInput.value === '');
 }
 
 function find_first_invalid_slider_block(form) {

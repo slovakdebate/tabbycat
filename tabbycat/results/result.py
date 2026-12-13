@@ -1210,7 +1210,8 @@ class ConsensusDebateResult(BaseDebateResult):
         return self.debateteams.get(self.winning_side())
 
     def winning_team(self):
-        return self.winning_dt().team
+        dt = self.winning_dt()
+        return dt.team if dt is not None else None  # None for a double forfeit
 
     def losing_dt(self):
         return [dt for s, dt in self.debateteams.items() if s != self.winning_side()][0]
