@@ -26,6 +26,7 @@ As of 2026-06-15, the fork includes changes in areas such as:
 - full tournament results export (teams, speakers, debates, tabs and breaks) to DR through the API, off by default
 - published league-season break standings (seasonbreaks snapshot) sent to DR on publish, with a send-again action
 - Support for SDA 1-speech format (JDL)
+- JSON versions of the private-URL ballot pages, so judges can submit and view ballots in the Compass app
 - Slovak localisation additions and fixes (side names, ballots, JDL export, browser gettext catalogs)
 
 ## Source Code for Hosted Version

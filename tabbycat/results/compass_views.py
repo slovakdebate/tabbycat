@@ -1,0 +1,258 @@
+"""JSON versions of the private-URL ballot pages, for the Compass app.
+
+These subclass the ordinary private-URL views and only change how the response
+is written, so validation, saving, logging and merging stay in one place. As on
+those pages, the URL key is the only credential.
+"""
+
+from django.db.models import Q
+from django.http import Http404, JsonResponse
+from django.utils.decorators import method_decorator
+from django.utils.html import strip_tags
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
+from django.views.generic import View
+
+from adjallocation.models import DebateAdjudicator
+from draw.models import Debate
+from draw.types import DebateSide
+from options.utils import use_team_code_names_data_entry
+from participants.models import Adjudicator
+from participants.templatetags.team_name_for_data_entry import team_name_for_data_entry
+from tournaments.mixins import PersonalizablePublicTournamentPageMixin, SingleObjectByRandomisedUrlMixin
+from tournaments.models import Round
+
+from .forms import BallotTextFeedbackForm
+from .models import BallotSubmission
+from .views import (AdjudicatorPrivateUrlBallotScoresheetView, ballot_text_feedback_for_ballot,
+                    BaseBallotSetView, OldPublicNewBallotSetByRandomisedUrlView)
+
+
+def team_name(team, config):
+    name = team_name_for_data_entry(team, config)
+    return strip_tags(name) if config == 'both' else name
+
+
+def debate_info(debate, use_codes):
+    return {
+        'id': debate.id,
+        'round': debate.round.name,
+        'round_seq': debate.round.seq,
+        'room': debate.venue.display_name if debate.venue else "",
+        'teams': [team_name(dt.team, use_codes) for dt in sorted(debate.debateteam_set.all(), key=lambda dt: dt.side)],
+    }
+
+
+def serialize_field(bound_field, label=None):
+    if bound_field is None:
+        return None
+    field = bound_field.field
+    attrs = field.widget.attrs
+    value = bound_field.value()
+    data = {
+        'name': bound_field.html_name,
+        'label': str(label or bound_field.label),
+        'type': field.widget.input_type,
+        'readonly': bool(attrs.get('readonly')),
+    }
+    if data['type'] == 'checkbox':
+        data['value'] = bool(field.to_python(value))
+        return data
+    data['value'] = "" if value is None else str(value)
+    if data['type'] == 'select':
+        data['choices'] = [["" if key is None else str(key), str(text)] for key, text in field.choices]
+    elif data['type'] == 'number':
+        data.update({key: str(attrs[key]) for key in ('min', 'max', 'step', 'weight') if key in attrs})
+        # Criteria are checked in clean(), so the field itself is never required.
+        data['optional'] = attrs.get('data-required') == 'false'
+    return data
+
+
+def serialize_row(row, first_sheet):
+    if row.get('is_cross_group'):
+        return {
+            'name': str(row['name']),
+            'parts': [serialize_field(cross['field'], cross['name']) for cross in row['crosses']],
+            'total': serialize_field(row['total'], row['name']),
+        }
+    return {
+        'name': str(row['name']),
+        # Every sheet shares the same speakers, so they're only chosen once.
+        'speaker': serialize_field(row['speaker'], row['name']) if first_sheet else None,
+        'ghost': serialize_field(row['ghost']) if first_sheet else None,
+        'parts': [serialize_field(field, criterion.name) for criterion, field in row['criteria']],
+        'total': serialize_field(row['score'], row['name']),
+    }
+
+
+def serialize_form(form):
+    """Describes a ballot form's fields, grouped as they are on the page."""
+    supported = form.has_scores and not form.choosing_sides and not form.using_speaker_ranks and len(form.sides) <= 2
+    if not supported:
+        return {'supported': False}
+
+    sheets = []
+    for i, sheet in enumerate(form.scoresheets()):
+        first = i == 0
+        sheets.append({
+            'adjudicator': sheet['adjudicator'].get_public_name(form.tournament) if sheet.get('adjudicator') else "",
+            'teams': [{
+                'side': team['side_code'],
+                'side_name': str(team['side_name']),
+                'name': team_name(team['team'], form.use_codes),
+                'forfeit': serialize_field(team['forfeit'], _("Forfeit")) if first else None,
+                'rows': [serialize_row(row, first) for row in team['speakers']],
+            } for team in sheet['teams']],
+            'winner': serialize_field(sheet.get('declared_winner')),
+            'self_split': serialize_field(sheet.get('self_split')) if first else None,
+        })
+    return {
+        'supported': True,
+        'motion': serialize_field(form['motion'], _("Motion")) if form.using_motions else None,
+        'vetoes': [serialize_field(field) for field in form.motion_veto_fields()] if form.using_vetoes else [],
+        'password': serialize_field(form['password']) if form.has_tournament_password else None,
+        'sheets': sheets,
+    }
+
+
+def error_response(message, status):
+    return JsonResponse({'error': str(message)}, status=status)
+
+
+@method_decorator([csrf_exempt, never_cache], name='dispatch')
+class CompassJsonMixin:
+
+    def dispatch(self, request, *args, **kwargs):
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        except Http404:
+            # An HTML 404 tells Compass that this server lacks these endpoints.
+            return error_response(_("Ballot not found."), 404)
+
+    def render_page_disabled_error_page(self):
+        return error_response(_("Ballots can't be entered with private URLs in this tournament."), 403)
+
+
+class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, PersonalizablePublicTournamentPageMixin, View):
+    """Lists an adjudicator's released debates, latest round first."""
+
+    model = Adjudicator
+    allow_null_tournament = True
+
+    def is_page_enabled(self, tournament):
+        return True
+
+    def get(self, request, *args, **kwargs):
+        adjudicator = self.get_object()
+        t = self.tournament
+        debateadjs = DebateAdjudicator.objects.filter(
+            adjudicator=adjudicator,
+            debate__round__tournament=t,
+            debate__round__draw_status=Round.Status.RELEASED,
+        ).exclude(
+            debate__debateteam__side=DebateSide.BYE,
+        ).select_related('debate__round', 'debate__venue').prefetch_related(
+            'debate__debateteam_set__team',
+        ).order_by('-debate__round__seq', 'debate_id')
+        if t.pref('solo_speech_format') and t.pref('teams_in_debate') == 1:
+            debateadjs = debateadjs.filter(type=DebateAdjudicator.TYPE_CHAIR)
+        debates = [da.debate for da in debateadjs]
+
+        ballots = BallotSubmission.objects.filter(debate__in=debates, discarded=False)
+        own = list(ballots.filter(participant_submitter=adjudicator).values_list('debate_id', flat=True))
+        # Same visibility rule as AdjudicatorPrivateUrlBallotScoresheetView.
+        if t.pref('individual_ballots'):
+            ballots = ballots.filter(Q(participant_submitter=adjudicator) | Q(participant_submitter__isnull=True) | Q(confirmed=True))
+        viewable = set(ballots.values_list('debate_id', flat=True))
+
+        use_codes = use_team_code_names_data_entry(t, False)
+        return JsonResponse({
+            'can_submit': t.pref('participant_ballots') == 'private-urls',
+            'debates': [{
+                **debate_info(debate, use_codes),
+                'submissions': own.count(debate.id),
+                'viewable': debate.id in viewable,
+            } for debate in debates],
+        })
+
+
+class CompassBallotEntryView(CompassJsonMixin, OldPublicNewBallotSetByRandomisedUrlView):
+    """Describes the ballot form on GET, and submits it on POST."""
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        if 'data' in kwargs:
+            # Adjudicators submit drafts; confirming is for the tab room.
+            data = kwargs['data'].copy()
+            data['debate_result_status'] = Debate.STATUS_DRAFT
+            data.pop('confirmed', None)
+            data.pop('discarded', None)
+            kwargs['data'] = data
+        return kwargs
+
+    def add_success_message(self):
+        pass
+
+    def error_page(self, message):
+        return error_response(message, 409)
+
+    def render_to_response(self, context, **response_kwargs):
+        return JsonResponse({
+            'debate': debate_info(self.debate, context['form'].use_codes),
+            'prefilled': self.prefilled,
+            'previous_submissions': len(context['all_ballotsubs']),
+            # Lets Compass check whether a ballot arrived after a dropped connection.
+            'own_submissions': self.debate.ballotsubmission_set.filter(
+                discarded=False, participant_submitter=self.object).count(),
+            **serialize_form(context['form']),
+        })
+
+    def form_invalid(self, form):
+        return JsonResponse({'errors': form.errors}, status=422)
+
+    def form_valid(self, form):
+        super().form_valid(form)
+        return JsonResponse({'ok': True}, status=201)
+
+
+class CompassBallotView(CompassJsonMixin, AdjudicatorPrivateUrlBallotScoresheetView):
+    """Shows a submitted ballot on GET, and saves its notes on POST."""
+
+    def response_error(self, error):
+        status, message = error
+        return error_response(message, status)
+
+    def render_to_response(self, context, **response_kwargs):
+        ballot = self._get_visible_ballot()
+        editable = self._get_editable_ballot()
+        self.debate, self.ballotsub = self.object, ballot
+        form = BaseBallotSetView.get_form_class(self)(ballotsub=ballot, tabroom=False)
+        feedback = ballot_text_feedback_for_ballot(editable) if editable else None
+        data = serialize_form(form)
+        if ballot.forfeit and data['supported']:
+            # Forfeits are saved with made-up scores, so the form can't tell who forfeited.
+            losers = set(ballot.teamscore_set.filter(win=False).values_list('debate_team__side', flat=True))
+            for team in data['sheets'][0]['teams']:
+                if team['forfeit']:
+                    team['forfeit']['value'] = team['side'] in losers
+        return JsonResponse({
+            'debate': debate_info(self.object, form.use_codes),
+            'confirmed': ballot.confirmed,
+            'can_edit_notes': editable is not None,
+            'notes': feedback.text if feedback else "",
+            **data,
+        })
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if error := self.check_permissions():
+            return self.response_error(error)
+        ballot = self._get_editable_ballot()
+        if ballot is None:
+            return error_response(_("Notes can only be added after submitting your own ballot."), 409)
+        form = BallotTextFeedbackForm(request.POST)
+        if not form.is_valid():
+            return JsonResponse({'errors': form.errors}, status=422)
+        form.save(ballot, adjudicator=self._get_adjudicator(), user=request.user)
+        return JsonResponse({'ok': True})

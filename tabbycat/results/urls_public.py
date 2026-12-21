@@ -1,6 +1,6 @@
 from django.urls import include, path
 
-from . import views
+from . import compass_views, views
 
 urlpatterns = [
     # Viewing
@@ -31,6 +31,12 @@ urlpatterns = [
             path('debate/<int:debate_id>/view/',
                 views.AdjudicatorPrivateUrlBallotScoresheetView.as_view(),
                 name='results-privateurl-scoresheet-view-debate'),
+            path('debate/<int:debate_id>/add.json',
+                compass_views.CompassBallotEntryView.as_view(),
+                name='results-compass-ballot-add'),
+            path('debate/<int:debate_id>/view.json',
+                compass_views.CompassBallotView.as_view(),
+                name='results-compass-ballot-view'),
             path('debate/<int:debate_id>/download-ballot/',
                 views.AdjudicatorPrivateUrlJDLBallotDownloadView.as_view(),
                 name='results-privateurl-jdl-ballot-xlsx-debate'),

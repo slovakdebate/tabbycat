@@ -1179,7 +1179,8 @@ class SingleBallotSetForm(ScoresMixin, BaseBallotSetForm):
             elif self.declared_winner in ['high-points', 'tied-points']:
                 max_teams = [side for side, total in side_totals.items() if total == max(totals)]
 
-                if int(cleaned_data.get(self._fieldname_declared_winner())) not in max_teams:
+                winner = cleaned_data.get(self._fieldname_declared_winner())
+                if winner is not None and int(winner) not in max_teams:
                     self.add_error(None, forms.ValidationError(
                         _("The declared winner does not correspond to the team with the highest score."),
                         code='wrong_winner',
@@ -1227,7 +1228,7 @@ class SingleBallotSetForm(ScoresMixin, BaseBallotSetForm):
         for side, pos in product(self.sides, self.positions):
             score = self.cleaned_data[self._fieldname_score(side, pos)]
             for criterion in self.criteria_for_position(pos):
-                result.set_criterion_score(side, pos, criterion, self.cleaned_data[self._fieldname_criterion_score(side, pos, criterion)])
+                result.set_criterion_score(side, pos, criterion, self.cleaned_data[self._fieldname_criterion_score(side, pos, criterion)] or Decimal(0))
             if len(self.criteria_for_position(pos)) == 0:
                 result.set_score(side, pos, score)
 
@@ -1543,7 +1544,8 @@ class PerAdjudicatorBallotSetForm(ScoresMixin, BaseBallotSetForm):
                 elif self.declared_winner in ['high-points', 'tied-points']:
                     max_teams = [side for side, total in side_totals.items() if total == max(totals)]
 
-                    if int(cleaned_data.get(self._fieldname_declared_winner(adj))) not in max_teams:
+                    winner = cleaned_data.get(self._fieldname_declared_winner(adj))
+                    if winner is not None and int(winner) not in max_teams:
                         self.add_error(None, forms.ValidationError(
                             _("The declared winner does not correspond to the team with the highest score for adjudicator %(adjudicator)s."),
                             params={'adjudicator': adj.get_public_name(self.tournament)}, code='wrong_winner',
@@ -1562,7 +1564,7 @@ class PerAdjudicatorBallotSetForm(ScoresMixin, BaseBallotSetForm):
             for side, pos in product(self.sides, self.positions):
                 score = self.cleaned_data[self._fieldname_score(adj, side, pos)]
                 for criterion in self.criteria_for_position(pos):
-                    result.set_criterion_score(adj, side, pos, criterion, self.cleaned_data[self._fieldname_criterion_score(adj, side, pos, criterion)] or 0)
+                    result.set_criterion_score(adj, side, pos, criterion, self.cleaned_data[self._fieldname_criterion_score(adj, side, pos, criterion)] or Decimal(0))
                 if len(self.criteria_for_position(pos)) == 0:
                     result.set_score(adj, side, pos, score)
 
