@@ -2,7 +2,7 @@ import json
 
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
-from django.test import TestCase
+from django.test import override_settings, TestCase
 
 from adjfeedback.models import AdjudicatorFeedback, AdjudicatorFeedbackQuestion
 from draw.models import DebateTeam
@@ -12,6 +12,7 @@ from tournaments.models import Tournament
 from utils.misc import reverse_tournament
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class FeedbackQuestionEditorTests(TestCase):
     fixtures = ['after_round_4.json']
 
@@ -132,7 +133,8 @@ class FeedbackQuestionEditorTests(TestCase):
         self.assertEqual(question.tournament, other)
 
     def test_requires_question_edit_permission(self):
+        payload = self.payload([{}])
         self.user.is_superuser = False
         self.user.save()
-        response = self.client.post(self.url, self.payload([{}]))
+        response = self.client.post(self.url, payload)
         self.assertEqual(response.status_code, 403)

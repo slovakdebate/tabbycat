@@ -1,6 +1,6 @@
 from django.contrib.auth.models import AnonymousUser
 from django.db import connection
-from django.test import RequestFactory, TestCase
+from django.test import override_settings, RequestFactory, TestCase
 from django.test.utils import CaptureQueriesContext
 
 from adjallocation.models import DebateAdjudicator
@@ -11,6 +11,7 @@ from results.views import PublicResultsForRoundView
 from tournaments.models import Round, Tournament
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class PublicResultsTableTests(TestCase):
 
     def setUp(self):

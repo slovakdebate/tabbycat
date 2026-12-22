@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.db.models import Count
-from django.test import TestCase
+from django.test import override_settings, TestCase
 
 from adjfeedback.models import AdjudicatorFeedback
 from tournaments.models import Tournament
@@ -48,6 +48,7 @@ class AdjudicatorJsonAttributeSetViewsTestCase(CompletedTournamentTestMixin, Tes
         self.assert_saves('adjfeedback-set-adj-tester-status', 'tester', 'is_tester')
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class TesterFeedbackViewTestCase(CompletedTournamentTestMixin, TestCase):
 
     def test_shows_feedback_from_testers_in_this_tournament(self):

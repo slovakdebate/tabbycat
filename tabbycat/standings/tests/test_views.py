@@ -1,7 +1,7 @@
 import logging
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import override_settings, TestCase
 from django.urls import resolve
 
 from breakqual.models import BreakCategory
@@ -25,6 +25,11 @@ class PublicTeamStandingsViewTest(ConditionalTournamentViewSimpleLoadTestMixin, 
     view_name = 'standings-public-teams-current'
     view_toggle_preference = 'public_features__public_team_standings'
 
+    def test_view_enabled_solo_format(self):
+        self.tournament.preferences['debate_rules__teams_in_debate'] = 1
+        with suppress_logs('standings.metrics', logging.INFO):
+            super().test_view_enabled()
+
 
 class PublicTeamTabViewTest(PublicStandingsTestMixin, TestCase):
     view_name = 'standings-public-tab-team'
@@ -36,6 +41,7 @@ class PublicSpeakerTabViewTest(PublicStandingsTestMixin, TestCase):
     view_toggle_preference = 'tab_release__speaker_tab_released'
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class PublicSpeakerCategoryTabViewTest(TestCase):
     fixtures = ['after_round_4.json']
 

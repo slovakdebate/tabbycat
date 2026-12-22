@@ -3,6 +3,7 @@ import json
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
+from django.test import override_settings
 
 from actionlog.models import ActionLogEntry
 from availability.models import RoundAvailability
@@ -16,6 +17,7 @@ from utils.tests import BaseMinimalTournamentTestCase
 from venues.models import Venue
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class AvailabilityMatrixTests(BaseMinimalTournamentTestCase):
     types = (
         (Team, 'teams', Permission.VIEW_ROUNDAVAILABILITIES_TEAM),
@@ -122,8 +124,8 @@ class AvailabilityMatrixTests(BaseMinimalTournamentTestCase):
         reader = get_user_model().objects.create(username='reader')
         self.client.force_login(reader)
         self.assertEqual(self.client.get(setup_url).status_code, 403)
-        dashboard = self.client.get(reverse_tournament('tournament-admin-home', self.tournament))
-        self.assertNotContains(dashboard, f'href="{setup_url}"')
+        # Users without any role have no admin access at all
+        self.assertEqual(self.client.get(reverse_tournament('tournament-admin-home', self.tournament)).status_code, 403)
 
         UserPermission.objects.create(user=reader, tournament=self.tournament, permission=Permission.VIEW_ROUNDAVAILABILITIES_TEAM)
         dashboard = self.client.get(reverse_tournament('tournament-admin-home', self.tournament))

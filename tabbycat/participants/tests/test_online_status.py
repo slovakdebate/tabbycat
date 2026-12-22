@@ -173,7 +173,7 @@ class OnlineAdjudicatorTests(CompletedTournamentTestMixin, TestCase):
         self.client.force_login(self.staff)
         response = self.client.get(reverse_tournament('admin-people-statuses', self.tournament))
         self.assertEqual(response.status_code, 200)
-        adjs = json.loads(response.context['adjudicators'])
+        adjs = response.context['checkin_data']['adjudicators']
         self.assertTrue(next(adj for adj in adjs if adj['id'] == self.adj.pk)['is_online'])
 
     def test_public_records_show_status(self):

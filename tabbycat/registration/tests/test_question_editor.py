@@ -4,7 +4,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import QuerySet
-from django.test import TestCase
+from django.test import override_settings, TestCase
 
 from participants.models import Speaker, Team
 from registration.form_utils import CustomQuestionsFormMixin
@@ -16,6 +16,7 @@ from users.permissions import Permission
 from utils.misc import reverse_tournament
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class QuestionEditorTests(TestCase):
     fixtures = ['after_round_4.json']
 
@@ -169,9 +170,10 @@ class QuestionEditorTests(TestCase):
         self.assertEqual(self.tournament.preferences['registration__reg_speaker_fields'], original)
 
     def test_read_only_user_cannot_post(self):
+        payload = self.payload([{}])
         self.user.is_superuser = False
         self.user.save()
-        self.assertEqual(self.client.post(self.url, self.payload([{}])).status_code, 403)
+        self.assertEqual(self.client.post(self.url, payload).status_code, 403)
 
     def test_editor_routes_render_the_expected_sections(self):
         for route, prefixes in (

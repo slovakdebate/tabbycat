@@ -281,6 +281,7 @@ class BaseTableBuilderTests(SimpleTestCase):
             BaseTableBuilder(sort_history=[('name', 'sideways')])
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class ResultCellBPTests(SimpleTestCase):
     """Tests the placements shown in the BP result cell popover. SimpleTestCase
     fails on any database query, so these also check no per-team queries run."""

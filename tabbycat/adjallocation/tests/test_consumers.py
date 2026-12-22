@@ -1,7 +1,7 @@
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import override_settings, TestCase
 
 from actionlog.models import ActionLogEntry
 from adjallocation.consumers import AdjudicatorAllocationWorkerConsumer
@@ -11,6 +11,7 @@ from adjallocation.preformed.anticipated import calculate_anticipated_draw
 from utils.tests import CompletedTournamentTestMixin
 
 
+@override_settings(LANGUAGE_CODE='en')  # asserts on untranslated strings
 class CreatePreformedPanelsTests(CompletedTournamentTestMixin, TestCase):
     round_seq = 4
 
