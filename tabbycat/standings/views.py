@@ -746,7 +746,8 @@ class PublicCurrentTeamStandingsView(PublicTournamentPageMixin, VueTableTemplate
             table.add_ranking_columns(standings)
             table.add_team_columns([info.team for info in standings])
             table.add_standings_results_columns(standings, rounds, show_ballots=False)
-            table.add_metric_columns(standings, integer_score_columns=self.integer_score_columns(rounds))
+            integer_columns = ['speaks_sum'] if all(self.tournament.integer_scores(rd.stage) for rd in rounds) else []
+            table.add_metric_columns(standings, integer_score_columns=integer_columns)
             return table
 
         add_team_round_results_public(teams, rounds, opponents=opponents)

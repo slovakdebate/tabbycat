@@ -54,27 +54,27 @@ def fill_scoresheet_randomly(scoresheet, tournament, nattempts=1000):
                 # set_score() is a no-op, so score each criterion instead.
                 if scoresheet.criteria:
                     for criterion in scoresheet.criteria_for_position(pos):
-                        start = criterion.min_score / criterion.step
-                        stop = criterion.max_score / criterion.step
+                        start = int(criterion.min_score / criterion.step)
+                        stop = int(criterion.max_score / criterion.step)
                         score = random.randint(start, stop) * criterion.step
                         scoresheet.set_criterion_score(side, pos, criterion, score)
                     continue
 
                 if pos == tournament.reply_position:
                     step = tournament.pref('reply_score_step')
-                    start = tournament.pref('reply_score_min') / step
-                    stop = tournament.pref('reply_score_max') / step
+                    start = int(tournament.pref('reply_score_min') / step)
+                    stop = int(tournament.pref('reply_score_max') / step)
                 else:
                     step = tournament.pref('score_step')
-                    start = tournament.pref('score_min') / step
-                    stop = tournament.pref('score_max') / step
+                    start = int(tournament.pref('score_min') / step)
+                    stop = int(tournament.pref('score_max') / step)
                 score = random.randint(start, stop) * step
                 scoresheet.set_score(side, pos, score)
 
         if getattr(scoresheet, 'using_cross_examinations', False):
             step = tournament.pref('cross_score_step')
-            start = tournament.pref('cross_score_min') / step
-            stop = tournament.pref('cross_score_max') / step
+            start = int(tournament.pref('cross_score_min') / step)
+            stop = int(tournament.pref('cross_score_max') / step)
             crosses = getattr(scoresheet, 'crosses', [])
             if crosses:
                 for side, cross in product(scoresheet.sides, crosses):

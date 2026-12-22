@@ -2043,7 +2043,7 @@ class UserSerializer(serializers.ModelSerializer):
                 )
 
         tournament = serializers.HyperlinkedRelatedField(
-            view_name='api-tournament-detail', lookup_field='slug', lookup_url_kwarg='tournament_slug', queryset=Tournament.objects,
+            view_name='api-tournament-detail', lookup_field='slug', lookup_url_kwarg='tournament_slug', queryset=Tournament.all_objects,
         )
         groups = GroupLinkField(many=True, view_name='api-group-detail', queryset=Group.objects, default=[])
         permissions = serializers.ListField(child=serializers.ChoiceField(choices=Permission.choices), required=False)
