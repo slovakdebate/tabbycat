@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-27 09:52+0200\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: Slovak\n"
@@ -19,28 +19,41 @@ msgstr ""
 "X-Crowdin-Project-ID: 364715\n"
 "X-Generator: Poedit 3.9\n"
 
-#: participants/admin.py:143
+#: participants/admin.py:113
+#, python-format
+msgid "The speaker can't be in a category of a different tournament. Please remove: %(category)s"
+msgstr "Rečník/rečníčka nemôže byť v kategórii iného turnaja. Odober: %(category)s"
+
+#: participants/admin.py:163
 msgid "Create institution conflict"
 msgstr "Vytvoriť konflikt s debatným klubom"
 
-#: participants/admin.py:144
+#: participants/admin.py:164
 msgid "Automatically create a conflict between the selected institution and this participant."
 msgstr "Automaticky vytvoriť konflikt medzi vybraným debatným klubom a týmto účastníkom."
 
-#: participants/admin.py:196
+#: participants/admin.py:170
+msgid "Remove previous institution conflict"
+msgstr "Odstrániť konflikt s predchádzajúcim debatným klubom"
+
+#: participants/admin.py:171
+msgid "When changing or clearing institution, remove the conflict with the previous institution. Uncheck to keep that conflict."
+msgstr "Pri zmene alebo vymazaní debatného klubu odstrániť konflikt s predchádzajúcim klubom. Ak má konflikt zostať, zruš zaškrtnutie."
+
+#: participants/admin.py:227
 #, python-format
 msgid "The team can't be in a break category of a different tournament. Please remove: %(category)s"
 msgstr "Tím nemôže byť zaradený do postupovej kategórie iného turnaja. Odober: %(category)s"
 
-#: participants/admin.py:237
+#: participants/admin.py:268
 msgid "Emoji & Code"
 msgstr "Emoji a kód"
 
-#: participants/admin.py:252 participants/admin.py:341
+#: participants/admin.py:283 participants/admin.py:372
 msgid "Delete URL Key"
 msgstr "Vymazať URL kľúč"
 
-#: participants/admin.py:258
+#: participants/admin.py:289
 #, python-format
 msgid "%(count)d speaker had their URL key removed."
 msgid_plural "%(count)d speakers had their URL keys removed."
@@ -49,11 +62,11 @@ msgstr[1] "%(count)d rečníkom/rečníčkam boli odstránené URL kľúče."
 msgstr[2] "%(count)d rečníkom/rečníčkam bolo odstránených URL kľúčov."
 msgstr[3] "%(count)d rečníkom/rečníčkam bolo odstránených URL kľúčov."
 
-#: participants/admin.py:263
+#: participants/admin.py:294
 msgid "Reset emoji"
 msgstr "Resetovať emoji"
 
-#: participants/admin.py:272
+#: participants/admin.py:303
 #, python-format
 msgid "%(count)d team had their emoji reset."
 msgid_plural "%(count)d teams had their emojis reset."
@@ -62,11 +75,11 @@ msgstr[1] "%(count)d tímom boli resetované emoji."
 msgstr[2] "%(count)d tímom bolo resetovaných emoji."
 msgstr[3] "%(count)d tímom bolo resetovaných emoji."
 
-#: participants/admin.py:277
+#: participants/admin.py:308
 msgid "Reset code name"
 msgstr "Resetovať kódové meno"
 
-#: participants/admin.py:284
+#: participants/admin.py:315
 #, python-format
 msgid "%(count)d team had their code name reset."
 msgid_plural "%(count)d teams had their code names reset."
@@ -75,7 +88,7 @@ msgstr[1] "%(count)d tímom boli resetované kódové mená."
 msgstr[2] "%(count)d tímom bolo resetovaných kódových mien."
 msgstr[3] "%(count)d tímom bolo resetovaných kódových mien."
 
-#: participants/admin.py:347
+#: participants/admin.py:378
 #, python-format
 msgid "%(count)d adjudicator had their URL key removed."
 msgid_plural "%(count)d adjudicators had their URL keys removed."
@@ -84,7 +97,7 @@ msgstr[1] "%(count)d rozhodcom boli odstránené URL kľúče."
 msgstr[2] "%(count)d rozhodcom bolo odstránených URL kľúčov."
 msgstr[3] "%(count)d rozhodcom bolo odstránených URL kľúčov."
 
-#: participants/apps.py:7 participants/views.py:51
+#: participants/apps.py:7 participants/views.py:52
 msgid "Participants"
 msgstr "Účastníci"
 
@@ -122,8 +135,7 @@ msgstr "Nepotvrdená"
 msgid "Confirmed"
 msgstr "Potvrdená"
 
-#: participants/models.py:30 participants/models.py:46
-#: participants/models.py:111 participants/models.py:143
+#: participants/models.py:30 participants/models.py:46 participants/models.py:111 participants/models.py:143
 msgid "name"
 msgstr "meno"
 
@@ -149,8 +161,7 @@ msgstr "kód"
 msgid "What the institution is typically called for short, e.g., \"Cambridge\", \"Vic Wellington\""
 msgstr "Skrátený názov debatného klubu, napr. „MDIK“, „TAJAK“"
 
-#: participants/models.py:66 participants/models.py:78
-#: participants/models.py:250 participants/models.py:467
+#: participants/models.py:66 participants/models.py:78 participants/models.py:250 participants/models.py:476
 msgid "institution"
 msgstr "debatný klub"
 
@@ -158,8 +169,7 @@ msgstr "debatný klub"
 msgid "institutions"
 msgstr "debatné kluby"
 
-#: participants/models.py:75 participants/models.py:109
-#: participants/models.py:252 participants/models.py:470
+#: participants/models.py:75 participants/models.py:109 participants/models.py:252 participants/models.py:479
 msgid "tournament"
 msgstr "turnaj"
 
@@ -229,7 +239,7 @@ msgstr "Ak je zaškrtnuté, táto kategória sa zobrazí medzi verejnými tabmi 
 msgid "speaker category"
 msgstr "kategória rečníkov"
 
-#: participants/models.py:135 participants/models.py:437
+#: participants/models.py:135 participants/models.py:446
 msgid "speaker categories"
 msgstr "kategórie rečníkov"
 
@@ -373,7 +383,7 @@ msgstr "seed"
 msgid "Used as initial ranking to power-pair the first round, and to order teams for round-robin draws (including BP preset schedules, which require unique seeds 1 through n)."
 msgstr "Používa sa ako počiatočné poradie pri párovaní prvého kola podľa výsledkov a na zoradenie tímov pri systéme každý s každým (vrátane prednastavených rozpisov BP, ktoré vyžadujú jedinečné nasadenie od 1 do n)."
 
-#: participants/models.py:266 participants/models.py:478
+#: participants/models.py:266 participants/models.py:487
 msgid "institution conflicts"
 msgstr "konflikty s debatnými klubmi"
 
@@ -401,7 +411,7 @@ msgstr "typ"
 msgid "emoji"
 msgstr "emoji"
 
-#: participants/models.py:293 participants/models.py:509
+#: participants/models.py:293 participants/models.py:523
 msgid "registration status"
 msgstr "stav registrácie"
 
@@ -409,7 +419,7 @@ msgstr "stav registrácie"
 msgid "Whether the team's registration has been confirmed by tournament staff"
 msgstr "Či registrácia tímu bola potvrdená organizátormi turnaja"
 
-#: participants/models.py:311 participants/models.py:435
+#: participants/models.py:311 participants/models.py:444
 msgid "team"
 msgstr "tím"
 
@@ -417,83 +427,91 @@ msgstr "tím"
 msgid "teams"
 msgstr "tímy"
 
-#: participants/models.py:418
+#: participants/models.py:427
 msgid "Teams must have an institution if they are using the institutional prefix."
 msgstr "Tímy musia mať debatný klub, ak používajú klubový prefix."
 
-#: participants/models.py:420
+#: participants/models.py:429
 msgid "Teams must have a full name if they don't use the institutional prefix."
 msgstr "Tímy musia mať celý názov, ak nepoužívajú klubový prefix."
 
-#: participants/models.py:440
+#: participants/models.py:449
 msgid "speaker"
 msgstr "rečník/rečníčka"
 
-#: participants/models.py:441
+#: participants/models.py:450
 msgid "speakers"
 msgstr "rečníci/rečníčky"
 
-#: participants/models.py:471
+#: participants/models.py:480
 msgid "Adjudicators not assigned to any tournament can be shared between tournaments"
 msgstr "Rozhodcovia nepriradení k žiadnemu turnaju môžu byť zdieľaní medzi turnajmi"
 
-#: participants/models.py:473
+#: participants/models.py:482
 msgid "base score"
 msgstr "základné skóre"
 
-#: participants/models.py:482
+#: participants/models.py:491
 msgid "team conflicts"
 msgstr "tímové konflikty"
 
-#: participants/models.py:486
+#: participants/models.py:495
 msgid "adjudicator conflicts"
 msgstr "rozhodcovské konflikty"
 
-#: participants/models.py:489
+#: participants/models.py:498
 msgid "always trainee"
 msgstr "vždy shadow"
 
-#: participants/models.py:490
+#: participants/models.py:499
 msgid "If checked, this adjudicator will never be auto-allocated a voting position, regardless of their score"
 msgstr "Ak je zaškrtnuté, tento rozhodca nikdy nebude automaticky pridelený na hlasujúcu pozíciu bez ohľadu na svoje skóre"
 
-#: participants/models.py:492
+#: participants/models.py:501
 msgid "breaking"
 msgstr "postupujúci"
 
-#: participants/models.py:494
+#: participants/models.py:503
 msgid "independent"
 msgstr "nezávislý"
 
-#: participants/models.py:496
+#: participants/models.py:505
 msgid "adjudication core"
 msgstr "adjudication core"
 
-#: participants/models.py:498
+#: participants/models.py:507
 msgid "Mark as online"
 msgstr "Označiť ako online"
 
-#: participants/models.py:499
+#: participants/models.py:508
 msgid "This adjudicator participates remotely. This does not change their check-in or round availability."
 msgstr "Tento rozhodca / táto rozhodkyňa sa zúčastňuje na diaľku. Nemení to čas príchodu ani dostupnosť v kole."
 
-#: participants/models.py:501
+#: participants/models.py:510
 msgid "tester"
 msgstr "testujúci rozhodca"
 
-#: participants/models.py:502
+#: participants/models.py:511
 msgid "Whether this adjudicator tests other adjudicators. Members of the adjudication core count as testers whether or not this is checked"
 msgstr "Či tento rozhodca testuje ostatných rozhodcov. Členovia rozhodcovského jadra sa považujú za testujúcich bez ohľadu na toto nastavenie"
 
-#: participants/models.py:510
+#: participants/models.py:514
+msgid "assessor level"
+msgstr "úroveň posudzovateľa"
+
+#: participants/models.py:515
+msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
+msgstr "Nechaj prázdne, ak tento rozhodca nie je posudzovateľ. Posudzovateľ má dávať spätnú väzbu rozhodcom vo svojom paneli, ktorých základné skóre je nižšie ako táto úroveň (ak je spätná väzba nastavená na posudzovateľov)."
+
+#: participants/models.py:524
 msgid "Whether the adjudicator's registration has been confirmed by tournament staff"
 msgstr "Či registrácia rozhodcu bola potvrdená organizátormi turnaja"
 
-#: participants/models.py:520
+#: participants/models.py:534
 msgid "adjudicator"
 msgstr "rozhodca"
 
-#: participants/models.py:521
+#: participants/models.py:535
 msgid "adjudicators"
 msgstr "rozhodcovia"
 
@@ -505,32 +523,29 @@ msgstr "Body po tejto debate"
 msgid "Wins after this debate"
 msgstr "Výhry po tejto debate"
 
-#: participants/tables.py:47
+#: participants/tables.py:53
 msgid "Speaker scores<br>(in speaking order)"
 msgstr "Rečnícke body<br>(v poradí rečí)"
 
-#: participants/tables.py:47
+#: participants/tables.py:53
 msgid "Speaks"
 msgstr "Rečnícke body"
 
-#: participants/templates/adjudicator_record.html:9 participants/views.py:320
+#: participants/templates/adjudicator_record.html:9 participants/views.py:323
 #, python-format
 msgid "Record for %(name)s"
 msgstr "Záznam pre %(name)s"
 
-#: participants/templates/adjudicator_record.html:24
-#: participants/templates/team_record.html:18
+#: participants/templates/adjudicator_record.html:24 participants/templates/team_record.html:18
 #, python-format
 msgid "About %(name)s"
 msgstr "O %(name)s"
 
-#: participants/templates/adjudicator_registration_card.html:11
-#: participants/templates/team_registration_card.html:12
+#: participants/templates/adjudicator_registration_card.html:11 participants/templates/team_registration_card.html:12
 msgid "Edit Database"
 msgstr "Upraviť databázu"
 
-#: participants/templates/adjudicator_registration_card.html:18
-#: participants/templates/team_registration_card.html:19
+#: participants/templates/adjudicator_registration_card.html:18 participants/templates/team_registration_card.html:19
 msgid "Registration not confirmed by tournament staff; will not be included in the tournament until confirmed."
 msgstr "Registrácia nie je potvrdená organizátormi; do turnaja bude zaradená až po potvrdení."
 
@@ -542,18 +557,15 @@ msgstr "Nezávislý rozhodca"
 msgid "Member of the adjudication core"
 msgstr "Člen/ka adjudication core"
 
-#: participants/templates/adjudicator_registration_card.html:38
-#: participants/templates/team_registration_card.html:100
+#: participants/templates/adjudicator_registration_card.html:38 participants/templates/team_registration_card.html:100
 msgid "Institution:"
 msgstr "Debatný klub:"
 
-#: participants/templates/adjudicator_registration_card.html:42
-#: participants/templates/team_registration_card.html:104
+#: participants/templates/adjudicator_registration_card.html:42 participants/templates/team_registration_card.html:104
 msgid "Unaffiliated"
 msgstr "Bez klubovej príslušnosti"
 
-#: participants/templates/adjudicator_registration_card.html:47
-#: participants/templates/team_registration_card.html:109
+#: participants/templates/adjudicator_registration_card.html:47 participants/templates/team_registration_card.html:109
 msgid "Region:"
 msgstr "Región:"
 
@@ -561,31 +573,19 @@ msgstr "Región:"
 msgid "The institutional affiliations of adjudicators are not public at this tournament."
 msgstr "Klubová príslušnosť rozhodcov nie je na tomto turnaji verejná."
 
-#: participants/templates/adjudicator_registration_card.html:62
-#: participants/templates/team_registration_card.html:122
+#: participants/templates/adjudicator_registration_card.html:62 participants/templates/team_registration_card.html:122
 msgid "Custom Questions:"
 msgstr "Vlastné otázky:"
 
-#: participants/templates/adjudicator_registration_card.html:78
-#: participants/templates/team_registration_card.html:176
+#: participants/templates/adjudicator_registration_card.html:78 participants/templates/team_registration_card.html:176
 msgid "Institutional Conflicts:"
 msgstr "Konflikty s debatnými klubmi:"
 
-#: participants/templates/adjudicator_registration_card.html:80
-#: participants/templates/team_registration_card.html:178
+#: participants/templates/adjudicator_registration_card.html:80 participants/templates/team_registration_card.html:178
 msgid "; "
 msgstr "; "
 
-#: participants/templates/adjudicator_registration_card.html:82
-#: participants/templates/adjudicator_registration_card.html:90
-#: participants/templates/adjudicator_registration_card.html:102
-#: participants/templates/adjudicator_registration_card.html:112
-#: participants/templates/team_registration_card.html:69
-#: participants/templates/team_registration_card.html:81
-#: participants/templates/team_registration_card.html:90
-#: participants/templates/team_registration_card.html:180
-#: participants/templates/team_registration_card.html:189
-#: participants/templates/team_registration_card.html:200
+#: participants/templates/adjudicator_registration_card.html:82 participants/templates/adjudicator_registration_card.html:90 participants/templates/adjudicator_registration_card.html:102 participants/templates/adjudicator_registration_card.html:112 participants/templates/team_registration_card.html:69 participants/templates/team_registration_card.html:81 participants/templates/team_registration_card.html:90 participants/templates/team_registration_card.html:180 participants/templates/team_registration_card.html:189 participants/templates/team_registration_card.html:200
 msgid "None"
 msgstr "Žiadne"
 
@@ -593,25 +593,15 @@ msgstr "Žiadne"
 msgid "Team Conflicts:"
 msgstr "Tímové konflikty:"
 
-#: participants/templates/adjudicator_registration_card.html:88
-#: participants/templates/adjudicator_registration_card.html:97
-#: participants/templates/adjudicator_registration_card.html:99
-#: participants/templates/adjudicator_registration_card.html:110
-#: participants/templates/team_registration_card.html:67
-#: participants/templates/team_registration_card.html:79
-#: participants/templates/team_registration_card.html:88
-#: participants/templates/team_registration_card.html:187
-#: participants/templates/team_registration_card.html:198
+#: participants/templates/adjudicator_registration_card.html:88 participants/templates/adjudicator_registration_card.html:97 participants/templates/adjudicator_registration_card.html:99 participants/templates/adjudicator_registration_card.html:110 participants/templates/team_registration_card.html:67 participants/templates/team_registration_card.html:79 participants/templates/team_registration_card.html:88 participants/templates/team_registration_card.html:187 participants/templates/team_registration_card.html:198
 msgid ", "
 msgstr ", "
 
-#: participants/templates/adjudicator_registration_card.html:94
-#: participants/templates/team_registration_card.html:185
+#: participants/templates/adjudicator_registration_card.html:94 participants/templates/team_registration_card.html:185
 msgid "Adjudicator Conflicts:"
 msgstr "Rozhodcovské konflikty:"
 
-#: participants/templates/adjudicator_registration_card.html:108
-#: participants/templates/team_registration_card.html:196
+#: participants/templates/adjudicator_registration_card.html:108 participants/templates/team_registration_card.html:196
 msgid "Room Constraints:"
 msgstr "Obmedzenia miestnosti:"
 
@@ -665,14 +655,12 @@ msgstr[1] "Rozhodcovia:"
 msgstr[2] "Rozhodcovia:"
 msgstr[3] "Rozhodcovia:"
 
-#: participants/templates/current_round/common.html:41
-#: participants/templates/current_round/common.html:43
+#: participants/templates/current_round/common.html:41 participants/templates/current_round/common.html:43
 msgctxt "chair icon"
 msgid "Ⓒ"
 msgstr "Ⓒ"
 
-#: participants/templates/current_round/common.html:41
-#: participants/templates/current_round/common.html:43
+#: participants/templates/current_round/common.html:41 participants/templates/current_round/common.html:43
 msgctxt "trainee icon"
 msgid "Ⓣ"
 msgstr "Ⓣ"
@@ -689,8 +677,7 @@ msgstr "Tézy nie sú verejné."
 msgid "Motion:"
 msgstr "Téza:"
 
-#: participants/templates/current_round/common.html:67
-#: participants/templates/current_round/common.html:82
+#: participants/templates/current_round/common.html:67 participants/templates/current_round/common.html:82
 msgid "View Info-slide"
 msgstr "Zobraziť info-slajd"
 
@@ -1053,13 +1040,11 @@ msgstr "E-maily už boli odoslané."
 msgid "Email Team Registrations"
 msgstr "Poslať registrácie tímov e-mailom"
 
-#: participants/templates/participants_subnav.html:34 participants/views.py:197
+#: participants/templates/participants_subnav.html:34 participants/views.py:200
 msgid "Code Names"
 msgstr "Kódové mená"
 
-#: participants/templates/participants_subnav.html:39
-#: participants/templates/speaker_categories_edit.html:4
-#: participants/templates/speaker_categories_edit.html:5
+#: participants/templates/participants_subnav.html:39 participants/templates/speaker_categories_edit.html:4 participants/templates/speaker_categories_edit.html:5
 msgid "Speaker Categories"
 msgstr "Kategórie rečníkov"
 
@@ -1080,13 +1065,11 @@ msgstr "Ak chceš odstrániť kategórie rečníkov, použi sekciu <a href=\"%(e
 msgid "Save Speaker Categories"
 msgstr "Uložiť kategórie rečníkov"
 
-#: participants/templates/speaker_confirm_delete.html:4
-#: participants/templates/speaker_confirm_delete.html:5
+#: participants/templates/speaker_confirm_delete.html:4 participants/templates/speaker_confirm_delete.html:5
 msgid "Confirm Speaker Deletion"
 msgstr "Potvrdiť vymazanie rečníka"
 
-#: participants/templates/speaker_confirm_delete.html:9
-#: participants/templates/speaker_create.html:10
+#: participants/templates/speaker_confirm_delete.html:9 participants/templates/speaker_create.html:10
 msgid "Back to Team Record"
 msgstr "Späť na záznam tímu"
 
@@ -1100,10 +1083,7 @@ msgstr "Naozaj chceš vymazať rečníka <strong>%(name)s</strong> z tímu %(tea
 msgid "Yes, delete %(name)s"
 msgstr "Áno, vymazať %(name)s"
 
-#: participants/templates/speaker_create.html:4
-#: participants/templates/speaker_create.html:5
-#: participants/templates/speaker_create.html:21
-#: participants/templates/team_registration_card.html:165
+#: participants/templates/speaker_create.html:4 participants/templates/speaker_create.html:5 participants/templates/speaker_create.html:21 participants/templates/team_registration_card.html:165
 msgid "Add Speaker"
 msgstr "Pridať rečníka"
 
@@ -1140,8 +1120,7 @@ msgstr "Emoji:"
 msgid "No emoji assigned"
 msgstr "Nie je priradené žiadne emoji"
 
-#: participants/templates/team_registration_card.html:65
-#: participants/templates/team_registration_card.html:150
+#: participants/templates/team_registration_card.html:65 participants/templates/team_registration_card.html:150
 msgid "Speakers:"
 msgstr "Rečníci/rečníčky:"
 
@@ -1162,145 +1141,145 @@ msgstr "Odstrániť"
 msgid "%(code_name)s <em>(%(real_name)s)</em>"
 msgstr "%(code_name)s <em>(%(real_name)s)</em>"
 
-#: participants/views.py:56
+#: participants/views.py:57
 msgid "Adjudicators"
 msgstr "Rozhodcovia"
 
-#: participants/views.py:65
+#: participants/views.py:66
 msgid "Speakers"
 msgstr "Rečníci"
 
-#: participants/views.py:97
+#: participants/views.py:98
 msgid "Institutions"
 msgstr "Debatné kluby"
 
-#: participants/views.py:113
+#: participants/views.py:116
 msgid "Code"
 msgstr "Kód"
 
-#: participants/views.py:114
+#: participants/views.py:117
 msgid "Full name"
 msgstr "Celý názov"
 
-#: participants/views.py:116
+#: participants/views.py:119
 msgid "Region"
 msgstr "Región"
 
-#: participants/views.py:118
+#: participants/views.py:121
 msgid "Teams"
 msgstr "Tímy"
 
-#: participants/views.py:118
+#: participants/views.py:121
 msgid "Number of teams"
 msgstr "Počet tímov"
 
-#: participants/views.py:120
+#: participants/views.py:123
 msgid "Adjs"
 msgstr "Rozhodcovia"
 
-#: participants/views.py:121
+#: participants/views.py:124
 msgid "Number of adjudicators, excluding independents"
 msgstr "Počet rozhodcov bez nezávislých"
 
-#: participants/views.py:123
+#: participants/views.py:126
 msgid "IAs"
 msgstr "IA"
 
-#: participants/views.py:124
+#: participants/views.py:127
 msgid "Number of independent adjudicators"
 msgstr "Počet nezávislých rozhodcov"
 
-#: participants/views.py:148
+#: participants/views.py:151
 msgid "Institution Gender Diversity"
 msgstr "Rodová diverzita debatného klubu"
 
-#: participants/views.py:159
+#: participants/views.py:162
 msgid "N/A"
 msgstr "N/A"
 
-#: participants/views.py:178 participants/views.py:662
+#: participants/views.py:181 participants/views.py:685
 msgid "Institution"
 msgstr "Debatný klub"
 
-#: participants/views.py:183
+#: participants/views.py:186
 #, python-format
 msgid "Speakers (%(gender)s)"
 msgstr "Rečníci (%(gender)s)"
 
-#: participants/views.py:188
+#: participants/views.py:191
 #, python-format
 msgid "Adjudicators (%(gender)s)"
 msgstr "Rozhodcovia (%(gender)s)"
 
-#: participants/views.py:205
+#: participants/views.py:208
 msgid "Code name"
 msgstr "Kódové meno"
 
-#: participants/views.py:226
+#: participants/views.py:229
 msgid "Team Registration"
 msgstr "Registrácia tímov"
 
-#: participants/views.py:234
+#: participants/views.py:237
 msgid "recipient team short name"
 msgstr "krátky názov tímu príjemcu"
 
-#: participants/views.py:235
+#: participants/views.py:238
 msgid "recipient team long name"
 msgstr "úplný názov tímu príjemcu"
 
-#: participants/views.py:236
+#: participants/views.py:239
 msgid "recipient team code name"
 msgstr "kódové označenie tímu príjemcu"
 
-#: participants/views.py:237
+#: participants/views.py:240
 msgid "recipient team emoji"
 msgstr "emoji tímu príjemcu"
 
-#: participants/views.py:238
+#: participants/views.py:241
 msgid "break categories the recipient team is in"
 msgstr "postupové kategórie tímu príjemcu"
 
-#: participants/views.py:239
+#: participants/views.py:242
 msgid "list of speakers in the recipient team"
 msgstr "zoznam rečníkov tímu príjemcu"
 
-#: participants/views.py:240
+#: participants/views.py:243
 msgid "recipient team institution name"
 msgstr "názov klubu tímu príjemcu"
 
-#: participants/views.py:312
+#: participants/views.py:315
 msgid "Results"
 msgstr "Výsledky"
 
-#: participants/views.py:345
+#: participants/views.py:348
 msgid "Previous Rounds"
 msgstr "Predchádzajúce kolá"
 
-#: participants/views.py:397
+#: participants/views.py:400
 #, python-format
 msgid "Add Speaker to %(team)s"
 msgstr "Pridať rečníka do tímu %(team)s"
 
-#: participants/views.py:402
+#: participants/views.py:405
 msgid "Cancel and return to team record"
 msgstr "Zrušiť a vrátiť sa na záznam tímu"
 
-#: participants/views.py:407
+#: participants/views.py:410
 #, python-format
 msgid "%(name)s was added as a speaker."
 msgstr "%(name)s bol pridaný ako rečník."
 
-#: participants/views.py:434
+#: participants/views.py:437
 #, python-format
 msgid "Delete %(name)s"
 msgstr "Vymazať %(name)s"
 
-#: participants/views.py:447
+#: participants/views.py:450
 #, python-format
 msgid "%(name)s was deleted."
 msgstr "%(name)s bol vymazaný."
 
-#: participants/views.py:529
+#: participants/views.py:532
 #, python-format
 msgid "Saved category: %(list)s"
 msgid_plural "Saved categories: %(list)s"
@@ -1309,19 +1288,27 @@ msgstr[1] "Uložené kategórie: %(list)s"
 msgstr[2] "Uložené kategórie: %(list)s"
 msgstr[3] "Uložené kategórie: %(list)s"
 
-#: participants/views.py:535
+#: participants/views.py:538
 msgid "No changes were made to the categories."
 msgstr "V kategóriách neboli vykonané žiadne zmeny."
 
-#: participants/views.py:548
+#: participants/views.py:551
 msgid "Speaker Category Eligibility"
 msgstr "Oprávnenosť pre kategórie rečníkov"
 
+#: participants/views.py:603
+msgid "Invalid eligibility update."
+msgstr "Neplatná zmena oprávnenosti."
+
 #: participants/views.py:613
+msgid "Participants and categories must belong to this tournament."
+msgstr "Účastníci a kategórie musia patriť do tohto turnaja."
+
+#: participants/views.py:630
 msgid "Adjudicator Requirement"
 msgstr "Požiadavka na rozhodcov"
 
-#: participants/views.py:677
+#: participants/views.py:700
 msgid "Registered"
 msgstr "Zaregistrovaný/á"
 
@@ -1333,11 +1320,3 @@ msgstr "Zaregistrovaný/á"
 
 #~ msgid "<strong>Don't forget:</strong> If this team should be conflicted against its own institution, you should add this conflict <strong>now</strong> in the <strong>Team-institution conflicts</strong> tab above, because the own-institution conflict is <strong>not</strong> automatically created when using this form."
 #~ msgstr "<strong>Nezabudni:</strong> Ak má mať tento tím konflikt s vlastným debatným klubom, pridaj tento konflikt <strong>teraz</strong> v tabe konfliktov tím-klub."
-
-#: participants/models.py
-msgid "assessor level"
-msgstr "úroveň posudzovateľa"
-
-#: participants/models.py
-msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
-msgstr "Nechaj prázdne, ak tento rozhodca nie je posudzovateľ. Posudzovateľ má dávať spätnú väzbu rozhodcom vo svojom paneli, ktorých základné skóre je nižšie ako táto úroveň (ak je spätná väzba nastavená na posudzovateľov)."

@@ -37,7 +37,7 @@ class SideAllocationGenerateForm(forms.Form):
             (MODE_ALL_NEG, _("All negation")),
             (MODE_CLEAR, _("Clear selection")),
         ),
-        widget=forms.Select(attrs={"class": "custom-select form-control"}),
+        widget=forms.Select(attrs={"class": "form-select"}),
     )
 
     def __init__(self, tournament, selected_round=None, *args, **kwargs):
@@ -50,13 +50,13 @@ class SideAllocationGenerateForm(forms.Form):
             label=_("Target round"),
             queryset=prelim_rounds,
             initial=selected_round,
-            widget=forms.Select(attrs={"class": "custom-select form-control"}),
+            widget=forms.Select(attrs={"class": "form-select"}),
         )
         self.fields["source_round"] = forms.ModelChoiceField(
             label=_("Source round"),
             queryset=prelim_rounds,
             required=False,
-            widget=forms.Select(attrs={"class": "custom-select form-control"}),
+            widget=forms.Select(attrs={"class": "form-select"}),
         )
 
     def clean(self):
@@ -95,7 +95,7 @@ class SideAllocationByeOverrideForm(forms.Form):
             queryset=team_queryset,
             required=False,
             empty_label=_("Automatic (use tournament setting)"),
-            widget=forms.Select(attrs={"class": "custom-select form-control"}),
+            widget=forms.Select(attrs={"class": "form-select"}),
         )
 
         try:
@@ -157,7 +157,7 @@ class SideAllocationManualForm(forms.Form):
                 choices=side_choices,
                 required=False,
                 initial=current_allocations.get(team.id, ""),
-                widget=forms.Select(attrs={"class": "custom-select form-control"}),
+                widget=forms.Select(attrs={"class": "form-select"}),
             )
 
     @staticmethod

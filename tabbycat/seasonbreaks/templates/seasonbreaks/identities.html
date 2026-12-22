@@ -5,37 +5,37 @@
   <div class="list-group mb-3">
     <a class="list-group-item list-group-item-action" href="{% url 'seasonbreaks-identities-teams' season_slug=season.slug %}">
       <div class="row align-items-center">
-        <div class="col-auto pr-1"><i data-icon="users"></i></div>
-        <div class="col pl-0">
+        <div class="col-auto pe-1"><i data-icon="users"></i></div>
+        <div class="col ps-0">
           <h5 class="mb-1">{% trans "Teams" %}</h5>
           <div class="text-muted">{% trans "Link tournament teams to season team identities." %}</div>
           <small class="text-muted">{{ team_identity_count }} {% trans "identities" %} · {{ team_link_count }} {% trans "links" %}</small>
         </div>
-        <div class="col-auto pr-1"><i data-icon="chevron-right"></i></div>
+        <div class="col-auto pe-1"><i data-icon="chevron-right"></i></div>
       </div>
     </a>
 
     <a class="list-group-item list-group-item-action" href="{% url 'seasonbreaks-identities-speakers' season_slug=season.slug %}">
       <div class="row align-items-center">
-        <div class="col-auto pr-1"><i data-icon="mic"></i></div>
-        <div class="col pl-0">
+        <div class="col-auto pe-1"><i data-icon="mic"></i></div>
+        <div class="col ps-0">
           <h5 class="mb-1">{% trans "Speakers" %}</h5>
           <div class="text-muted">{% trans "Link tournament speakers to season speaker identities." %}</div>
           <small class="text-muted">{{ speaker_identity_count }} {% trans "identities" %} · {{ speaker_link_count }} {% trans "links" %}</small>
         </div>
-        <div class="col-auto pr-1"><i data-icon="chevron-right"></i></div>
+        <div class="col-auto pe-1"><i data-icon="chevron-right"></i></div>
       </div>
     </a>
 
     <a class="list-group-item list-group-item-action" href="{% url 'seasonbreaks-identities-adjudicators' season_slug=season.slug %}">
       <div class="row align-items-center">
-        <div class="col-auto pr-1"><i data-icon="award"></i></div>
-        <div class="col pl-0">
+        <div class="col-auto pe-1"><i data-icon="award"></i></div>
+        <div class="col ps-0">
           <h5 class="mb-1">{% trans "Adjudicators" %}</h5>
           <div class="text-muted">{% trans "Link tournament adjudicators to season adjudicator identities." %}</div>
           <small class="text-muted">{{ adjudicator_identity_count }} {% trans "identities" %} · {{ adjudicator_link_count }} {% trans "links" %}</small>
         </div>
-        <div class="col-auto pr-1"><i data-icon="chevron-right"></i></div>
+        <div class="col-auto pe-1"><i data-icon="chevron-right"></i></div>
       </div>
     </a>
   </div>

@@ -28,7 +28,7 @@
     </section>
     <aside class="exports-card exports-compose">
       <p class="exports-eyebrow">02</p><h2>{% trans "Choose your export" %}</h2>
-      <fieldset><legend class="sr-only">{% trans "Export type" %}</legend>
+      <fieldset><legend class="visually-hidden">{% trans "Export type" %}</legend>
         <label class="exports-type"><input type="radio" name="kind" value="feedback" checked><span><strong>{% trans "Feedback" %}</strong><small>{% trans "Confirmed judge feedback and answers" %}</small></span></label>
         <label class="exports-type"><input type="radio" name="kind" value="activity"><span><strong>{% trans "Judge activity" %}</strong><small>{% trans "Adjudicated debate counts per tournament" %}</small></span></label>
         <label class="exports-type"><input type="radio" name="kind" value="both"><span><strong>{% trans "Both" %}</strong><small>{% trans "Feedback and judge activity together" %}</small></span></label>
@@ -37,7 +37,7 @@
       <dl class="exports-selection-summary" aria-live="polite"><div><dt>{% trans "Selected tournaments" %}</dt><dd id="selected-count">0</dd></div><div><dt>{% trans "Eligible feedback" %}</dt><dd id="selected-feedback">0</dd></div><div><dt>{% trans "Activity snapshots" %}</dt><dd id="selected-activity">0</dd></div><div><dt>{% trans "Results snapshots" %}</dt><dd id="selected-results">0</dd></div></dl>
       <p class="exports-muted">{% trans "Unchanged records are skipped. Exact totals are calculated as the export is prepared." %}</p>
       <details class="exports-advanced"><summary>{% trans "Advanced options" %}</summary><label><input type="checkbox" name="force"> {% trans "Force re-export" %}</label><p class="exports-muted">{% trans "Send unchanged records again using their existing DR identifiers." %}</p></details>
-      {% if can_manage_feedback_export %}<button type="submit" class="btn btn-primary btn-block" id="start-export" disabled>{% trans "Export to DR" %} ↗</button><noscript><p>{% trans "Enable JavaScript to select tournaments and start an export." %}</p></noscript>{% else %}<p>{% trans "You have view-only access. Ask an export manager to start a job." %}</p>{% endif %}
+      {% if can_manage_feedback_export %}<button type="submit" class="btn btn-primary w-100" id="start-export" disabled>{% trans "Export to DR" %} ↗</button><noscript><p>{% trans "Enable JavaScript to select tournaments and start an export." %}</p></noscript>{% else %}<p>{% trans "You have view-only access. Ask an export manager to start a job." %}</p>{% endif %}
       <p class="exports-footnote">{% trans "You can close this page after starting. Sending and retries continue in the background." %}</p>
       <p id="start-error" class="text-danger" role="alert" hidden></p>
     </aside>

@@ -49,8 +49,8 @@
           <form method="post" class="form-inline mb-3">
             {% csrf_token %}
             <input type="hidden" name="action" value="create_league">
-            <div class="form-group mr-2">{{ league_form.name }}</div>
-            <div class="form-group mr-2">{{ league_form.slug }}</div>
+            <div class="form-group me-2">{{ league_form.name }}</div>
+            <div class="form-group me-2">{{ league_form.slug }}</div>
             <button type="submit" class="btn btn-primary">{% trans "Add league" %}</button>
           </form>
 
@@ -67,15 +67,15 @@
                       <input type="hidden" name="action" value="update_league">
                       <input type="hidden" name="league_id" value="{{ league.id }}">
                       <input type="text" name="name" value="{{ league.name }}" maxlength="80"
-                             class="form-control form-control-sm mr-2" required>
+                             class="form-control form-control-sm me-2" required>
                       <input type="text" name="slug" value="{{ league.slug }}" maxlength="80"
-                             class="form-control form-control-sm mr-2">
+                             class="form-control form-control-sm me-2">
                       <button type="submit" class="btn btn-sm btn-outline-primary">{% trans "Save" %}</button>
                     </form>
                   </td>
                   <td class="text-muted align-middle">{{ league.slug }}</td>
                   <td class="align-middle">{{ league.seasons.count }}</td>
-                  <td class="text-right align-middle">
+                  <td class="text-end align-middle">
                     <form method="post" class="d-inline">
                       {% csrf_token %}
                       <input type="hidden" name="action" value="delete_league">
@@ -105,17 +105,17 @@
             <div class="list-group-item d-flex justify-content-between align-items-center">
               <h4 class="card-title mb-0">{{ season.name }}</h4>
               {% if season.public and season.public_snapshot %}
-                <span class="badge badge-success">{% trans "Public" %}</span>
+                <span class="badge text-bg-success">{% trans "Public" %}</span>
               {% elif season.public %}
-                <span class="badge badge-warning">{% trans "Waiting" %}</span>
+                <span class="badge text-bg-warning">{% trans "Waiting" %}</span>
               {% else %}
-                <span class="badge badge-light">{% trans "Hidden" %}</span>
+                <span class="badge text-bg-light">{% trans "Hidden" %}</span>
               {% endif %}
             </div>
 
             <div class="list-group-item d-flex justify-content-between align-items-center">
               <span class="text-muted">{% trans "League" %}</span>
-              <span class="badge badge-light">{{ season.get_league_display }}</span>
+              <span class="badge text-bg-light">{{ season.get_league_display }}</span>
             </div>
             <div class="list-group-item d-flex justify-content-between">
               <span class="text-muted">{% trans "Regions" %}</span><strong>{{ season.regions_count }}</strong>

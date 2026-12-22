@@ -12,14 +12,10 @@ if (aff_speakers.indexOf("Speaker 1") != -1 && neg_speakers.indexOf("Speaker 1")
   $("div.neg.s4").find("select :nth-child(5)").prop('selected', true);
 }
 
-function ballot_i18n(message) {
-  return typeof gettext === 'function' ? gettext(message) : message;
-}
-
-const ballotWonLabel = ballot_i18n('Won');
-const ballotLostLabel = ballot_i18n('Lost');
-const ballotTieLabel = ballot_i18n('Tie');
-const ballotTieUpperLabel = ballot_i18n('TIE');
+const ballotWonLabel = gettext('Won');
+const ballotLostLabel = gettext('Lost');
+const ballotTieLabel = gettext('Tie');
+const ballotTieUpperLabel = gettext('TIE');
 
 function refresh_weighted_speaker_totals($scoresheet, side) {
   if (!$('.criterion', $scoresheet).length) {
@@ -312,12 +308,8 @@ function cross_total(scoresheet, side) {
 const sliderUiEnabled = $('#ballot_set').data('sliderUiEnabled') === true || $('#ballot_set').data('sliderUiEnabled') === "true";
 const sliderModeStorageKey = 'tabbycat-ballot-input-mode';
 
-function slider_i18n(message) {
-  return ballot_i18n(message);
-}
-
-const wholeNumberTotalMessage = slider_i18n('The total score for this block must be a whole number.');
-const missingBlockScoresMessage = slider_i18n('Please set all scores in this block.');
+const wholeNumberTotalMessage = gettext('The total score for this block must be a whole number.');
+const missingBlockScoresMessage = gettext('Please set all scores in this block.');
 let sliderValidationRequested = false;
 
 function is_effectively_integer(value) {
@@ -388,12 +380,12 @@ function reset_submit_buttons(form) {
 
 function format_slider_value(value, step) {
   if (value === undefined || value === null || value === '') {
-    return slider_i18n('Not set');
+    return gettext('Not set');
   }
 
   var number = parseFloat(value);
   if (Number.isNaN(number)) {
-    return slider_i18n('Not set');
+    return gettext('Not set');
   }
 
   var stepString = String(step || '1');
@@ -498,7 +490,7 @@ function update_slider_block(block) {
     return;
   }
 
-  const title = block.dataset.sliderTitle || slider_i18n('Total');
+  const title = block.dataset.sliderTitle || gettext('Total');
   const labelNode = toggle.querySelector('.ballot-slider-summary-label');
   const valueNode = toggle.querySelector('.ballot-slider-summary-value');
   const inlineError = block.querySelector('.ballot-slider-inline-error');
@@ -506,8 +498,8 @@ function update_slider_block(block) {
   const blockMissingScores = block_has_missing_scores(block);
   const hasInvalidTotal = !!(totalInput && !set_whole_number_total_validity(totalInput));
   const hasMissingScores = sliderValidationRequested && blockMissingScores;
-  labelNode.textContent = `${slider_i18n('Total for')} ${title}`;
-  valueNode.textContent = blockMissingScores ? slider_i18n('Not set') : format_slider_value(totalInput.value, totalInput.getAttribute('step'));
+  labelNode.textContent = interpolate(gettext('Total for %s'), [title]);
+  valueNode.textContent = blockMissingScores ? gettext('Not set') : format_slider_value(totalInput.value, totalInput.getAttribute('step'));
   toggle.classList.toggle('ballot-slider-error', hasValidationError || hasInvalidTotal || hasMissingScores);
   block.classList.toggle('ballot-total-invalid', hasInvalidTotal || hasMissingScores);
   block.classList.toggle('is-open', hasValidationError || hasInvalidTotal || hasMissingScores || block.classList.contains('is-open'));
@@ -586,7 +578,7 @@ function initialize_slider_block(block) {
     }
 
     const labelNode = sourceRow.querySelector('.criterion-name, .ballot-total-label');
-    const fallbackLabel = sourceRow.classList.contains('ballot-total-field') ? slider_i18n('Total') : block.dataset.sliderTitle || slider_i18n('Score');
+    const fallbackLabel = sourceRow.classList.contains('ballot-total-field') ? gettext('Total') : block.dataset.sliderTitle || gettext('Score');
     const labelText = labelNode ? labelNode.textContent.trim() : fallbackLabel;
     const control = build_slider_control(sourceRow, sourceInput, labelText);
     if (control) {
@@ -622,7 +614,7 @@ function set_ballot_input_mode(mode) {
   root.classList.toggle('ballot-slider-mode', sliderMode);
 
   if (toggle) {
-    toggle.textContent = sliderMode ? (toggle.dataset.classicLabel || slider_i18n('Use classic ballot UI')) : (toggle.dataset.sliderLabel || slider_i18n('Use slider ballot UI'));
+    toggle.textContent = sliderMode ? (toggle.dataset.classicLabel || gettext('Use classic ballot UI')) : (toggle.dataset.sliderLabel || gettext('Use slider ballot UI'));
   }
 
   try {

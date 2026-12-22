@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,7 +35,7 @@ msgid_plural "%(count)d debates were marked as having their sides not confirmed.
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/apps.py:7 draw/views.py:474 draw/views.py:477
+#: draw/apps.py:7 draw/views.py:475 draw/views.py:478
 msgid "Draw"
 msgstr ""
 
@@ -190,13 +190,28 @@ msgstr ""
 msgid "The Rényi order can't be negative, and it's currently set to %(alpha)f."
 msgstr ""
 
-#: draw/generator/common.py:54
+#: draw/generator/common.py:58
 #, python-format
 msgid "The number of teams presented for the draw was not a multiple of %(num)d."
 msgstr ""
 
-#: draw/generator/common.py:57
+#: draw/generator/common.py:61
 msgid "There were no teams for the draw."
+msgstr ""
+
+#: draw/generator/common.py:80
+#, python-format
+msgid "The selected draw generator does not support these options: %(options)s."
+msgstr ""
+
+#: draw/generator/common.py:97
+#, python-format
+msgid "The selected draw generator does not support %(value)s for %(option)s. Supported values are %(choices)s."
+msgstr ""
+
+#: draw/generator/common.py:214
+#, python-format
+msgid "Invalid side allocation method: %(method)s."
 msgstr ""
 
 #: draw/generator/elimination.py:43
@@ -217,26 +232,30 @@ msgstr ""
 msgid "Couldn't find a complete matching for bye selection."
 msgstr ""
 
-#: draw/generator/graph.py:83 draw/generator/graph.py:167
+#: draw/generator/graph.py:83 draw/generator/graph.py:169
 #: draw/generator/powerpair.py:709 draw/generator/powerpair.py:751
-#: draw/generator/powerpair.py:1318
+#: draw/generator/powerpair.py:1316
 msgid "Unmatched-team bye selection requires an odd number of teams."
 msgstr ""
 
-#: draw/generator/graph.py:101 draw/generator/graph.py:195
+#: draw/generator/graph.py:101 draw/generator/graph.py:197
 msgid "Couldn't find a valid unmatched team for bye selection."
 msgstr ""
 
-#: draw/generator/graph.py:146
+#: draw/generator/graph.py:144
 #, python-format
 msgid "Saved side allocations left %(aff)d affirmative teams but %(neg)d negative teams in the bracket after pullups."
 msgstr ""
 
-#: draw/generator/graph.py:159
+#: draw/generator/graph.py:154
+msgid "No valid pairings are possible with the allocated sides. Try changing the side allocations or allowing repeat matchups."
+msgstr ""
+
+#: draw/generator/graph.py:161
 msgid "Couldn't find a complete side-constrained matching for bye selection."
 msgstr ""
 
-#: draw/generator/graph.py:209
+#: draw/generator/graph.py:211
 #, python-format
 msgid "Saved side allocations left an invalid bracket %(bracket)s after pullups: %(message)s"
 msgstr ""
@@ -247,7 +266,7 @@ msgid "%(noninteger)d out of %(total)d teams have a noninteger first metric in t
 msgstr ""
 
 #: draw/generator/powerpair.py:128 draw/generator/powerpair.py:284
-#: draw/generator/powerpair.py:901 draw/generator/powerpair.py:906
+#: draw/generator/powerpair.py:899 draw/generator/powerpair.py:904
 msgid "This bye-selection method requires an odd number of teams."
 msgstr ""
 
@@ -262,16 +281,16 @@ msgid "This bye-selection method isn't supported with the pairing method '%(meth
 msgstr ""
 
 #: draw/generator/powerpair.py:180 draw/generator/powerpair.py:279
-#: draw/generator/powerpair.py:927
+#: draw/generator/powerpair.py:925
 msgid "Couldn't determine an unmatched team in the final odd bracket."
 msgstr ""
 
 #: draw/generator/powerpair.py:290 draw/generator/powerpair.py:714
-#: draw/generator/powerpair.py:912 draw/generator/powerpair.py:1323
+#: draw/generator/powerpair.py:910 draw/generator/powerpair.py:1321
 msgid "Couldn't determine a final odd bracket for bye selection."
 msgstr ""
 
-#: draw/generator/powerpair.py:307 draw/generator/powerpair.py:958
+#: draw/generator/powerpair.py:307 draw/generator/powerpair.py:956
 #, python-format
 msgid "This bye-selection method isn't supported with the odd-bracket setting '%(setting)s'."
 msgstr ""
@@ -284,21 +303,21 @@ msgstr ""
 msgid "Intermediate-type pullups require 'One-up-one-down' as the conflict avoidance method"
 msgstr ""
 
-#: draw/generator/powerpair.py:997 draw/generator/powerpair.py:1034
-#: draw/generator/powerpair.py:1085
+#: draw/generator/powerpair.py:995 draw/generator/powerpair.py:1032
+#: draw/generator/powerpair.py:1083
 msgid "Saved side allocations left more than one odd bracket after pullups."
 msgstr ""
 
-#: draw/generator/random.py:150
+#: draw/generator/random.py:141
 #, python-format
 msgid "There were %(aff_count)d affirmative teams but %(neg_count)d negative teams."
 msgstr ""
 
-#: draw/generator/random.py:153
+#: draw/generator/random.py:144
 msgid "One or more teams had an allocated side that wasn't affirmative or negative."
 msgstr ""
 
-#: draw/generator/random.py:204
+#: draw/generator/random.py:195
 msgid "Ranked solo draws require exactly one team per debate."
 msgstr ""
 
@@ -337,56 +356,60 @@ msgid "The draw type %(type)s can't be used with British Parliamentary."
 msgstr ""
 
 #: draw/manager.py:66
+msgid "Automatic elimination draws are only supported for two-team and British Parliamentary formats."
+msgstr ""
+
+#: draw/manager.py:68
 #, python-format
 msgid "Unrecognised \"teams in debate\" option: %(option)s"
 msgstr ""
 
-#: draw/manager.py:143
+#: draw/manager.py:145
 #, python-format
 msgid "The odd-bracket method %(method)s requires side allocations before pairing."
 msgstr ""
 
-#: draw/manager.py:328
+#: draw/manager.py:332
 msgid "Solo speech draws require at least one available side."
 msgstr ""
 
-#: draw/manager.py:341
+#: draw/manager.py:345
 msgid "Solo speech draws must have exactly one team in each debate."
 msgstr ""
 
-#: draw/manager.py:349 draw/manager.py:355
+#: draw/manager.py:353 draw/manager.py:359
 msgid "Assign a saved affirmative/negative side for every active team before generating this solo speech draw."
 msgstr ""
 
-#: draw/manager.py:543
+#: draw/manager.py:548
 msgid "Assign saved sides for every active team before using this bye-selection method with pre-allocated sides."
 msgstr ""
 
-#: draw/manager.py:548 draw/manager.py:636
+#: draw/manager.py:553 draw/manager.py:641
 msgid "This bye-selection method isn't supported for this draw configuration."
 msgstr ""
 
-#: draw/manager.py:590
+#: draw/manager.py:595
 msgid "Power-paired draws can't be generated when elimination round progression is included in the team standings precedence. Remove it before generating this draw."
 msgstr ""
 
-#: draw/manager.py:631
+#: draw/manager.py:636
 msgid "This bye-selection method is only supported for one bye in two-team preliminary draws."
 msgstr ""
 
-#: draw/manager.py:634
+#: draw/manager.py:639
 msgid "This bye-selection method isn't supported with the conflict-avoidance method that determines pullups itself."
 msgstr ""
 
-#: draw/manager.py:652
+#: draw/manager.py:657
 msgid "This bye-selection method isn't supported for seeded draws."
 msgstr ""
 
-#: draw/manager.py:701
+#: draw/manager.py:706
 msgid "Every team must have a seed set for round-robin draws. Assign seeds before generating the draw."
 msgstr ""
 
-#: draw/manager.py:792
+#: draw/manager.py:797
 #, python-format
 msgid "The break size (%(size)d) for this break category was invalid. It must be either six times or four times a power of two."
 msgstr ""
@@ -535,11 +558,11 @@ msgstr ""
 msgid "No standings metrics configured; using alphabetical order."
 msgstr ""
 
-#: draw/side_allocation_display.py:58
+#: draw/side_allocation_display.py:59
 msgid "Standings unavailable; using alphabetical order."
 msgstr ""
 
-#: draw/side_allocation_display.py:87
+#: draw/side_allocation_display.py:88
 #, python-format
 msgid "%(metric)s: %(value)s"
 msgstr ""
@@ -585,7 +608,7 @@ msgstr ""
 msgid "%(side)s: %(metric)s"
 msgstr ""
 
-#: draw/tables.py:82 draw/views.py:978 draw/views.py:1091
+#: draw/tables.py:82 draw/views.py:1009 draw/views.py:1122
 msgid "Bye"
 msgstr ""
 
@@ -641,7 +664,7 @@ msgstr ""
 msgid "No metrics in the team standings precedence"
 msgstr ""
 
-#: draw/tables.py:367 draw/templates/side_allocations.html:130
+#: draw/tables.py:367 draw/templates/side_allocations.html:128
 msgid "Side"
 msgstr ""
 
@@ -1255,6 +1278,10 @@ msgid_plural "%(ndebates)s debates do not have their sides confirmed."
 msgstr[0] ""
 msgstr[1] ""
 
+#: draw/templates/draw_status_confirmed.html:151
+msgid "Confirm all sides as drawn"
+msgstr ""
+
 #: draw/templates/draw_status_draft.html:6
 msgid "Delete Draw"
 msgstr ""
@@ -1284,7 +1311,7 @@ msgid "The adjudicator score range is 0, and so adjudicator scores will be ignor
 msgstr ""
 
 #: draw/templates/draw_status_draft.html:74
-msgid "Tabbycat assigns sides in elimination rounds randomly. However, because in elimination rounds, many tournaments draw lots for sides in front of an audience, the sides are marked as \"unconfirmed\", so that it doesn't look like sides have been pre-assigned. After you confirm the draw, you'll need to confirm sides on the \"Edit Sides/Matchups\" page, even if you wish to accept Tabbycat's random assignment."
+msgid "Tabbycat assigns sides in elimination rounds randomly. However, because in elimination rounds, many tournaments draw lots for sides in front of an audience, the sides are marked as \"unconfirmed\", so that it doesn't look like sides have been pre-assigned. After you confirm the draw, you'll need to confirm sides on the \"Edit Sides/Matchups\" page, even if you wish to accept Tabbycat's random assignment. To accept it for every debate at once, use \"Confirm all sides as drawn\" on the draw page instead."
 msgstr ""
 
 #: draw/templates/draw_status_draft.html:81
@@ -1321,7 +1348,7 @@ msgstr ""
 msgid "Return to availability"
 msgstr ""
 
-#: draw/templates/side_allocations.html:14 draw/views.py:1170
+#: draw/templates/side_allocations.html:14 draw/views.py:1201
 msgid "Can't change side pre-allocations after generating the draw."
 msgstr ""
 
@@ -1350,7 +1377,7 @@ msgid "Unavailable teams"
 msgstr ""
 
 #: draw/templates/side_allocations.html:47
-#: draw/templates/side_allocations.html:202
+#: draw/templates/side_allocations.html:200
 msgid "None"
 msgstr ""
 
@@ -1378,191 +1405,191 @@ msgstr ""
 msgid "Short or full team name"
 msgstr ""
 
-#: draw/templates/side_allocations.html:76
+#: draw/templates/side_allocations.html:75
 msgid "Clear"
 msgstr ""
 
-#: draw/templates/side_allocations.html:81
+#: draw/templates/side_allocations.html:79
 msgid "Sort teams"
 msgstr ""
 
-#: draw/templates/side_allocations.html:83
+#: draw/templates/side_allocations.html:81
 msgid "Alphabetical"
 msgstr ""
 
-#: draw/templates/side_allocations.html:84
+#: draw/templates/side_allocations.html:82
 msgid "Bracket / standings"
 msgstr ""
 
-#: draw/templates/side_allocations.html:88
+#: draw/templates/side_allocations.html:86
 msgid "Reverse team order"
 msgstr ""
 
-#: draw/templates/side_allocations.html:89
+#: draw/templates/side_allocations.html:87
 msgid "A–Z"
 msgstr ""
 
-#: draw/templates/side_allocations.html:93
+#: draw/templates/side_allocations.html:91
 msgid "Apply sort"
 msgstr ""
 
-#: draw/templates/side_allocations.html:96
+#: draw/templates/side_allocations.html:94
 msgid "Search and sorting apply to the editor and overview. All teams are still included when saving or generating allocations."
 msgstr ""
 
-#: draw/templates/side_allocations.html:108
+#: draw/templates/side_allocations.html:106
 msgid "Manual editing"
 msgstr ""
 
-#: draw/templates/side_allocations.html:110
+#: draw/templates/side_allocations.html:108
 msgid "Results before this round. Team points = total speaker points."
 msgstr ""
 
-#: draw/templates/side_allocations.html:112
-#: draw/templates/side_allocations.html:231
+#: draw/templates/side_allocations.html:110
+#: draw/templates/side_allocations.html:229
 #, python-format
 msgid "%%(matching)s of %%(total)s teams"
 msgstr ""
 
-#: draw/templates/side_allocations.html:112
-#: draw/templates/side_allocations.html:231
+#: draw/templates/side_allocations.html:110
+#: draw/templates/side_allocations.html:229
 #, python-format
 msgid "%(count)s teams"
 msgstr ""
 
-#: draw/templates/side_allocations.html:122
+#: draw/templates/side_allocations.html:120
 #, python-format
 msgid "Manual side allocations for %(round)s"
 msgstr ""
 
-#: draw/templates/side_allocations.html:125
+#: draw/templates/side_allocations.html:123
 msgid "Rank"
 msgstr ""
 
-#: draw/templates/side_allocations.html:126
-#: draw/templates/side_allocations.html:236
+#: draw/templates/side_allocations.html:124
+#: draw/templates/side_allocations.html:234
 msgid "Team"
 msgstr ""
 
-#: draw/templates/side_allocations.html:127
+#: draw/templates/side_allocations.html:125
 msgid "Wins"
 msgstr ""
 
-#: draw/templates/side_allocations.html:128
+#: draw/templates/side_allocations.html:126
 msgid "Ballots"
 msgstr ""
 
-#: draw/templates/side_allocations.html:129
+#: draw/templates/side_allocations.html:127
 msgid "Team points"
 msgstr ""
 
-#: draw/templates/side_allocations.html:149
-#: draw/templates/side_allocations.html:255
+#: draw/templates/side_allocations.html:147
+#: draw/templates/side_allocations.html:253
 msgid "No matching teams."
 msgstr ""
 
-#: draw/templates/side_allocations.html:149
-#: draw/templates/side_allocations.html:255
+#: draw/templates/side_allocations.html:147
+#: draw/templates/side_allocations.html:253
 msgid "Clear search"
 msgstr ""
 
-#: draw/templates/side_allocations.html:156
+#: draw/templates/side_allocations.html:154
 #, python-format
 msgid "There are %(count)s saved allocations on teams that are currently unavailable; saving this form will clear them."
 msgstr ""
 
-#: draw/templates/side_allocations.html:159
+#: draw/templates/side_allocations.html:157
 msgid "Save manual allocations"
 msgstr ""
 
-#: draw/templates/side_allocations.html:160
+#: draw/templates/side_allocations.html:158
 msgid "Saves allocations for all active teams, including teams hidden by search."
 msgstr ""
 
-#: draw/templates/side_allocations.html:165
+#: draw/templates/side_allocations.html:163
 msgid "There are no debating teams available to assign in this round right now."
 msgstr ""
 
-#: draw/templates/side_allocations.html:165
-#: draw/templates/side_allocations.html:222
+#: draw/templates/side_allocations.html:163
+#: draw/templates/side_allocations.html:220
 msgid "There are no preliminary rounds to edit yet."
 msgstr ""
 
-#: draw/templates/side_allocations.html:173
+#: draw/templates/side_allocations.html:171
 msgid "Automatic generation"
 msgstr ""
 
-#: draw/templates/side_allocations.html:173
+#: draw/templates/side_allocations.html:171
 msgid "Uses all teams available in the target round."
 msgstr ""
 
-#: draw/templates/side_allocations.html:193
+#: draw/templates/side_allocations.html:191
 msgid "Generate allocations"
 msgstr ""
 
-#: draw/templates/side_allocations.html:198
+#: draw/templates/side_allocations.html:196
 msgid "Bye Override"
 msgstr ""
 
-#: draw/templates/side_allocations.html:201
+#: draw/templates/side_allocations.html:199
 msgid "Simulated bye if generated now"
 msgstr ""
 
-#: draw/templates/side_allocations.html:203
+#: draw/templates/side_allocations.html:201
 msgid "This preview is informational only. The team remains in the allocation table."
 msgstr ""
 
-#: draw/templates/side_allocations.html:206
+#: draw/templates/side_allocations.html:204
 #, python-format
 msgid "Manual override currently set to %(team)s."
 msgstr ""
 
-#: draw/templates/side_allocations.html:206
+#: draw/templates/side_allocations.html:204
 msgid "No manual override is set. The tournament's bye setting will be used."
 msgstr ""
 
-#: draw/templates/side_allocations.html:219
+#: draw/templates/side_allocations.html:217
 msgid "Save bye override"
 msgstr ""
 
-#: draw/templates/side_allocations.html:220
+#: draw/templates/side_allocations.html:218
 msgid "Choose Automatic to keep using the tournament's configured bye selection method for this round."
 msgstr ""
 
-#: draw/templates/side_allocations.html:230
+#: draw/templates/side_allocations.html:228
 msgid "Current overview"
 msgstr ""
 
-#: draw/templates/side_allocations.html:230
+#: draw/templates/side_allocations.html:228
 msgid "Drawn rounds show recorded sides. Edit the selected undrawn round directly below."
 msgstr ""
 
-#: draw/templates/side_allocations.html:235
+#: draw/templates/side_allocations.html:233
 msgid "Saved team side allocations by round"
 msgstr ""
 
-#: draw/templates/side_allocations.html:244
+#: draw/templates/side_allocations.html:242
 #, python-format
 msgid "Side for %(team)s in %(round)s"
 msgstr ""
 
-#: draw/templates/side_allocations.html:246
+#: draw/templates/side_allocations.html:244
 msgid "Unallocated"
 msgstr ""
 
-#: draw/templates/side_allocations.html:254
+#: draw/templates/side_allocations.html:252
 msgid "There are no teams to display yet."
 msgstr ""
 
-#: draw/templates/side_allocations.html:260
+#: draw/templates/side_allocations.html:258
 msgid "Matrix changes save immediately. Manual editor changes are saved with Save manual allocations."
 msgstr ""
 
-#: draw/templates/side_allocations.html:266
+#: draw/templates/side_allocations.html:264
 msgid "Use this page to save explicit side allocations for preliminary rounds. Automatic generation and manual editing use all teams marked available for the selected round."
 msgstr ""
 
-#: draw/templates/side_allocations.html:267
+#: draw/templates/side_allocations.html:265
 msgid "If a round has no saved allocations, Tabbycat will pair the draw first and then assign sides afterwards."
 msgstr ""
 
@@ -1602,343 +1629,367 @@ msgstr ""
 msgid "No finished rounds yet to copy from."
 msgstr ""
 
-#: draw/views.py:80 draw/views.py:507
+#: draw/views.py:81 draw/views.py:508
 msgid "No debates in this round"
 msgstr ""
 
-#: draw/views.py:88
+#: draw/views.py:89
 #, python-format
 msgid "Draw for %(round)s"
 msgstr ""
 
-#: draw/views.py:90
+#: draw/views.py:91
 msgid "Draws for Current Rounds"
 msgstr ""
 
-#: draw/views.py:94
+#: draw/views.py:95
 #, python-format
 msgid "debates start at %(time)s (in %(time_zone)s)"
 msgstr ""
 
-#: draw/views.py:98
+#: draw/views.py:99
 #, python-format
 msgid "start times in time zone: %(time_zone)s"
 msgstr ""
 
-#: draw/views.py:137
+#: draw/views.py:138
 #, python-format
 msgid "debate starts at %(time)s"
 msgid_plural "debates start at %(time)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/views.py:184
+#: draw/views.py:185
 msgid "The draw for this round hasn't been released."
 msgstr ""
 
-#: draw/views.py:386
+#: draw/views.py:387
 msgid "Adjudicator Assignments"
 msgstr ""
 
-#: draw/views.py:394 draw/views.py:444
+#: draw/views.py:395 draw/views.py:445
 msgid "round name"
 msgstr ""
 
-#: draw/views.py:395 draw/views.py:445
+#: draw/views.py:396 draw/views.py:446
 msgid "assigned venue name"
 msgstr ""
 
-#: draw/views.py:396
+#: draw/views.py:397
 msgid "all adjudicators in the panel with positions"
 msgstr ""
 
-#: draw/views.py:397 draw/views.py:447
+#: draw/views.py:398 draw/views.py:448
 msgid "team matchup in the debate"
 msgstr ""
 
-#: draw/views.py:398
+#: draw/views.py:399
 msgid "recipient adjudicator's position"
 msgstr ""
 
-#: draw/views.py:399
+#: draw/views.py:400
 msgid "link to the recipient's private URL"
 msgstr ""
 
-#: draw/views.py:416
+#: draw/views.py:417
 msgid "Position"
 msgstr ""
 
-#: draw/views.py:436
+#: draw/views.py:437
 msgid "Team Pairings"
 msgstr ""
 
-#: draw/views.py:446
+#: draw/views.py:447
 msgid "adjudicator panel for the debate"
 msgstr ""
 
-#: draw/views.py:448
+#: draw/views.py:449
 msgid "recipient team name"
 msgstr ""
 
-#: draw/views.py:449
+#: draw/views.py:450
 msgid "recipient team side"
 msgstr ""
 
-#: draw/views.py:469
+#: draw/views.py:470
 msgid "No Draw"
 msgstr ""
 
-#: draw/views.py:471
+#: draw/views.py:472
 msgid "Draft Draw"
 msgstr ""
 
 #. Translators: e.g. "Affirmative: Break rank"
-#: draw/views.py:579
+#: draw/views.py:580
 #, python-format
 msgid "%(side)s: Break rank"
 msgstr ""
 
 #. Translators: "BR" stands for "Break rank"
-#: draw/views.py:584
+#: draw/views.py:585
 msgid "BR"
 msgstr ""
 
-#: draw/views.py:609
+#: draw/views.py:610
 msgid "Draw with Details"
 msgstr ""
 
-#: draw/views.py:617
+#: draw/views.py:618
 msgid "Position Balance Report"
 msgstr ""
 
-#: draw/views.py:628
+#: draw/views.py:629
 #, python-format
 msgid "Rényi entropy of order %(order)s"
 msgstr ""
 
 #. Translators: This is appended to the string "Rényi entropy of order 1.0"
-#: draw/views.py:631
+#: draw/views.py:632
 msgid " (<i>i.e.</i>, Shannon entropy)"
 msgstr ""
 
-#: draw/views.py:667
+#: draw/views.py:668
 msgid "Teams with position imbalances"
 msgstr ""
 
-#: draw/views.py:668
+#: draw/views.py:669
 msgid "No teams with position imbalances! Hooray!"
 msgstr ""
 
-#: draw/views.py:671
+#: draw/views.py:672
 msgid "Annotated draw"
 msgstr ""
 
-#: draw/views.py:708
+#: draw/views.py:709
 #, python-format
 msgid "Could not create draw for %(round)s, there is already a draw!"
 msgstr ""
 
-#: draw/views.py:718
+#: draw/views.py:719
 #, python-format
-msgid ""
-"<p>The draw could not be created, for the following reason: <em>%(message)s</em></p>\n"
-"<p>Please fix this issue before attempting to create the draw.</p>"
+msgid "<p>The draw could not be created, for the following reason: <em>%(message)s</em></p>"
 msgstr ""
 
-#: draw/views.py:726
+#: draw/views.py:725
+msgid "<p>Review the <a href=\"{}\">draw rules</a> before trying again.</p>"
+msgstr ""
+
+#: draw/views.py:729
+msgid "<p>Please fix this issue before attempting to create the draw.</p>"
+msgstr ""
+
+#: draw/views.py:735
 #, python-format
 msgid ""
 "<p>The draw could not be created, because the following error occurred: <em>%(message)s</em></p>\n"
 "<p>If this issue persists and you're not sure how to resolve it, please contact the developers.</p>"
 msgstr ""
 
-#: draw/views.py:735
+#: draw/views.py:744
 #, python-format
 msgid ""
 "<p>The team standings could not be generated, because the following error occurred: <em>%(message)s</em></p>\n"
 "<p>Because generating the draw uses the current team standings, this prevents the draw from being generated.</p>"
 msgstr ""
 
-#: draw/views.py:746
+#: draw/views.py:755
 msgid "The draw could not be created, because another user was also creating a draw."
 msgstr ""
 
-#: draw/views.py:754
+#: draw/views.py:763
 msgid "Rooms were not auto-allocated because there are one or more adjudicator room constraints. You should run room allocations after allocating adjudicators."
 msgstr ""
 
-#: draw/views.py:768
+#: draw/views.py:777
 msgid "There is no draw."
 msgstr ""
 
-#: draw/views.py:770
+#: draw/views.py:779
 msgid "The draw had already been confirmed."
 msgstr ""
 
-#: draw/views.py:814
+#: draw/views.py:822
 msgid "Overwrote preformed panels with current panels."
 msgstr ""
 
-#: draw/views.py:817
+#: draw/views.py:825
 msgid "Deleted the draw. You can now recreate it as normal."
 msgstr ""
 
-#: draw/views.py:832 draw/views.py:906
+#: draw/views.py:840 draw/views.py:918
 msgid "The draw has already been released."
 msgstr ""
 
-#: draw/views.py:834 draw/views.py:908
+#: draw/views.py:842 draw/views.py:920
 msgid "The draw must be confirmed before being released."
 msgstr ""
 
-#: draw/views.py:847
+#: draw/views.py:852
 msgid "Released the draw."
 msgstr ""
 
-#: draw/views.py:855
+#: draw/views.py:860
 #, python-format
 msgid "%(tournament)s - %(round)s"
 msgstr ""
 
-#: draw/views.py:866
+#: draw/views.py:870
+#, python-format
+msgid "You are the %(type)s, room to be announced: %(matchup)s"
+msgid_plural "You are a %(type)s, room to be announced: %(matchup)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: draw/views.py:875
 #, python-format
 msgid "You are the %(type)s in %(venue)s, adjudicating %(matchup)s"
 msgid_plural "You are a %(type)s in %(venue)s, adjudicating %(matchup)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/views.py:871 draw/views.py:888
-msgid "Room TBA"
-msgstr ""
-
-#: draw/views.py:886
+#: draw/views.py:898
 #, python-format
 msgid "You are the %(type)s in %(venue)s, with %(matchup)s"
 msgstr ""
 
-#: draw/views.py:915
+#: draw/views.py:900
+msgid "Room TBA"
+msgstr ""
+
+#: draw/views.py:927
 msgid "Released the draw (teams only)."
 msgstr ""
 
-#: draw/views.py:926
+#: draw/views.py:938
 msgid "The draw had been unreleased."
 msgstr ""
 
-#: draw/views.py:932
+#: draw/views.py:944
 msgid "Unreleased the draw."
 msgstr ""
 
-#: draw/views.py:946
+#: draw/views.py:955
+msgid "Sides were already confirmed in all debates."
+msgstr ""
+
+#: draw/views.py:960
+#, python-format
+msgid "Confirmed sides in %(count)d debate."
+msgid_plural "Confirmed sides in %(count)d debates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: draw/views.py:977
 #, python-format
 msgid "Sorry, \"%(input)s\" isn't a valid time. It must be in 24-hour format, with a colon, for example: \"13:57\"."
 msgstr ""
 
-#: draw/views.py:965 draw/views.py:994
+#: draw/views.py:996 draw/views.py:1025
 msgid "Side Pre-Allocations"
 msgstr ""
 
-#: draw/views.py:1191
+#: draw/views.py:1222
 #, python-format
 msgid "%(count)d active team is unassigned."
 msgid_plural "%(count)d active teams are unassigned."
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/views.py:1197
+#: draw/views.py:1228
 #, python-format
 msgid "%(count)d saved allocation belongs to a team that is currently unavailable."
 msgid_plural "%(count)d saved allocations belong to teams that are currently unavailable."
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/views.py:1204
+#: draw/views.py:1235
 #, python-format
 msgid "Current split is %(left)s %(left_count)d / %(right)s %(right_count)d, which doesn't match a valid split for the active teams in this round."
 msgstr ""
 
-#: draw/views.py:1234
+#: draw/views.py:1265
 #, python-format
 msgid "Random side allocations generated for %(round)s."
 msgstr ""
 
-#: draw/views.py:1238
+#: draw/views.py:1269
 #, python-format
 msgid "Side allocations for %(target)s were copied as the opposite of %(source)s."
 msgstr ""
 
-#: draw/views.py:1251
+#: draw/views.py:1282
 #, python-format
 msgid "All teams set to affirmation for %(round)s."
 msgstr ""
 
-#: draw/views.py:1254
+#: draw/views.py:1285
 #, python-format
 msgid "All teams set to negation for %(round)s."
 msgstr ""
 
-#: draw/views.py:1257
+#: draw/views.py:1288
 #, python-format
 msgid "Cleared saved side allocations for %(round)s. This round will pair first and assign sides afterwards."
 msgstr ""
 
-#: draw/views.py:1281
+#: draw/views.py:1312
 #, python-format
 msgid "Cleared the bye override for %(round)s. The tournament setting will be used."
 msgstr ""
 
-#: draw/views.py:1283
+#: draw/views.py:1314
 #, python-format
 msgid "Set %(team)s as the manual bye override for %(round)s."
 msgstr ""
 
-#: draw/views.py:1303
+#: draw/views.py:1334
 #, python-format
 msgid "Saved side allocations for %(round)s."
 msgstr ""
 
-#: draw/views.py:1308
+#: draw/views.py:1339
 msgid "Unrecognized side allocation action."
 msgstr ""
 
-#: draw/views.py:1334
+#: draw/views.py:1365
 msgid "Invalid team or round."
 msgstr ""
 
-#: draw/views.py:1337
+#: draw/views.py:1368
 msgid "Can't change a side pre-allocation once the draw for that round has been generated."
 msgstr ""
 
-#: draw/views.py:1345
+#: draw/views.py:1376
 msgid "Invalid side."
 msgstr ""
 
-#: draw/views.py:1368
+#: draw/views.py:1399
 msgid "Invalid round."
 msgstr ""
 
-#: draw/views.py:1372
+#: draw/views.py:1403
 msgid "Choose an earlier source round and a valid copy direction."
 msgstr ""
 
-#: draw/views.py:1377
+#: draw/views.py:1408
 msgid "Can't set side pre-allocations for a round whose draw has already been generated."
 msgstr ""
 
-#: draw/views.py:1381
+#: draw/views.py:1412
 msgid "The source round must be a finished round with a confirmed draw."
 msgstr ""
 
-#: draw/views.py:1392
+#: draw/views.py:1423
 msgid "Side allocations generated from the opposite sides of the source round."
 msgstr ""
 
-#: draw/views.py:1413
+#: draw/views.py:1444
 #, python-format
 msgid "Set the side pre-allocation for %(applied)d team (skipped %(skipped)d with no result in %(round)s)."
 msgid_plural "Set the side pre-allocation for %(applied)d teams (skipped %(skipped)d with no result in %(round)s)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: draw/views.py:1426
+#: draw/views.py:1457
 msgid "Edit Matchups"
 msgstr ""

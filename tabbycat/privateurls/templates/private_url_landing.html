@@ -42,16 +42,16 @@
         {# Stacked full-width on phones, inline row from the sm breakpoint up #}
         <div class="d-flex flex-column flex-sm-row flex-sm-wrap">
           {% if pref.team_tab_released %}
-            <a href="{% tournamenturl 'standings-public-tab-team' %}" class="btn btn-success mb-2 mr-sm-2">
+            <a href="{% tournamenturl 'standings-public-tab-team' %}" class="btn btn-success mb-2 me-sm-2">
               <i data-icon="users"></i> {% trans "Team results" %}
             </a>
           {% endif %}
           {% if pref.speaker_tab_released %}
-            <a href="{% tournamenturl 'standings-public-tab-speaker' %}" class="btn btn-success mb-2 mr-sm-2">
+            <a href="{% tournamenturl 'standings-public-tab-speaker' %}" class="btn btn-success mb-2 me-sm-2">
               <i data-icon="user"></i> {% trans "Speaker results" %}
             </a>
           {% endif %}
-          <a href="{% tournamenturl 'tournament-public-index' %}" class="btn btn-outline-success mb-2 mr-sm-2">
+          <a href="{% tournamenturl 'tournament-public-index' %}" class="btn btn-outline-success mb-2 me-sm-2">
             <i data-icon="house"></i> {% trans "Tournament page" %}
           </a>
         </div>
@@ -144,7 +144,7 @@
     {% if show_missing_team_feedback %}
       <div class="card mt-md-3" id="missing-team-feedback">
         <div class="card-header">
-          <h5 class="mb-0">{% trans "Missing feedback" %} <span class="badge badge-secondary">{{ missing_team_feedback_count }}</span></h5>
+          <h5 class="mb-0">{% trans "Missing feedback" %} <span class="badge text-bg-secondary">{{ missing_team_feedback_count }}</span></h5>
         </div>
         {% for group in missing_team_feedback_rounds %}
           <div class="card-body pb-2"><h6 class="mb-0">{{ group.round.name }}</h6></div>
@@ -182,8 +182,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 </button>
             </div>
             <div class="modal-body text-center">

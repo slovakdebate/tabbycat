@@ -236,8 +236,62 @@ class TestTrivialStandings(TestCase):
     def test_pullup_debates(self):
         self._base_metric_test({'pullup_debates': [2, 2]})
 
+    def test_pullup_debates_with_only_debate_flags(self):
+        DebateTeam.objects.filter(team=self.team1).update(flags=[])
+        self._base_metric_test({'npullups': [0, 0], 'pullup_debates': [2, 2]})
+
+    def test_pullup_debates_with_only_team_flags(self):
+        Debate.objects.filter(round__tournament=self.tournament).update(flags=[])
+        self._base_metric_test({'npullups': [2, 0], 'pullup_debates': [2, 2]})
+
+    def test_pullup_debates_with_multiple_pullups(self):
+        Debate.objects.filter(round__tournament=self.tournament).update(flags=[])
+        DebateTeam.objects.filter(team=self.team2, debate__round__seq=1).update(flags=['pullup'])
+        DebateTeam.objects.filter(debate__round__seq=2, team=self.team1).update(flags=[])
+        self._base_metric_test({'npullups': [1, 1], 'pullup_debates': [1, 1]})
+
     def test_pullup_debates_with_points(self):
         self._base_metric_test({'points': [2, 0], 'npullups': [2, 0], 'pullup_debates': [2, 2]})
+
+    def test_num_debates(self):
+        self._base_metric_test({'num_debates': [2, 2]})
+
+    def test_num_debates_combinable(self):
+        self._base_metric_test({'points': [2, 0], 'num_debates': [2, 2], 'speaks_sum': [203, 197]})
+
+    def test_num_debates_up_to_round(self):
+        generator = TeamStandingsGenerator(('num_debates',), ())
+        rd = Round.objects.get(tournament=self.tournament, seq=1)
+        with suppress_logs('standings.metrics', logging.INFO):
+            standings = generator.generate(self.tournament.team_set.all(), round=rd)
+        self.assertEqual(standings.get_standing(self.team1).metrics['num_debates'], 1)
+        self.assertEqual(standings.get_standing(self.team2).metrics['num_debates'], 1)
+
+    def test_num_debates_ignores_unconfirmed_ballot_submissions(self):
+        # A superseded ballot submission must not count as another debate
+        for debate in Debate.objects.filter(round__tournament=self.tournament):
+            ballotsub = BallotSubmission.objects.create(debate=debate, confirmed=False, discarded=True)
+            for dt in debate.debateteam_set.all():
+                TeamScore.objects.create(debate_team=dt, ballot_submission=ballotsub,
+                    margin=0, points=0, score=100, win=False, votes_given=0, votes_possible=1)
+        self._base_metric_test({'num_debates': [2, 2]})
+
+    def test_num_debates_excludes_byes(self):
+        rd = Round.objects.create(tournament=self.tournament, seq=4, schedule_group=4)
+        debate = Debate.objects.create(round=rd)
+        dt = DebateTeam.objects.create(debate=debate, team=self.team1, side=DebateSide.BYE)
+        ballotsub = BallotSubmission.objects.create(debate=debate, confirmed=True,
+            submitter_type=BallotSubmission.Submitter.AUTOMATION)
+        TeamScore.objects.create(debate_team=dt, ballot_submission=ballotsub, points=1, win=True)
+        self._base_metric_test({'points': [3, 0], 'num_debates': [2, 2]})
+
+    def test_num_debates_with_extra_team(self):
+        team_extra = Team.objects.create(tournament=self.tournament, reference="extra", use_institution_prefix=False)
+        generator = TeamStandingsGenerator(('num_debates',), ('rank',))
+        standings = self.get_standings(generator)
+        self.assertEqual(standings.get_standing(team_extra).metrics['num_debates'], 0)
+        self.assertEqual(standings.get_standing(self.team1).rankings['rank'], (1, True))
+        self.assertEqual(standings.get_standing(team_extra).rankings['rank'], (3, False))
 
     def test_points_ranked(self):
         generator = TeamStandingsGenerator(('points',), ('rank',))
@@ -1126,3 +1180,86 @@ class TestByeAverageScores(TestCase):
 
         self.assertEqual(274.5, bye_teamscore.score)
         self.assertEqual(63, bye_pos1.score)
+
+
+class TestTeamScoreFiltering(TestCase):
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.tournament = Tournament.objects.create(slug='team-score-filtering', name='Team score filtering')
+        cls.active, cls.unconfirmed, cls.empty = [
+            Team.objects.create(tournament=cls.tournament, reference=name)
+            for name in ('Active', 'Unconfirmed', 'Empty')
+        ]
+        speaker = Speaker.objects.create(team=cls.active, name='Speaker')
+        cls.rounds = []
+        for seq in range(1, 5):
+            rd = Round.objects.create(tournament=cls.tournament, seq=seq, schedule_group=seq,
+                stage=Round.Stage.ELIMINATION if seq == 4 else Round.Stage.PRELIMINARY,
+                weight=2 if seq == 1 else 1)
+            cls.rounds.append(rd)
+            debate = Debate.objects.create(round=rd, flags=['pullup'])
+            dt = DebateTeam.objects.create(debate=debate, team=cls.active, side=DebateSide.AFF, flags=['pullup'])
+            ballot = BallotSubmission.objects.create(debate=debate, confirmed=seq != 2)
+            TeamScore.objects.create(debate_team=dt, ballot_submission=ballot,
+                points=1, win=True, score=150, margin=4, votes_given=1, votes_possible=1, has_ghost=True)
+            for position, score, ghost in ((1, 75, False), (2, 200, True), (cls.tournament.reply_position, 50, False)):
+                SpeakerScore.objects.create(debate_team=dt, ballot_submission=ballot,
+                    speaker=speaker, position=position, score=score, ghost=ghost)
+            if seq == 2:
+                other = DebateTeam.objects.create(debate=debate, team=cls.unconfirmed,
+                    side=DebateSide.NEG, flags=['pullup'])
+                TeamScore.objects.create(debate_team=other, ballot_submission=ballot, points=3, score=999)
+            if seq == 1:
+                draft = BallotSubmission.objects.create(debate=debate, confirmed=False)
+                TeamScore.objects.create(debate_team=dt, ballot_submission=draft, points=3, score=999)
+                SpeakerScore.objects.create(debate_team=dt, ballot_submission=draft,
+                    speaker=speaker, position=1, score=999)
+
+    def test_score_groups_preserve_pullups_and_teams_without_results(self):
+        expected = {
+            'points': 2, 'wins': 1, 'speaks_sum': 150, 'speaks_avg': 150, 'speaks_stddev': 0,
+            'margin_sum': 4, 'margin_avg': 4, 'num_adjs': 3, 'num_iron': 1,
+            'speaks_ind_avg': 75, 'npullups': 2, 'pullup_debates': 2,
+        }
+        for precedence in (('points',), ('speaks_ind_avg',), ('npullups',), ('points', 'speaks_ind_avg')):
+            with self.subTest(precedence=precedence):
+                extras = tuple(key for key in expected if key not in precedence)
+                generator = TeamStandingsGenerator(precedence, ('rank',), extras)
+                standings = generator.generate(self.tournament.team_set.all(), round=self.rounds[1])
+                self.assertEqual(standings.get_standing(self.active).metrics, expected)
+                self.assertEqual(set(standings.infos), {self.active, self.unconfirmed, self.empty})
+                for team in (self.unconfirmed, self.empty):
+                    metrics = standings.get_standing(team).metrics
+                    self.assertEqual(metrics['wins'], 0)
+                    self.assertIsNone(metrics['points'])
+                    self.assertIsNone(metrics['speaks_avg'])
+                    self.assertIsNone(metrics['speaks_ind_avg'])
+                    self.assertEqual(metrics['npullups'], int(team == self.unconfirmed))
+                self.assertEqual(standings.get_standing(self.active).rankings['rank'], (1, False))
+
+    def test_without_round_or_explicit_tournament(self):
+        generator = TeamStandingsGenerator(('points',), ('rank',), ('speaks_ind_avg', 'npullups'))
+        standings = generator.generate(self.tournament.team_set.all())
+        self.assertEqual(standings.get_standing(self.active).metrics,
+                         {'points': 3, 'speaks_ind_avg': 75, 'npullups': 3})
+
+    def test_empty_selection(self):
+        generator = TeamStandingsGenerator(('points',), ('rank',), ('speaks_ind_avg', 'npullups'))
+        self.assertEqual(len(generator.generate(self.tournament.team_set.none())), 0)
+
+    def test_ballot_scope_includes_every_selected_tournament(self):
+        tournament = Tournament.objects.create(slug='other-score-filtering', name='Other score filtering')
+        team = Team.objects.create(tournament=tournament, reference='Other')
+        rd = Round.objects.create(tournament=tournament, seq=1, schedule_group=1)
+        debate = Debate.objects.create(round=rd)
+        dt = DebateTeam.objects.create(debate=debate, team=team, side=DebateSide.AFF)
+        ballot = BallotSubmission.objects.create(debate=debate, confirmed=True)
+        TeamScore.objects.create(debate_team=dt, ballot_submission=ballot, points=3)
+
+        generator = TeamStandingsGenerator(('points',), ('rank',))
+        standings = generator.generate(Team.objects.filter(pk__in=[self.active.pk, team.pk]))
+        for participant in (self.active, team):
+            standing = standings.get_standing(participant)
+            self.assertEqual(standing.metrics['points'], 3)
+            self.assertEqual(standing.rankings['rank'], (1, True))

@@ -1,8 +1,21 @@
+import re
+
 from django.core.cache import cache
 from django.middleware.locale import LocaleMiddleware
 from django.shortcuts import get_object_or_404
+from whitenoise.middleware import WhiteNoiseMiddleware
 
 from tournaments.models import Round, Tournament
+
+
+class StaticFilesMiddleware(WhiteNoiseMiddleware):
+
+    def immutable_file_test(self, path, url):
+        if url.startswith(self.static_prefix):
+            name = url[len(self.static_prefix):]
+            if re.fullmatch(r'vue/chunks/[^/]+-[0-9a-f]{8}\.js', name):
+                return True
+        return super().immutable_file_test(path, url)
 
 
 class SiteDefaultLocaleMiddleware(LocaleMiddleware):

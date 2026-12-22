@@ -13,7 +13,7 @@
     justify-content: space-between;
     width: 100%;
     text-align: left;
-    background-color: #fff;
+    background-color: var(--bs-body-bg);
   }
   .emoji-search-field .emoji-search-toggle .emoji-search-current {
     overflow: hidden;
@@ -26,8 +26,8 @@
     top: 0;
     z-index: 1;
     padding: .5rem;
-    background: #fff;
-    border-bottom: 1px solid rgba(0, 0, 0, .08);
+    background: var(--bs-body-bg);
+    border-bottom: 1px solid var(--bs-border-color);
   }
   .emoji-search-list { max-height: 16rem; overflow-y: auto; }
   .emoji-search-list .dropdown-item { white-space: normal; }
@@ -48,8 +48,8 @@
 
       var toggle = document.createElement('button')
       toggle.type = 'button'
-      toggle.className = 'form-control emoji-search-toggle dropdown-toggle text-left'
-      toggle.setAttribute('data-toggle', 'dropdown')
+      toggle.className = 'form-control emoji-search-toggle dropdown-toggle text-start'
+      toggle.setAttribute('data-bs-toggle', 'dropdown')
       toggle.setAttribute('aria-haspopup', 'true')
       toggle.setAttribute('aria-expanded', 'false')
       var current = document.createElement('span')

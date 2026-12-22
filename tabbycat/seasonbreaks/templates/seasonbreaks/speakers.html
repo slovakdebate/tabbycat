@@ -26,7 +26,7 @@
               <td>{{ speaker.email|default:"" }}</td>
               <td>
                 {% for link in speaker.links.all %}
-                  <span class="badge badge-light">{{ link.speaker.team.tournament }}: {{ link.speaker.name }} ({{ link.speaker.team.short_name }})</span>
+                  <span class="badge text-bg-light">{{ link.speaker.team.tournament }}: {{ link.speaker.name }} ({{ link.speaker.team.short_name }})</span>
                 {% empty %}
                   <span class="text-muted">{% trans "No links" %}</span>
                 {% endfor %}

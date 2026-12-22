@@ -17,22 +17,22 @@ const modal = ref(null)
 const { resetModal } = useModalAction({ modalRef: modal })
 
 const splitOptions = [
-  { label: 'Halves', value: 2 },
-  { label: 'Thirds', value: 3 },
-  { label: 'Quarters', value: 4 },
-  { label: 'Fifths', value: 5 },
-  { label: 'Sixths', value: 6 },
+  { label: gettext('In Halves'), value: 2 },
+  { label: gettext('In Thirds'), value: 3 },
+  { label: gettext('In Quarters'), value: 4 },
+  { label: gettext('In Fifths'), value: 5 },
+  { label: gettext('In Sixths'), value: 6 },
 ]
-const mixOptions = ['Top-to-Bottom', 'Interleaved']
-const sortOptions = ['Bracket', 'Importance']
-const explanationText = `This helps allow this page to be edited across several computers as it
+const mixOptions = { 'Top-to-Bottom': gettext('Top-to-Bottom'), Interleaved: gettext('Interleaved') }
+const sortOptions = { Bracket: gettext('By Bracket'), Importance: gettext('By Importance') }
+const explanationText = gettext(`This helps allow this page to be edited across several computers as it
     guarantees that changes made in one shard wont affect the others. However, you need to
     ensure that each computer uses identical split/mix/sort settings and selects a different
-    shard from the others`
-const splitExplanation = `Top-to-Bottom mixing will sort the draw so the first shard contains the
+    shard from the others`)
+const splitExplanation = gettext(`Top-to-Bottom mixing will sort the draw so the first shard contains the
     top-most brackets, priority, or liveness while the last shard contains the bottom-most
     brackets, priority, or liveness. In contrast, Interleave will distribute an even mix of each
-    characteristic amongst each shard`
+    characteristic amongst each shard`)
 
 const index = computed(() => sharding.value.index)
 const split = computed(() => sharding.value.split)
@@ -88,14 +88,13 @@ const id = 'confirmShardModal'
     aria-hidden="true"
   >
     <div class="modal-dialog modal-lg">
-      @@
       <div class="modal-content">
         <div class="modal-body text-center p-4">
           <p class="lead">
             {{ introText }}
           </p>
-          <p>{{ gettext(explanationText) }}</p>
-          <p>{{ gettext(splitExplanation) }}</p>
+          <p>{{ explanationText }}</p>
+          <p>{{ splitExplanation }}</p>
 
           <div
             class="btn-group mb-4 btn-group-toggle"
@@ -108,12 +107,12 @@ const id = 'confirmShardModal'
               {{ gettext('Shard Mix') }}
             </button>
             <button
-              v-for="option in mixOptions"
+              v-for="(label, option) in mixOptions"
               type="button"
               :class="['btn btn-outline-primary', mix === option ? 'active': '']"
               @click="setState('mix', option)"
             >
-              {{ gettext(option) }}
+              {{ label }}
             </button>
           </div>
 
@@ -133,7 +132,7 @@ const id = 'confirmShardModal'
               :class="['btn btn-outline-primary', split === option.value ? 'active': '']"
               @click="setState('split', option.value)"
             >
-              {{ gettext('In ' + option.label) }}
+              {{ option.label }}
             </button>
           </div>
 
@@ -148,12 +147,12 @@ const id = 'confirmShardModal'
               {{ gettext('Shard Sort') }}
             </button>
             <button
-              v-for="option in sortOptions"
+              v-for="(label, option) in sortOptions"
               type="button"
               :class="['btn btn-outline-primary', sort === option ? 'active': '']"
               @click="setState('sort', option)"
             >
-              {{ gettext('By ' + option) }}
+              {{ label }}
             </button>
           </div>
 
@@ -175,7 +174,7 @@ const id = 'confirmShardModal'
               :class="['btn btn-success', index === shardIndex ? 'active': '']"
               @click="openShard(shard, shardIndex)"
             >
-              {{ gettext('Open') + ' ' + gettext(split) + ' ' + shard }}
+              {{ gettext('Open') + ' ' + split + ' ' + shard }}
             </button>
             <button
               v-if="index !== null"

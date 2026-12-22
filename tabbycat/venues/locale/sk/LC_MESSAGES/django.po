@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-17 09:00+0200\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-26 00:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: Slovak\n"
@@ -17,143 +17,115 @@ msgstr ""
 msgid "Rooms"
 msgstr "Miestnosti"
 
-#: venues/consumers.py:18
+#: venues/consumers.py:20
 msgid "Draw is already released, unrelease draw to assign rooms."
-msgstr ""
-"Pairing je už zverejnený. Zruš zverejnenie pairingu, aby bolo možné "
-"priradiť miestnosti."
+msgstr "Pairing je už zverejnený. Zruš zverejnenie pairingu, aby bolo možné priradiť miestnosti."
 
-#: venues/consumers.py:21
+#: venues/consumers.py:23
 msgid "Draw is not confirmed, confirm draw to assign rooms."
-msgstr ""
-"Pairing nie je potvrdený. Potvrď pairing, aby bolo možné priradiť "
-"miestnosti."
+msgstr "Pairing nie je potvrdený. Potvrď pairing, aby bolo možné priradiť miestnosti."
 
-#: venues/consumers.py:28
+#: venues/consumers.py:30
 msgid "Successfully auto-allocated rooms to debates."
 msgstr "Miestnosti boli úspešne automaticky priradené k debatám."
 
-#: venues/models.py:11 venues/models.py:68
+#: venues/models.py:14 venues/models.py:71
 msgid "name"
 msgstr "názov"
 
-#: venues/models.py:13 venues/models.py:122
+#: venues/models.py:16 venues/models.py:139
 msgid "priority"
 msgstr "priorita"
 
-#: venues/models.py:14
-msgid ""
-"Rooms with a higher priority number will be preferred when allocating rooms "
-"to debates"
-msgstr ""
-"Miestnosti s vyšším číslom priority budú uprednostnené pri priraďovaní "
-"miestností k debatám"
+#: venues/models.py:17
+msgid "Rooms with a higher priority number will be preferred when allocating rooms to debates"
+msgstr "Miestnosti s vyšším číslom priority budú uprednostnené pri priraďovaní miestností k debatám"
 
-#: venues/models.py:17 venues/models.py:80
+#: venues/models.py:20 venues/models.py:83
 msgid "tournament"
 msgstr "turnaj"
 
-#: venues/models.py:18
+#: venues/models.py:21
 msgid "URL"
 msgstr "URL"
 
-#: venues/models.py:19
-msgid ""
-"A URL that contains extra information about this room, e.g. a map or a "
-"meeting link (for online tournaments)"
-msgstr ""
-"URL s ďalšími informáciami o tejto miestnosti, napr. mapa alebo odkaz na "
-"stretnutie (pre online turnaje)"
+#: venues/models.py:22
+msgid "A URL that contains extra information about this room, e.g. a map or a meeting link (for online tournaments)"
+msgstr "URL s ďalšími informáciami o tejto miestnosti, napr. mapa alebo odkaz na stretnutie (pre online turnaje)"
 
-#: venues/models.py:26
+#: venues/models.py:29
 msgid "room"
 msgstr "miestnosť"
 
-#: venues/models.py:27 venues/models.py:78
+#: venues/models.py:30 venues/models.py:81
 msgid "rooms"
 msgstr "miestnosti"
 
-#: venues/models.py:63
+#: venues/models.py:66
 msgid "Don't display in room name"
 msgstr "Nezobrazovať v názve miestnosti"
 
-#: venues/models.py:64
+#: venues/models.py:67
 msgid "Display as prefix"
 msgstr "Zobraziť ako predponu"
 
-#: venues/models.py:65
+#: venues/models.py:68
 msgid "Display as suffix"
 msgstr "Zobraziť ako príponu"
 
-#: venues/models.py:69
-msgid ""
-"Name of category, e.g., \"Purple\", \"Step-free access\", \"Close to tab "
-"room\". This name is shown when the category is prefixed or suffixed to a "
-"room name in the draw, e.g., \"Purple – G05\"."
-msgstr ""
-"Názov kategórie, napr. „Fialová“, „Bezbariérový prístup“, „Blízko tab "
-"room“. Tento názov sa zobrazuje, keď sa kategória pridáva ako predpona "
-"alebo prípona k názvu miestnosti v pairingu, napr. „Fialová – G05“."
+#: venues/models.py:72
+msgid "Name of category, e.g., \"Purple\", \"Step-free access\", \"Close to tab room\". This name is shown when the category is prefixed or suffixed to a room name in the draw, e.g., \"Purple – G05\"."
+msgstr "Názov kategórie, napr. „Fialová“, „Bezbariérový prístup“, „Blízko tab room“. Tento názov sa zobrazuje, keď sa kategória pridáva ako predpona alebo prípona k názvu miestnosti v pairingu, napr. „Fialová – G05“."
 
-#: venues/models.py:73
+#: venues/models.py:76
 msgid "description"
 msgstr "popis"
 
-#: venues/models.py:74
-msgid ""
-"Description, as the predicate of a sentence, e.g. \"has step-free access\", "
-"\"is close to the briefing hall\". This description follows \"This room\" "
-"when shown in tooltips, e.g., \"This room is close to the briefing hall.\"."
-msgstr ""
-"Popis ako prísudok vety, napr. „má bezbariérový prístup“, „je blízko "
-"zasadačky“. V bublinách nasleduje tento popis za slovami „Táto miestnosť“, "
-"napr. „Táto miestnosť je blízko zasadačky.“."
+#: venues/models.py:77
+msgid "Description, as the predicate of a sentence, e.g. \"has step-free access\", \"is close to the briefing hall\". This description follows \"This room\" when shown in tooltips, e.g., \"This room is close to the briefing hall.\"."
+msgstr "Popis ako prísudok vety, napr. „má bezbariérový prístup“, „je blízko zasadačky“. V bublinách nasleduje tento popis za slovami „Táto miestnosť“, napr. „Táto miestnosť je blízko zasadačky.“."
 
-#: venues/models.py:84
+#: venues/models.py:87
 msgid "display in room name"
 msgstr "zobraziť v názve miestnosti"
 
-#: venues/models.py:85
+#: venues/models.py:88
 msgid "Prefix: \"Purple – G05\", Suffix: \"G05 – Purple\""
 msgstr "Predpona: „Fialová – G05“, Prípona: „G05 – Fialová“"
 
-#: venues/models.py:87
+#: venues/models.py:90
 msgid "display in public tooltip"
 msgstr "zobraziť vo verejnej bubline"
 
-#: venues/models.py:88
-msgid ""
-"Displays the description in the tooltip for the room on public pages. The "
-"description, if not blank, will always show on admin pages."
-msgstr ""
-"Zobrazí popis v bubline miestnosti na verejných stránkach. Na admin "
-"stránkach sa popis zobrazí vždy, ak nie je prázdny."
+#: venues/models.py:91
+msgid "Displays the description in the tooltip for the room on public pages. The description, if not blank, will always show on admin pages."
+msgstr "Zobrazí popis v bubline miestnosti na verejných stránkach. Na admin stránkach sa popis zobrazí vždy, ak nie je prázdny."
 
-#: venues/models.py:92
+#: venues/models.py:95
 msgid "room category"
 msgstr "kategória miestnosti"
 
-#: venues/models.py:93
+#: venues/models.py:96
 msgid "room categories"
 msgstr "kategórie miestností"
 
-#: venues/models.py:121
+#: venues/models.py:138
 msgid "category"
 msgstr "kategória"
 
-#: venues/models.py:125
+#: venues/models.py:142
 msgid "subject content type"
 msgstr "typ obsahu subjektu"
 
-#: venues/models.py:128
+#: venues/models.py:145
 msgid "subject ID"
 msgstr "ID subjektu"
 
-#: venues/models.py:134
+#: venues/models.py:151
 msgid "room constraint"
 msgstr "obmedzenie miestnosti"
 
-#: venues/models.py:135
+#: venues/models.py:152
 msgid "room constraints"
 msgstr "obmedzenia miestností"
 
@@ -163,25 +135,13 @@ msgid "Room Categories"
 msgstr "Kategórie miestností"
 
 #: venues/templates/venue_categories_edit.html:9
-msgid ""
-"Room categories allow you to group rooms together into \"zones\" to display "
-"in the draw and make navigation easier for participants, and/or specify "
-"constraints on room allocation that require teams, adjudicators or "
-"institutions to be put in a room in a particular category."
-msgstr ""
-"Kategórie miestností ti umožňujú zoskupiť miestnosti do „zón“, ktoré sa "
-"zobrazia v pairingu a uľahčia účastníkom orientáciu, a/alebo zadať "
-"obmedzenia priraďovania miestností, podľa ktorých musia byť tímy, "
-"rozhodcovia alebo inštitúcie v miestnosti určitej kategórie."
+msgid "Room categories allow you to group rooms together into \"zones\" to display in the draw and make navigation easier for participants, and/or specify constraints on room allocation that require teams, adjudicators or institutions to be put in a room in a particular category."
+msgstr "Kategórie miestností ti umožňujú zoskupiť miestnosti do „zón“, ktoré sa zobrazia v pairingu a uľahčia účastníkom orientáciu, a/alebo zadať obmedzenia priraďovania miestností, podľa ktorých musia byť tímy, rozhodcovia alebo inštitúcie v miestnosti určitej kategórie."
 
 #: venues/templates/venue_categories_edit.html:14
 #, python-format
-msgid ""
-"If you want to delete room categories, use the <a href=\"%(edit_db_url)s\" "
-"class=\"alert-link\">Edit Database</a> area."
-msgstr ""
-"Ak chceš vymazať kategórie miestností, použi oblasť <a "
-"href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
+msgid "If you want to delete room categories, use the <a href=\"%(edit_db_url)s\" class=\"alert-link\">Edit Database</a> area."
+msgstr "Ak chceš vymazať kategórie miestností, použi oblasť <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
 
 #: venues/templates/venue_categories_edit.html:20
 msgid "Save Room Categories"
@@ -193,20 +153,8 @@ msgid "Room Constraints"
 msgstr "Obmedzenia miestností"
 
 #: venues/templates/venue_constraints_edit.html:9
-msgid ""
-"Room constraints tell the room allocator to try to keep the specified team "
-"or adjudicator, or all teams (but not adjudicators) from the specified "
-"institution, in a room in the given category. The \"priority\" field "
-"resolves conflicting constraints: the higher priority takes precedence. You "
-"can also use the priority field to specify \"lower-preference\" constraints,"
-" which are taken if a higher-priority constraint couldn't be met."
-msgstr ""
-"Obmedzenia miestností určujú, že prideľovač miestností sa má pokúsiť "
-"umiestniť zadaný tím alebo rozhodcu, prípadne všetky tímy (nie rozhodcov) "
-"zo zadanej inštitúcie, do miestnosti danej kategórie. Pole „priorita“ rieši "
-"konfliktné obmedzenia: prednosť má vyššia priorita. Pole priorita môžeš "
-"použiť aj na zadanie „menej preferovaných“ obmedzení, ktoré sa uplatnia, ak "
-"obmedzenie s vyššou prioritou nebolo možné splniť."
+msgid "Room constraints tell the room allocator to try to keep the specified team or adjudicator, or all teams (but not adjudicators) from the specified institution, in a room in the given category. The \"priority\" field resolves conflicting constraints: the higher priority takes precedence. You can also use the priority field to specify \"lower-preference\" constraints, which are taken if a higher-priority constraint couldn't be met."
+msgstr "Obmedzenia miestností určujú, že prideľovač miestností sa má pokúsiť umiestniť zadaný tím alebo rozhodcu, prípadne všetky tímy (nie rozhodcov) zo zadanej inštitúcie, do miestnosti danej kategórie. Pole „priorita“ rieši konfliktné obmedzenia: prednosť má vyššia priorita. Pole priorita môžeš použiť aj na zadanie „menej preferovaných“ obmedzení, ktoré sa uplatnia, ak obmedzenie s vyššou prioritou nebolo možné splniť."
 
 #: venues/templates/venue_constraints_edit.html:20
 msgid "Save Room Constraints"
@@ -224,19 +172,13 @@ msgstr "Miestnosť nespĺňa žiadne obmedzenie pre %(name)s"
 
 #: venues/utils.py:45
 #, python-format
-msgid ""
-"Room constraint of %(team)s met (%(category)s, via institution "
-"%(institution)s)"
-msgstr ""
-"Obmedzenie miestnosti pre %(team)s splnené (%(category)s, cez inštitúciu "
-"%(institution)s)"
+msgid "Room constraint of %(team)s met (%(category)s, via institution %(institution)s)"
+msgstr "Obmedzenie miestnosti pre %(team)s splnené (%(category)s, cez inštitúciu %(institution)s)"
 
 #: venues/utils.py:46
 #, python-format
-msgid ""
-"Room does not meet any constraint of institution %(institution)s (%(team)s)"
-msgstr ""
-"Miestnosť nespĺňa žiadne obmedzenie inštitúcie %(institution)s (%(team)s)"
+msgid "Room does not meet any constraint of institution %(institution)s (%(team)s)"
+msgstr "Miestnosť nespĺňa žiadne obmedzenie inštitúcie %(institution)s (%(team)s)"
 
 #: venues/views.py:33
 msgid "Edit Rooms"

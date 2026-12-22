@@ -9,27 +9,27 @@
   }
 
   .text-muted {
-    color: $gray-700 !important;
+    color: var(--bs-secondary-color) !important;
   }
 
   .side-allocation-missing {
-    color: darken(theme-color("warning"), 20%);
+    color: var(--bs-warning-text-emphasis);
   }
 
   .btn-success {
-    @include button-variant(darken(theme-color("success"), 15%), darken(theme-color("success"), 15%));
+    @include button-variant(darken($success, 15%), darken($success, 15%));
   }
 
   .btn-outline-secondary {
-    color: $gray-700;
+    color: var(--bs-secondary-color);
 
     &:hover {
-      color: $alt-bg;
+      color: var(--bs-body-bg);
     }
   }
 
   .card-header {
-    background: $alt-bg;
+    background: var(--bs-body-bg);
     padding: 1rem 1.25rem;
   }
 
@@ -50,7 +50,7 @@
       display: flex;
       flex-direction: column;
       padding-right: 1rem;
-      border-right: 1px solid $gray-200;
+      border-right: 1px solid var(--bs-border-color);
 
       &:last-child {
         border-right: 0;
@@ -106,7 +106,7 @@
     }
 
     thead th {
-      color: $gray-700;
+      color: var(--bs-secondary-color);
       font-size: $font-size-sm;
       white-space: nowrap;
       padding-top: 0.875rem;
@@ -146,7 +146,7 @@
       text-align: center;
     }
 
-    .custom-select {
+    .form-select {
       width: 100%;
       min-width: 0;
       height: auto;
@@ -159,27 +159,27 @@
       > th,
       > td {
         border-top: 0;
-        border-bottom: 1px solid $gray-200;
+        border-bottom: 1px solid var(--bs-border-color);
       }
 
       &:hover > th,
       &:hover > td {
-        background: $gray-100;
+        background: var(--bs-tertiary-bg);
       }
     }
   }
 
   .side-allocation-save-footer {
     flex-shrink: 0;
-    background: $alt-bg;
-    border-top: 1px solid $gray-200;
+    background: var(--bs-body-bg);
+    border-top: 1px solid var(--bs-border-color);
     padding: 1rem 1.25rem;
     margin-top: auto;
   }
 
   .side-allocation-bye-preview {
-    background: $gray-100;
-    border-left: 3px solid theme-color("primary");
+    background: var(--bs-tertiary-bg);
+    border-left: 3px solid var(--bs-primary);
     padding: 0.75rem;
     overflow-wrap: anywhere;
   }
@@ -187,7 +187,7 @@
   .side-allocation-overview-table {
 
     &:focus-visible {
-      outline: 2px solid theme-color("primary");
+      outline: 2px solid var(--bs-primary);
       outline-offset: -2px;
     }
 
@@ -204,11 +204,11 @@
       position: sticky;
       left: 0;
       z-index: 1;
-      background: $alt-bg;
+      background: var(--bs-body-bg);
       min-width: 12rem;
       max-width: 22rem;
       overflow-wrap: anywhere;
-      border-right: 2px solid $gray-300;
+      border-right: 2px solid var(--bs-border-color);
     }
 
     thead th:first-child {
@@ -221,28 +221,28 @@
   }
 
   .side-allocation-selected-round {
-    background: mix(theme-color("primary"), $alt-bg, 9%);
-    border-left: 2px solid theme-color("primary");
-    border-right: 2px solid theme-color("primary");
+    background: color-mix(in sRGB, var(--bs-primary) 9%, var(--bs-body-bg));
+    border-left: 2px solid var(--bs-primary);
+    border-right: 2px solid var(--bs-primary);
     font-weight: 600;
   }
 
   [data-team-rank] {
     display: block;
-    color: theme-color("primary");
+    color: var(--bs-primary);
     font-weight: normal;
     margin-top: 0.25rem;
   }
 
   [data-bracket-heading] th {
-    background: $gray-100;
-    color: $gray-700;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
     font-size: $font-size-sm;
     padding: 0.625rem 1.25rem;
   }
 
   .table > tbody > tr:hover td.side-allocation-selected-round {
-    background: mix(theme-color("primary"), $alt-bg, 15%);
+    background: color-mix(in sRGB, var(--bs-primary) 15%, var(--bs-body-bg));
   }
   @include media-breakpoint-up(xl) {
 

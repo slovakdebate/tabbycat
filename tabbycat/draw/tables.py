@@ -62,7 +62,7 @@ class PublicDrawTableBuilder(BaseDrawTableBuilder):
             return len(self.tournament.sides)
         return max([dt.side for debate in debates for dt in debate.debateteams], default=self.tournament.pref('teams_in_debate') - 1) + 1
 
-    def add_debate_team_columns(self, debates, highlight=[]):
+    def add_debate_team_columns(self, debates, highlight=()):
         all_sides_confirmed = all(debate.sides_confirmed for debate in debates)  # should already be fetched
 
         for side in range(self.get_sides(debates)):

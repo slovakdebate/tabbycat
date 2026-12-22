@@ -34,7 +34,7 @@
             {% endfor %}
             <button type="submit" class="btn btn-primary btn-sm mt-2">{% trans "Save resolution" %}</button>
             {% if contest_resolved %}
-              <span class="badge badge-success ml-2">{% trans "Resolved" %}</span>
+              <span class="badge text-bg-success ms-2">{% trans "Resolved" %}</span>
             {% endif %}
           </form>
         {% else %}
@@ -60,9 +60,9 @@
             <th>{% trans "Status" %}</th>
             <th>{% trans "Participations" %}</th>
             <th>{% trans "Eligible speakers" %}</th>
-            <th class="text-right">{% trans "Wins" %}</th>
-            <th class="text-right">{% trans "Ballots" %}</th>
-            <th class="text-right">{% trans "Speaks" %}</th>
+            <th class="text-end">{% trans "Wins" %}</th>
+            <th class="text-end">{% trans "Ballots" %}</th>
+            <th class="text-end">{% trans "Speaks" %}</th>
             <th>{% trans "Notes" %}</th>
           </tr>
         </thead>
@@ -73,13 +73,13 @@
               <td><strong>{{ row.team.name }}</strong></td>
               <td>
                 {% if row.advancing %}
-                  <span class="badge badge-success">{% trans "Advancing" %}</span>
+                  <span class="badge text-bg-success">{% trans "Advancing" %}</span>
                 {% elif row.contested %}
-                  <span class="badge badge-warning">{% trans "Tied for final seat" %}</span>
+                  <span class="badge text-bg-warning">{% trans "Tied for final seat" %}</span>
                 {% elif row.eligible %}
-                  <span class="badge badge-light">{% trans "Eligible" %}</span>
+                  <span class="badge text-bg-light">{% trans "Eligible" %}</span>
                 {% else %}
-                  <span class="badge badge-secondary">{% trans "Ineligible" %}</span>
+                  <span class="badge text-bg-secondary">{% trans "Ineligible" %}</span>
                 {% endif %}
               </td>
               <td>{{ row.participations }}/{{ row.required_tournaments }}</td>
@@ -90,11 +90,11 @@
                   <span class="text-muted">{% trans "None" %}</span>
                 {% endif %}
               </td>
-              <td class="text-right">{{ row.wins|floatformat:0 }}</td>
-              <td class="text-right">{{ row.ballots|floatformat:2 }}</td>
-              <td class="text-right">{{ row.speaker_score|floatformat:2 }}</td>
+              <td class="text-end">{{ row.wins|floatformat:0 }}</td>
+              <td class="text-end">{{ row.ballots|floatformat:2 }}</td>
+              <td class="text-end">{{ row.speaker_score|floatformat:2 }}</td>
               <td>
-                {% if row.tie_at_cutoff %}<span class="badge badge-warning">{% trans "Tie at cutoff" %}</span>{% endif %}
+                {% if row.tie_at_cutoff %}<span class="badge text-bg-warning">{% trans "Tie at cutoff" %}</span>{% endif %}
                 {{ row.ineligible_reasons|join:", " }}
               </td>
             </tr>

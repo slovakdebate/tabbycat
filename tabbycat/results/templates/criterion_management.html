@@ -19,13 +19,13 @@
     }
 
     .criterion-card .card-header {
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      background: linear-gradient(180deg, #fff, #fafbfc);
+      border-bottom: 1px solid var(--bs-border-color);
+      background: linear-gradient(180deg, var(--bs-body-bg), var(--bs-tertiary-bg));
     }
 
     .criterion-table th {
       border-top: 0;
-      color: #6c757d;
+      color: var(--bs-secondary-color);
       font-size: 0.78rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -44,8 +44,8 @@
     }
 
     .preset-list-item.active-soft {
-      border-left: 0.35rem solid #663da0;
-      background: rgba(102, 61, 160, 0.06);
+      border-left: 0.35rem solid var(--bs-primary);
+      background: rgba(var(--bs-primary-rgb), 0.06);
     }
   </style>
 {% endblock %}
@@ -252,7 +252,7 @@
           </div>
         </div>
 
-        <div class="text-right mb-3">
+        <div class="text-end mb-3">
           <button type="submit" class="btn btn-success btn-lg">{% trans "Save Criteria" %}</button>
         </div>
       </form>
@@ -280,8 +280,8 @@
               {% trans "Applying a preset replaces all substantive, reply, and cross-examination criteria in this tournament." %}
             </p>
           </div>
-          <div class="card-footer bg-white">
-            <button type="submit" class="btn btn-primary btn-block">{% trans "Apply Preset" %}</button>
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary w-100">{% trans "Apply Preset" %}</button>
           </div>
         </form>
       </div>
@@ -309,8 +309,8 @@
               {{ save_preset_form.description.errors }}
             </div>
           </div>
-          <div class="card-footer bg-white">
-            <button type="submit" class="btn btn-outline-primary btn-block">{% trans "Save Global Preset" %}</button>
+          <div class="card-footer">
+            <button type="submit" class="btn btn-outline-primary w-100">{% trans "Save Global Preset" %}</button>
           </div>
         </form>
       </div>
@@ -334,8 +334,8 @@
                 {{ delete_preset_form.preset_id.errors }}
               </div>
             </div>
-            <div class="card-footer bg-white">
-              <button type="submit" class="btn btn-outline-danger btn-block">{% trans "Remove Preset" %}</button>
+            <div class="card-footer">
+              <button type="submit" class="btn btn-outline-danger w-100">{% trans "Remove Preset" %}</button>
             </div>
           </form>
         {% else %}
@@ -356,7 +356,7 @@
               <div class="d-flex justify-content-between align-items-start">
                 <div>
                   <strong>{{ preset.name }}</strong>
-                  {% if preset.builtin %}<span class="badge badge-light ml-1">{% trans "Default" %}</span>{% endif %}
+                  {% if preset.builtin %}<span class="badge text-bg-light ms-1">{% trans "Default" %}</span>{% endif %}
                   {% if preset.description %}
                     <div class="small text-muted mt-1">{{ preset.description }}</div>
                   {% endif %}
@@ -369,7 +369,7 @@
                   </div>
                 </div>
                 {% if not preset.builtin %}
-                  <form method="post" class="ml-2">
+                  <form method="post" class="ms-2">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="delete_preset">
                     <input type="hidden" name="preset_id" value="{{ preset.pk }}">

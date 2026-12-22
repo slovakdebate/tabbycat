@@ -6,7 +6,7 @@
   {% if can_edit_breaks %}
     <div class="card mb-3">
       <div class="card-header">
-        <a data-toggle="collapse" href="#add-region" role="button" aria-expanded="{% if region_form.errors %}true{% else %}false{% endif %}"
+        <a data-bs-toggle="collapse" href="#add-region" role="button" aria-expanded="{% if region_form.errors %}true{% else %}false{% endif %}"
            class="d-flex justify-content-between align-items-center text-reset text-decoration-none">
           <h4 class="mb-0">{% trans "Add region" %}</h4>
           <i data-icon="circle-plus"></i>
@@ -50,7 +50,7 @@
             {% csrf_token %}
             <input type="hidden" name="action" value="update_region">
             <input type="hidden" name="region" value="{{ row.region.id }}">
-            <div class="form-row align-items-end">
+            <div class="row g-2 align-items-end">
               <div class="form-group col-md mb-2 mb-md-0">
                 <label class="small text-muted mb-1">{% trans "Name" %}</label>{{ row.form.name }}
               </div>
@@ -71,7 +71,7 @@
               </div>
               <div class="form-group col-md-auto mb-2 mb-md-0 align-self-center">
                 {% if not row.region.public_visible %}
-                  <span class="badge badge-warning">{% trans "Hidden from public page" %}</span>
+                  <span class="badge text-bg-warning">{% trans "Hidden from public page" %}</span>
                 {% endif %}
               </div>
               <div class="form-group col-md-auto mb-0">
@@ -100,7 +100,7 @@
                   {% if row.region.public_visible %}
                     <span class="text-success"><i data-icon="eye"></i> {% trans "Visible" %}</span>
                   {% else %}
-                    <span class="badge badge-warning">{% trans "Hidden" %}</span>
+                    <span class="badge text-bg-warning">{% trans "Hidden" %}</span>
                   {% endif %}
                 </td>
               </tr>
