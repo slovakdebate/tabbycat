@@ -48,9 +48,9 @@ from venues.models import Venue
 from xmlconverter.permissions import can_use_converter
 
 from .forms import (clear_all_round_caches, RoundRobinPrelimSetupForm, RoundWeightForm, ScheduleEventForm, SetCurrentRoundMultipleBreakCategoriesForm, SetCurrentRoundSingleBreakCategoryForm,
-                    TournamentConfigureForm, TournamentStartForm)
+                    TournamentConfigureForm, TournamentIconForm, TournamentStartForm)
 from .mixins import PublicTournamentPageMixin, RoundMixin, TournamentMixin
-from .models import ScheduleEvent, Tournament, TournamentCategory
+from .models import ScheduleEvent, Tournament, TournamentCategory, TournamentIcon
 from .utils import auto_make_rounds_rr, DRAW_FORMAT_ROUND_ROBIN, get_side_name
 
 User = get_user_model()
@@ -753,6 +753,47 @@ class SetRoundWeightingsView(AdministratorMixin, TournamentMixin, FormView):
 
     def get_success_url(self):
         return reverse_tournament('options-tournament-index', self.tournament)
+
+
+class EditTournamentIconView(AdministratorMixin, LogActionMixin, TournamentMixin, FormView):
+    template_name = 'edit_tournament_icon.html'
+    form_class = TournamentIconForm
+    view_permission = Permission.VIEW_SETTINGS
+    edit_permission = Permission.EDIT_SETTINGS
+    action_log_type = ActionLogEntry.ActionType.TOURNAMENT_EDIT
+
+    def get_context_data(self, **kwargs):
+        kwargs['icon'] = TournamentIcon.objects.defer('image').filter(tournament=self.tournament).first()
+        return super().get_context_data(**kwargs)
+
+    def post(self, request, *args, **kwargs):
+        if 'remove' in request.POST:
+            if TournamentIcon.objects.filter(tournament=self.tournament).delete()[0]:
+                self.log_action()
+                messages.success(request, _("Tournament icon removed."))
+            return HttpResponseRedirect(self.get_success_url())
+        return super().post(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.save(self.tournament)
+        messages.success(self.request, _("Tournament icon saved."))
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_tournament('tournament-icon-edit', self.tournament)
+
+
+class TournamentIconView(View):
+    """The image itself. Public, as Compass shows it to judges who aren't logged in here."""
+
+    def get(self, request, tournament_slug):
+        icon = get_object_or_404(TournamentIcon, tournament__slug=tournament_slug)
+        response = HttpResponse(bytes(icon.image), content_type=icon.content_type)
+        response['X-Content-Type-Options'] = 'nosniff'
+        # Only an address with the current digest is certain never to change.
+        current = request.GET.get('v') == icon.digest
+        response['Cache-Control'] = 'public, max-age=31536000, immutable' if current else 'no-cache'
+        return response
 
 
 class FixDebateTeamsView(AdministratorMixin, TournamentMixin, TemplateView):

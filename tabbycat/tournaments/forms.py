@@ -1,5 +1,8 @@
+import hashlib
+
 from django.contrib.contenttypes.models import ContentType
-from django.forms import CharField, ChoiceField, DateTimeInput, Form, ModelChoiceField, ModelForm
+from django.core.exceptions import ValidationError
+from django.forms import CharField, ChoiceField, ClearableFileInput, DateTimeInput, FileField, Form, ModelChoiceField, ModelForm
 from django.forms.fields import IntegerField, NumberInput
 from django.forms.models import ModelChoiceIterator
 from django.utils.html import escape
@@ -15,7 +18,7 @@ from options.presets import all_presets, data_entry_presets_for_form, presets_fo
 from users.groups import all_groups
 from users.models import Group
 
-from .models import Round, ScheduleEvent, Tournament
+from .models import Round, ScheduleEvent, Tournament, TournamentIcon
 from .signals import invalidate_cache_keys, update_tournament_cache
 from .utils import auto_make_rounds, DRAW_FORMAT_POWER_PAIRED, DRAW_FORMAT_RANDOM, DRAW_FORMAT_ROUND_ROBIN
 
@@ -163,6 +166,44 @@ class TournamentConfigureForm(ModelForm):
             # Check there aren't already break rounds (i.e. when importing demos)
             if open_break and not t.break_rounds().exists():
                 auto_make_break_rounds(open_break, t, False)
+
+
+class TournamentIconForm(Form):
+    MAX_SIZE = 512 * 1024
+
+    icon = FileField(label=_("Image"),
+        widget=ClearableFileInput(attrs={'accept': 'image/*'}),
+        help_text=_("It is cropped to a square and shown in a circle."))
+
+    @staticmethod
+    def detect_type(data):
+        """Only formats that can't carry scripts, whatever the file says it is."""
+        if data.startswith(b'\x89PNG\r\n\x1a\n'):
+            return 'image/png'
+        if data.startswith(b'\xff\xd8\xff'):
+            return 'image/jpeg'
+        if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+            return 'image/webp'
+        return None
+
+    def clean_icon(self):
+        upload = self.cleaned_data['icon']
+        # The page shrinks images before sending them, so this only stops unusual uploads.
+        if upload.size > self.MAX_SIZE:
+            raise ValidationError(_("The image is too large. Please use one under 512 KB."))
+        data = upload.read()
+        self.content_type = self.detect_type(data)
+        if self.content_type is None:
+            raise ValidationError(_("Please upload a PNG, JPEG or WebP image."))
+        return data
+
+    def save(self, tournament):
+        image = self.cleaned_data['icon']
+        TournamentIcon.objects.update_or_create(tournament=tournament, defaults={
+            'image': image,
+            'content_type': self.content_type,
+            'digest': hashlib.sha256(image).hexdigest()[:16],
+        })
 
 
 class RoundRobinPrelimSetupForm(Form):

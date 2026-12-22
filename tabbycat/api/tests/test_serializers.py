@@ -34,6 +34,7 @@ class TournamentSerializerTests(CompletedTournamentTestMixin, APITestCase):
             "current_rounds": [
                 tournament_url + "/rounds/4",
             ],
+            "icon": None,
             "_links": {
                 "rounds": tournament_url + "/rounds",
                 "break_categories": tournament_url + "/break-categories",

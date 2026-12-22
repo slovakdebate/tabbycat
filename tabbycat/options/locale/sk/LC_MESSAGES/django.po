@@ -2378,3 +2378,11 @@ msgstr "Zobraziť „Zapnúť notifikácie“ na súkromných URL"
 
 #~ msgid "Self-split ballots require Tabbycat default adjudicator weighting."
 #~ msgstr "Hlasovacie lístky s rozhodnutím 2 : 1 od jediného rozhodcu vyžadujú predvolené váhovanie rozhodcov Tabbycatu."
+
+#: options/templates/preferences_index.html
+msgid "Tournament Icon"
+msgstr "Ikonka turnaja"
+
+#: options/templates/preferences_index.html
+msgid "The picture judges see next to this tournament in the Compass app"
+msgstr "Obrázok, ktorý vidia rozhodcovia pri tomto turnaji v aplikácii Compass"

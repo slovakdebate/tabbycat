@@ -1640,3 +1640,71 @@ msgstr "Harmonogram turnaja %(tournament)s"
 #, python-format
 #~ msgid "Category assignment updated for %(tournament)s."
 #~ msgstr "Priradenie kategórie pre %(tournament)s bolo aktualizované."
+
+#: tournaments/models.py
+msgid "tournament icon"
+msgstr "ikonka turnaja"
+
+#: tournaments/models.py
+msgid "tournament icons"
+msgstr "ikonky turnajov"
+
+#: tournaments/models.py
+msgid "image"
+msgstr "obrázok"
+
+#: tournaments/models.py
+msgid "content type"
+msgstr "typ obsahu"
+
+#: tournaments/models.py
+msgid "digest"
+msgstr "odtlačok"
+
+#: tournaments/forms.py
+msgid "Image"
+msgstr "Obrázok"
+
+#: tournaments/forms.py
+msgid "It is cropped to a square and shown in a circle."
+msgstr "Oreže sa na štvorec a zobrazí sa v kruhu."
+
+#: tournaments/forms.py
+msgid "The image is too large. Please use one under 512 KB."
+msgstr "Obrázok je príliš veľký. Použi obrázok do 512 KB."
+
+#: tournaments/forms.py
+msgid "Please upload a PNG, JPEG or WebP image."
+msgstr "Nahraj obrázok vo formáte PNG, JPEG alebo WebP."
+
+#: tournaments/views.py
+msgid "Tournament icon removed."
+msgstr "Ikonka turnaja bola odstránená."
+
+#: tournaments/views.py
+msgid "Tournament icon saved."
+msgstr "Ikonka turnaja bola uložená."
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Tournament Icon"
+msgstr "Ikonka turnaja"
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Judges see this picture next to the tournament in the Compass app. Changes appear there after its next sync."
+msgstr "Rozhodcovia vidia tento obrázok pri turnaji v aplikácii Compass. Zmeny sa tam prejavia po najbližšej synchronizácii."
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Current icon"
+msgstr "Aktuálna ikonka"
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "This tournament has no icon yet, so Compass shows its initials."
+msgstr "Turnaj zatiaľ nemá ikonku, Compass preto zobrazuje jeho iniciálky."
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Save Icon"
+msgstr "Uložiť ikonku"
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Remove Icon"
+msgstr "Odstrániť ikonku"

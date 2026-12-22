@@ -369,6 +369,30 @@ class Tournament(models.Model):
         return any(r.draw_released_for_public for r in self.current_rounds)
 
 
+class TournamentIcon(models.Model):
+    """A small picture of the tournament, shown in the Compass app.
+
+    Kept in the database because Heroku deletes uploaded files, and in its own
+    table so that loading a tournament never loads the image."""
+
+    tournament = models.OneToOneField(Tournament, models.CASCADE, related_name='icon',
+        verbose_name=_("tournament"))
+    image = models.BinaryField(verbose_name=_("image"))
+    content_type = models.CharField(max_length=20, verbose_name=_("content type"))
+    digest = models.CharField(max_length=16, editable=False, verbose_name=_("digest"))
+
+    class Meta:
+        verbose_name = _("tournament icon")
+        verbose_name_plural = _("tournament icons")
+
+    def __str__(self):
+        return str(self.tournament)
+
+    def get_absolute_url(self):
+        # The digest gives each image its own address, so browsers can cache it for good.
+        return f"{reverse('tournament-icon', kwargs={'tournament_slug': self.tournament.slug})}?v={self.digest}"
+
+
 class RoundManager(LookupByNameFieldsMixin, models.Manager):
     use_for_related_fields = True
     name_fields = ['name', 'abbreviation']
