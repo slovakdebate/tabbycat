@@ -1,6 +1,7 @@
 import logging
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import override_settings, TestCase
 from django.urls import resolve
 
@@ -26,6 +27,7 @@ class PublicTeamStandingsViewTest(ConditionalTournamentViewSimpleLoadTestMixin, 
     view_toggle_preference = 'public_features__public_team_standings'
 
     def test_view_enabled_solo_format(self):
+        self.addCleanup(cache.clear)  # cached preferences outlive the test's rollback
         self.tournament.preferences['debate_rules__teams_in_debate'] = 1
         with suppress_logs('standings.metrics', logging.INFO):
             super().test_view_enabled()
