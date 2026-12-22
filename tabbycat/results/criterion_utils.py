@@ -1,6 +1,11 @@
 from django.db import transaction
 
-from .models import CriterionPreset, CriterionPresetItem, CrossExamination, ScoreCriterion
+from .models import (
+    CriterionPreset, CriterionPresetItem, CrossExamination, CrossExaminationScore,
+    CrossExaminationScoreByAdj, ScoreCriterion, SpeakerCriterionScore, SpeakerCriterionScoreByAdj,
+)
+
+CRITERION_FIELDS = ('name', 'weight', 'min_score', 'max_score', 'step', 'required')
 
 
 def create_preset_from_tournament(name, description, tournament):
@@ -55,6 +60,35 @@ def apply_preset_to_tournament(preset, tournament):
 
         ScoreCriterion.objects.bulk_create(score_criteria)
         CrossExamination.objects.bulk_create(crosses)
+
+
+def tournament_matches_preset(preset, tournament):
+    """Whether applying the preset would leave the tournament's criteria as they are."""
+    Section = CriterionPresetItem.Section  # noqa: N806
+    items = {
+        section: list(preset.items.filter(section=section).order_by('seq').values_list(*CRITERION_FIELDS))
+        for section in Section
+    }
+    expected = (
+        [(ScoreCriterion.SpeechType.SUBSTANTIVE, *item) for item in items[Section.SUBSTANTIVE]] +
+        [(ScoreCriterion.SpeechType.REPLY, *item) for item in items[Section.REPLY]]
+    )
+    criteria = ScoreCriterion.objects.filter(tournament=tournament).order_by('seq')
+    crosses = CrossExamination.objects.filter(tournament=tournament).order_by('seq')
+    return (
+        list(criteria.values_list('speech_type', *CRITERION_FIELDS)) == expected and
+        list(crosses.values_list(*CRITERION_FIELDS)) == items[Section.CROSS]
+    )
+
+
+def has_criterion_scores(tournament):
+    """Whether any ballot has scores that replacing the criteria would delete."""
+    return (
+        any(model.objects.filter(criterion__tournament=tournament).exists()
+            for model in (SpeakerCriterionScore, SpeakerCriterionScoreByAdj)) or
+        any(model.objects.filter(cross_examination__tournament=tournament).exists()
+            for model in (CrossExaminationScore, CrossExaminationScoreByAdj))
+    )
 
 
 def save_tournament_criteria(tournament, substantive_entries, reply_entries, cross_entries):

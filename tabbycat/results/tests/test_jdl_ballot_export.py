@@ -68,22 +68,8 @@ class JDLFirstCategoryBallotExportTests(TestCase):
         )
         BallotTextFeedback.objects.create(ballot_submission=self.ballot, text="Dobré poznámky.")
 
-        self.criteria = [
-            ScoreCriterion.objects.create(
-                tournament=self.tournament,
-                seq=index,
-                name=name,
-                weight=1,
-                min_score=2,
-                max_score=6,
-                step=1,
-                speech_type=ScoreCriterion.SpeechType.SUBSTANTIVE,
-            )
-            for index, name in enumerate(
-                ["Stratégia", "Organizácia", "Analýza", "Dôkazy", "Prezentácia"],
-                start=1,
-            )
-        ]
+        self.criteria = list(self.tournament.scorecriterion_set.filter(
+            speech_type=ScoreCriterion.SpeechType.SUBSTANTIVE).order_by('seq'))
 
     def _add_adjudicator(self, name, type=DebateAdjudicator.TYPE_PANEL):
         adj = Adjudicator.objects.create(

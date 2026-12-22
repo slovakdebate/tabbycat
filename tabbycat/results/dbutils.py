@@ -52,8 +52,9 @@ def fill_scoresheet_randomly(scoresheet, tournament, nattempts=1000):
             for side, pos in product(scoresheet.sides, scoresheet.positions):
                 # With criteria, the speech score is derived from them and
                 # set_score() is a no-op, so score each criterion instead.
-                if scoresheet.criteria:
-                    for criterion in scoresheet.criteria_for_position(pos):
+                criteria = scoresheet.criteria_by_position[pos]
+                if criteria:
+                    for criterion in criteria:
                         start = int(criterion.min_score / criterion.step)
                         stop = int(criterion.max_score / criterion.step)
                         score = random.randint(start, stop) * criterion.step
@@ -72,14 +73,16 @@ def fill_scoresheet_randomly(scoresheet, tournament, nattempts=1000):
                 scoresheet.set_score(side, pos, score)
 
         if getattr(scoresheet, 'using_cross_examinations', False):
-            step = tournament.pref('cross_score_step')
-            start = int(tournament.pref('cross_score_min') / step)
-            stop = int(tournament.pref('cross_score_max') / step)
             crosses = getattr(scoresheet, 'crosses', [])
             if crosses:
                 for side, cross in product(scoresheet.sides, crosses):
-                    scoresheet.set_cross_score(side, cross, random.randint(start, stop) * step)
+                    start = int(cross.min_score / cross.step)
+                    stop = int(cross.max_score / cross.step)
+                    scoresheet.set_cross_score(side, cross, random.randint(start, stop) * cross.step)
             else:
+                step = tournament.pref('cross_score_step')
+                start = int(tournament.pref('cross_score_min') / step)
+                stop = int(tournament.pref('cross_score_max') / step)
                 for side in scoresheet.sides:
                     scoresheet.set_cross_total(side, random.randint(start, stop) * step)
 

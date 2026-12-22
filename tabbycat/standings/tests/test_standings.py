@@ -697,6 +697,9 @@ class TestByeAverageScores(TestCase):
         self.tournament = Tournament.objects.create(slug="byeaveragestest", name="Bye averages test")
         with suppress_logs('options.presets', logging.INFO):
             SDLFormatPreferences.save(self.tournament)
+        # These tests cover ballots without score criteria
+        self.tournament.scorecriterion_set.all().delete()
+        self.tournament.crossexamination_set.all().delete()
         self.tournament.preferences['draw_rules__bye_team_results'] = 'average'
         self.tournament.preferences['debate_rules__ballots_per_debate_prelim'] = 'per-adj'
         self.tournament.preferences['debate_rules__cross_examinations_enabled'] = True

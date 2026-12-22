@@ -2054,6 +2054,10 @@ msgstr "3 vs 3 so záverečnými rečami, vybranými tézami a označením strá
 msgid "Replace score criteria with the WSDC criteria"
 msgstr "Nahradiť hodnotiace kritériá kritériami WSDC"
 
+#: options/presets.py
+msgid "Replace score criteria with the SDA Default Criteria preset (skipped if ballots already have criterion scores)"
+msgstr "Nahradiť hodnotiace kritériá presetom SDA Default Criteria (preskočí sa, ak už sú na ballotoch zadané body za kritériá)"
+
 #: options/presets.py:505
 msgid "SDL Format"
 msgstr "Formát SDL"
