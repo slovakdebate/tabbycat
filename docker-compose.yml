@@ -94,6 +94,15 @@ services:
       start_period: 60s
       retries: 3
 
+  notifier:
+    <<: *background-worker
+    restart: unless-stopped
+    command:
+      ["./bin/docker-wait.sh", "--timeout=0", "web:8000", "--", "./bin/docker-run-notifier.sh"]
+    stop_grace_period: 45s
+    depends_on:
+      - db
+
 volumes:
   pgdata:
   node_modules:

@@ -25,3 +25,8 @@ services:
     environment:
       - DEBUG=0
       - IN_DOCKER=1
+
+  notifier:
+    environment:
+      - DEBUG=0
+      - IN_DOCKER=1

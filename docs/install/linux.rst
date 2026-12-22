@@ -290,6 +290,12 @@ Replace ``<YOUR_PRIVATE_KEY>`` and ``<YOUR_PUBLIC_KEY>`` with the keys you gener
 
 Participants will now be able to subscribe to push notifications from their browsers when they visit your site.
 
+To also notify adjudicators whose room, role or debate changes after the draw is released, keep this process running alongside Tabbycat. The Docker Compose files include it as the ``notifier`` service::
+
+    (tabbycat-9BkbSRuB) $ python tabbycat/manage.py notifychanges
+
+It waits until an adjudicator's assignment has stayed the same for a minute, so that they aren't notified of every step while the draw is being edited.
+
 Starting up an existing Tabbycat instance
 =========================================
 To start your Tabbycat instance up again next time you use your computer::

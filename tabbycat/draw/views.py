@@ -26,6 +26,7 @@ from adjallocation.models import DebateAdjudicator, PreformedPanel, PreformedPan
 from adjallocation.utils import adjudicator_conflicts_display
 from availability.utils import annotate_availability
 from draw.generator.powerpair import BasePowerPairedDrawGenerator
+from notifications.changes import remember_release
 from notifications.models import BulkNotification
 from notifications.views import RoundTemplateEmailCreateView
 from options.preferences import BPPositionCost
@@ -62,7 +63,7 @@ from .side_allocations import (generate_all_affirmation_allocations, generate_al
     replace_bye_override, replace_round_allocations, SideAllocationError, summarize_allocations)
 from .tables import AdminDrawTableBuilder, PositionBalanceReportDrawTableBuilder, PositionBalanceReportSummaryTableBuilder, PublicDrawTableBuilder
 from .types import DebateSide
-from .utils import opposite_side
+from .utils import assignment_message, opposite_side
 
 logger = logging.getLogger(__name__)
 
@@ -847,6 +848,7 @@ class DrawReleaseView(DrawStatusEdit):
         self.log_action()
 
         if settings.ENABLE_PUSH_NOTIFICATIONS:
+            remember_release(self.round, request.build_absolute_uri('/').rstrip('/'))
             transaction.on_commit(self.send_push_notifications, robust=True)
 
         messages.success(request, _("Released the draw."))
@@ -862,27 +864,12 @@ class DrawReleaseView(DrawStatusEdit):
         for debate in debates:
             matchup = debate.matchup_codes if use_code_names else debate.matchup
             for d_adjudicator in debate.debateadjudicator_set.all():
-                n = 1 if d_adjudicator.type == 'C' else 2
                 for device in d_adjudicator.adjudicator.participantwebpushdevice_set.all():
                     with override(device.language or 'en'):
-                        if debate.venue is None:
-                            message = ngettext(
-                                "You are the %(type)s, room to be announced: %(matchup)s",
-                                "You are a %(type)s, room to be announced: %(matchup)s", n,
-                            ) % {'type': d_adjudicator.get_type_display(), 'matchup': matchup}
-                        else:
-                            message = ngettext(
-                                "You are the %(type)s in %(venue)s, adjudicating %(matchup)s",
-                                "You are a %(type)s in %(venue)s, adjudicating %(matchup)s", n,
-                            ) % {
-                                'type': d_adjudicator.get_type_display(),
-                                'venue': debate.venue.display_name,
-                                'matchup': matchup,
-                            }
                         device.send_message(
                             message=json.dumps({
                                 "title": notification_title,
-                                "message": message,
+                                "message": assignment_message(debate, d_adjudicator, matchup),
                                 "url": self.request.build_absolute_uri(reverse_tournament(
                                     'privateurls-person-index', self.tournament, kwargs={'url_key': d_adjudicator.adjudicator.url_key},
                                 )),
