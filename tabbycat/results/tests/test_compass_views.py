@@ -2,6 +2,7 @@ from django.test import TestCase
 
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate, DebateTeam
+from draw.types import DebateSide
 from options.presets import JDLFirstCategoryPreferences, JDLFormatPreferences, SDLFormatPreferences
 from participants.models import Adjudicator, Institution, Speaker, Team
 from results.criterion_utils import apply_preset_to_tournament
@@ -348,3 +349,92 @@ class CompassJDLFirstCategoryCriteriaTests(CompassJDLSecondCategoryCriteriaTests
     preset = JDLFirstCategoryPreferences
     n_teams = 1
     n_speakers = 1
+
+
+class CompassDrawTests(CompassTestMixin, TestCase):
+    preset = SDLFormatPreferences
+    panel = [DebateAdjudicator.TYPE_CHAIR, DebateAdjudicator.TYPE_PANEL, DebateAdjudicator.TYPE_TRAINEE]
+
+    def setUp(self):
+        super().setUp()
+        self.client.cookies['django_language'] = 'en'
+        self.tournament.preferences['public_features__public_draw'] = 'current'
+        self.other = Debate.objects.create(round=self.round, venue=Venue.objects.create(name="Room 0", priority=1))
+        Adjudicator.objects.create(tournament=self.tournament, name="Idle", url_key="idle", base_score=5)
+
+    def get_draw(self, key='judge-0', seq=1):
+        return self.client.get(reverse_tournament('privateurls-compass-draw', self.tournament,
+            kwargs={'url_key': key, 'round_seq': seq}))
+
+    def release(self, status):
+        self.round.draw_status = status
+        self.round.save()
+
+    def test_lists_every_debate_by_room(self):
+        round_ = self.get_draw().json()
+        self.assertEqual(round_['sides'], ["Affirmative", "Negative"])
+        self.assertEqual([d['room'] for d in round_['debates']], ["Room 0", "Room A"])
+        self.assertEqual([d['mine'] for d in round_['debates']], [False, True])
+        debate = round_['debates'][1]
+        self.assertEqual(debate['teams'], ["Team 0", "Team 1"])
+        self.assertEqual([(a['name'], a['chair'], a['trainee']) for a in debate['adjudicators']],
+            [("Judge 0", True, False), ("Judge 1", False, False), ("Judge 2", False, True)])
+        self.assertFalse(any(d['mine'] for d in self.get_draw('idle').json()['debates']))
+
+    def test_byes_come_last(self):
+        self.other.debateteam_set.create(team=self.debate.debateteam_set.first().team, side=DebateSide.BYE)
+        debates = self.get_draw().json()['debates']
+        self.assertEqual([d['bye'] for d in debates], [False, True])
+
+    def test_missing_team_keeps_the_others_on_their_side(self):
+        self.debate.debateteam_set.get(side=0).delete()
+        self.assertEqual(self.get_draw().json()['debates'][1]['teams'], ["", "Team 1"])
+
+    def test_unconfirmed_sides_are_not_named(self):
+        Debate.objects.filter(pk=self.debate.pk).update(sides_confirmed=False)
+        self.assertEqual(self.get_draw().json()['sides'], ["Team 1", "Team 2"])
+
+    def test_unreleased_draw_is_hidden(self):
+        self.release(Round.Status.CONFIRMED)
+        for seq in (1, 99):
+            self.assertEqual(self.get_draw(seq=seq).status_code, 404)
+        self.assertEqual(self.list_debates().json()['rounds'], [])
+
+    def test_earlier_rounds_stay_available(self):
+        self.round.completed = True
+        self.round.save()
+        for seq, status in ((2, Round.Status.RELEASED), (3, Round.Status.DRAFT)):
+            Round.objects.create(tournament=self.tournament, seq=seq, name=f"Round {seq}", abbreviation=f"R{seq}", draw_status=status)
+        self.assertEqual([(r['seq'], r['current']) for r in self.list_debates().json()['rounds']], [(2, True), (1, False)])
+        self.assertEqual(len(self.get_draw(seq=1).json()['debates']), 2)
+        self.assertEqual(self.get_draw(seq=2).json()['debates'], [])
+
+    def test_teams_only_release_hides_adjudicators(self):
+        self.release(Round.Status.TEAMS_RELEASED)
+        response = self.get_draw()
+        self.assertNotContains(response, "Judge")
+        self.assertNotContains(response, '"mine": true')
+        listing = self.list_debates().json()
+        self.assertFalse(listing['rounds'][0]['adjudicators_released'])
+        self.assertEqual(listing['debates'], [])
+
+    def test_private_draw_still_tells_judges_their_room(self):
+        self.tournament.preferences['public_features__public_draw'] = 'off'
+        self.assertEqual(self.get_draw().status_code, 403)
+        listing = self.list_debates().json()
+        self.assertFalse(listing['show_draw'])
+        self.assertEqual(listing['rounds'][0]['seq'], 1)
+        self.assertEqual(listing['debates'][0]['room'], "Room A")
+
+    def test_codes_and_redactions_match_the_public_draw(self):
+        self.tournament.preferences['ui_options__team_code_names'] = 'everywhere'
+        Adjudicator.objects.filter(name="Judge 1").update(anonymous=True)
+        Team.objects.filter(reference="Team 0").update(code_name="Falcons")
+        response = self.get_draw()
+        self.assertContains(response, "Falcons")
+        self.assertNotContains(response, "Team 0")
+        self.assertNotContains(response, "Judge 1")
+        self.assertNotContains(response, "<em>")
+
+    def test_wrong_key_is_refused(self):
+        self.assertEqual(self.get_draw('nope').status_code, 404)

@@ -27,6 +27,7 @@ As of 2026-06-15, the fork includes changes in areas such as:
 - published league-season break standings (seasonbreaks snapshot) sent to DR on publish, with a send-again action
 - Support for SDA 1-speech format (JDL)
 - JSON versions of the private-URL ballot pages, so judges can submit and view ballots in the Compass app
+- Released pairings as JSON for the Compass app, showing only what the public draw page would
 - Slovak localisation additions and fixes (side names, ballots, JDL export, browser gettext catalogs)
 
 ## Source Code for Hosted Version
