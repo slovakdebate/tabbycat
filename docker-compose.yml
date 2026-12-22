@@ -24,7 +24,10 @@ services:
       - redis_data:/data
 
   web:
-    build: .
+    build:
+      context: .
+      args:
+        TABBYCAT_USE_REDIS_CHANNELS_CACHE: "${TABBYCAT_USE_REDIS_CHANNELS_CACHE:-1}"
     # Hack to wait until Postgres is up before running things
     command:
       [
@@ -43,14 +46,18 @@ services:
       - DEBUG=1
       - IN_DOCKER=1
       - DISABLE_SENTRY=1
-      - DOCKER_REDIS=1
+      - TABBYCAT_USE_REDIS_CHANNELS_CACHE=${TABBYCAT_USE_REDIS_CHANNELS_CACHE:-1}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
       - USING_NGINX=1
     ports:
       - "8000:8000"
     working_dir: /tcd
 
   worker: &background-worker
-    build: .
+    build:
+      context: .
+      args:
+        TABBYCAT_USE_REDIS_CHANNELS_CACHE: "${TABBYCAT_USE_REDIS_CHANNELS_CACHE:-1}"
     # Hack to wait until migration is done before running things
     command:
       [
@@ -67,7 +74,8 @@ services:
       - DEBUG=1
       - IN_DOCKER=1
       - DISABLE_SENTRY=1
-      - DOCKER_REDIS=1
+      - TABBYCAT_USE_REDIS_CHANNELS_CACHE=${TABBYCAT_USE_REDIS_CHANNELS_CACHE:-1}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
       - USING_NGINX=1
     working_dir: /tcd
 

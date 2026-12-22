@@ -1,8 +1,9 @@
-import json
 import logging
 from contextlib import contextmanager
-from unittest import expectedFailure
+from types import SimpleNamespace
+from unittest import expectedFailure, mock
 
+from django import forms
 from django.conf import settings
 from django.contrib.auth import get_user, get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
@@ -15,13 +16,39 @@ from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 from draw.models import DebateTeam
 from participants.models import Adjudicator, Institution, Speaker, Team
 from tournaments.models import Tournament
+from utils.fields import CachedModelChoiceField
 from utils.misc import add_query_string_parameter, reverse_tournament
-from utils.tables import BaseTableBuilder
+from utils.tables import BaseTableBuilder, TabbycatTableBuilder
 from venues.models import Venue
 
 V1_ROOT_URL = "http://testserver/api/v1"
 
 logger = logging.getLogger(__name__)
+
+
+class CachedModelChoiceFieldTests(TestCase):
+    def test_choices_are_lazy_and_refreshed_when_queryset_changes(self):
+        first = Tournament.objects.create(slug='first', name='First')
+        second = Tournament.objects.create(slug='second', name='Second')
+
+        class TournamentForm(forms.Form):
+            tournament = CachedModelChoiceField(
+                Tournament.objects.filter(pk=first.pk), empty_label=None, to_field_name='slug',
+            )
+
+        with self.assertNumQueries(0):
+            field = TournamentForm().fields['tournament']
+        with self.assertNumQueries(1):
+            self.assertEqual(list(field.choices), [('first', 'First')])
+        with self.assertNumQueries(0):
+            self.assertEqual(list(field.widget.choices), [('first', 'First')])
+            field.queryset = Tournament.objects.filter(pk=second.pk)
+        with self.assertNumQueries(1):
+            self.assertEqual(list(field.widget.choices), [('second', 'Second')])
+
+        self.assertEqual(field.clean('second'), second)
+        with self.assertRaises(forms.ValidationError):
+            field.clean('first')
 
 
 @contextmanager
@@ -215,8 +242,8 @@ class TableViewTestsMixin:
     """Mixin providing utility functions for table views."""
 
     def get_table_data(self, response):
-        self.assertIn('tables_data', response.context)
-        return json.loads(response.context['tables_data'])
+        self.assertIn('tables_payload', response.context)
+        return response.context['tables_payload']
 
     def assertNoTables(self, response):  # noqa: N802
         data = self.get_table_data(response)
@@ -252,6 +279,56 @@ class BaseTableBuilderTests(SimpleTestCase):
     def test_initial_sort_rejects_invalid_directions(self):
         with self.assertRaisesMessage(ValueError, "sort_history order must be 'asc' or 'desc'"):
             BaseTableBuilder(sort_history=[('name', 'sideways')])
+
+
+class ResultCellBPTests(SimpleTestCase):
+    """Tests the placements shown in the BP result cell popover. SimpleTestCase
+    fails on any database query, so these also check no per-team queries run."""
+
+    def make_cell(self, points=None, focal_side=2, is_break_round=False):
+        dts = []
+        for side, name in enumerate(["OG Team", "OO Team", "CG Team", "CO Team"]):
+            dt = DebateTeam(side=side)
+            dt.team = Team(reference=name)
+            if points is not None:
+                dt._points = points[side]  # as populate_wins_for_debateteams would
+            dts.append(dt)
+
+        debate = SimpleNamespace(
+            debateteam_set=SimpleNamespace(all=lambda: dts),
+            sides_confirmed=True,
+            round=SimpleNamespace(is_break_round=is_break_round),
+        )
+        ts = SimpleNamespace(
+            debate_team=SimpleNamespace(debate=debate, side=focal_side),
+            points=points[focal_side] if points is not None else None,
+            win=None,
+            score=None,
+        )
+
+        builder = TabbycatTableBuilder.__new__(TabbycatTableBuilder)
+        builder.tournament = None
+        builder._team_short_name = lambda team: team.reference
+        with mock.patch('utils.tables.get_side_name', lambda t, side, kind: "S%d" % side):
+            return builder._result_cell_bp(ts)
+
+    def popover_text(self, cell):
+        return cell['popover']['content'][0]['text']
+
+    def test_shows_placement_for_every_team(self):
+        text = self.popover_text(self.make_cell(points=[2, 1, 0, 3]))
+        self.assertIn("S0: OG Team (2nd)", text)
+        self.assertIn("S1: OO Team (3rd)", text)
+        self.assertIn("<strong>S2: CG Team (4th)</strong>", text)
+        self.assertIn("S3: CO Team (1st)", text)
+
+    def test_no_placements_when_points_not_populated(self):
+        text = self.popover_text(self.make_cell(points=None))
+        self.assertIn("S0: OG Team<br />", text)
+
+    def test_no_placements_in_break_rounds(self):
+        text = self.popover_text(self.make_cell(points=[2, 1, 0, 3], is_break_round=True))
+        self.assertIn("S0: OG Team<br />", text)
 
 
 class ConditionalTableViewTestsMixin(TableViewTestsMixin, ConditionalTournamentTestsMixin):

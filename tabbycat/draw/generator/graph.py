@@ -128,11 +128,9 @@ class GraphAllocatedSidesMixin(GraphGeneratorMixin):
     This is possible as assigning the sides creates a bipartite graph rather than
     a more complete graph."""
 
-    def assignment_cost(self, t1, t2, size, bracket=None):
-        penalty = super().assignment_cost(t1, t2, size, bracket)
-        if penalty is None:
-            return munkres.DISALLOWED
-        return penalty
+    def matrix_cost(self, t1, t2, size, bracket=None):
+        penalty = self.assignment_cost(t1, t2, size, bracket)
+        return munkres.DISALLOWED if penalty is None else penalty
 
     def _compute_bipartite_matching(self, pool, bracket=None):
         aff_pool = list(pool[DebateSide.AFF])
@@ -149,8 +147,12 @@ class GraphAllocatedSidesMixin(GraphGeneratorMixin):
             })
 
         n_teams = aff_count + neg_count
-        matrix = [[self.assignment_cost(aff, neg, n_teams, bracket) for neg in neg_pool] for aff in aff_pool]
-        matching = munkres.Munkres().compute(matrix)
+        matrix = [[self.matrix_cost(aff, neg, n_teams, bracket) for neg in neg_pool] for aff in aff_pool]
+        try:
+            matching = munkres.Munkres().compute(matrix)
+        except munkres.UnsolvableMatrix as e:
+            raise DrawUserError(_("No valid pairings are possible with the allocated sides. "
+                                  "Try changing the side allocations or allowing repeat matchups.")) from e
 
         total_cost = 0
         for i_aff, i_neg in matching:

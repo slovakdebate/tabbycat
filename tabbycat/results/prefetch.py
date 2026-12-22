@@ -1,5 +1,6 @@
 """Functions that prefetch data for efficiency."""
-from itertools import groupby
+
+from django.db.models import Prefetch, prefetch_related_objects
 
 from adjallocation.models import DebateAdjudicator
 from checkins.utils import get_checkins
@@ -39,7 +40,7 @@ def populate_wins_for_debateteams(debateteams):
             debateteam._points = None
 
 
-def populate_confirmed_ballots(debates, motions=False, results=False):
+def populate_confirmed_ballots(debates, motions=False, results=False, tournament=None):
     """Sets an attribute `_confirmed_ballot` on each Debate, each being the
     BallotSubmission instance for that debate.
 
@@ -64,7 +65,7 @@ def populate_confirmed_ballots(debates, motions=False, results=False):
         debate._confirmed_ballot = ballotsubs_by_debate_id.get(debate.id, None)
 
     if results:
-        populate_results(confirmed_ballots)
+        populate_results(confirmed_ballots, tournament=tournament)
 
 
 def populate_checkins(debates, tournament):
@@ -88,6 +89,9 @@ def populate_results(ballotsubs, tournament=None):
         return
 
     ballotsubs = list(ballotsubs)  # set ballotsubs in stone to avoid race conditions in later queries
+    # Loads regular and bye sides together, so that is_bye doesn't query per debate
+    prefetch_related_objects(ballotsubs, Prefetch(
+        'debate__debateteam_set', queryset=DebateTeam.objects.select_related('team', 'team__tournament')))
     bye_ballotsubs = [ballotsub for ballotsub in ballotsubs if ballotsub.debate.is_bye]
     ballotsubs = [ballotsub for ballotsub in ballotsubs if not ballotsub.debate.is_bye]
 
@@ -103,11 +107,10 @@ def populate_results(ballotsubs, tournament=None):
 
     results_by_debate_id = {}
     results_by_ballotsub_id = {}
+    rounds_by_id = {}
 
-    debateteams = DebateTeam.objects.filter(
-        debate__ballotsubmission__in=ballotsubs,
-    ).select_related('team', 'team__tournament').order_by('debate_id').distinct()
-    nsides_per_debate = {d_id: max([dt.side for dt in dts]) + 1 for d_id, dts in groupby(debateteams, key=lambda dt: dt.debate_id)}
+    debateteams_by_debate_id = {ballotsub.debate_id: ballotsub.debate.debateteams for ballotsub in ballotsubs}
+    nsides_per_debate = {d_id: max(dt.side for dt in dts) + 1 for d_id, dts in debateteams_by_debate_id.items() if dts}
     criteria = tournament.scorecriterion_set.all()
     crosses = list(tournament.crossexamination_set.order_by('seq')) if tournament.pref('teams_in_debate') == 2 else []
     crosses_enabled = (
@@ -135,7 +138,15 @@ def populate_results(ballotsubs, tournament=None):
 
     # Create the DebateResults
     for ballotsub in ballotsubs:
-        sides = [-1] if ballotsub.debate.is_bye else range(nsides_per_debate.get(ballotsub.debate_id, tournament.pref('teams_in_debate')))
+        # Joined ballots have separate Round instances. Share the instance so
+        # cached properties such as is_last are evaluated once per round.
+        # Byes were handled above.
+        debate = ballotsub.debate
+        if debate.round_id not in rounds_by_id:
+            rounds_by_id[debate.round_id] = debate.round
+        debate.round = rounds_by_id[debate.round_id]
+
+        sides = range(nsides_per_debate.get(ballotsub.debate_id, tournament.pref('teams_in_debate')))
         result = DebateResult(
             ballotsub,
             load=False,
@@ -143,6 +154,7 @@ def populate_results(ballotsubs, tournament=None):
             criteria=criteria,
             crosses=crosses,
             using_cross_examinations=crosses_enabled,
+            tournament=tournament,
         )
         result.init_blank_buffer()
 
@@ -151,9 +163,10 @@ def populate_results(ballotsubs, tournament=None):
         results_by_ballotsub_id[ballotsub.id] = result
 
     # Populate debateteams (load_debateteams)
-    for dt in debateteams:
-        for result in results_by_debate_id[dt.debate_id]:
-            result.debateteams[dt.side] = dt
+    for debate_id, dts in debateteams_by_debate_id.items():
+        for result in results_by_debate_id[debate_id]:
+            for dt in dts:
+                result.debateteams[dt.side] = dt
 
     # Populate speaker positions (load_speakers)
     speakerscores = SpeakerScore.objects.filter(

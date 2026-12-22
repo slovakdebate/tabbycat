@@ -14,7 +14,7 @@ from draw.types import DebateSide
 from motions.models import Motion, RoundMotion
 from options.presets import CanadianParliamentaryPreferences
 from participants.models import Adjudicator, Speaker, Team
-from results.models import ScoreCriterion
+from results.models import BallotSubmission, ScoreCriterion
 from tournaments.models import Round, Tournament
 from utils.misc import reverse_round, reverse_tournament
 from utils.tests import CompletedTournamentTestMixin, V1_ROOT_URL
@@ -49,6 +49,7 @@ class TournamentSerializerTests(CompletedTournamentTestMixin, APITestCase):
                 "feedback_questions": tournament_url + "/feedback-questions",
                 "preferences": tournament_url + "/preferences",
                 "schedule_events": tournament_url + "/schedule-events",
+                "action_log": tournament_url + "/action-log",
             },
             "name": self.tournament.name,
             "short_name": self.tournament.short_name,
@@ -77,6 +78,7 @@ class RoundSerializerTests(CompletedTournamentTestMixin, APITestCase):
                 "pairing": round_url + "/pairings",
                 "availabilities": round_url + "/availabilities",
                 "preformed_panels": round_url + "/preformed-panels",
+                "side_allocations": round_url + "/side-allocations",
             },
             "seq": 1,
             "completed": True,
@@ -281,14 +283,18 @@ class PrivateUrlUpdateTests(CompletedTournamentTestMixin, APITestCase):
 
     def test_clear_private_urls(self):
         self.client.login(username="admin", password="admin")
-        for model, endpoint, lookup in ((Speaker, 'api-speaker-detail', 'team__tournament'),
-                                        (Adjudicator, 'api-adjudicator-detail', 'tournament')):
-            people = list(model.objects.filter(**{lookup: self.tournament}).order_by('pk')[:2])
+        participants = (
+            (Speaker.objects.filter(team__tournament=self.tournament), 'api-speaker-detail'),
+            (Adjudicator.objects.filter(tournament=self.tournament), 'api-adjudicator-detail'),
+        )
+        for queryset, endpoint in participants:
+            people = list(queryset.order_by('pk')[:2])
+            self.assertEqual(len(people), 2)
             for person in people:
                 person.url_key = f'private-{person.pk}'
                 person.save()
                 url = reverse_tournament(endpoint, self.tournament, kwargs={'pk': person.pk})
-                with self.subTest(model=model.__name__, person=person.pk):
+                with self.subTest(model=type(person).__name__, person=person.pk):
                     response = self.client.patch(url, {'name': person.name})
                     self.assertEqual(response.status_code, 200, response.data)
                     person.refresh_from_db()
@@ -613,6 +619,63 @@ class BallotSerializerTests(APITestCase):
             },
         })
         self.assertEqual(response.status_code, 201)
+
+    def submit_winner_for_auto_confirmation(self, adjudicator=None):
+        sheet = {'teams': [
+            {'team': reverse_tournament('api-team-detail', self.tournament, kwargs={'pk': team.pk}),
+             'win': team == self.t1}
+            for team in (self.t1, self.t2)
+        ]}
+        headers = {'Authorization': f'Key {adjudicator.url_key}'} if adjudicator else {}
+        response = self.client.post(
+            reverse_round('api-ballot-list', self.round, kwargs={'debate_pk': self.debate.pk}),
+            {'result': {'sheets': [sheet]}},
+            headers=headers,
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        self.debate.refresh_from_db()
+        return response.data
+
+    def test_complete_public_ballot_auto_confirms_debate(self):
+        self.tournament.preferences['data_entry__participant_ballots'] = 'public'
+        self.tournament.preferences['data_entry__disable_ballot_confirms'] = True
+        self.tournament.preferences['debate_rules__speakers_in_ballots'] = 'never'
+
+        ballot = self.submit_winner_for_auto_confirmation()
+
+        self.assertTrue(ballot['confirmed'])
+        self.assertEqual(self.debate.result_status, Debate.STATUS_CONFIRMED)
+
+    def test_complete_tabroom_ballot_auto_confirms_with_individual_ballots_enabled(self):
+        self.tournament.preferences['data_entry__disable_ballot_confirms'] = True
+        self.tournament.preferences['data_entry__individual_ballots'] = True
+        self.tournament.preferences['debate_rules__speakers_in_ballots'] = 'never'
+        self.client.force_authenticate(user=self.user)
+
+        ballot = self.submit_winner_for_auto_confirmation()
+
+        self.assertTrue(ballot['confirmed'])
+        self.assertFalse(ballot['single_adj'])
+        self.assertEqual(self.debate.result_status, Debate.STATUS_CONFIRMED)
+
+    def test_individual_api_ballots_auto_merge(self):
+        self.tournament.preferences['data_entry__participant_ballots'] = 'private-urls'
+        self.tournament.preferences['data_entry__disable_ballot_confirms'] = True
+        self.tournament.preferences['data_entry__individual_ballots'] = True
+        self.tournament.preferences['debate_rules__ballots_per_debate_prelim'] = 'per-adj'
+        self.tournament.preferences['debate_rules__speakers_in_ballots'] = 'never'
+        for adjudicator in (self.a1, self.a2):
+            adjudicator.url_key = f'adj-{adjudicator.pk}'
+            adjudicator.save()
+
+        self.assertFalse(self.submit_winner_for_auto_confirmation(self.a1)['confirmed'])
+        self.assertEqual(self.debate.result_status, Debate.STATUS_DRAFT)
+        self.assertFalse(self.submit_winner_for_auto_confirmation(self.a2)['confirmed'])
+
+        self.assertEqual(self.debate.result_status, Debate.STATUS_CONFIRMED)
+        merged = self.debate.ballotsubmission_set.get(confirmed=True)
+        self.assertEqual(merged.submitter_type, BallotSubmission.Submitter.AUTOMATION)
+        self.assertEqual(merged.teamscorebyadj_set.count(), 4)
 
     def test_can_create_voting_ballot_winner(self):
         self.tournament.preferences['debate_rules__ballots_per_debate_prelim'] = 'per-adj'

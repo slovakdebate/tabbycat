@@ -92,7 +92,7 @@ def get_result_class(ballotsub, round=None, tournament=None, overwrite_forfeit=F
         tournament = round.tournament
 
     teams_in_debate = tournament.pref('teams_in_debate')
-    ballots_per_debate = round.ballots_per_debate
+    ballots_per_debate = tournament.ballots_per_debate(round.stage)
     scores_in_debate = tournament.pref('speakers_in_ballots')
 
     forfeit = ballotsub.forfeit and not overwrite_forfeit
@@ -129,7 +129,7 @@ class ByeDebateResult:
     def __init__(self, ballotsub, load=True, **kwargs):
         self.ballotsub = ballotsub
         self.debate = ballotsub.debate
-        self.tournament = self.debate.round.tournament
+        self.tournament = kwargs.get('tournament') or self.debate.round.tournament
         self.sides = [DebateSide.BYE]
         self.positions = list(self.tournament.positions)
         self.crosses = list(self.tournament.crossexamination_set.order_by('seq'))
@@ -153,7 +153,7 @@ class ByeDebateResult:
             classname=self.__class__.__name__, id=id(self), bsub=self.ballotsub)
 
     def load_from_db(self):
-        debateteam = self.debate.debateteam_set.filter(side=DebateSide.BYE).select_related('team').first()
+        debateteam = next((dt for dt in self.debate.debateteams if dt.side == DebateSide.BYE), None)
         self.debateteams[DebateSide.BYE] = debateteam
         if debateteam is None:
             return
@@ -282,33 +282,27 @@ def DebateResult(ballotsub, *args, **kwargs):  # noqa: N802 (factory function)
     of the returned instance. The caller can do so by checking the `.is_voting`
     attribute of the returned instance.
     """
+    # `round` and `tournament` may be passed in to avoid repeated queries
+    r = kwargs.pop('round', None)
+    if r is None:
+        r = ballotsub.debate.round
+    tournament = kwargs.pop('tournament', None)
+    if tournament is None:
+        tournament = r.tournament
+
     if ballotsub.debate.is_bye:
-        return ByeDebateResult(ballotsub, *args, **kwargs)
+        return ByeDebateResult(ballotsub, *args, tournament=tournament, **kwargs)
 
-    r = kwargs.pop('round', ballotsub.debate.round)
-    tournament = kwargs.pop('tournament', r.tournament)
     result_class = get_result_class(ballotsub, r, tournament)
-    if result_class.uses_speakers and 'criteria' not in kwargs:
-        kwargs['criteria'] = tournament.scorecriterion_set.all()
+    if result_class.uses_speakers:
+        crosses_enabled = tournament.pref('teams_in_debate') == 2 and tournament.pref('cross_examinations_enabled')
+        if 'criteria' not in kwargs:
+            kwargs['criteria'] = tournament.scorecriterion_set.all()
+        if 'crosses' not in kwargs and crosses_enabled:
+            kwargs['crosses'] = tournament.crossexamination_set.order_by('seq')
+        kwargs.setdefault('using_cross_examinations', crosses_enabled)
 
-    crosses = []
-    if result_class.uses_speakers and tournament.pref('teams_in_debate') == 2:
-        if 'crosses' in kwargs:
-            crosses = list(kwargs['crosses'])
-        else:
-            crosses = list(tournament.crossexamination_set.order_by('seq'))
-
-    crosses_enabled = (
-        result_class.uses_speakers and
-        tournament.pref('teams_in_debate') == 2 and
-        tournament.pref('cross_examinations_enabled')
-    )
-    if result_class.uses_speakers and 'crosses' not in kwargs and crosses_enabled:
-        kwargs['crosses'] = crosses
-    if result_class.uses_speakers and 'using_cross_examinations' not in kwargs:
-        kwargs['using_cross_examinations'] = crosses_enabled
-
-    return result_class(ballotsub, *args, **kwargs)
+    return result_class(ballotsub, *args, tournament=tournament, **kwargs)
 
 
 class BaseDebateResult:
@@ -368,7 +362,7 @@ class BaseDebateResult:
 
         self.ballotsub = ballotsub
         self.debate = ballotsub.debate
-        self.tournament = self.debate.round.tournament
+        self.tournament = kwargs.get('tournament') or self.debate.round.tournament
 
         teams_in_debate = self.tournament.pref('teams_in_debate')
         if 'sides' in kwargs:
