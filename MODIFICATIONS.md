@@ -28,6 +28,7 @@ As of 2026-06-15, the fork includes changes in areas such as:
 - Support for SDA 1-speech format (JDL)
 - JSON versions of the private-URL ballot pages, so judges can submit and view ballots in the Compass app
 - Push notifications for judges in the Compass app when a pairing is released
+- Released pairings as JSON for the Compass app, showing only what the public draw page would
 - Slovak localisation additions and fixes (side names, ballots, JDL export, browser gettext catalogs)
 
 ## Source Code for Hosted Version

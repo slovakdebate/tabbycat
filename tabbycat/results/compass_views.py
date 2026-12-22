@@ -14,14 +14,16 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import View
 
+from adjallocation.allocation import AdjudicatorAllocation
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate
 from draw.types import DebateSide
-from options.utils import use_team_code_names_data_entry
+from options.utils import use_team_code_names, use_team_code_names_data_entry
 from participants.models import Adjudicator
 from participants.templatetags.team_name_for_data_entry import team_name_for_data_entry
 from tournaments.mixins import PersonalizablePublicTournamentPageMixin, SingleObjectByRandomisedUrlMixin
 from tournaments.models import Round
+from tournaments.utils import get_side_name
 
 from .forms import BallotTextFeedbackForm
 from .models import BallotSubmission
@@ -169,11 +171,71 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
         use_codes = use_team_code_names_data_entry(t, False)
         return JsonResponse({
             'can_submit': t.pref('participant_ballots') == 'private-urls',
+            'show_draw': t.pref('public_draw') != 'off',
+            'rounds': [{
+                'name': r.name,
+                'seq': r.seq,
+                'current': r in t.current_rounds,
+                'adjudicators_released': r.draw_status == Round.Status.RELEASED,
+            } for r in t.round_set.order_by('-seq') if r.draw_released_for_public],
             'debates': [{
                 **debate_info(debate, use_codes),
                 'submissions': own.count(debate.id),
                 'viewable': debate.id in viewable,
             } for debate in debates],
+        })
+
+
+class CompassDrawView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, PersonalizablePublicTournamentPageMixin, View):
+    """A released round's draw, showing only what the public draw page would.
+    Earlier rounds stay available even if only the current one has a public page."""
+
+    model = Adjudicator
+    allow_null_tournament = True
+
+    def is_page_enabled(self, tournament):
+        return tournament.pref('public_draw') != 'off'
+
+    def render_page_disabled_error_page(self):
+        return error_response(_("The draw isn't public in this tournament."), 403)
+
+    def serialize_debate(self, debate, adjudicator, released):
+        t = self.tournament
+        # Not debate_info(), whose team names are for whoever enters the ballot.
+        use_codes = 'code' if use_team_code_names(t, admin=False) else 'off'
+        allocation = list(debate.adjudicators.with_positions()) if released else []
+        teams = {dt.side: team_name(dt.team, use_codes) for dt in debate.debateteam_set.all()}
+        return {
+            'id': debate.id,
+            'room': debate.venue.display_name if debate.venue else "",
+            # One per side, in the order of the round's side names; a bye has just the one team.
+            'teams': list(teams.values()) if debate.is_bye else [teams.get(side, "") for side in t.sides],
+            'bye': debate.is_bye,
+            'adjudicators': [{
+                'name': strip_tags(adj.get_public_name(t)),  # redacted names are HTML
+                'chair': position == AdjudicatorAllocation.POSITION_CHAIR,
+                'trainee': position == AdjudicatorAllocation.POSITION_TRAINEE,
+            } for adj, position in allocation],
+            'mine': any(adj == adjudicator for adj, _position in allocation),
+        }
+
+    def get(self, request, *args, **kwargs):
+        adjudicator = self.get_object()
+        round = self.tournament.round_set.filter(seq=kwargs['round_seq']).first()
+        if round is None or not round.draw_released_for_public:
+            return error_response(_("The draw for this round hasn't been released."), 404)
+
+        released = round.draw_status == Round.Status.RELEASED
+        debate_set = list(round.debate_set_with_prefetches(speakers=False))
+        sides_confirmed = all(debate.sides_confirmed for debate in debate_set)
+        debates = [self.serialize_debate(debate, adjudicator, released) for debate in debate_set]
+        debates.sort(key=lambda debate: debate['bye'])
+        return JsonResponse({
+            'name': round.name,
+            'adjudicators_released': released,
+            'sides': [get_side_name(self.tournament, side, 'full').capitalize() if sides_confirmed
+                else _("Team %(num)d") % {'num': i} for i, side in enumerate(self.tournament.sides, start=1)],
+            'debates': debates,
         })
 
 
