@@ -164,7 +164,7 @@ class ParticipantWebPushDevice(WebPushDevice):
             return
         try:
             # The library itself deactivates devices that the push service says are gone.
-            super().send_message(message, ttl=1800, timeout=5)
+            super().send_message(message, ttl=1800)
         except Exception as e:
             # Callers send to many devices in a row, so one failure mustn't stop the rest.
             logger.warning("Push notification to device %s failed: %s", self.pk, type(e).__name__)

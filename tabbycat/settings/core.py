@@ -463,6 +463,7 @@ PUSH_NOTIFICATIONS_SETTINGS = {
     "WP_CLAIMS": {
         "sub": os.environ.get("WP_CLAIMS_EMAIL", "mailto:contact@tabbycat-debate.org")
     },
+    "WP_ERROR_TIMEOUT": 5,  # seconds to wait for the push service, per device
     "application_server_key": os.environ.get("WP_APPLICATION_SERVER_KEY")
 }
 ENABLE_PUSH_NOTIFICATIONS = os.environ.get("WP_PRIVATE_KEY") is not None

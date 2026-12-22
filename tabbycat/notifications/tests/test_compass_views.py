@@ -70,9 +70,8 @@ class CompassPushTests(TestCase):
     def send(self, **webpush):
         with (
             patch('push_notifications.webpush.webpush', **webpush) as sender,
-            patch('push_notifications.webpush.get_manager') as manager,
+            patch.dict(settings.PUSH_NOTIFICATIONS_SETTINGS, WP_PRIVATE_KEY="key"),
         ):
-            manager.return_value.get_wp_claims.return_value = {}
             for device in ParticipantWebPushDevice.objects.order_by('id'):
                 device.send_message("x")
         return sender

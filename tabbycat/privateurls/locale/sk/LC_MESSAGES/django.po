@@ -74,8 +74,8 @@ msgid "The URL of this page is personalised to you, %(name)s. <strong>Do not sha
 msgstr "Táto stránka je vytvorená pre vás, %(name)s. <strong>Nezdieľajte ju s nikým;</strong> každý, kto pozná túto URL, môže odosielať výsledky a/alebo spätnú väzbu k vašim debatám. Túto stránku si môžete pridať do záložiek a vrátiť sa sem po každej debate, kde nájdete dostupné možnosti."
 
 #: privateurls/templates/private_url_landing.html:77
-msgid "Subscribe to Push Notifications"
-msgstr "Prihlásiť sa na odber push notifikácií"
+msgid "Enable notifications"
+msgstr "Zapnúť notifikácie"
 
 #: privateurls/templates/private_url_landing.html:86
 #, python-format
