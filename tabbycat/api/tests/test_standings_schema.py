@@ -1,7 +1,7 @@
-from api.query_serializers import SpeakerStandingsParamsSerializer, TeamStandingsParamsSerializer
-from api.views import get_metrics_params
 from django.test import SimpleTestCase
 
+from api.query_serializers import SpeakerStandingsParamsSerializer, TeamStandingsParamsSerializer
+from api.views import get_metrics_params
 from standings.speakers import SpeakerStandingsGenerator
 from standings.teams import TeamStandingsGenerator
 

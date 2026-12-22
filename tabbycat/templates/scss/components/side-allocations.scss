@@ -221,7 +221,7 @@
   }
 
   .side-allocation-selected-round {
-    background: color-mix(in srgb, var(--bs-primary) 9%, var(--bs-body-bg));
+    background: color-mix(in sRGB, var(--bs-primary) 9%, var(--bs-body-bg));
     border-left: 2px solid var(--bs-primary);
     border-right: 2px solid var(--bs-primary);
     font-weight: 600;
@@ -242,7 +242,7 @@
   }
 
   .table > tbody > tr:hover td.side-allocation-selected-round {
-    background: color-mix(in srgb, var(--bs-primary) 15%, var(--bs-body-bg));
+    background: color-mix(in sRGB, var(--bs-primary) 15%, var(--bs-body-bg));
   }
   @include media-breakpoint-up(xl) {
 
