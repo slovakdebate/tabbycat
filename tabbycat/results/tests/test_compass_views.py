@@ -1,8 +1,13 @@
+from datetime import datetime, timezone
+
+from django.db import connection
 from django.test import TestCase
+from django.test.utils import CaptureQueriesContext
 
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate, DebateTeam
 from draw.types import DebateSide
+from motions.models import Motion, RoundMotion
 from options.presets import JDLFirstCategoryPreferences, JDLFormatPreferences, SDLFormatPreferences
 from participants.models import Adjudicator, Institution, Speaker, Team
 from results.criterion_utils import apply_preset_to_tournament
@@ -441,3 +446,104 @@ class CompassDrawTests(CompassTestMixin, TestCase):
 
     def test_wrong_key_is_refused(self):
         self.assertEqual(self.get_draw('nope').status_code, 404)
+
+
+class CompassCurrentRoundTests(CompassTestMixin, TestCase):
+    """What a judge needs just before a debate. The SDL preset keeps motions off the public site."""
+
+    preset = SDLFormatPreferences
+    panel = [DebateAdjudicator.TYPE_CHAIR, DebateAdjudicator.TYPE_PANEL, DebateAdjudicator.TYPE_TRAINEE]
+
+    def add_motion(self, text="This House would test", seq=1, info_slide="", round_=None):
+        motion = Motion.objects.create(tournament=self.tournament, text=text, reference=text[:20], info_slide=info_slide)
+        RoundMotion.objects.create(motion=motion, round=round_ or self.round, seq=seq)
+
+    def set_round(self, **fields):
+        Round.objects.filter(pk=self.round.pk).update(**fields)
+
+    def current(self):
+        return self.list_debates().json()['rounds'][0]
+
+    def test_role_and_panel(self):
+        for key, role, panel in (
+            ('judge-0', 'chair', [("Judge 1", False, False), ("Judge 2", False, True)]),
+            ('judge-1', 'panellist', [("Judge 0", True, False), ("Judge 2", False, True)]),
+            ('judge-2', 'trainee', [("Judge 0", True, False), ("Judge 1", False, False)]),
+        ):
+            with self.subTest(key):
+                debate = self.list_debates(key).json()['debates'][0]
+                self.assertEqual(debate['role'], role)
+                self.assertEqual([(a['name'], a['chair'], a['trainee']) for a in debate['panel']], panel)
+
+    def test_panel_respects_redactions(self):
+        Adjudicator.objects.filter(name="Judge 1").update(anonymous=True)
+        response = self.list_debates()
+        self.assertNotContains(response, "Judge 1")
+        self.assertNotContains(response, "<em>")
+
+    def test_motions_appear_only_while_released(self):
+        self.add_motion(info_slide="Some context")
+        S = Round.MotionsStatus  # noqa: N806
+        for status in (S.NOT_RELEASED, S.INFO_SLIDES_RELEASED, S.MOTIONS_RELEASED, S.NOT_RELEASED):
+            with self.subTest(status):
+                self.set_round(motions_status=status)
+                response = self.list_debates()
+                if status == S.MOTIONS_RELEASED:
+                    [motion] = response.json()['rounds'][0]['motions']
+                    self.assertEqual(motion['text'], "This House would test")
+                    self.assertEqual(motion['info_slide'], "Some context")
+                else:
+                    self.assertIsNone(response.json()['rounds'][0]['motions'])
+                    self.assertNotContains(response, "This House")
+                    self.assertNotContains(response, "context")
+
+    def test_info_slide_is_plain_text(self):
+        self.add_motion(info_slide='<p>Some <b>context</b> &amp;\nmore &lt;b&gt;</p><ul><li>one</li><li>two</li></ul><p>a<br>b</p>')
+        self.set_round(motions_status=Round.MotionsStatus.MOTIONS_RELEASED)
+        self.assertEqual(self.current()['motions'][0]['info_slide'], "Some context & more <b>\n\n• one\n• two\n\na\nb")
+
+    def test_several_motions_keep_their_order(self):
+        self.add_motion("Second", seq=2)
+        self.add_motion("First", seq=1)
+        self.set_round(motions_status=Round.MotionsStatus.MOTIONS_RELEASED)
+        self.assertEqual([m['text'] for m in self.current()['motions']], ["First", "Second"])
+
+    def test_motion_released_before_the_draw(self):
+        self.add_motion()
+        self.set_round(draw_status=Round.Status.CONFIRMED)
+        self.assertEqual(self.list_debates().json()['rounds'], [])
+        self.set_round(motions_status=Round.MotionsStatus.MOTIONS_RELEASED)
+        response = self.list_debates()
+        round_ = response.json()['rounds'][0]
+        self.assertEqual((round_['draw_released'], round_['adjudicators_released']), (False, False))
+        self.assertEqual(len(round_['motions']), 1)
+        self.assertEqual(response.json()['debates'], [])
+        self.assertNotContains(response, "Room A")
+
+    def test_future_round_with_released_motion_stays_hidden(self):
+        later = Round.objects.create(tournament=self.tournament, seq=2, name="Round 2", abbreviation="R2",
+            motions_status=Round.MotionsStatus.MOTIONS_RELEASED)
+        self.add_motion("Later", round_=later)
+        self.assertNotContains(self.list_debates(), "Later")
+
+    def test_start_is_in_local_time(self):
+        self.assertIsNone(self.current()['starts_at'])
+        self.set_round(starts_at=datetime(2026, 12, 22, 13, 30, tzinfo=timezone.utc))
+        with self.settings(TIME_ZONE='Europe/Bratislava'):
+            self.assertEqual(self.current()['starts_at'], "14:30")
+
+    def test_more_debates_take_no_more_queries(self):
+        def count():
+            with CaptureQueriesContext(connection) as queries:
+                self.assertEqual(self.list_debates().status_code, 200)
+            return len(queries)
+
+        # The feedback form has queries of its own.
+        self.tournament.preferences['data_entry__participant_feedback'] = 'off'
+        count()  # fill the preference cache
+        before = count()
+        for i in range(3):
+            debate = Debate.objects.create(round=self.round, venue=Venue.objects.create(name=f"Room {i}", priority=1))
+            for adj, type_ in zip(self.adjs, self.panel):
+                DebateAdjudicator.objects.create(debate=debate, adjudicator=adj, type=type_)
+        self.assertEqual(count(), before)

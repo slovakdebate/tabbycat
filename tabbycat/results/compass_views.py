@@ -5,10 +5,14 @@ is written, so validation, saving, logging and merging stay in one place. As on
 those pages, the URL key is the only credential.
 """
 
+import re
+from html import unescape
+
 from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.utils.decorators import method_decorator
 from django.utils.html import strip_tags
+from django.utils.timezone import localtime
 from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
@@ -46,6 +50,48 @@ def debate_info(debate, use_codes):
         'room': debate.venue.display_name if debate.venue else "",
         'teams': [team_name(dt.team, use_codes) for dt in sorted(debate.debateteam_set.all(), key=lambda dt: dt.side)],
     }
+
+
+ROLES = {
+    DebateAdjudicator.TYPE_CHAIR: 'chair',
+    DebateAdjudicator.TYPE_PANEL: 'panellist',
+    DebateAdjudicator.TYPE_TRAINEE: 'trainee',
+}
+
+
+def serialize_adjudicator(adj, tournament, chair, trainee):
+    # Redacted names are HTML.
+    return {'name': strip_tags(adj.get_public_name(tournament)), 'chair': chair, 'trainee': trainee}
+
+
+def plain_info_slide(text):
+    """Compass escapes HTML, and Motion.info_slide_plain would give it Markdown."""
+    if not text.startswith('<p'):
+        return text
+    text = re.sub(r'\s+', ' ', text)
+    text = re.sub(r'<li\b[^>]*>', '• ', text)
+    text = re.sub(r'<br\b[^>]*>|</(?:li|tr)>', '\n', text)
+    text = re.sub(r'</(?:p|ul|ol|h\d|div|blockquote|table)>', '\n\n', text)
+    lines = (line.strip() for line in unescape(strip_tags(text)).split('\n'))
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(lines)).strip()
+
+
+def serialize_round(round, current):
+    data = {
+        'name': round.name,
+        'seq': round.seq,
+        'current': current,
+        'draw_released': round.draw_released_for_public,
+        'adjudicators_released': round.draw_status == Round.Status.RELEASED,
+    }
+    if current:
+        data['starts_at'] = localtime(round.starts_at).strftime('%H:%M') if round.starts_at else None
+        # Judges are told once motions are released, so this doesn't depend on the public motions page.
+        data['motions'] = [
+            {'text': rm.motion.text, 'info_slide': plain_info_slide(rm.motion.info_slide)}
+            for rm in round.roundmotion_set.order_by('seq').select_related('motion')
+        ] if round.motions_released else None
+    return data
 
 
 def serialize_field(bound_field, label=None):
@@ -178,11 +224,13 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
         ).exclude(
             debate__debateteam__side=DebateSide.BYE,
         ).select_related('debate__round', 'debate__venue').prefetch_related(
-            'debate__debateteam_set__team',
+            'debate__debateteam_set__team', 'debate__debateadjudicator_set__adjudicator',
+            'debate__venue__venuecategory_set',
         ).order_by('-debate__round__seq', 'debate_id')
         if t.pref('solo_speech_format') and t.pref('teams_in_debate') == 1:
             debateadjs = debateadjs.filter(type=DebateAdjudicator.TYPE_CHAIR)
         debates = [da.debate for da in debateadjs]
+        roles = {da.debate_id: ROLES[da.type] for da in debateadjs}
 
         ballots = BallotSubmission.objects.filter(debate__in=debates, discarded=False)
         own = list(ballots.filter(participant_submitter=adjudicator).values_list('debate_id', flat=True))
@@ -193,17 +241,22 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
 
         use_codes = use_team_code_names_data_entry(t, False)
         feedback = feedback_progress(adjudicator, t)
+        current_rounds = t.current_rounds
         return JsonResponse({
             'can_submit': t.pref('participant_ballots') == 'private-urls',
             'show_draw': t.pref('public_draw') != 'off',
-            'rounds': [{
-                'name': r.name,
-                'seq': r.seq,
-                'current': r in t.current_rounds,
-                'adjudicators_released': r.draw_status == Round.Status.RELEASED,
-            } for r in t.round_set.order_by('-seq') if r.draw_released_for_public],
+            # A motion can be released before its draw.
+            'rounds': [
+                serialize_round(r, r in current_rounds) for r in t.round_set.order_by('-seq')
+                if r.draw_released_for_public or (r in current_rounds and r.motions_released)
+            ],
             'debates': [{
                 **debate_info(debate, use_codes),
+                'role': roles[debate.id],
+                'panel': [
+                    serialize_adjudicator(adj, t, type == DebateAdjudicator.TYPE_CHAIR, type == DebateAdjudicator.TYPE_TRAINEE)
+                    for adj, type in debate.adjudicators.with_debateadj_types() if adj != adjudicator
+                ],
                 'submissions': own.count(debate.id),
                 'viewable': debate.id in viewable,
                 'feedback': feedback.get(debate.id),
@@ -236,11 +289,11 @@ class CompassDrawView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Person
             # One per side, in the order of the round's side names; a bye has just the one team.
             'teams': list(teams.values()) if debate.is_bye else [teams.get(side, "") for side in t.sides],
             'bye': debate.is_bye,
-            'adjudicators': [{
-                'name': strip_tags(adj.get_public_name(t)),  # redacted names are HTML
-                'chair': position == AdjudicatorAllocation.POSITION_CHAIR,
-                'trainee': position == AdjudicatorAllocation.POSITION_TRAINEE,
-            } for adj, position in allocation],
+            'adjudicators': [
+                serialize_adjudicator(adj, t, position == AdjudicatorAllocation.POSITION_CHAIR,
+                    position == AdjudicatorAllocation.POSITION_TRAINEE)
+                for adj, position in allocation
+            ],
             'mine': any(adj == adjudicator for adj, _position in allocation),
         }
 
