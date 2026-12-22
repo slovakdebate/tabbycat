@@ -48,16 +48,16 @@
       <div class="card h-100">
         <div class="card-header d-flex justify-content-between align-items-center">
           <h4 class="mb-0">{% trans "Region quotas" %}</h4>
-          <span class="badge badge-light">{% trans "Largest remainder" %}</span>
+          <span class="badge text-bg-light">{% trans "Largest remainder" %}</span>
         </div>
         <table class="table table-sm mb-0">
-          <thead><tr><th>{% trans "Region" %}</th><th class="text-right">{% trans "Participations" %}</th><th class="text-right">{% trans "Slots" %}</th></tr></thead>
+          <thead><tr><th>{% trans "Region" %}</th><th class="text-end">{% trans "Participations" %}</th><th class="text-end">{% trans "Slots" %}</th></tr></thead>
           <tbody>
             {% for quota in quotas %}
               <tr>
                 <td>{{ quota.region.name }}</td>
-                <td class="text-right">{{ quota.participations }}</td>
-                <td class="text-right"><strong>{{ quota.allocated }}</strong></td>
+                <td class="text-end">{{ quota.participations }}</td>
+                <td class="text-end"><strong>{{ quota.allocated }}</strong></td>
               </tr>
             {% empty %}
               <tr><td colspan="3" class="text-muted">{% trans "Add regions and tournaments before calculating quotas." %}</td></tr>
@@ -74,9 +74,9 @@
           <div class="card-header d-flex justify-content-between align-items-center">
             <h4 class="mb-0">{% trans "Public snapshot" %}</h4>
             {% if season.public %}
-              <span class="badge badge-success">{% trans "Public" %}</span>
+              <span class="badge text-bg-success">{% trans "Public" %}</span>
             {% else %}
-              <span class="badge badge-light">{% trans "Hidden" %}</span>
+              <span class="badge text-bg-light">{% trans "Hidden" %}</span>
             {% endif %}
           </div>
           <div class="card-body">
@@ -107,16 +107,16 @@
             {% with event=dr_export.event job=dr_export.job %}
               <p class="mb-2">
                 {% if job %}
-                  <span class="badge badge-info">{% trans "Queued" %}</span>
+                  <span class="badge text-bg-info">{% trans "Queued" %}</span>
                   {% blocktrans trimmed with status=job.get_status_display %}Export job status: {{ status }}.{% endblocktrans %}
                 {% elif event %}
                   {% if event.status == 'sent' %}
-                    <span class="badge badge-success">{% trans "Sent" %}</span>
+                    <span class="badge text-bg-success">{% trans "Sent" %}</span>
                     {{ event.sent_at }}{% if event.last_http_status %} · HTTP {{ event.last_http_status }}{% endif %}
                   {% elif event.status == 'pending' %}
-                    <span class="badge badge-info">{% trans "Waiting to be sent" %}</span>
+                    <span class="badge text-bg-info">{% trans "Waiting to be sent" %}</span>
                   {% else %}
-                    <span class="badge badge-danger">{% trans "Not delivered" %}</span>
+                    <span class="badge text-bg-danger">{% trans "Not delivered" %}</span>
                     {% if event.last_http_status %}HTTP {{ event.last_http_status }}{% endif %}
                   {% endif %}
                   {% if not dr_export.current %}

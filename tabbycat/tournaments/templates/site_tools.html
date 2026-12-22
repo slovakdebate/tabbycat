@@ -27,14 +27,14 @@
     }
 
     .site-tools-group {
-      background: #fff;
-      border: 1px solid #dee2e6;
+      background: var(--bs-body-bg);
+      border: 1px solid var(--bs-border-color);
       border-radius: 0.65rem;
       padding: 1.25rem;
     }
 
     .site-tools-group h2 {
-      color: #212529;
+      color: var(--bs-secondary-color);
       font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -48,10 +48,10 @@
 
     .site-tools-item {
       align-items: start;
-      background: #f8f6fc;
-      border: 1px solid #e3dcef;
+      background: var(--bs-tertiary-bg);
+      border: 1px solid var(--bs-border-color);
       border-radius: 0.45rem;
-      color: #212529;
+      color: var(--bs-secondary-color);
       display: grid;
       gap: 0.8rem;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -61,17 +61,17 @@
 
     .site-tools-item:hover,
     .site-tools-item:focus {
-      background: #fff;
-      border-color: #663da0;
-      color: #212529;
+      background: var(--bs-body-bg);
+      border-color: var(--bs-primary);
+      color: var(--bs-secondary-color);
       text-decoration: none;
     }
 
     .site-tools-icon {
       align-items: center;
-      background: rgba(102, 61, 160, 0.12);
+      background: rgba(var(--bs-primary-rgb), 0.12);
       border-radius: 0.45rem;
-      color: #663da0;
+      color: var(--bs-primary);
       display: inline-flex;
       height: 2rem;
       justify-content: center;
@@ -90,21 +90,21 @@
     }
 
     .site-tools-copy strong {
-      color: #212529;
+      color: var(--bs-secondary-color);
       font-size: 1rem;
       font-weight: 700;
       line-height: 1.25;
     }
 
     .site-tools-copy span {
-      color: #6c757d;
+      color: var(--bs-secondary-color);
       font-size: 0.9rem;
       line-height: 1.4;
       margin-top: 0.22rem;
     }
 
     .site-tools-arrow {
-      color: #663da0;
+      color: var(--bs-primary);
       padding-top: 0.45rem;
     }
   </style>

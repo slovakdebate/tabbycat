@@ -33,14 +33,14 @@
   }
 
   #ballot_set.ballot-slider-mode .ballot-slider-toggle.ballot-slider-error {
-    background: #dc3545;
+    background: var(--bs-danger);
   }
 
   #ballot_set.ballot-slider-mode .ballot-slider-panel {
     display: none;
-    border: 1px solid #d8d8d8;
+    border: 1px solid var(--bs-border-color);
     border-radius: .2rem;
-    background: #fff;
+    background: var(--bs-body-bg);
     padding: 1.15rem 1.25rem;
     margin-bottom: .9rem;
   }
@@ -58,7 +58,7 @@
     display: block;
     margin-bottom: .45rem;
     font-weight: 400;
-    color: #222;
+    color: var(--bs-body-color);
   }
 
   #ballot_set.ballot-slider-mode .ballot-slider-value {
@@ -118,14 +118,14 @@
 
   #ballot_set.ballot-slider-mode .ballot-slider-errorlist,
   #ballot_set.ballot-slider-mode .ballot-slider-panel .errorlist {
-    color: #dc3545;
+    color: var(--bs-danger);
     margin: .45rem 0 0;
     padding-left: 1rem;
     font-size: .875rem;
   }
 
   #ballot_set.ballot-slider-mode .ballot-slider-inline-error {
-    color: #dc3545;
+    color: var(--bs-danger);
     margin: .9rem 0 0;
     padding-left: 0;
     font-size: .875rem;
@@ -170,7 +170,7 @@
 
   {% if pref.slider_ballot_ui and form.has_scores %}
   <div class="card mt-3 d-print-none ballot-ui-toolbar">
-    <div class="list-group-item py-2 text-right">
+    <div class="list-group-item py-2 text-end">
       <button type="button" id="ballotUiModeToggle" class="btn btn-outline-secondary btn-sm"
               data-slider-label="{% trans 'Use slider ballot UI' %}"
               data-classic-label="{% trans 'Use classic ballot UI' %}">

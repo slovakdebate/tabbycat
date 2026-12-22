@@ -17,11 +17,11 @@
         {% csrf_token %}
         <input type="hidden" name="action" value="create_speaker">
         <input type="hidden" name="source" value="{{ selected_source|default:'' }}">
-        <div class="form-row align-items-end">
+        <div class="row g-2 align-items-end">
           <div class="col-md-5">{% include "components/form-field.html" with field=speaker_form.name %}</div>
           <div class="col-md-5">{% include "components/form-field.html" with field=speaker_form.email %}</div>
           <div class="col-md-2 form-group">
-            <button class="btn btn-primary btn-block" type="submit">{% trans "Create" %}</button>
+            <button class="btn btn-primary w-100" type="submit">{% trans "Create" %}</button>
           </div>
         </div>
       </form>
@@ -32,10 +32,10 @@
     <div class="card-header"><h4 class="mb-0">{% trans "Choose tournament" %}</h4></div>
     <div class="card-body">
       {% for group in source_groups %}
-        <a class="btn {% if selected_source == group.source_key %}btn-primary{% else %}btn-outline-primary{% endif %} mb-2 mr-2"
+        <a class="btn {% if selected_source == group.source_key %}btn-primary{% else %}btn-outline-primary{% endif %} mb-2 me-2"
            href="{% url 'seasonbreaks-identities-speakers' season_slug=season.slug %}?source={{ group.source_key }}">
           {{ group.title }}
-          <span class="badge {% if selected_source == group.source_key %}badge-light{% else %}badge-primary{% endif %} ml-1">
+          <span class="badge {% if selected_source == group.source_key %}text-bg-light{% else %}text-bg-primary{% endif %} ms-1">
             {{ group.links|length }}
           </span>
         </a>
@@ -77,7 +77,7 @@
                       <input type="hidden" name="action" value="update_speaker_link">
                       <input type="hidden" name="link" value="{{ link.id }}">
                       <input type="hidden" name="source" value="{{ selected_source }}">
-                      <select name="break_speaker" class="form-control form-control-sm mr-2 flex-grow-1">
+                      <select name="break_speaker" class="form-control form-control-sm me-2 flex-grow-1">
                         {% for speaker in speakers %}
                           <option value="{{ speaker.id }}" {% if speaker.id == link.break_speaker_id %}selected{% endif %}>
                             {{ speaker.name }}{% if speaker.email %} - {{ speaker.email }}{% endif %}

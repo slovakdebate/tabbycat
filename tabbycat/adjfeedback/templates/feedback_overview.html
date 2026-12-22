@@ -88,7 +88,7 @@
         if (typeof $ !== 'undefined') {
           $(".edit-base-score a").each( function() {
             $(this).click( function() {
-              var adj_id = parseInt($(this).attr("data-target"));
+              var adj_id = parseInt($(this).attr("data-bs-target"));
               var adj_score = $(this, "span").text();
               $("#id_adj_id").val(adj_id); // Updating form ID reference
               $("#id_base_score").prop('placeholder', adj_score); // updating the form's table
@@ -97,8 +97,8 @@
           });
           $(".edit-note a").each( function() {
             $(this).click( function() {
-              var adj_id = parseInt($(this).attr("data-target").split("===")[0]);
-              var adj_note = $(this).attr("data-target").split("===")[1];
+              var adj_id = parseInt($(this).attr("data-bs-target").split("===")[0]);
+              var adj_note = $(this).attr("data-bs-target").split("===")[1];
               $("#id_note").val(adj_note);
               $("#id_adj_id_note").val(adj_id);
               window.bootstrap.Modal.getOrCreateInstance('#edit-note').show();

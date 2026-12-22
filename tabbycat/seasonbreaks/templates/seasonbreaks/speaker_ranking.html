@@ -16,11 +16,11 @@
             <th>{% trans "Rank" %}</th>
             <th>{% trans "Speaker" %}</th>
             <th>{% trans "Region" %}</th>
-            <th class="text-right">{% trans "Total" %}</th>
-            <th class="text-right">{% trans "Average" %}</th>
-            <th class="text-right">{% trans "Trimmed total" %}</th>
-            <th class="text-right">{% trans "Speeches" %}</th>
-            <th class="text-right">{% trans "Participations" %}</th>
+            <th class="text-end">{% trans "Total" %}</th>
+            <th class="text-end">{% trans "Average" %}</th>
+            <th class="text-end">{% trans "Trimmed total" %}</th>
+            <th class="text-end">{% trans "Speeches" %}</th>
+            <th class="text-end">{% trans "Participations" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -29,11 +29,11 @@
               <td>{{ row.rank }}{% if row.tied %}={% endif %}</td>
               <td>{{ row.speaker }}</td>
               <td>{{ row.region }}</td>
-              <td class="text-right">{{ row.total|floatformat:"-2" }}</td>
-              <td class="text-right">{{ row.average|floatformat:2 }}</td>
-              <td class="text-right">{{ row.trimmed_total|floatformat:"-2" }}</td>
-              <td class="text-right">{{ row.speeches }}</td>
-              <td class="text-right">{{ row.participations }}</td>
+              <td class="text-end">{{ row.total|floatformat:"-2" }}</td>
+              <td class="text-end">{{ row.average|floatformat:2 }}</td>
+              <td class="text-end">{{ row.trimmed_total|floatformat:"-2" }}</td>
+              <td class="text-end">{{ row.speeches }}</td>
+              <td class="text-end">{{ row.participations }}</td>
             </tr>
           {% empty %}
             <tr><td colspan="8" class="text-muted">{% trans "No speaker scores from frozen tournaments yet." %}</td></tr>

@@ -17,19 +17,19 @@
     <div class="table-responsive">
       <table class="table table-sm mb-0">
         <thead>
-          <tr><th>{% trans "Adjudicator" %}</th><th class="text-right">{% trans "Chair" %}</th><th class="text-right">{% trans "Panellist" %}</th><th class="text-right">{% trans "Trainee" %}</th><th class="text-right">{% trans "Total" %}</th><th>{% trans "Tournament detail" %}</th></tr>
+          <tr><th>{% trans "Adjudicator" %}</th><th class="text-end">{% trans "Chair" %}</th><th class="text-end">{% trans "Panellist" %}</th><th class="text-end">{% trans "Trainee" %}</th><th class="text-end">{% trans "Total" %}</th><th>{% trans "Tournament detail" %}</th></tr>
         </thead>
         <tbody>
           {% for row in rows %}
             <tr>
               <td><strong>{{ row.adjudicator.name }}</strong></td>
-              <td class="text-right">{{ row.chair_count }}</td>
-              <td class="text-right">{{ row.panellist_count }}</td>
-              <td class="text-right">{{ row.trainee_count }}</td>
-              <td class="text-right"><strong>{{ row.total_count }}</strong></td>
+              <td class="text-end">{{ row.chair_count }}</td>
+              <td class="text-end">{{ row.panellist_count }}</td>
+              <td class="text-end">{{ row.trainee_count }}</td>
+              <td class="text-end"><strong>{{ row.total_count }}</strong></td>
               <td>
                 {% for detail in row.details %}
-                  <span class="badge badge-light">
+                  <span class="badge text-bg-light">
                     {{ detail.break_tournament.tournament }}: {{ detail.total_count }}
                     {% if not detail.break_tournament.counts_for_break %}{% trans "non-league" %}{% endif %}
                     {% if detail.trainee_count %}{% blocktrans trimmed with count=detail.trainee_count %}+{{ count }} trainee{% endblocktrans %}{% endif %}
