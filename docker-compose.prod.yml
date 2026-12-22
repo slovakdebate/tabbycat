@@ -24,5 +24,4 @@ services:
   exports:
     environment:
       - DEBUG=0
-      - DOCKER_REDIS=1
       - IN_DOCKER=1

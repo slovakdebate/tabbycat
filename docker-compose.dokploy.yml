@@ -33,7 +33,10 @@ services:
 
   web:
     image: ${TABBYCAT_IMAGE:-tabbycat:local}
-    build: .
+    build:
+      context: .
+      args:
+        TABBYCAT_USE_REDIS_CHANNELS_CACHE: "1"
     container_name: tabbycat-web
     working_dir: /tcd
     command: ["./bin/docker-run-honcho.sh"]
@@ -43,6 +46,7 @@ services:
       - USING_NGINX=1
       - RUN_MIGRATIONS=${RUN_MIGRATIONS:-1}
       - DATABASE_URL=postgresql://tabbycat:${DATABASE_PASSWORD}@postgres:5432/tabbycat
+      - TABBYCAT_USE_REDIS_CHANNELS_CACHE=1
       - REDIS_URL=redis://redis:6379
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS}
@@ -93,7 +97,10 @@ services:
 
   worker: &background-worker
     image: ${TABBYCAT_IMAGE:-tabbycat:local}
-    build: .
+    build:
+      context: .
+      args:
+        TABBYCAT_USE_REDIS_CHANNELS_CACHE: "1"
     container_name: tabbycat-worker
     working_dir: /tcd
     command: ["./bin/docker-wait.sh", "--timeout=0", "web:8000", "--", "./bin/docker-run-worker.sh"]
@@ -101,6 +108,7 @@ services:
       - IN_DOCKER=1
       - DEBUG=0
       - DATABASE_URL=postgresql://tabbycat:${DATABASE_PASSWORD}@postgres:5432/tabbycat
+      - TABBYCAT_USE_REDIS_CHANNELS_CACHE=1
       - REDIS_URL=redis://redis:6379
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
       - TIME_ZONE=${TIME_ZONE}
