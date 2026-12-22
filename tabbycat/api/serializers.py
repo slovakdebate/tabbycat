@@ -208,6 +208,8 @@ class TournamentSerializer(serializers.ModelSerializer):
         lookup_field='seq', lookup_url_kwarg='round_seq',
     )
 
+    icon = serializers.SerializerMethodField()
+
     class TournamentLinksSerializer(serializers.Serializer):
         rounds = serializers.HyperlinkedIdentityField(
             view_name='api-round-list',
@@ -260,6 +262,10 @@ class TournamentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tournament
         fields = '__all__'
+
+    def get_icon(self, tournament) -> str | None:
+        icon = getattr(tournament, 'icon', None)
+        return self.context['request'].build_absolute_uri(icon.get_absolute_url()) if icon else None
 
 
 class RoundSerializer(serializers.ModelSerializer):

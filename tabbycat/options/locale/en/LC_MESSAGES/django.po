@@ -2346,3 +2346,11 @@ msgstr ""
 #, python-format
 msgid "Tournament options saved based on preset %(name)s."
 msgstr ""
+
+#: options/templates/preferences_index.html
+msgid "Tournament Icon"
+msgstr ""
+
+#: options/templates/preferences_index.html
+msgid "The picture judges see next to this tournament in the Compass app"
+msgstr ""

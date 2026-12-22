@@ -133,7 +133,7 @@ class APIV1RootView(GenericAPIView):
 class TournamentViewSet(APILogActionMixin, ModelViewSet):
     permission_classes = [IsAdminOrReadOnly]
     # Don't use TournamentAPIMixin here, it's not filtering objects by tournament.
-    queryset = Tournament.objects.all().prefetch_related(
+    queryset = Tournament.objects.select_related('icon').defer('icon__image').prefetch_related(
         'breakcategory_set',
         Prefetch('round_set',
             queryset=Round.objects.filter(completed=False).annotate(Count('debate')).order_by('seq'),

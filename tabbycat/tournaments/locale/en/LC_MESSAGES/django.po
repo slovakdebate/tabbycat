@@ -1526,3 +1526,71 @@ msgstr ""
 #, python-format
 msgid "%(tournament)s Schedule"
 msgstr ""
+
+#: tournaments/models.py
+msgid "tournament icon"
+msgstr ""
+
+#: tournaments/models.py
+msgid "tournament icons"
+msgstr ""
+
+#: tournaments/models.py
+msgid "image"
+msgstr ""
+
+#: tournaments/models.py
+msgid "content type"
+msgstr ""
+
+#: tournaments/models.py
+msgid "digest"
+msgstr ""
+
+#: tournaments/forms.py
+msgid "Image"
+msgstr ""
+
+#: tournaments/forms.py
+msgid "It is cropped to a square and shown in a circle."
+msgstr ""
+
+#: tournaments/forms.py
+msgid "The image is too large. Please use one under 512 KB."
+msgstr ""
+
+#: tournaments/forms.py
+msgid "Please upload a PNG, JPEG or WebP image."
+msgstr ""
+
+#: tournaments/views.py
+msgid "Tournament icon removed."
+msgstr ""
+
+#: tournaments/views.py
+msgid "Tournament icon saved."
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Tournament Icon"
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Judges see this picture next to the tournament in the Compass app. Changes appear there after its next sync."
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Current icon"
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "This tournament has no icon yet, so Compass shows its initials."
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Save Icon"
+msgstr ""
+
+#: tournaments/templates/edit_tournament_icon.html
+msgid "Remove Icon"
+msgstr ""
