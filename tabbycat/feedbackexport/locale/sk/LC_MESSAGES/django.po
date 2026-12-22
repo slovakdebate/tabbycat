@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tabbycat DR exports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 06:56+1100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-10-23 09:00+0200\n"
 "Last-Translator: Tabbycat contributors\n"
 "Language-Team: Slovak\n"
@@ -18,13 +18,11 @@ msgstr ""
 msgid "API Exports"
 msgstr "API exporty"
 
-#: feedbackexport/forms.py:14
-#: feedbackexport/templates/feedbackexport/access.html:38
+#: feedbackexport/forms.py:14 feedbackexport/templates/feedbackexport/access.html:38
 msgid "User"
 msgstr "Používateľ"
 
-#: feedbackexport/forms.py:19
-#: feedbackexport/templates/feedbackexport/access.html:38
+#: feedbackexport/forms.py:19 feedbackexport/templates/feedbackexport/access.html:38
 msgid "Permissions"
 msgstr "Oprávnenia"
 
@@ -36,13 +34,11 @@ msgstr "Všetky stavy"
 msgid "Pending"
 msgstr "Čakajúce"
 
-#: feedbackexport/forms.py:39 feedbackexport/models.py:198
-#: feedbackexport/templates/feedbackexport/job.html:16
+#: feedbackexport/forms.py:39 feedbackexport/models.py:310 feedbackexport/templates/feedbackexport/job.html:16
 msgid "Sent"
 msgstr "Odoslané"
 
-#: feedbackexport/forms.py:40 feedbackexport/models.py:200
-#: feedbackexport/templates/feedbackexport/job.html:19
+#: feedbackexport/forms.py:40 feedbackexport/models.py:312 feedbackexport/templates/feedbackexport/job.html:19
 msgid "Failed"
 msgstr "Zlyhalo"
 
@@ -74,179 +70,211 @@ msgstr "globálne povolenie exportu spätnej väzby"
 msgid "global feedback export permissions"
 msgstr "globálne povolenia exportu spätnej väzby"
 
-#: feedbackexport/models.py:31 feedbackexport/models.py:90
+#: feedbackexport/models.py:34 feedbackexport/models.py:95 feedbackexport/models.py:167 feedbackexport/models.py:224
 msgid "pending"
 msgstr "čakajúce"
 
-#: feedbackexport/models.py:32 feedbackexport/models.py:91
-#: feedbackexport/templates/feedbackexport/history.html:12
+#: feedbackexport/models.py:35 feedbackexport/models.py:96 feedbackexport/models.py:168 feedbackexport/models.py:225 feedbackexport/templates/feedbackexport/history.html:12
 msgid "sent"
 msgstr "odoslané"
 
-#: feedbackexport/models.py:33 feedbackexport/models.py:92
-#: feedbackexport/templates/feedbackexport/history.html:12
+#: feedbackexport/models.py:36 feedbackexport/models.py:97 feedbackexport/models.py:169 feedbackexport/models.py:226 feedbackexport/templates/feedbackexport/history.html:12
 msgid "failed"
 msgstr "zlyhalo"
 
-#: feedbackexport/models.py:34 feedbackexport/models.py:93
+#: feedbackexport/models.py:37 feedbackexport/models.py:98 feedbackexport/models.py:170 feedbackexport/models.py:227
 msgid "permanently failed"
 msgstr "natrvalo zlyhalo"
 
-#: feedbackexport/models.py:39
+#: feedbackexport/models.py:42
 msgid "feedback"
 msgstr "spätná väzba"
 
-#: feedbackexport/models.py:41 feedbackexport/models.py:106
+#: feedbackexport/models.py:44 feedbackexport/models.py:111 feedbackexport/models.py:184 feedbackexport/models.py:240
 msgid "status"
 msgstr "stav"
 
-#: feedbackexport/models.py:42 feedbackexport/models.py:107
+#: feedbackexport/models.py:45 feedbackexport/models.py:112 feedbackexport/models.py:185 feedbackexport/models.py:241
 msgid "idempotency key"
 msgstr "kľúč idempotentnosti"
 
-#: feedbackexport/models.py:43 feedbackexport/models.py:108
+#: feedbackexport/models.py:46 feedbackexport/models.py:113 feedbackexport/models.py:186 feedbackexport/models.py:242
 msgid "attempts"
 msgstr "pokusy"
 
-#: feedbackexport/models.py:44 feedbackexport/models.py:109
+#: feedbackexport/models.py:47 feedbackexport/models.py:114 feedbackexport/models.py:187 feedbackexport/models.py:243
 msgid "next attempt at"
 msgstr "čas ďalšieho pokusu"
 
-#: feedbackexport/models.py:45 feedbackexport/models.py:110
+#: feedbackexport/models.py:48 feedbackexport/models.py:115 feedbackexport/models.py:188 feedbackexport/models.py:244
 msgid "last error"
 msgstr "posledná chyba"
 
-#: feedbackexport/models.py:46 feedbackexport/models.py:111
+#: feedbackexport/models.py:49 feedbackexport/models.py:116 feedbackexport/models.py:189 feedbackexport/models.py:245
 msgid "last HTTP status"
 msgstr "posledný HTTP stav"
 
-#: feedbackexport/models.py:48 feedbackexport/models.py:113
+#: feedbackexport/models.py:51 feedbackexport/models.py:118 feedbackexport/models.py:191 feedbackexport/models.py:247
 msgid "payload hash"
 msgstr "hash payloadu"
 
-#: feedbackexport/models.py:49 feedbackexport/models.py:114
+#: feedbackexport/models.py:52 feedbackexport/models.py:119 feedbackexport/models.py:192 feedbackexport/models.py:248
 msgid "payload"
 msgstr "payload"
 
-#: feedbackexport/models.py:50 feedbackexport/models.py:115
+#: feedbackexport/models.py:53 feedbackexport/models.py:120 feedbackexport/models.py:193 feedbackexport/models.py:249
 msgid "remote response"
 msgstr "vzdialená odpoveď"
 
-#: feedbackexport/models.py:51 feedbackexport/models.py:116
+#: feedbackexport/models.py:54 feedbackexport/models.py:121 feedbackexport/models.py:194 feedbackexport/models.py:250
 msgid "sent at"
 msgstr "čas odoslania"
 
-#: feedbackexport/models.py:52 feedbackexport/models.py:117
+#: feedbackexport/models.py:55 feedbackexport/models.py:122 feedbackexport/models.py:195 feedbackexport/models.py:251
 msgid "created at"
 msgstr "vytvorené"
 
-#: feedbackexport/models.py:53 feedbackexport/models.py:118
+#: feedbackexport/models.py:56 feedbackexport/models.py:123 feedbackexport/models.py:196 feedbackexport/models.py:252
 msgid "updated at"
 msgstr "aktualizované"
 
-#: feedbackexport/models.py:57
+#: feedbackexport/models.py:60
 msgid "feedback export event"
 msgstr "udalosť exportu spätnej väzby"
 
-#: feedbackexport/models.py:58
+#: feedbackexport/models.py:61
 msgid "feedback export events"
 msgstr "udalosti exportu spätnej väzby"
 
-#: feedbackexport/models.py:96
+#: feedbackexport/models.py:101 feedbackexport/models.py:173
 msgid "tournament"
 msgstr "turnaj"
 
-#: feedbackexport/models.py:98
+#: feedbackexport/models.py:103
 msgid "break tournament"
 msgstr "postupový turnaj"
 
-#: feedbackexport/models.py:100
+#: feedbackexport/models.py:105 feedbackexport/models.py:175
 msgid "source tournament ID"
 msgstr "ID zdrojového turnaja"
 
-#: feedbackexport/models.py:101
+#: feedbackexport/models.py:106 feedbackexport/models.py:176
 msgid "source tournament slug"
 msgstr "slug zdrojového turnaja"
 
-#: feedbackexport/models.py:102
+#: feedbackexport/models.py:107 feedbackexport/models.py:177
 msgid "source tournament name"
 msgstr "názov zdrojového turnaja"
 
-#: feedbackexport/models.py:104
+#: feedbackexport/models.py:109 feedbackexport/models.py:179
 msgid "source tournament short name"
 msgstr "skrátený názov zdrojového turnaja"
 
-#: feedbackexport/models.py:122
+#: feedbackexport/models.py:127
 msgid "adjudicator stats export event"
 msgstr "udalosť exportu štatistík rozhodcu"
 
-#: feedbackexport/models.py:123
+#: feedbackexport/models.py:128
 msgid "adjudicator stats export events"
 msgstr "udalosti exportu štatistík rozhodcov"
 
-#: feedbackexport/models.py:158
+#: feedbackexport/models.py:182 feedbackexport/models.py:238
+msgid "generated at"
+msgstr "vytvorené"
+
+#: feedbackexport/models.py:200
+msgid "results export event"
+msgstr "udalosť exportu výsledkov"
+
+#: feedbackexport/models.py:201
+msgid "results export events"
+msgstr "udalosti exportu výsledkov"
+
+#: feedbackexport/models.py:230
+msgid "break season"
+msgstr "sezóna postupov"
+
+#: feedbackexport/models.py:232
+msgid "source season ID"
+msgstr "ID zdrojovej sezóny"
+
+#: feedbackexport/models.py:233
+msgid "source season slug"
+msgstr "slug zdrojovej sezóny"
+
+#: feedbackexport/models.py:234
+msgid "source season name"
+msgstr "názov zdrojovej sezóny"
+
+#: feedbackexport/models.py:235
+msgid "published at"
+msgstr "publikované"
+
+#: feedbackexport/models.py:256
+msgid "season breaks export event"
+msgstr "udalosť exportu postupov sezóny"
+
+#: feedbackexport/models.py:257
+msgid "season breaks export events"
+msgstr "udalosti exportu postupov sezóny"
+
+#: feedbackexport/models.py:269
 msgid "Queued"
 msgstr "Zaradené"
 
-#: feedbackexport/models.py:159 feedbackexport/models.py:193
+#: feedbackexport/models.py:270 feedbackexport/models.py:305
 msgid "Preparing"
 msgstr "Pripravuje sa"
 
-#: feedbackexport/models.py:160 feedbackexport/models.py:195
+#: feedbackexport/models.py:271 feedbackexport/models.py:307
 msgid "Sending"
 msgstr "Odosiela sa"
 
-#: feedbackexport/models.py:161 feedbackexport/models.py:196
-#: feedbackexport/templates/feedbackexport/job.html:18
+#: feedbackexport/models.py:272 feedbackexport/models.py:308 feedbackexport/templates/feedbackexport/job.html:18
 msgid "Waiting for retry"
 msgstr "Čaká na ďalší pokus"
 
-#: feedbackexport/models.py:162
+#: feedbackexport/models.py:273
 msgid "Paused"
 msgstr "Pozastavené"
 
-#: feedbackexport/models.py:163 feedbackexport/models.py:197
-#: feedbackexport/templates/feedbackexport/job.html:20
+#: feedbackexport/models.py:274 feedbackexport/models.py:309 feedbackexport/templates/feedbackexport/job.html:20
 msgid "Needs attention"
 msgstr "Vyžaduje pozornosť"
 
-#: feedbackexport/models.py:164
+#: feedbackexport/models.py:275
 msgid "Completed"
 msgstr "Dokončené"
 
-#: feedbackexport/models.py:165
+#: feedbackexport/models.py:276
 msgid "Completed with errors"
 msgstr "Dokončené s chybami"
 
-#: feedbackexport/models.py:194
+#: feedbackexport/models.py:306
 msgid "Ready"
 msgstr "Pripravené"
 
-#: feedbackexport/models.py:199
-#: feedbackexport/templates/feedbackexport/job.html:17
+#: feedbackexport/models.py:311 feedbackexport/templates/feedbackexport/job.html:17
 msgid "Unchanged"
 msgstr "Bez zmeny"
 
-#: feedbackexport/models.py:203
-#: feedbackexport/templates/feedbackexport/base.html:26
-#: feedbackexport/templates/feedbackexport/history.html:8
-#: feedbackexport/templates/feedbackexport/history.html:12
-#: feedbackexport/templates/feedbackexport/index.html:32
-#: feedbackexport/templates/feedbackexport/job.html:29
+#: feedbackexport/models.py:316 feedbackexport/templates/feedbackexport/base.html:26 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/index.html:32 feedbackexport/templates/feedbackexport/job.html:29
 msgid "Feedback"
 msgstr "Spätná väzba"
 
-#: feedbackexport/models.py:203
-#: feedbackexport/templates/feedbackexport/base.html:27
-#: feedbackexport/templates/feedbackexport/history.html:8
-#: feedbackexport/templates/feedbackexport/history.html:12
-#: feedbackexport/templates/feedbackexport/index.html:33
-#: feedbackexport/templates/feedbackexport/job.html:29
+#: feedbackexport/models.py:316 feedbackexport/templates/feedbackexport/base.html:27 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/index.html:33 feedbackexport/templates/feedbackexport/job.html:29
 msgid "Judge activity"
 msgstr "Odrozhodované debaty"
 
-#: feedbackexport/templates/feedbackexport/access.html:7
-#: feedbackexport/views.py:41
+#: feedbackexport/models.py:316 feedbackexport/templates/feedbackexport/base.html:28 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:11 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/index.html:35 feedbackexport/templates/feedbackexport/job.html:29
+msgid "Results"
+msgstr "Výsledky"
+
+#: feedbackexport/models.py:317 feedbackexport/templates/feedbackexport/base.html:29 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/job.html:29
+msgid "Season breaks"
+msgstr "Postupy sezóny"
+
+#: feedbackexport/templates/feedbackexport/access.html:7 feedbackexport/views.py:41
 msgid "Access"
 msgstr "Prístupy"
 
@@ -270,8 +298,7 @@ msgstr "Aktuálny prístup"
 msgid "No users have explicit API export access yet."
 msgstr "Zatiaľ nikto nemá explicitný prístup k API exportom."
 
-#: feedbackexport/templates/feedbackexport/base.html:11
-#: feedbackexport/views.py:27
+#: feedbackexport/templates/feedbackexport/base.html:11 feedbackexport/views.py:27
 msgid "DR exports"
 msgstr "Exporty do DR"
 
@@ -291,27 +318,23 @@ msgstr "Navigácia exportov"
 msgid "Export health"
 msgstr "Stav exportovania"
 
-#: feedbackexport/templates/feedbackexport/base.html:24
-#: feedbackexport/templates/feedbackexport/job.html:4
+#: feedbackexport/templates/feedbackexport/base.html:24 feedbackexport/templates/feedbackexport/job.html:4
 msgid "Worker online"
 msgstr "Služba exportovania je dostupná"
 
-#: feedbackexport/templates/feedbackexport/base.html:24
-#: feedbackexport/templates/feedbackexport/job.html:4
+#: feedbackexport/templates/feedbackexport/base.html:24 feedbackexport/templates/feedbackexport/job.html:4
 msgid "Worker unavailable"
 msgstr "Služba exportovania je nedostupná"
 
-#: feedbackexport/templates/feedbackexport/base.html:26
-#: feedbackexport/templates/feedbackexport/base.html:27
+#: feedbackexport/templates/feedbackexport/base.html:26 feedbackexport/templates/feedbackexport/base.html:27 feedbackexport/templates/feedbackexport/base.html:28 feedbackexport/templates/feedbackexport/base.html:29
 msgid "Configured"
 msgstr "Nastavené"
 
-#: feedbackexport/templates/feedbackexport/base.html:26
-#: feedbackexport/templates/feedbackexport/base.html:27
+#: feedbackexport/templates/feedbackexport/base.html:26 feedbackexport/templates/feedbackexport/base.html:27 feedbackexport/templates/feedbackexport/base.html:28 feedbackexport/templates/feedbackexport/base.html:29
 msgid "Disabled or unconfigured"
 msgstr "Vypnuté alebo nenastavené"
 
-#: feedbackexport/templates/feedbackexport/base.html:29
+#: feedbackexport/templates/feedbackexport/base.html:31
 msgid "The export worker is not responding. Jobs are saved safely and will continue when it returns. Contact your site administrator."
 msgstr "Služba exportovania neodpovedá. Úlohy sú bezpečne uložené a po jej obnovení budú pokračovať. Kontaktuj správcu webu."
 
@@ -323,18 +346,15 @@ msgstr "História exportov"
 msgid "Review previous runs and records that need attention."
 msgstr "Prezri si predchádzajúce exporty a záznamy, ktoré vyžadujú pozornosť."
 
-#: feedbackexport/templates/feedbackexport/history.html:7
-#: feedbackexport/templates/feedbackexport/index.html:19
+#: feedbackexport/templates/feedbackexport/history.html:7 feedbackexport/templates/feedbackexport/index.html:19
 msgid "Tournament"
 msgstr "Turnaj"
 
-#: feedbackexport/templates/feedbackexport/history.html:7
-#: feedbackexport/templates/feedbackexport/index.html:16
+#: feedbackexport/templates/feedbackexport/history.html:7 feedbackexport/templates/feedbackexport/index.html:16
 msgid "All tournaments"
 msgstr "Všetky turnaje"
 
-#: feedbackexport/templates/feedbackexport/history.html:8
-#: feedbackexport/templates/feedbackexport/index.html:31
+#: feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/index.html:31
 msgid "Export type"
 msgstr "Typ exportu"
 
@@ -342,24 +362,19 @@ msgstr "Typ exportu"
 msgid "All types"
 msgstr "Všetky typy"
 
-#: feedbackexport/templates/feedbackexport/history.html:9
-#: feedbackexport/templates/feedbackexport/history.html:11
-#: feedbackexport/templates/feedbackexport/job.html:28
+#: feedbackexport/templates/feedbackexport/history.html:9 feedbackexport/templates/feedbackexport/history.html:11 feedbackexport/templates/feedbackexport/job.html:28
 msgid "Outcome"
 msgstr "Výsledok"
 
-#: feedbackexport/templates/feedbackexport/history.html:9
-#: feedbackexport/templates/feedbackexport/job.html:28
+#: feedbackexport/templates/feedbackexport/history.html:9 feedbackexport/templates/feedbackexport/job.html:28
 msgid "All outcomes"
 msgstr "Všetky výsledky"
 
-#: feedbackexport/templates/feedbackexport/history.html:9
-#: feedbackexport/templates/feedbackexport/job.html:28
+#: feedbackexport/templates/feedbackexport/history.html:9 feedbackexport/templates/feedbackexport/job.html:28
 msgid "Filter"
 msgstr "Filtrovať"
 
-#: feedbackexport/templates/feedbackexport/history.html:11
-#: feedbackexport/views.py:39
+#: feedbackexport/templates/feedbackexport/history.html:11 feedbackexport/views.py:39
 msgid "Export"
 msgstr "Export"
 
@@ -371,13 +386,7 @@ msgstr "Rozsah"
 msgid "Started by"
 msgstr "Spustil"
 
-#: feedbackexport/templates/feedbackexport/history.html:11
-msgid "Results"
-msgstr "Výsledky"
-
-#: feedbackexport/templates/feedbackexport/history.html:12
-#: feedbackexport/templates/feedbackexport/index.html:46
-#: feedbackexport/templates/feedbackexport/job.html:5
+#: feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/index.html:47 feedbackexport/templates/feedbackexport/job.html:5
 msgid "Existing backlog"
 msgstr "Existujúce čakajúce záznamy"
 
@@ -393,13 +402,11 @@ msgstr "Zatiaľ nebol spustený žiadny export. Vyber turnaj na stránke Export.
 msgid "History pages"
 msgstr "Stránky histórie"
 
-#: feedbackexport/templates/feedbackexport/history.html:15
-#: feedbackexport/templates/feedbackexport/job.html:32
+#: feedbackexport/templates/feedbackexport/history.html:15 feedbackexport/templates/feedbackexport/job.html:32
 msgid "Previous"
 msgstr "Predchádzajúca"
 
-#: feedbackexport/templates/feedbackexport/history.html:15
-#: feedbackexport/templates/feedbackexport/job.html:32
+#: feedbackexport/templates/feedbackexport/history.html:15 feedbackexport/templates/feedbackexport/job.html:32
 msgid "Next"
 msgstr "Nasledujúca"
 
@@ -443,13 +450,11 @@ msgstr "Názov alebo slug"
 msgid "Show"
 msgstr "Zobraziť"
 
-#: feedbackexport/templates/feedbackexport/index.html:16
-#: feedbackexport/templates/feedbackexport/index.html:23
+#: feedbackexport/templates/feedbackexport/index.html:16 feedbackexport/templates/feedbackexport/index.html:23
 msgid "Active"
 msgstr "Aktívne"
 
-#: feedbackexport/templates/feedbackexport/index.html:16
-#: feedbackexport/templates/feedbackexport/index.html:23
+#: feedbackexport/templates/feedbackexport/index.html:16 feedbackexport/templates/feedbackexport/index.html:23
 msgid "Archived"
 msgstr "Archivované"
 
@@ -465,8 +470,7 @@ msgstr "Zrušiť výber"
 msgid "Confirmed feedback"
 msgstr "Potvrdená spätná väzba"
 
-#: feedbackexport/templates/feedbackexport/index.html:19
-#: feedbackexport/templates/feedbackexport/job.html:29
+#: feedbackexport/templates/feedbackexport/index.html:19 feedbackexport/templates/feedbackexport/job.html:29
 msgid "Status"
 msgstr "Stav"
 
@@ -498,55 +502,63 @@ msgstr "Oboje"
 msgid "Feedback and judge activity together"
 msgstr "Spätná väzba a aktivita rozhodcov spolu"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:35
+msgid "Complete results, tabs and breaks of each tournament"
+msgstr "Kompletné výsledky, tab a postupy každého turnaja"
+
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Selected tournaments"
 msgstr "Vybrané turnaje"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Eligible feedback"
 msgstr "Spätná väzba na export"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Activity snapshots"
 msgstr "Záznamy aktivity"
 
 #: feedbackexport/templates/feedbackexport/index.html:37
+msgid "Results snapshots"
+msgstr "Záznamy výsledkov"
+
+#: feedbackexport/templates/feedbackexport/index.html:38
 msgid "Unchanged records are skipped. Exact totals are calculated as the export is prepared."
 msgstr "Nezmenené záznamy sa preskočia. Presné počty sa vypočítajú počas prípravy exportu."
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Advanced options"
 msgstr "Rozšírené možnosti"
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Force re-export"
 msgstr "Vynútiť opätovný export"
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Send unchanged records again using their existing DR identifiers."
 msgstr "Odoslať aj nezmenené záznamy s ich existujúcimi identifikátormi v DR."
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "Export to DR"
 msgstr "Exportovať do DR"
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "Enable JavaScript to select tournaments and start an export."
 msgstr "Na výber turnajov a spustenie exportu povoľ JavaScript."
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "You have view-only access. Ask an export manager to start a job."
 msgstr "Máš prístup iba na čítanie. O spustenie exportu požiadaj správcu exportov."
 
-#: feedbackexport/templates/feedbackexport/index.html:40
+#: feedbackexport/templates/feedbackexport/index.html:41
 msgid "You can close this page after starting. Sending and retries continue in the background."
 msgstr "Po spustení môžeš stránku zavrieť. Odosielanie aj opakované pokusy pokračujú na pozadí."
 
-#: feedbackexport/templates/feedbackexport/index.html:46
+#: feedbackexport/templates/feedbackexport/index.html:47
 msgid "Previously queued records are waiting for a manual start."
 msgstr "Predtým zaradené záznamy čakajú na ručné spustenie."
 
-#: feedbackexport/templates/feedbackexport/index.html:46
+#: feedbackexport/templates/feedbackexport/index.html:47
 msgid "Resume existing backlog"
 msgstr "Spustiť čakajúce záznamy"
 
@@ -618,13 +630,11 @@ msgstr "Typ"
 msgid "Attempts"
 msgstr "Pokusy"
 
-#: feedbackexport/templates/feedbackexport/job.html:29
-#: feedbackexport/templates/feedbackexport/job.html:30
+#: feedbackexport/templates/feedbackexport/job.html:29 feedbackexport/templates/feedbackexport/job.html:30
 msgid "Details"
 msgstr "Podrobnosti"
 
-#: feedbackexport/templates/feedbackexport/job.html:29
-#: feedbackexport/templates/feedbackexport/job.html:30
+#: feedbackexport/templates/feedbackexport/job.html:29 feedbackexport/templates/feedbackexport/job.html:30
 msgid "No records match this filter yet."
 msgstr "Tomuto filtru zatiaľ nezodpovedajú žiadne záznamy."
 
@@ -632,11 +642,19 @@ msgstr "Tomuto filtru zatiaľ nezodpovedajú žiadne záznamy."
 msgid "Record pages"
 msgstr "Stránky záznamov"
 
+#: feedbackexport/tests/test_season_breaks.py:355
+msgid "Publish the public snapshot before sending it to Databáza SDA."
+msgstr "Pred odoslaním do Databázy SDA zverejni verejnú snímku."
+
+#: feedbackexport/tests/test_season_breaks.py:362
+msgid "Sending season breaks to Databáza SDA is turned off or not configured."
+msgstr "Odosielanie sezónnych postupov do Databázy SDA je vypnuté alebo nie je nastavené."
+
 #: feedbackexport/views.py:40
 msgid "History"
 msgstr "História"
 
-#: feedbackexport/views.py:214
+#: feedbackexport/views.py:216
 #, python-format
 msgid "API export access updated for %(user)s."
 msgstr "Prístup k API exportom bol aktualizovaný pre %(user)s."
@@ -802,51 +820,3 @@ msgstr "Prístup k API exportom bol aktualizovaný pre %(user)s."
 
 #~ msgid "Needs re-export"
 #~ msgstr "Vyžaduje re-export"
-
-#: feedbackexport/templates/feedbackexport/index.html:35
-msgid "Complete results, tabs and breaks of each tournament"
-msgstr "Kompletné výsledky, tab a postupy každého turnaja"
-
-#: feedbackexport/templates/feedbackexport/index.html:37
-msgid "Results snapshots"
-msgstr "Záznamy výsledkov"
-
-#: feedbackexport/models.py:179
-msgid "generated at"
-msgstr "vytvorené"
-
-#: feedbackexport/models.py:194
-msgid "results export event"
-msgstr "udalosť exportu výsledkov"
-
-#: feedbackexport/models.py:195
-msgid "results export events"
-msgstr "udalosti exportu výsledkov"
-
-#: feedbackexport/templates/feedbackexport/base.html:29 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/job.html:29 feedbackexport/models.py:317
-msgid "Season breaks"
-msgstr "Postupy sezóny"
-
-#: feedbackexport/models.py:256
-msgid "season breaks export event"
-msgstr "udalosť exportu postupov sezóny"
-
-#: feedbackexport/models.py:257
-msgid "season breaks export events"
-msgstr "udalosti exportu postupov sezóny"
-
-#: feedbackexport/models.py:232
-msgid "source season ID"
-msgstr "ID zdrojovej sezóny"
-
-#: feedbackexport/models.py:233
-msgid "source season slug"
-msgstr "slug zdrojovej sezóny"
-
-#: feedbackexport/models.py:234
-msgid "source season name"
-msgstr "názov zdrojovej sezóny"
-
-#: feedbackexport/models.py:235
-msgid "published at"
-msgstr "publikované"

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-06-16 00:00+0200\n"
 "Last-Translator: Sebastian Grof\n"
 "Language-Team: Slovak\n"
@@ -20,6 +20,10 @@ msgstr ""
 #: notifications/apps.py:7
 msgid "Notifications"
 msgstr "Notifikácie"
+
+#: notifications/compass_views.py:43
+msgid "Invalid device."
+msgstr "Neplatné zariadenie."
 
 #: notifications/forms.py:14
 msgid "Recipient email address"
@@ -47,212 +51,211 @@ msgstr "Správa"
 msgid "The {{ URL }} variable must be unlinked for it to work"
 msgstr "Premenná {{ URL }} musí byť bez hypertextového odkazu, aby fungovala"
 
-#: notifications/models.py:13 notifications/models.py:28
+#: notifications/models.py:16 notifications/models.py:31
 msgid "email"
 msgstr "e-mail"
 
-#: notifications/models.py:14
+#: notifications/models.py:17
 msgid "SMS"
 msgstr "SMS"
 
-#: notifications/models.py:23
+#: notifications/models.py:26
 msgid "recipient"
 msgstr "príjemca"
 
-#: notifications/models.py:25
+#: notifications/models.py:28
 msgid "method"
 msgstr "metóda"
 
-#: notifications/models.py:30 notifications/models.py:114
+#: notifications/models.py:33 notifications/models.py:117
 msgid "context"
 msgstr "kontext"
 
-#: notifications/models.py:33
+#: notifications/models.py:36
 msgid "notification"
 msgstr "notifikácia"
 
-#: notifications/models.py:35 notifications/models.py:67
-#: notifications/models.py:110
+#: notifications/models.py:38 notifications/models.py:70 notifications/models.py:113
 msgid "timestamp"
 msgstr "časová pečiatka"
 
-#: notifications/models.py:38
+#: notifications/models.py:41
 msgid "sent message"
 msgstr "odoslaná správa"
 
-#: notifications/models.py:39
+#: notifications/models.py:42
 msgid "sent messages"
 msgstr "odoslané správy"
 
-#: notifications/models.py:48
+#: notifications/models.py:51
 msgid "team points"
 msgstr "body tímu"
 
-#: notifications/models.py:49
+#: notifications/models.py:52
 msgid "ballot confirmed"
 msgstr "ballot potvrdený"
 
-#: notifications/models.py:50
+#: notifications/models.py:53
 msgid "feedback URL"
 msgstr "URL spätnej väzby"
 
-#: notifications/models.py:51
+#: notifications/models.py:54
 msgid "ballot URL"
 msgstr "URL ballotu"
 
-#: notifications/models.py:52
+#: notifications/models.py:55
 msgid "landing page URL"
 msgstr "URL úvodnej stránky"
 
-#: notifications/models.py:53
+#: notifications/models.py:56
 msgid "adjudicator draw released"
 msgstr "pairing rozhodcov zverejnený"
 
-#: notifications/models.py:54
+#: notifications/models.py:57
 msgid "team registration"
 msgstr "registrácia tímu"
 
-#: notifications/models.py:55
+#: notifications/models.py:58
 msgid "adjudicator registration"
 msgstr "registrácia rozhodcu"
 
-#: notifications/models.py:56
+#: notifications/models.py:59
 msgid "motion(s) released"
 msgstr "téza/tézy zverejnená/é"
 
-#: notifications/models.py:57
+#: notifications/models.py:60
 msgid "team draw released"
 msgstr "pairing tímov zverejnený"
 
-#: notifications/models.py:58
+#: notifications/models.py:61
 msgid "institution registration"
 msgstr "registrácia klubu"
 
-#: notifications/models.py:59
+#: notifications/models.py:62
 msgid "participant slots allocated"
 msgstr "pridelené sloty pre účastníkov"
 
-#: notifications/models.py:60
+#: notifications/models.py:63
 msgid "user invitation"
 msgstr "pozvánka používateľa"
 
-#: notifications/models.py:61
+#: notifications/models.py:64
 msgid "custom institution message"
 msgstr "vlastná správa pre klub"
 
-#: notifications/models.py:62
+#: notifications/models.py:65
 msgid "custom message"
 msgstr "vlastná správa"
 
-#: notifications/models.py:65 notifications/models.py:112
+#: notifications/models.py:68 notifications/models.py:115
 msgid "event"
 msgstr "udalosť"
 
-#: notifications/models.py:70 notifications/models.py:148
+#: notifications/models.py:73 notifications/models.py:151
 msgid "tournament"
 msgstr "turnaj"
 
-#: notifications/models.py:72
+#: notifications/models.py:75
 msgid "round"
 msgstr "kolo"
 
-#: notifications/models.py:75
+#: notifications/models.py:78
 msgid "subject template"
 msgstr "šablóna predmetu"
 
-#: notifications/models.py:77
+#: notifications/models.py:80
 msgid "body template"
 msgstr "šablóna textu správy"
 
-#: notifications/models.py:80
+#: notifications/models.py:83
 msgid "bulk notification"
 msgstr "hromadná notifikácia"
 
-#: notifications/models.py:81
+#: notifications/models.py:84
 msgid "bulk notifications"
 msgstr "hromadné notifikácie"
 
-#: notifications/models.py:94
+#: notifications/models.py:97
 msgid "Processed"
 msgstr "Spracovaný"
 
-#: notifications/models.py:95
+#: notifications/models.py:98
 msgid "Dropped"
 msgstr "Zamietnutý"
 
-#: notifications/models.py:96
+#: notifications/models.py:99
 msgid "Deferred"
 msgstr "Odložený"
 
-#: notifications/models.py:97
+#: notifications/models.py:100
 msgid "Delivered"
 msgstr "Doručený"
 
-#: notifications/models.py:98
+#: notifications/models.py:101
 msgid "Bounced"
 msgstr "Vrátený"
 
-#: notifications/models.py:99
+#: notifications/models.py:102
 msgid "Opened"
 msgstr "Otvorený"
 
-#: notifications/models.py:100
+#: notifications/models.py:103
 msgid "Clicked"
 msgstr "Kliknutý"
 
-#: notifications/models.py:101
+#: notifications/models.py:104
 msgid "Unsubscribed"
 msgstr "Odhlásený"
 
-#: notifications/models.py:102
+#: notifications/models.py:105
 msgid "Marked as spam"
 msgstr "Označený ako spam"
 
-#: notifications/models.py:103
+#: notifications/models.py:106
 msgid "Unsubscribed from group"
 msgstr "Odhlásený zo skupiny"
 
-#: notifications/models.py:104
+#: notifications/models.py:107
 msgid "Resubscribed to group"
 msgstr "Znovu prihlásený do skupiny"
 
-#: notifications/models.py:105
+#: notifications/models.py:108
 msgid "Failed to send"
 msgstr "Odoslanie zlyhalo"
 
-#: notifications/models.py:108
+#: notifications/models.py:111
 msgid "email message"
 msgstr "e-mailová správa"
 
-#: notifications/models.py:117
+#: notifications/models.py:120
 msgid "email status"
 msgstr "stav e-mailu"
 
-#: notifications/models.py:118
+#: notifications/models.py:121
 msgid "email statuses"
 msgstr "stavy e-mailov"
 
-#: notifications/models.py:137
+#: notifications/models.py:140
 msgid "participant"
 msgstr "účastník"
 
-#: notifications/models.py:138
+#: notifications/models.py:141
 msgid "The participant (adjudicator or speaker) who owns this device"
 msgstr "Účastník (rozhodca alebo rečník), ktorému patrí toto zariadenie"
 
-#: notifications/models.py:144
+#: notifications/models.py:147
 msgid "language"
 msgstr "jazyk"
 
-#: notifications/models.py:145
+#: notifications/models.py:148
 msgid "The language preference of the participant at subscription time"
 msgstr "Jazyková preferencia účastníka v čase prihlásenia na odber"
 
-#: notifications/models.py:151
+#: notifications/models.py:154
 msgid "WebPush device"
 msgstr "WebPush zariadenie"
 
-#: notifications/models.py:152
+#: notifications/models.py:155
 msgid "WebPush devices"
 msgstr "WebPush zariadenia"
 
@@ -290,12 +293,11 @@ msgstr "Odoslať správu/správy"
 msgid "Emails can be sent by Tabbycat for a variety of purposes. Emails are sent when specific preferences are enabled (i.e. enabling Ballot Receipts) or through actions available on specific pages (i.e. the Draw Display page for matchups; or the Participants page for team registration). This page shows the status of previously-sent emails."
 msgstr "Tabbycat môže posielať e-maily na rôzne účely. E-maily sa odosielajú pri zapnutí určitých nastavení (napr. Potvrdenia ballotov) alebo cez akcie na konkrétnych stránkach (napr. na stránke zobrazenia pairingu pre zápasy alebo na stránke Účastníci pre registráciu tímov). Táto stránka zobrazuje stav už odoslaných e-mailov."
 
-#: notifications/templates/notifications_nav.html:5 notifications/views.py:89
+#: notifications/templates/notifications_nav.html:5 notifications/views.py:88
 msgid "Email Statuses"
 msgstr "Stavy e-mailov"
 
-#: notifications/templates/notifications_nav.html:11
-#: notifications/templates/test_email.html:29
+#: notifications/templates/notifications_nav.html:11 notifications/templates/test_email.html:29
 msgid "Send Test Email"
 msgstr "Odoslať testovací e-mail"
 
@@ -303,8 +305,7 @@ msgstr "Odoslať testovací e-mail"
 msgid "Send Custom Email"
 msgstr "Odoslať vlastný e-mail"
 
-#: notifications/templates/test_email.html:5
-#: notifications/templates/test_email.html:18
+#: notifications/templates/test_email.html:5 notifications/templates/test_email.html:18
 msgctxt "page title"
 msgid "Send Test Email"
 msgstr "Odoslať testovací e-mail"
@@ -338,8 +339,7 @@ msgstr "panelista"
 msgid "a trainee"
 msgstr "shadow"
 
-#: notifications/utils.py:101 notifications/utils.py:147
-#: notifications/utils.py:428
+#: notifications/utils.py:101 notifications/utils.py:147 notifications/utils.py:428
 msgid "TBA"
 msgstr "TBA"
 
@@ -380,21 +380,21 @@ msgstr "<li>%(text)s (%(ref)s)</li>"
 msgid ", "
 msgstr ", "
 
-#: notifications/views.py:61
+#: notifications/views.py:60
 #, python-format
 msgid "The email (SMTP) server returned an error sending the test email: [SMTP code %(code)d] %(error)s"
 msgstr "E-mailový (SMTP) server vrátil chybu pri odosielaní testovacieho e-mailu: [SMTP kód %(code)d] %(error)s"
 
-#: notifications/views.py:65
+#: notifications/views.py:64
 msgid "Hint: If the error is about sender identity verification in SendGrid, and you've already completed the steps in SendGrid, it may be that you need to update the DEFAULT_FROM_EMAIL config var in Heroku to match your verified sender identity."
 msgstr "Tip: Ak sa chyba týka overenia identity odosielateľa v SendGrid a kroky v SendGrid si už dokončil/a, možno budeš musieť aktualizovať premennú DEFAULT_FROM_EMAIL v Heroku, aby zodpovedala overenému odosielateľovi."
 
-#: notifications/views.py:74
+#: notifications/views.py:73
 #, python-format
 msgid "There was an error sending the test email: %(error)s"
 msgstr "Pri odosielaní testovacieho e-mailu nastala chyba: %(error)s"
 
-#: notifications/views.py:79
+#: notifications/views.py:78
 #, python-format
 msgid "A test email has been sent to %(recipient)s."
 msgstr "Testovací e-mail bol odoslaný na %(recipient)s."

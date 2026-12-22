@@ -4,15 +4,21 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import AutoSaveCounter from './AutoSaveCounter.vue'
 import { useDragAndDropStore } from './DragAndDropStore.js'
-
+import { useDjangoI18n } from '../composables/useDjangoI18n.js'
 
 defineProps(['prioritise', 'allocate', 'shard', 'count'])
 
+const { gettext } = useDjangoI18n()
 const store = useDragAndDropStore()
 const { round, sharding, highlights, extra, lastSaved } = storeToRefs(store)
 
-const titleCase = (title) => {
-  return title.charAt(0).toUpperCase() + title.substr(1)
+const highlightLabels = {
+  break: gettext('Break'),
+  category: gettext('Category'),
+  gender: gettext('Gender'),
+  priority: gettext('Priority'),
+  rank: gettext('Rank'),
+  region: gettext('Region'),
 }
 
 const isElimination = computed(() => round.value?.stage === 'E')
@@ -162,7 +168,7 @@ const shardingEnabled = computed(() => sharding.value.index !== null)
         @click="store.toggleHighlight(highlightKey)"
       >
         <span><svg-icon :name="highlight.active ? 'eye-off' : 'eye'" /></span>
-        <span class="ps-1">{{ gettext(titleCase(highlightKey)) }}</span>
+        <span class="ps-1">{{ highlightLabels[highlightKey] ?? highlightKey }}</span>
       </button>
     </div>
   </nav>

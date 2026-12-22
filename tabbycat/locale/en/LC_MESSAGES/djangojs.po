@@ -177,16 +177,8 @@ msgstr ""
 msgid "Shard Split"
 msgstr ""
 
-#: templates/modals/ModalForSharding.vue:136
-msgid "In "
-msgstr ""
-
 #: templates/modals/ModalForSharding.vue:148
 msgid "Shard Sort"
-msgstr ""
-
-#: templates/modals/ModalForSharding.vue:156
-msgid "By "
 msgstr ""
 
 #: templates/modals/ModalForSharding.vue:169
@@ -248,4 +240,280 @@ msgid ""
 "Assign trainees only to assessors — trainees go only to rooms with\n"
 "                                         someone who can assess them, preferring assessors they\n"
 "                                         have not had before"
+msgstr ""
+
+msgid "Sharding narrows the panels displayed to show only a specific subset of all\n  panels available."
+msgstr ""
+
+msgid "Using auto-prioritise will remove all existing debate priorities and assign\n  new ones."
+msgstr ""
+
+msgid "There are no debates created for this round."
+msgstr ""
+
+msgid "Sharding narrows the debates displayed to show only a specific subset of the\n  overall draw"
+msgstr ""
+
+msgid "Auto-allocate will remove adjudicators from panels and create a new\n  allocation in their place."
+msgstr ""
+
+msgid "Using auto-prioritise will remove all existing panel priorities and\n  assign new ones."
+msgstr ""
+
+msgid "There are no Preformed Panels for this round. You will need to create\n  some first by using the button in the top-left."
+msgstr ""
+
+#, javascript-format
+msgid "<span class=\"font-monospace\">%s checked in %s:</span> %s"
+msgstr ""
+
+msgid "Only Adjudicators"
+msgstr ""
+
+msgid "Only Teams"
+msgstr ""
+
+msgid "Only Breaking"
+msgstr ""
+
+msgid "By Person"
+msgstr ""
+
+msgid "By Team"
+msgstr ""
+
+#, javascript-format
+msgid "%s (Absent; no id)"
+msgstr ""
+
+#, javascript-format
+msgid "%s (Present; id=%s)"
+msgstr ""
+
+#, javascript-format
+msgid "%s (Absent; id=%s)"
+msgstr ""
+
+#, javascript-format
+msgid "%s, a team with speakers %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s (%s) with identifier of %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s (%s) with no identifier"
+msgstr ""
+
+#, javascript-format
+msgid "%s (no category) with identifier of %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s (no category) with no identifier"
+msgstr ""
+
+msgid "Priority %1"
+msgstr ""
+
+#, javascript-format
+msgid "%s (%s, %s)"
+msgstr ""
+
+#, javascript-format
+msgid "%s (%s)"
+msgstr ""
+
+#, javascript-format
+msgid "Check in %s"
+msgstr ""
+
+#, javascript-format
+msgid "Undo check-in for %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s from %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s from %s on %s (Chair)"
+msgstr ""
+
+#, javascript-format
+msgid "%s from %s on %s (Panellist)"
+msgstr ""
+
+#, javascript-format
+msgid "%s from %s on %s (Trainee)"
+msgstr ""
+
+#, javascript-format
+msgid "%s from %s on %s (unknown position)"
+msgstr ""
+
+#, javascript-format
+msgid "ID %s,"
+msgstr ""
+
+#, javascript-format
+msgid "Adjudicating with %s."
+msgstr ""
+
+#, javascript-format
+msgid "Mark speeches %s to %s; <strong>%s</strong>."
+msgstr ""
+
+#, javascript-format
+msgid "Mark replies %s to %s; <strong>%s</strong>."
+msgstr ""
+
+#, javascript-format
+msgid "Return ballots to %s."
+msgstr ""
+
+#, javascript-format
+msgid "The motion is <em>%s</em>"
+msgstr ""
+
+#, javascript-format
+msgid "Circle %s"
+msgstr ""
+
+#, javascript-format
+msgid "<strong>%s</strong>: %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s:"
+msgstr ""
+
+#, javascript-format
+msgid "Did %s deliver the adjudication?"
+msgstr ""
+
+#, javascript-format
+msgid "%s, %s"
+msgstr ""
+
+#, javascript-format
+msgid "Circle the last digit of the %s's score:"
+msgstr ""
+
+#, javascript-format
+msgid "Option %s"
+msgstr ""
+
+#, javascript-format
+msgid "Remove option %s"
+msgstr ""
+
+msgid "Break"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Gender"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Rank"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Sort By Drag Order"
+msgstr ""
+
+msgid "Sort By Name"
+msgstr ""
+
+msgid "Sort By Score"
+msgstr ""
+
+msgid "Won"
+msgstr ""
+
+msgid "Lost"
+msgstr ""
+
+msgid "Tie"
+msgstr ""
+
+msgid "TIE"
+msgstr ""
+
+msgid "The total score for this block must be a whole number."
+msgstr ""
+
+msgid "Please set all scores in this block."
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+#, javascript-format
+msgid "Total for %s"
+msgstr ""
+
+msgid "Score"
+msgstr ""
+
+msgid "Use classic ballot UI"
+msgstr ""
+
+msgid "Use slider ballot UI"
+msgstr ""
+
+msgid "In Halves"
+msgstr ""
+
+msgid "In Thirds"
+msgstr ""
+
+msgid "In Quarters"
+msgstr ""
+
+msgid "In Fifths"
+msgstr ""
+
+msgid "In Sixths"
+msgstr ""
+
+msgid "Top-to-Bottom"
+msgstr ""
+
+msgid "Interleaved"
+msgstr ""
+
+msgid "By Bracket"
+msgstr ""
+
+msgid "By Importance"
+msgstr ""
+
+msgid "This helps allow this page to be edited across several computers as it\n    guarantees that changes made in one shard wont affect the others. However, you need to\n    ensure that each computer uses identical split/mix/sort settings and selects a different\n    shard from the others"
+msgstr ""
+
+msgid "Top-to-Bottom mixing will sort the draw so the first shard contains the\n    top-most brackets, priority, or liveness while the last shard contains the bottom-most\n    brackets, priority, or liveness. In contrast, Interleave will distribute an even mix of each\n    characteristic amongst each shard"
+msgstr ""
+
+#, javascript-format
+msgid "Times shown in %s"
+msgstr ""
+
+#, javascript-format
+msgid "%s h"
+msgstr ""
+
+#, javascript-format
+msgid "%s min"
 msgstr ""

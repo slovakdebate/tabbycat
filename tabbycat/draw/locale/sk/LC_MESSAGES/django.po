@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-26 00:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: Slovak\n"
@@ -39,7 +39,7 @@ msgstr[1] "Pri %(count)d debatách boli strany označené ako nepotvrdené."
 msgstr[2] "Pri %(count)d debatách boli strany označené ako nepotvrdené."
 msgstr[3] "Pri %(count)d debatách boli strany označené ako nepotvrdené."
 
-#: draw/apps.py:7 draw/views.py:474 draw/views.py:477
+#: draw/apps.py:7 draw/views.py:475 draw/views.py:478
 msgid "Draw"
 msgstr "Pairing"
 
@@ -194,14 +194,29 @@ msgstr "Počet debát (%d) v poslednom kole nie je mocninou dvoch."
 msgid "The Rényi order can't be negative, and it's currently set to %(alpha)f."
 msgstr "Rényiho rád nemôže byť záporný, momentálne je nastavený na %(alpha)f."
 
-#: draw/generator/common.py:54
+#: draw/generator/common.py:58
 #, python-format
 msgid "The number of teams presented for the draw was not a multiple of %(num)d."
 msgstr "Počet tímov zaradených do pairingu nebol násobkom čísla %(num)d."
 
-#: draw/generator/common.py:57
+#: draw/generator/common.py:61
 msgid "There were no teams for the draw."
 msgstr "Pre pairing neboli žiadne tímy."
+
+#: draw/generator/common.py:80
+#, python-format
+msgid "The selected draw generator does not support these options: %(options)s."
+msgstr "Vybraný generátor pairingu nepodporuje tieto možnosti: %(options)s."
+
+#: draw/generator/common.py:97
+#, python-format
+msgid "The selected draw generator does not support %(value)s for %(option)s. Supported values are %(choices)s."
+msgstr "Vybraný generátor pairingu nepodporuje hodnotu %(value)s pre %(option)s. Podporované hodnoty: %(choices)s."
+
+#: draw/generator/common.py:214
+#, python-format
+msgid "Invalid side allocation method: %(method)s."
+msgstr "Neplatná metóda priraďovania strán: %(method)s."
 
 #: draw/generator/elimination.py:43
 #, python-format
@@ -221,26 +236,28 @@ msgstr "Počet tímov (%d) v tomto kole nie je mocninou dvoch."
 msgid "Couldn't find a complete matching for bye selection."
 msgstr "Nepodarilo sa nájsť úplné párovanie pre výber bye."
 
-#: draw/generator/graph.py:83 draw/generator/graph.py:167
-#: draw/generator/powerpair.py:709 draw/generator/powerpair.py:751
-#: draw/generator/powerpair.py:1318
+#: draw/generator/graph.py:83 draw/generator/graph.py:169 draw/generator/powerpair.py:709 draw/generator/powerpair.py:751 draw/generator/powerpair.py:1316
 msgid "Unmatched-team bye selection requires an odd number of teams."
 msgstr "Výber bye nepárovaným tímom vyžaduje nepárny počet tímov."
 
-#: draw/generator/graph.py:101 draw/generator/graph.py:195
+#: draw/generator/graph.py:101 draw/generator/graph.py:197
 msgid "Couldn't find a valid unmatched team for bye selection."
 msgstr "Nepodarilo sa nájsť platný nepárovaný tím pre výber bye."
 
-#: draw/generator/graph.py:146
+#: draw/generator/graph.py:144
 #, python-format
 msgid "Saved side allocations left %(aff)d affirmative teams but %(neg)d negative teams in the bracket after pullups."
 msgstr "Po pull-upoch ostalo podľa uložených priradení strán v koši %(aff)d afirmatívnych, ale %(neg)d negatívnych tímov."
 
-#: draw/generator/graph.py:159
+#: draw/generator/graph.py:154
+msgid "No valid pairings are possible with the allocated sides. Try changing the side allocations or allowing repeat matchups."
+msgstr "S priradenými stranami sa nedá vytvoriť platný pairing. Skús zmeniť priradenie strán alebo povoliť opakované zápasy."
+
+#: draw/generator/graph.py:161
 msgid "Couldn't find a complete side-constrained matching for bye selection."
 msgstr "Nepodarilo sa nájsť úplné párovanie s obmedzením strán pre výber bye."
 
-#: draw/generator/graph.py:209
+#: draw/generator/graph.py:211
 #, python-format
 msgid "Saved side allocations left an invalid bracket %(bracket)s after pullups: %(message)s"
 msgstr "Po pull-upoch ostal podľa uložených priradení strán neplatný kôš %(bracket)s: %(message)s"
@@ -250,8 +267,7 @@ msgstr "Po pull-upoch ostal podľa uložených priradení strán neplatný kôš
 msgid "%(noninteger)d out of %(total)d teams have a noninteger first metric in the team standings. Intermediate brackets require the first team standings metric to be an integer (typically points or wins)."
 msgstr "%(noninteger)d z %(total)d tímov má necelé číslo ako prvú metriku v poradí tímov. Medzikošové pairingy vyžadujú, aby prvá metrika poradia tímov bola celé číslo (zvyčajne body alebo výhry)."
 
-#: draw/generator/powerpair.py:128 draw/generator/powerpair.py:284
-#: draw/generator/powerpair.py:901 draw/generator/powerpair.py:906
+#: draw/generator/powerpair.py:128 draw/generator/powerpair.py:284 draw/generator/powerpair.py:899 draw/generator/powerpair.py:904
 msgid "This bye-selection method requires an odd number of teams."
 msgstr "Táto metóda výberu bye vyžaduje nepárny počet tímov."
 
@@ -259,54 +275,46 @@ msgstr "Táto metóda výberu bye vyžaduje nepárny počet tímov."
 msgid "This bye-selection method isn't supported with a custom pairing method."
 msgstr "Táto metóda výberu bye nie je podporovaná s vlastnou metódou pairingu."
 
-#: draw/generator/powerpair.py:172 draw/generator/powerpair.py:195
-#: draw/generator/powerpair.py:221
+#: draw/generator/powerpair.py:172 draw/generator/powerpair.py:195 draw/generator/powerpair.py:221
 #, python-format
 msgid "This bye-selection method isn't supported with the pairing method '%(method)s'."
 msgstr "Táto metóda výberu bye nie je podporovaná s metódou pairingu '%(method)s'."
 
-#: draw/generator/powerpair.py:180 draw/generator/powerpair.py:279
-#: draw/generator/powerpair.py:927
+#: draw/generator/powerpair.py:180 draw/generator/powerpair.py:279 draw/generator/powerpair.py:925
 msgid "Couldn't determine an unmatched team in the final odd bracket."
 msgstr "Nepodarilo sa určiť nepárovaný tím v záverečnom nepárnom koši."
 
-#: draw/generator/powerpair.py:290 draw/generator/powerpair.py:714
-#: draw/generator/powerpair.py:912 draw/generator/powerpair.py:1323
+#: draw/generator/powerpair.py:290 draw/generator/powerpair.py:714 draw/generator/powerpair.py:910 draw/generator/powerpair.py:1321
 msgid "Couldn't determine a final odd bracket for bye selection."
 msgstr "Nepodarilo sa určiť záverečný nepárny kôš pre výber bye."
 
-#: draw/generator/powerpair.py:307 draw/generator/powerpair.py:958
+#: draw/generator/powerpair.py:307 draw/generator/powerpair.py:956
 #, python-format
 msgid "This bye-selection method isn't supported with the odd-bracket setting '%(setting)s'."
 msgstr "Táto metóda výberu bye nie je podporovaná s nastavením nepárneho koša '%(setting)s'."
 
 #: draw/generator/powerpair.py:581
 msgid "Draw strength pullups require 'Minimum cost matching (including pullups)' as the conflict avoidance method"
-msgstr ""
-"Pullup podľa sily pairingu vyžaduje ako metódu vyhýbania sa konfliktom "
-"„Párovanie s minimálnymi nákladmi (vrátane pullupov)“"
+msgstr "Pullup podľa sily pairingu vyžaduje ako metódu vyhýbania sa konfliktom „Párovanie s minimálnymi nákladmi (vrátane pullupov)“"
 
 #: draw/generator/powerpair.py:736 draw/generator/powerpair.py:753
 msgid "Intermediate-type pullups require 'One-up-one-down' as the conflict avoidance method"
-msgstr ""
-"Pullup medzikošového typu vyžaduje ako metódu vyhýbania sa konfliktom "
-"„One-up-one-down“"
+msgstr "Pullup medzikošového typu vyžaduje ako metódu vyhýbania sa konfliktom „One-up-one-down“"
 
-#: draw/generator/powerpair.py:997 draw/generator/powerpair.py:1034
-#: draw/generator/powerpair.py:1085
+#: draw/generator/powerpair.py:995 draw/generator/powerpair.py:1032 draw/generator/powerpair.py:1083
 msgid "Saved side allocations left more than one odd bracket after pullups."
 msgstr "Po pull-upoch ostal podľa uložených priradení strán viac ako jeden nepárny kôš."
 
-#: draw/generator/random.py:150
+#: draw/generator/random.py:141
 #, python-format
 msgid "There were %(aff_count)d affirmative teams but %(neg_count)d negative teams."
 msgstr "Bolo %(aff_count)d afirmatívnych tímov, ale %(neg_count)d negatívnych tímov."
 
-#: draw/generator/random.py:153
+#: draw/generator/random.py:144
 msgid "One or more teams had an allocated side that wasn't affirmative or negative."
 msgstr "Jednému alebo viacerým tímom bola priradená strana, ktorá nebola ani afirmatívna, ani negatívna."
 
-#: draw/generator/random.py:204
+#: draw/generator/random.py:195
 msgid "Ranked solo draws require exactly one team per debate."
 msgstr "Sólové pairingy s poradím vyžadujú presne jeden tím na debatu."
 
@@ -345,56 +353,60 @@ msgid "The draw type %(type)s can't be used with British Parliamentary."
 msgstr "Typ pairingu %(type)s sa nedá použiť v britskom parlamentnom formáte."
 
 #: draw/manager.py:66
+msgid "Automatic elimination draws are only supported for two-team and British Parliamentary formats."
+msgstr "Automatický pairing vyraďovacích kôl je podporovaný len pre dvojtímové formáty a britský parlamentný formát."
+
+#: draw/manager.py:68
 #, python-format
 msgid "Unrecognised \"teams in debate\" option: %(option)s"
 msgstr "Nerozpoznaná možnosť \"tímy v debate\": %(option)s"
 
-#: draw/manager.py:143
+#: draw/manager.py:145
 #, python-format
 msgid "The odd-bracket method %(method)s requires side allocations before pairing."
 msgstr "Metóda nepárneho koša %(method)s vyžaduje priradenie strán pred pairingom."
 
-#: draw/manager.py:328
+#: draw/manager.py:332
 msgid "Solo speech draws require at least one available side."
 msgstr "Sólové rečnícke pairingy vyžadujú aspoň jednu dostupnú stranu."
 
-#: draw/manager.py:341
+#: draw/manager.py:345
 msgid "Solo speech draws must have exactly one team in each debate."
 msgstr "Sólové rečnícke pairingy musia mať presne jeden tím v každej debate."
 
-#: draw/manager.py:349 draw/manager.py:355
+#: draw/manager.py:353 draw/manager.py:359
 msgid "Assign a saved affirmative/negative side for every active team before generating this solo speech draw."
 msgstr "Pred generovaním tohto sólového rečníckeho pairingu priraď každému aktívnemu tímu uloženú afirmatívnu/negatívnu stranu."
 
-#: draw/manager.py:543
+#: draw/manager.py:548
 msgid "Assign saved sides for every active team before using this bye-selection method with pre-allocated sides."
 msgstr "Pred použitím tejto metódy výberu bye s predpriradením strán priraď každému aktívnemu tímu uloženú stranu."
 
-#: draw/manager.py:548 draw/manager.py:636
+#: draw/manager.py:553 draw/manager.py:641
 msgid "This bye-selection method isn't supported for this draw configuration."
 msgstr "Táto metóda výberu bye nie je podporovaná pre túto konfiguráciu pairingu."
 
-#: draw/manager.py:590
+#: draw/manager.py:595
 msgid "Power-paired draws can't be generated when elimination round progression is included in the team standings precedence. Remove it before generating this draw."
 msgstr "Pairing podľa výsledkov nie je možné vygenerovať, ak poradie tímov obsahuje postup vo vyraďovacích kolách. Pred vygenerovaním pairingu ho z poradia odstráň."
 
-#: draw/manager.py:631
+#: draw/manager.py:636
 msgid "This bye-selection method is only supported for one bye in two-team preliminary draws."
 msgstr "Táto metóda výberu bye je podporovaná len pre jeden bye v základných kolách formátov s dvoma tímami."
 
-#: draw/manager.py:634
+#: draw/manager.py:639
 msgid "This bye-selection method isn't supported with the conflict-avoidance method that determines pullups itself."
 msgstr "Táto metóda výberu bye nie je podporovaná s metódou vyhýbania sa konfliktom, ktorá sama určuje pull-upy."
 
-#: draw/manager.py:652
+#: draw/manager.py:657
 msgid "This bye-selection method isn't supported for seeded draws."
 msgstr "Táto metóda výberu bye nie je podporovaná pre nasadené pairingy."
 
-#: draw/manager.py:701
+#: draw/manager.py:706
 msgid "Every team must have a seed set for round-robin draws. Assign seeds before generating the draw."
 msgstr "Pri pairingu každý s každým musí mať každý tím nastavené nasadenie. Pred vytvorením pairingu priraď nasadenia."
 
-#: draw/manager.py:792
+#: draw/manager.py:797
 #, python-format
 msgid "The break size (%(size)d) for this break category was invalid. It must be either six times or four times a power of two."
 msgstr "Veľkosť postupu (%(size)d) pre túto postupovú kategóriu je neplatná. Musí byť šesťnásobkom alebo štvornásobkom mocniny dvoch."
@@ -543,11 +555,11 @@ msgstr "Rebríček po kole %(round)s"
 msgid "No standings metrics configured; using alphabetical order."
 msgstr "Nie sú nastavené kritériá rebríčka; používa sa abecedné poradie."
 
-#: draw/side_allocation_display.py:58
+#: draw/side_allocation_display.py:59
 msgid "Standings unavailable; using alphabetical order."
 msgstr "Rebríček nie je dostupný; používa sa abecedné poradie."
 
-#: draw/side_allocation_display.py:87
+#: draw/side_allocation_display.py:88
 #, python-format
 msgid "%(metric)s: %(value)s"
 msgstr "%(metric)s: %(value)s"
@@ -593,7 +605,7 @@ msgstr "Kolo %(round)s má neplatné priradenie strán."
 msgid "%(side)s: %(metric)s"
 msgstr "%(side)s: %(metric)s"
 
-#: draw/tables.py:82 draw/views.py:978 draw/views.py:1091
+#: draw/tables.py:82 draw/views.py:1009 draw/views.py:1122
 msgid "Bye"
 msgstr "Bye"
 
@@ -651,7 +663,7 @@ msgstr "Bolo nevyvážené a stále je nevyvážené"
 msgid "No metrics in the team standings precedence"
 msgstr "Žiadne metriky v poradí tímov"
 
-#: draw/tables.py:367 draw/templates/side_allocations.html:130
+#: draw/tables.py:367 draw/templates/side_allocations.html:128
 msgid "Side"
 msgstr "Strana"
 
@@ -728,8 +740,7 @@ msgstr "STOP!!! Najprv si toto prečítaj! Vymazanie tímov debaty z databázy m
 msgid "Tabbycat requires that all debates have <strong>exactly</strong> one debate team for each side, and no other debate teams, at all times. If you delete any debate teams, you must then either replace each one with a new debate team in the same debate, or delete the associated debate objects. If you don't do this correctly, many pages <strong>will</strong> crash."
 msgstr "Tabbycat vyžaduje, aby každá debata mala vždy <strong>presne</strong> jeden tím debaty pre každú stranu a žiadne ďalšie. Ak vymažeš nejaké tímy debaty, musíš každý nahradiť novým tímom v tej istej debate alebo vymazať príslušné objekty debaty. Ak to neurobíš správne, mnoho stránok <strong>spadne</strong>."
 
-#: draw/templates/admin/draw/debateteam/delete_warning.html:15
-#: draw/templates/admin/draw/debateteam/edit_warning.html:15
+#: draw/templates/admin/draw/debateteam/delete_warning.html:15 draw/templates/admin/draw/debateteam/edit_warning.html:15
 msgid "This is a common source of errors. If it happens to you, check the debates (under the Draw section in this Edit Database area) and ensure that all of them have exactly one affirmative and one negative team."
 msgstr "Toto je bežný zdroj chýb. Ak sa ti to stane, skontroluj debaty (v sekcii Pairing v oblasti Upraviť databázu) a uisti sa, že každá z nich má presne jeden afirmatívny a jeden negatívny tím."
 
@@ -851,10 +862,7 @@ msgstr "Detaily pairingu"
 msgid "Position Balance"
 msgstr "Rovnováha pozícií"
 
-#: draw/templates/draw_base.html:31 draw/templates/draw_display_admin.html:4
-#: draw/templates/draw_display_admin.html:5
-#: draw/templates/draw_display_assistant.html:4
-#: draw/templates/draw_display_assistant.html:5
+#: draw/templates/draw_base.html:31 draw/templates/draw_display_admin.html:4 draw/templates/draw_display_admin.html:5 draw/templates/draw_display_assistant.html:4 draw/templates/draw_display_assistant.html:5
 msgid "Display Draw"
 msgstr "Zobraziť pairing"
 
@@ -862,8 +870,7 @@ msgstr "Zobraziť pairing"
 msgid "Confirm draw regeneration"
 msgstr "Potvrdiť opätovné generovanie pairingu"
 
-#: draw/templates/draw_confirm_regeneration.html:10
-#: draw/templates/draw_subpage.html:6
+#: draw/templates/draw_confirm_regeneration.html:10 draw/templates/draw_subpage.html:6
 msgid "Back to Draw"
 msgstr "Späť na pairing"
 
@@ -960,8 +967,7 @@ msgstr "Zverejniť pairing s rozhodcami"
 msgid "The draw has been released publicly (teams only, without adjudicators)."
 msgstr "Pairing bol zverejnený (len tímy, bez rozhodcov)."
 
-#: draw/templates/draw_display_admin.html:110
-#: draw/templates/draw_display_admin.html:141
+#: draw/templates/draw_display_admin.html:110 draw/templates/draw_display_admin.html:141
 msgid "View public draw page"
 msgstr "Zobraziť verejnú stránku pairingu"
 
@@ -1113,45 +1119,37 @@ msgstr "Zobraziť verejnú stránku téz"
 msgid "You have released the motions, but they will not show to the public unless the \"public view of motions\" setting is enabled in <a class=\"alert-link\" href=\"%(alert_link)s\">this tournament's configuration</a>."
 msgstr "Zverejnil/a si tézy, ale verejnosti sa nezobrazia, pokiaľ nie je v <a class=\"alert-link\" href=\"%(alert_link)s\">konfigurácii tohto turnaja</a> povolené nastavenie \"verejné zobrazenie téz\"."
 
-#: draw/templates/draw_display_admin.html:364
-#: draw/templates/draw_display_assistant.html:13
+#: draw/templates/draw_display_admin.html:364 draw/templates/draw_display_assistant.html:13
 msgid "(for the briefing room)"
 msgstr "(pre briefingovú miestnosť)"
 
-#: draw/templates/draw_display_admin.html:369
-#: draw/templates/draw_display_assistant.html:18
+#: draw/templates/draw_display_admin.html:369 draw/templates/draw_display_assistant.html:18
 msgid "Display Draw ordered by Room"
 msgstr "Zobraziť pairing zoradený podľa miestnosti"
 
-#: draw/templates/draw_display_admin.html:373
-#: draw/templates/draw_display_assistant.html:22
+#: draw/templates/draw_display_admin.html:373 draw/templates/draw_display_assistant.html:22
 msgid "Display Draw ordered by Team"
 msgstr "Zobraziť pairing zoradený podľa tímu"
 
-#: draw/templates/draw_display_admin.html:379
-#: draw/templates/draw_display_assistant.html:28
+#: draw/templates/draw_display_admin.html:379 draw/templates/draw_display_assistant.html:28
 msgid "Display Draws for <strong>All Current Rounds</strong> ordered by Room"
 msgstr "Zobraziť pairingy pre <strong>všetky aktuálne kolá</strong> zoradené podľa miestnosti"
 
-#: draw/templates/draw_display_admin.html:383
-#: draw/templates/draw_display_assistant.html:32
+#: draw/templates/draw_display_admin.html:383 draw/templates/draw_display_assistant.html:32
 msgid "Display Draws for <strong>All Current Rounds</strong> ordered by Team"
 msgstr "Zobraziť pairingy pre <strong>všetky aktuálne kolá</strong> zoradené podľa tímu"
 
-#: draw/templates/draw_display_admin.html:387
-#: draw/templates/draw_display_assistant.html:38
+#: draw/templates/draw_display_admin.html:387 draw/templates/draw_display_assistant.html:38
 #, python-format
 msgid "Display Draw for <strong>%(round)s</strong> ordered by Room"
 msgstr "Zobraziť pairing pre <strong>%(round)s</strong> zoradený podľa miestnosti"
 
-#: draw/templates/draw_display_admin.html:393
-#: draw/templates/draw_display_assistant.html:44
+#: draw/templates/draw_display_admin.html:393 draw/templates/draw_display_assistant.html:44
 #, python-format
 msgid "Display Draw for <strong>%(round)s</strong> ordered by Team"
 msgstr "Zobraziť pairing pre <strong>%(round)s</strong> zoradený podľa tímu"
 
-#: draw/templates/draw_display_admin.html:401
-#: draw/templates/draw_display_assistant.html:55
+#: draw/templates/draw_display_admin.html:401 draw/templates/draw_display_assistant.html:55
 msgid "Display Motions"
 msgstr "Zobraziť tézy"
 
@@ -1187,8 +1185,7 @@ msgstr "Rýchlosť posúvania"
 msgid "Fast"
 msgstr "Rýchlo"
 
-#: draw/templates/draw_display_by.html:23
-#: draw/templates/draw_display_by.html:53
+#: draw/templates/draw_display_by.html:23 draw/templates/draw_display_by.html:53
 msgid "Medium"
 msgstr "Stredne"
 
@@ -1298,8 +1295,7 @@ msgstr[3] "Pre toto kolo je dostupných %(npanels)s predpripravených panelov."
 msgid "There are no preformed panels available for this round"
 msgstr "Pre toto kolo nie sú dostupné žiadne predpripravené panely"
 
-#: draw/templates/draw_status_confirmed.html:112
-#: draw/templates/draw_status_confirmed.html:119
+#: draw/templates/draw_status_confirmed.html:112 draw/templates/draw_status_confirmed.html:119
 #, python-format
 msgid "Edit preformed panels for %(round)s"
 msgstr "Upraviť predpripravené panely pre %(round)s"
@@ -1316,6 +1312,10 @@ msgstr[0] "1 debata nemá potvrdené strany."
 msgstr[1] "%(ndebates)s debaty nemajú potvrdené strany."
 msgstr[2] "%(ndebates)s debaty nemajú potvrdené strany."
 msgstr[3] "%(ndebates)s debát nemá potvrdené strany."
+
+#: draw/templates/draw_status_confirmed.html:151
+msgid "Confirm all sides as drawn"
+msgstr "Potvrdiť všetky strany podľa pairingu"
 
 #: draw/templates/draw_status_draft.html:6
 msgid "Delete Draw"
@@ -1346,8 +1346,8 @@ msgid "The adjudicator score range is 0, and so adjudicator scores will be ignor
 msgstr "Rozsah skóre rozhodcu je 0, takže pri priraďovaní sa skóre rozhodcov ignoruje. Môžeš <a href=\"%(feedback_config_url)s\" class=\"alert-link\">zmeniť rozsah skóre rozhodcu na stránke konfigurácie spätnej väzby</a>."
 
 #: draw/templates/draw_status_draft.html:74
-msgid "Tabbycat assigns sides in elimination rounds randomly. However, because in elimination rounds, many tournaments draw lots for sides in front of an audience, the sides are marked as \"unconfirmed\", so that it doesn't look like sides have been pre-assigned. After you confirm the draw, you'll need to confirm sides on the \"Edit Sides/Matchups\" page, even if you wish to accept Tabbycat's random assignment."
-msgstr "Tabbycat priraďuje strany vo vyraďovacích kolách náhodne. Keďže však mnohé turnaje losujú strany pred publikom, strany sú označené ako \"nepotvrdené\", aby nevyzeralo, že boli vopred priradené. Po potvrdení pairingu bude potrebné potvrdiť strany na stránke \"Upraviť strany/zápasy\", aj keď chceš ponechať náhodné priradenie od Tabbycatu."
+msgid "Tabbycat assigns sides in elimination rounds randomly. However, because in elimination rounds, many tournaments draw lots for sides in front of an audience, the sides are marked as \"unconfirmed\", so that it doesn't look like sides have been pre-assigned. After you confirm the draw, you'll need to confirm sides on the \"Edit Sides/Matchups\" page, even if you wish to accept Tabbycat's random assignment. To accept it for every debate at once, use \"Confirm all sides as drawn\" on the draw page instead."
+msgstr "Tabbycat priraďuje strany vo vyraďovacích kolách náhodne. Keďže však mnohé turnaje losujú strany pred publikom, strany sú označené ako \"nepotvrdené\", aby nevyzeralo, že boli vopred priradené. Po potvrdení pairingu bude potrebné potvrdiť strany na stránke \"Upraviť strany/zápasy\", aj keď chceš ponechať náhodné priradenie od Tabbycatu. Ak ho chceš prijať naraz pre všetky debaty, použi na stránke pairingu \"Potvrdiť všetky strany podľa pairingu\"."
 
 #: draw/templates/draw_status_draft.html:81
 msgid "Highlighted cells relate to changes in position balance, as follows: <ul> <li>Red cells indicates that the team could not be allocated a position that maintains position balance.</li> <li>Yellow cells indicate that the team was previously imbalanced, and is given the best position possible in this draw, but is nonetheless still imbalanced.</li> <li>Green cells indicate that the team's previous imbalance is resolved with this draw.</li> </ul>"
@@ -1383,7 +1383,7 @@ msgstr "Reporty rovnováhy pozícií sa nepočítajú pre prvé kolo turnaja."
 msgid "Return to availability"
 msgstr "Späť na dostupnosť"
 
-#: draw/templates/side_allocations.html:14 draw/views.py:1170
+#: draw/templates/side_allocations.html:14 draw/views.py:1201
 msgid "Can't change side pre-allocations after generating the draw."
 msgstr "Po vytvorení pairingu nemožno meniť predbežné priradenia strán."
 
@@ -1411,8 +1411,7 @@ msgstr "Toto kolo nemá žiadne aktívne uložené priradenia strán, takže pai
 msgid "Unavailable teams"
 msgstr "Nedostupné tímy"
 
-#: draw/templates/side_allocations.html:47
-#: draw/templates/side_allocations.html:202
+#: draw/templates/side_allocations.html:47 draw/templates/side_allocations.html:200
 msgid "None"
 msgstr "Žiadny"
 
@@ -1440,191 +1439,185 @@ msgstr "Vyhľadať tímy"
 msgid "Short or full team name"
 msgstr "Krátky alebo úplný názov tímu"
 
-#: draw/templates/side_allocations.html:76
+#: draw/templates/side_allocations.html:75
 msgid "Clear"
 msgstr "Vymazať"
 
-#: draw/templates/side_allocations.html:81
+#: draw/templates/side_allocations.html:79
 msgid "Sort teams"
 msgstr "Zoradiť tímy"
 
-#: draw/templates/side_allocations.html:83
+#: draw/templates/side_allocations.html:81
 msgid "Alphabetical"
 msgstr "Abecedne"
 
-#: draw/templates/side_allocations.html:84
+#: draw/templates/side_allocations.html:82
 msgid "Bracket / standings"
 msgstr "Kôš / rebríček"
 
-#: draw/templates/side_allocations.html:88
+#: draw/templates/side_allocations.html:86
 msgid "Reverse team order"
 msgstr "Obrátiť poradie tímov"
 
-#: draw/templates/side_allocations.html:89
+#: draw/templates/side_allocations.html:87
 msgid "A–Z"
 msgstr "A–Z"
 
-#: draw/templates/side_allocations.html:93
+#: draw/templates/side_allocations.html:91
 msgid "Apply sort"
 msgstr "Použiť zoradenie"
 
-#: draw/templates/side_allocations.html:96
+#: draw/templates/side_allocations.html:94
 msgid "Search and sorting apply to the editor and overview. All teams are still included when saving or generating allocations."
 msgstr "Vyhľadávanie a zoradenie platia pre editor aj prehľad. Pri ukladaní a generovaní pridelení sa stále zahrnú všetky tímy."
 
-#: draw/templates/side_allocations.html:108
+#: draw/templates/side_allocations.html:106
 msgid "Manual editing"
 msgstr "Manuálna úprava"
 
-#: draw/templates/side_allocations.html:110
+#: draw/templates/side_allocations.html:108
 msgid "Results before this round. Team points = total speaker points."
 msgstr "Výsledky pred týmto kolom. Tímové body = súčet rečníckych bodov."
 
-#: draw/templates/side_allocations.html:112
-#: draw/templates/side_allocations.html:231
+#: draw/templates/side_allocations.html:110 draw/templates/side_allocations.html:229
 #, python-format
 msgid "%%(matching)s of %%(total)s teams"
 msgstr "%%(matching)s z %%(total)s tímov"
 
-#: draw/templates/side_allocations.html:112
-#: draw/templates/side_allocations.html:231
+#: draw/templates/side_allocations.html:110 draw/templates/side_allocations.html:229
 #, python-format
 msgid "%(count)s teams"
 msgstr "%(count)s tímov"
 
-#: draw/templates/side_allocations.html:122
+#: draw/templates/side_allocations.html:120
 #, python-format
 msgid "Manual side allocations for %(round)s"
 msgstr "Ručné pridelenie strán pre %(round)s"
 
-#: draw/templates/side_allocations.html:125
+#: draw/templates/side_allocations.html:123
 msgid "Rank"
 msgstr "Poradie"
 
-#: draw/templates/side_allocations.html:126
-#: draw/templates/side_allocations.html:236
+#: draw/templates/side_allocations.html:124 draw/templates/side_allocations.html:234
 msgid "Team"
 msgstr "Tím"
 
-#: draw/templates/side_allocations.html:127
+#: draw/templates/side_allocations.html:125
 msgid "Wins"
 msgstr "Výhry"
 
-#: draw/templates/side_allocations.html:128
+#: draw/templates/side_allocations.html:126
 msgid "Ballots"
 msgstr "Balloty"
 
-#: draw/templates/side_allocations.html:129
+#: draw/templates/side_allocations.html:127
 msgid "Team points"
 msgstr "Tímové body"
 
-#: draw/templates/side_allocations.html:149
-#: draw/templates/side_allocations.html:255
+#: draw/templates/side_allocations.html:147 draw/templates/side_allocations.html:253
 msgid "No matching teams."
 msgstr "Žiadne zodpovedajúce tímy."
 
-#: draw/templates/side_allocations.html:149
-#: draw/templates/side_allocations.html:255
+#: draw/templates/side_allocations.html:147 draw/templates/side_allocations.html:253
 msgid "Clear search"
 msgstr "Vymazať vyhľadávanie"
 
-#: draw/templates/side_allocations.html:156
+#: draw/templates/side_allocations.html:154
 #, python-format
 msgid "There are %(count)s saved allocations on teams that are currently unavailable; saving this form will clear them."
 msgstr "Existuje %(count)s uložených priradení pre tímy, ktoré sú momentálne nedostupné; uložením tohto formulára sa vymažú."
 
-#: draw/templates/side_allocations.html:159
+#: draw/templates/side_allocations.html:157
 msgid "Save manual allocations"
 msgstr "Uložiť manuálne priradenia"
 
-#: draw/templates/side_allocations.html:160
+#: draw/templates/side_allocations.html:158
 msgid "Saves allocations for all active teams, including teams hidden by search."
 msgstr "Uloží pridelenia pre všetky aktívne tímy vrátane tímov skrytých vyhľadávaním."
 
-#: draw/templates/side_allocations.html:165
+#: draw/templates/side_allocations.html:163
 msgid "There are no debating teams available to assign in this round right now."
 msgstr "V tomto kole momentálne nie sú dostupné žiadne debatujúce tímy na priradenie."
 
-#: draw/templates/side_allocations.html:165
-#: draw/templates/side_allocations.html:222
+#: draw/templates/side_allocations.html:163 draw/templates/side_allocations.html:220
 msgid "There are no preliminary rounds to edit yet."
 msgstr "Zatiaľ nie sú žiadne základné kolá na úpravu."
 
-#: draw/templates/side_allocations.html:173
+#: draw/templates/side_allocations.html:171
 msgid "Automatic generation"
 msgstr "Automatické generovanie"
 
-#: draw/templates/side_allocations.html:173
+#: draw/templates/side_allocations.html:171
 msgid "Uses all teams available in the target round."
 msgstr "Použije všetky tímy dostupné v cieľovom kole."
 
-#: draw/templates/side_allocations.html:193
+#: draw/templates/side_allocations.html:191
 msgid "Generate allocations"
 msgstr "Generovať priradenia"
 
-#: draw/templates/side_allocations.html:198
+#: draw/templates/side_allocations.html:196
 msgid "Bye Override"
 msgstr "Manuálne určenie bye"
 
-#: draw/templates/side_allocations.html:201
+#: draw/templates/side_allocations.html:199
 msgid "Simulated bye if generated now"
 msgstr "Simulovaný bye pri generovaní teraz"
 
-#: draw/templates/side_allocations.html:203
+#: draw/templates/side_allocations.html:201
 msgid "This preview is informational only. The team remains in the allocation table."
 msgstr "Tento náhľad je iba informatívny. Tím zostáva v tabuľke pridelení."
 
-#: draw/templates/side_allocations.html:206
+#: draw/templates/side_allocations.html:204
 #, python-format
 msgid "Manual override currently set to %(team)s."
 msgstr "Manuálne určenie je momentálne nastavené na %(team)s."
 
-#: draw/templates/side_allocations.html:206
+#: draw/templates/side_allocations.html:204
 msgid "No manual override is set. The tournament's bye setting will be used."
 msgstr "Nie je nastavené žiadne manuálne určenie. Použije sa nastavenie bye turnaja."
 
-#: draw/templates/side_allocations.html:219
+#: draw/templates/side_allocations.html:217
 msgid "Save bye override"
 msgstr "Uložiť manuálne určenie bye"
 
-#: draw/templates/side_allocations.html:220
+#: draw/templates/side_allocations.html:218
 msgid "Choose Automatic to keep using the tournament's configured bye selection method for this round."
 msgstr "Zvoľ Automatické, aby sa pre toto kolo naďalej používala metóda výberu bye nastavená v turnaji."
 
-#: draw/templates/side_allocations.html:230
+#: draw/templates/side_allocations.html:228
 msgid "Current overview"
 msgstr "Aktuálny prehľad"
 
-#: draw/templates/side_allocations.html:230
+#: draw/templates/side_allocations.html:228
 msgid "Drawn rounds show recorded sides. Edit the selected undrawn round directly below."
 msgstr "Pri kolách s vytvoreným pairingom sa zobrazujú zaznamenané strany. Vybrané kolo bez pairingu môžeš upraviť priamo nižšie."
 
-#: draw/templates/side_allocations.html:235
+#: draw/templates/side_allocations.html:233
 msgid "Saved team side allocations by round"
 msgstr "Uložené pridelenia strán tímov podľa kola"
 
-#: draw/templates/side_allocations.html:244
+#: draw/templates/side_allocations.html:242
 #, python-format
 msgid "Side for %(team)s in %(round)s"
 msgstr "Strana tímu %(team)s v kole %(round)s"
 
-#: draw/templates/side_allocations.html:246
+#: draw/templates/side_allocations.html:244
 msgid "Unallocated"
 msgstr "Nepriradené"
 
-#: draw/templates/side_allocations.html:254
+#: draw/templates/side_allocations.html:252
 msgid "There are no teams to display yet."
 msgstr "Zatiaľ nie sú žiadne tímy na zobrazenie."
 
-#: draw/templates/side_allocations.html:260
+#: draw/templates/side_allocations.html:258
 msgid "Matrix changes save immediately. Manual editor changes are saved with Save manual allocations."
 msgstr "Zmeny v matici sa ukladajú okamžite. Zmeny v ručnom editore uložíš tlačidlom Uložiť manuálne priradenia."
 
-#: draw/templates/side_allocations.html:266
+#: draw/templates/side_allocations.html:264
 msgid "Use this page to save explicit side allocations for preliminary rounds. Automatic generation and manual editing use all teams marked available for the selected round."
 msgstr "Na tejto stránke môžeš uložiť konkrétne pridelenia strán pre základné kolá. Automatické generovanie aj ručné úpravy používajú všetky tímy označené ako dostupné vo vybranom kole."
 
-#: draw/templates/side_allocations.html:267
+#: draw/templates/side_allocations.html:265
 msgid "If a round has no saved allocations, Tabbycat will pair the draw first and then assign sides afterwards."
 msgstr "Ak kolo nemá uložené pridelenia, Tabbycat najprv vytvorí dvojice a potom pridelí strany."
 
@@ -1664,30 +1657,30 @@ msgstr "Použiť pre všetky tímy"
 msgid "No finished rounds yet to copy from."
 msgstr "Zatiaľ nie sú ukončené kolá, z ktorých by sa dalo kopírovať."
 
-#: draw/views.py:80 draw/views.py:507
+#: draw/views.py:81 draw/views.py:508
 msgid "No debates in this round"
 msgstr "V tomto kole nie sú žiadne debaty"
 
-#: draw/views.py:88
+#: draw/views.py:89
 #, python-format
 msgid "Draw for %(round)s"
 msgstr "Pairing pre %(round)s"
 
-#: draw/views.py:90
+#: draw/views.py:91
 msgid "Draws for Current Rounds"
 msgstr "Pairingy pre aktuálne kolá"
 
-#: draw/views.py:94
+#: draw/views.py:95
 #, python-format
 msgid "debates start at %(time)s (in %(time_zone)s)"
 msgstr "debaty začínajú o %(time)s (v %(time_zone)s)"
 
-#: draw/views.py:98
+#: draw/views.py:99
 #, python-format
 msgid "start times in time zone: %(time_zone)s"
 msgstr "časy začiatku v časovom pásme: %(time_zone)s"
 
-#: draw/views.py:137
+#: draw/views.py:138
 #, python-format
 msgid "debate starts at %(time)s"
 msgid_plural "debates start at %(time)s"
@@ -1696,122 +1689,126 @@ msgstr[1] "debaty začínajú o %(time)s"
 msgstr[2] "debaty začínajú o %(time)s"
 msgstr[3] "debaty začínajú o %(time)s"
 
-#: draw/views.py:184
+#: draw/views.py:185
 msgid "The draw for this round hasn't been released."
 msgstr "Pairing pre toto kolo ešte nebol zverejnený."
 
-#: draw/views.py:386
+#: draw/views.py:387
 msgid "Adjudicator Assignments"
 msgstr "Priradenia rozhodcov"
 
-#: draw/views.py:394 draw/views.py:444
+#: draw/views.py:395 draw/views.py:445
 msgid "round name"
 msgstr "názov kola"
 
-#: draw/views.py:395 draw/views.py:445
+#: draw/views.py:396 draw/views.py:446
 msgid "assigned venue name"
 msgstr "názov pridelenej miestnosti"
 
-#: draw/views.py:396
+#: draw/views.py:397
 msgid "all adjudicators in the panel with positions"
 msgstr "všetci rozhodcovia v paneli s pozíciami"
 
-#: draw/views.py:397 draw/views.py:447
+#: draw/views.py:398 draw/views.py:448
 msgid "team matchup in the debate"
 msgstr "dvojica tímov v debate"
 
-#: draw/views.py:398
+#: draw/views.py:399
 msgid "recipient adjudicator's position"
 msgstr "pozícia rozhodcu príjemcu"
 
-#: draw/views.py:399
+#: draw/views.py:400
 msgid "link to the recipient's private URL"
 msgstr "súkromný odkaz príjemcu"
 
-#: draw/views.py:416
+#: draw/views.py:417
 msgid "Position"
 msgstr "Pozícia"
 
-#: draw/views.py:436
+#: draw/views.py:437
 msgid "Team Pairings"
 msgstr "Pairingy tímov"
 
-#: draw/views.py:446
+#: draw/views.py:447
 msgid "adjudicator panel for the debate"
 msgstr "rozhodcovský panel debaty"
 
-#: draw/views.py:448
+#: draw/views.py:449
 msgid "recipient team name"
 msgstr "názov tímu príjemcu"
 
-#: draw/views.py:449
+#: draw/views.py:450
 msgid "recipient team side"
 msgstr "strana tímu príjemcu"
 
-#: draw/views.py:469
+#: draw/views.py:470
 msgid "No Draw"
 msgstr "Žiadny pairing"
 
-#: draw/views.py:471
+#: draw/views.py:472
 msgid "Draft Draw"
 msgstr "Návrh pairingu"
 
 #. Translators: e.g. "Affirmative: Break rank"
-#: draw/views.py:579
+#: draw/views.py:580
 #, python-format
 msgid "%(side)s: Break rank"
 msgstr "%(side)s: poradie postupu"
 
 #. Translators: "BR" stands for "Break rank"
-#: draw/views.py:584
+#: draw/views.py:585
 msgid "BR"
 msgstr "PP"
 
-#: draw/views.py:609
+#: draw/views.py:610
 msgid "Draw with Details"
 msgstr "Pairing s detailmi"
 
-#: draw/views.py:617
+#: draw/views.py:618
 msgid "Position Balance Report"
 msgstr "Report rovnováhy pozícií"
 
-#: draw/views.py:628
+#: draw/views.py:629
 #, python-format
 msgid "Rényi entropy of order %(order)s"
 msgstr "Rényiho entropia rádu %(order)s"
 
 #. Translators: This is appended to the string "Rényi entropy of order 1.0"
-#: draw/views.py:631
+#: draw/views.py:632
 msgid " (<i>i.e.</i>, Shannon entropy)"
 msgstr " (<i>t.j.</i>, Shannonova entropia)"
 
-#: draw/views.py:667
+#: draw/views.py:668
 msgid "Teams with position imbalances"
 msgstr "Tímy s nevyváženými pozíciami"
 
-#: draw/views.py:668
+#: draw/views.py:669
 msgid "No teams with position imbalances! Hooray!"
 msgstr "Žiadne tímy s nevyváženými pozíciami! Skvelé!"
 
-#: draw/views.py:671
+#: draw/views.py:672
 msgid "Annotated draw"
 msgstr "Anotovaný pairing"
 
-#: draw/views.py:708
+#: draw/views.py:709
 #, python-format
 msgid "Could not create draw for %(round)s, there is already a draw!"
 msgstr "Nepodarilo sa vytvoriť pairing pre %(round)s, pairing už existuje!"
 
-#: draw/views.py:718
+#: draw/views.py:719
 #, python-format
-msgid ""
-"<p>The draw could not be created, for the following reason: <em>%(message)s</em></p>\n"
-"<p>Please fix this issue before attempting to create the draw.</p>"
-msgstr ""
-"<p>Pairing sa nepodarilo vytvoriť z nasledujúceho dôvodu: <em>%(message)s</em></p>\n"
-"<p>Pred pokusom o vytvorenie pairingu oprav tento problém.</p>"
+msgid "<p>The draw could not be created, for the following reason: <em>%(message)s</em></p>"
+msgstr "<p>Pairing sa nepodarilo vytvoriť z nasledujúceho dôvodu: <em>%(message)s</em></p>"
 
-#: draw/views.py:726
+#: draw/views.py:725
+msgid "<p>Review the <a href=\"{}\">draw rules</a> before trying again.</p>"
+msgstr "<p>Pred ďalším pokusom skontroluj <a href=\"{}\">pravidlá pairingu</a>.</p>"
+
+#: draw/views.py:729
+msgid "<p>Please fix this issue before attempting to create the draw.</p>"
+msgstr "<p>Pred pokusom o vytvorenie pairingu oprav tento problém.</p>"
+
+#: draw/views.py:735
 #, python-format
 msgid ""
 "<p>The draw could not be created, because the following error occurred: <em>%(message)s</em></p>\n"
@@ -1820,65 +1817,57 @@ msgstr ""
 "<p>Pairing sa nepodarilo vytvoriť, pretože nastala nasledujúca chyba: <em>%(message)s</em></p>\n"
 "<p>Ak tento problém pretrváva a nevieš, ako ho vyriešiť, kontaktuj vývojárov.</p>"
 
-#: draw/views.py:735
+#: draw/views.py:744
 #, python-format
 msgid ""
 "<p>The team standings could not be generated, because the following error occurred: <em>%(message)s</em></p>\n"
 "<p>Because generating the draw uses the current team standings, this prevents the draw from being generated.</p>"
 msgstr ""
-"<p>Poradie tímov sa nepodarilo vygenerovať, pretože nastala nasledujúca chyba: <em>%(message)s</em></p>\n<p>Keďže pairing sa generuje podľa aktuálneho poradia tímov, nie je ho možné vygenerovať.</p>"
+"<p>Poradie tímov sa nepodarilo vygenerovať, pretože nastala nasledujúca chyba: <em>%(message)s</em></p>\n"
+"<p>Keďže pairing sa generuje podľa aktuálneho poradia tímov, nie je ho možné vygenerovať.</p>"
 
-#: draw/views.py:746
+#: draw/views.py:755
 msgid "The draw could not be created, because another user was also creating a draw."
 msgstr "Pairing sa nepodarilo vytvoriť, pretože iný používateľ tiež práve vytvára pairing."
 
-#: draw/views.py:754
+#: draw/views.py:763
 msgid "Rooms were not auto-allocated because there are one or more adjudicator room constraints. You should run room allocations after allocating adjudicators."
 msgstr "Miestnosti neboli automaticky priradené, pretože existuje jedno alebo viac obmedzení miestností pre rozhodcov. Priradenie miestností by si mal/a spustiť po priradení rozhodcov."
 
-#: draw/views.py:768
+#: draw/views.py:777
 msgid "There is no draw."
 msgstr "Neexistuje žiadny pairing."
 
-#: draw/views.py:770
+#: draw/views.py:779
 msgid "The draw had already been confirmed."
 msgstr "Pairing už bol potvrdený."
 
-#: draw/views.py:814
+#: draw/views.py:822
 msgid "Overwrote preformed panels with current panels."
 msgstr "Predpripravené panely boli prepísané aktuálnymi panelmi."
 
-#: draw/views.py:817
+#: draw/views.py:825
 msgid "Deleted the draw. You can now recreate it as normal."
 msgstr "Pairing bol vymazaný. Teraz ho môžeš znovu vytvoriť štandardným spôsobom."
 
-#: draw/views.py:832 draw/views.py:906
+#: draw/views.py:840 draw/views.py:918
 msgid "The draw has already been released."
 msgstr "Pairing už bol zverejnený."
 
-#: draw/views.py:834 draw/views.py:908
+#: draw/views.py:842 draw/views.py:920
 msgid "The draw must be confirmed before being released."
 msgstr "Pred zverejnením musí byť pairing potvrdený."
 
-#: draw/views.py:847
+#: draw/views.py:852
 msgid "Released the draw."
 msgstr "Pairing bol zverejnený."
 
-#: draw/views.py:855
+#: draw/views.py:860
 #, python-format
 msgid "%(tournament)s - %(round)s"
 msgstr "%(tournament)s – %(round)s"
 
-#: draw/views.py:866
-#, python-format
-msgid "You are the %(type)s in %(venue)s, adjudicating %(matchup)s"
-msgid_plural "You are a %(type)s in %(venue)s, adjudicating %(matchup)s"
-msgstr[0] "Si %(type)s v %(venue)s: %(matchup)s"
-msgstr[1] "Si %(type)s v %(venue)s: %(matchup)s"
-msgstr[2] "Si %(type)s v %(venue)s: %(matchup)s"
-msgstr[3] "Si %(type)s v %(venue)s: %(matchup)s"
-
-#: draw/views.py
+#: draw/views.py:870
 #, python-format
 msgid "You are the %(type)s, room to be announced: %(matchup)s"
 msgid_plural "You are a %(type)s, room to be announced: %(matchup)s"
@@ -1887,37 +1876,59 @@ msgstr[1] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
 msgstr[2] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
 msgstr[3] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
 
-#: draw/views.py:871 draw/views.py:888
-msgid "Room TBA"
-msgstr "Miestnosť bude oznámená"
+#: draw/views.py:875
+#, python-format
+msgid "You are the %(type)s in %(venue)s, adjudicating %(matchup)s"
+msgid_plural "You are a %(type)s in %(venue)s, adjudicating %(matchup)s"
+msgstr[0] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[1] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[2] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[3] "Si %(type)s v %(venue)s: %(matchup)s"
 
-#: draw/views.py:886
+#: draw/views.py:898
 #, python-format
 msgid "You are the %(type)s in %(venue)s, with %(matchup)s"
 msgstr "Si %(type)s v %(venue)s, s %(matchup)s"
 
-#: draw/views.py:915
+#: draw/views.py:900
+msgid "Room TBA"
+msgstr "Miestnosť bude oznámená"
+
+#: draw/views.py:927
 msgid "Released the draw (teams only)."
 msgstr "Pairing bol zverejnený (len tímy)."
 
-#: draw/views.py:926
+#: draw/views.py:938
 msgid "The draw had been unreleased."
 msgstr "Zverejnenie pairingu bolo zrušené."
 
-#: draw/views.py:932
+#: draw/views.py:944
 msgid "Unreleased the draw."
 msgstr "Zverejnenie pairingu bolo zrušené."
 
-#: draw/views.py:946
+#: draw/views.py:955
+msgid "Sides were already confirmed in all debates."
+msgstr "Strany už boli potvrdené vo všetkých debatách."
+
+#: draw/views.py:960
+#, python-format
+msgid "Confirmed sides in %(count)d debate."
+msgid_plural "Confirmed sides in %(count)d debates."
+msgstr[0] "Strany boli potvrdené v %(count)d debate."
+msgstr[1] "Strany boli potvrdené v %(count)d debatách."
+msgstr[2] "Strany boli potvrdené v %(count)d debatách."
+msgstr[3] "Strany boli potvrdené v %(count)d debatách."
+
+#: draw/views.py:977
 #, python-format
 msgid "Sorry, \"%(input)s\" isn't a valid time. It must be in 24-hour format, with a colon, for example: \"13:57\"."
 msgstr "Ľutujem, \"%(input)s\" nie je platný čas. Musí byť v 24-hodinovom formáte s dvojbodkou, napríklad: \"13:57\"."
 
-#: draw/views.py:965 draw/views.py:994
+#: draw/views.py:996 draw/views.py:1025
 msgid "Side Pre-Allocations"
 msgstr "Predpriradenia strán"
 
-#: draw/views.py:1191
+#: draw/views.py:1222
 #, python-format
 msgid "%(count)d active team is unassigned."
 msgid_plural "%(count)d active teams are unassigned."
@@ -1926,7 +1937,7 @@ msgstr[1] "%(count)d aktívne tímy sú nepriradené."
 msgstr[2] "%(count)d aktívneho tímu je nepriradených."
 msgstr[3] "%(count)d aktívnych tímov je nepriradených."
 
-#: draw/views.py:1197
+#: draw/views.py:1228
 #, python-format
 msgid "%(count)d saved allocation belongs to a team that is currently unavailable."
 msgid_plural "%(count)d saved allocations belong to teams that are currently unavailable."
@@ -1935,88 +1946,88 @@ msgstr[1] "%(count)d uložené priradenia patria tímom, ktoré sú momentálne 
 msgstr[2] "%(count)d uloženého priradenia patrí tímom, ktoré sú momentálne nedostupné."
 msgstr[3] "%(count)d uložených priradení patrí tímom, ktoré sú momentálne nedostupné."
 
-#: draw/views.py:1204
+#: draw/views.py:1235
 #, python-format
 msgid "Current split is %(left)s %(left_count)d / %(right)s %(right_count)d, which doesn't match a valid split for the active teams in this round."
 msgstr "Aktuálne rozdelenie je %(left)s %(left_count)d / %(right)s %(right_count)d, čo nezodpovedá platnému rozdeleniu pre aktívne tímy v tomto kole."
 
-#: draw/views.py:1234
+#: draw/views.py:1265
 #, python-format
 msgid "Random side allocations generated for %(round)s."
 msgstr "Pre %(round)s boli vygenerované náhodné priradenia strán."
 
-#: draw/views.py:1238
+#: draw/views.py:1269
 #, python-format
 msgid "Side allocations for %(target)s were copied as the opposite of %(source)s."
 msgstr "Priradenia strán pre %(target)s boli nastavené opačne ako v %(source)s."
 
-#: draw/views.py:1251
+#: draw/views.py:1282
 #, python-format
 msgid "All teams set to affirmation for %(round)s."
 msgstr "Všetky tímy boli pre %(round)s nastavené na afirmáciu."
 
-#: draw/views.py:1254
+#: draw/views.py:1285
 #, python-format
 msgid "All teams set to negation for %(round)s."
 msgstr "Všetky tímy boli pre %(round)s nastavené na negáciu."
 
-#: draw/views.py:1257
+#: draw/views.py:1288
 #, python-format
 msgid "Cleared saved side allocations for %(round)s. This round will pair first and assign sides afterwards."
 msgstr "Uložené priradenia strán pre %(round)s boli vymazané. Toto kolo sa najprv spáruje a strany budú priradené potom."
 
-#: draw/views.py:1281
+#: draw/views.py:1312
 #, python-format
 msgid "Cleared the bye override for %(round)s. The tournament setting will be used."
 msgstr "Manuálne určenie bye pre %(round)s bolo vymazané. Použije sa nastavenie turnaja."
 
-#: draw/views.py:1283
+#: draw/views.py:1314
 #, python-format
 msgid "Set %(team)s as the manual bye override for %(round)s."
 msgstr "Tím %(team)s bol manuálne určený na bye pre %(round)s."
 
-#: draw/views.py:1303
+#: draw/views.py:1334
 #, python-format
 msgid "Saved side allocations for %(round)s."
 msgstr "Priradenia strán pre %(round)s boli uložené."
 
-#: draw/views.py:1308
+#: draw/views.py:1339
 msgid "Unrecognized side allocation action."
 msgstr "Nerozpoznaná akcia priradenia strán."
 
-#: draw/views.py:1334
+#: draw/views.py:1365
 msgid "Invalid team or round."
 msgstr "Neplatný tím alebo kolo."
 
-#: draw/views.py:1337
+#: draw/views.py:1368
 msgid "Can't change a side pre-allocation once the draw for that round has been generated."
 msgstr "Predbežné priradenie strany nemožno zmeniť po vytvorení pairingu daného kola."
 
-#: draw/views.py:1345
+#: draw/views.py:1376
 msgid "Invalid side."
 msgstr "Neplatná strana."
 
-#: draw/views.py:1368
+#: draw/views.py:1399
 msgid "Invalid round."
 msgstr "Neplatné kolo."
 
-#: draw/views.py:1372
+#: draw/views.py:1403
 msgid "Choose an earlier source round and a valid copy direction."
 msgstr "Vyber skoršie zdrojové kolo a platný smer kopírovania."
 
-#: draw/views.py:1377
+#: draw/views.py:1408
 msgid "Can't set side pre-allocations for a round whose draw has already been generated."
 msgstr "Predbežné priradenia strán nemožno nastaviť pre kolo, ktoré už má vytvorený pairing."
 
-#: draw/views.py:1381
+#: draw/views.py:1412
 msgid "The source round must be a finished round with a confirmed draw."
 msgstr "Zdrojové kolo musí byť ukončené a mať potvrdený pairing."
 
-#: draw/views.py:1392
+#: draw/views.py:1423
 msgid "Side allocations generated from the opposite sides of the source round."
 msgstr "Priradenia strán boli vygenerované z opačných strán zdrojového kola."
 
-#: draw/views.py:1413
+#: draw/views.py:1444
 #, python-format
 msgid "Set the side pre-allocation for %(applied)d team (skipped %(skipped)d with no result in %(round)s)."
 msgid_plural "Set the side pre-allocation for %(applied)d teams (skipped %(skipped)d with no result in %(round)s)."
@@ -2025,7 +2036,7 @@ msgstr[1] "Predbežné priradenie strany bolo nastavené pre %(applied)d tímy (
 msgstr[2] "Predbežné priradenie strany bolo nastavené pre %(applied)d tímu (preskočených: %(skipped)d bez výsledku v kole %(round)s)."
 msgstr[3] "Predbežné priradenie strany bolo nastavené pre %(applied)d tímov (preskočených: %(skipped)d bez výsledku v kole %(round)s)."
 
-#: draw/views.py:1426
+#: draw/views.py:1457
 msgid "Edit Matchups"
 msgstr "Upraviť zápasy"
 

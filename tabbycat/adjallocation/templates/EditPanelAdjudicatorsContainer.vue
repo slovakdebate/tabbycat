@@ -40,14 +40,14 @@ const adjudicators = useEditEitherAdjudicators({
   allDebatesOrPanels: container.allDebatesOrPanels,
 })
 
-const shardIntro = `Sharding narrows the debates displayed to show only a specific subset of the
-  overall draw`
-const allocateIntro = `Auto-allocate will remove adjudicators from panels and create a new
-  allocation in their place.`
-const prioritiseIntro = `Using auto-prioritise will remove all existing panel priorities and
-  assign new ones.`
-const createPanelsInline = `There are no Preformed Panels for this round. You will need to create
-  some first by using the button in the top-left.`
+const shardIntro = gettext(`Sharding narrows the debates displayed to show only a specific subset of the
+  overall draw`)
+const allocateIntro = gettext(`Auto-allocate will remove adjudicators from panels and create a new
+  allocation in their place.`)
+const prioritiseIntro = gettext(`Using auto-prioritise will remove all existing panel priorities and
+  assign new ones.`)
+const createPanelsInline = gettext(`There are no Preformed Panels for this round. You will need to create
+  some first by using the button in the top-left.`)
 
 const unallocatedComponent = DraggableAdjudicator
 
@@ -146,7 +146,7 @@ const { moveAdjudicator, swapPanels, showShard, showAllocate, showPrioritise } =
         class="text-center lead mx-5 p-5"
       >
         <p class="mx-5 lead mt-2 px-5">
-          {{ gettext(createPanelsInline) }}
+          {{ createPanelsInline }}
         </p>
       </div>
     </template>
@@ -156,14 +156,14 @@ const { moveAdjudicator, swapPanels, showShard, showAllocate, showPrioritise } =
         :context-of-action="'create_preformed_panels'"
         :panels-exist="debatesOrPanelsCount > 0"
       />
-      <modal-for-sharding :intro-text="gettext(shardIntro)" />
+      <modal-for-sharding :intro-text="shardIntro" />
       <modal-for-allocating
-        :intro-text="gettext(allocateIntro)"
+        :intro-text="allocateIntro"
         :for-panels="true"
         :context-of-action="'allocate_panel_adjs'"
       />
       <modal-for-prioritising
-        :intro-text="gettext(prioritiseIntro)"
+        :intro-text="prioritiseIntro"
         :context-of-action="'prioritise_panels'"
       />
     </template>

@@ -19,9 +19,9 @@ const unallocatedHolder = ref(null)
 
 const showUnavailable = ref(false)
 const sorts = reactive({
-  drag: { label: 'Sort By Drag Order', active: true },
-  name: { label: 'Sort By Name', active: false },
-  score: { label: 'Sort By Score', active: false },
+  drag: { label: gettext('Sort By Drag Order'), active: true },
+  name: { label: gettext('Sort By Name'), active: false },
+  score: { label: gettext('Sort By Score'), active: false },
 })
 
 const height = ref(null)
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
             v-for="(value, key) in sorts"
             :class="['pe-2', value.active ? 'fw-bold' : 'hoverable']"
             @click="setSort(key)"
-          >{{ gettext(value.label) }}</span>
+          >{{ value.label }}</span>
         </div>
         <div
           class="vc-resize-handler flex-grow-1 mt-2 text-center"

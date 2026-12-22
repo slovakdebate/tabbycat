@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: availability/apps.py:7 availability/views.py:39
+#: availability/apps.py:7 availability/views.py:43
 msgid "Availability"
 msgstr ""
 
@@ -162,39 +162,51 @@ msgstr ""
 msgid "Request failed"
 msgstr ""
 
-#: availability/templates/base_availability.html:38
-msgid "Select All"
+#: availability/templates/availability_matrix.html:10
+msgid "Check a box to mark a participant as available for that round."
 msgstr ""
 
-#: availability/templates/base_availability.html:39
-msgid "Select None"
+#: availability/templates/availability_matrix.html:12
+msgid "Checked boxes show who is available for each round. You have read-only access."
 msgstr ""
 
-#: availability/templates/base_availability.html:40
-msgid "Check-Ins"
-msgstr ""
-
-#: availability/templates/base_availability.html:41
-msgid "Check In All Breaking"
-msgstr ""
-
-#: availability/templates/base_availability.html:42
-msgid "Copy from Previous"
+#: availability/templates/availability_subnav.html:3
+msgid "Availabilities"
 msgstr ""
 
 #: availability/templates/base_availability.html:43
+msgid "Select All"
+msgstr ""
+
+#: availability/templates/base_availability.html:44
+msgid "Select None"
+msgstr ""
+
+#: availability/templates/base_availability.html:45
+msgid "Check-Ins"
+msgstr ""
+
+#: availability/templates/base_availability.html:46
+msgid "Check In All Breaking"
+msgstr ""
+
+#: availability/templates/base_availability.html:47
+msgid "Copy from Previous"
+msgstr ""
+
+#: availability/templates/base_availability.html:48
 msgid "Save Selected"
 msgstr ""
 
-#: availability/templates/checkin_progress.html:7
+#: availability/templates/checkin_progress.html:7 availability/utils.py:16
 msgid "Teams"
 msgstr ""
 
-#: availability/templates/checkin_progress.html:8
+#: availability/templates/checkin_progress.html:8 availability/utils.py:15
 msgid "Adjudicators"
 msgstr ""
 
-#: availability/templates/checkin_progress.html:9
+#: availability/templates/checkin_progress.html:9 availability/utils.py:17
 msgid "Rooms"
 msgstr ""
 
@@ -320,11 +332,11 @@ msgstr[1] ""
 msgid "Edit room availability"
 msgstr ""
 
-#: availability/views.py:110
+#: availability/views.py:114
 msgid "no teams are debating"
 msgstr ""
 
-#: availability/views.py:119
+#: availability/views.py:123
 #, python-format
 msgid "%(nteams)d breaking team is debating this round"
 msgid_plural "%(nteams)d breaking teams are debating this round"
@@ -332,7 +344,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: nteams in this string can only be 0 or 1
-#: availability/views.py:126
+#: availability/views.py:130
 #, python-format
 msgid "%(nteams)d breaking team — no debates can happen"
 msgid_plural "%(nteams)d breaking teams — no debates can happen"
@@ -340,7 +352,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: ndebating in this string is always at least 2
-#: availability/views.py:134
+#: availability/views.py:138
 #, python-format
 msgid "%(ndebating)d breaking team is debating this round"
 msgid_plural "%(ndebating)d breaking teams are debating this round"
@@ -350,7 +362,7 @@ msgstr[1] ""
 #. Translators: This gets appended to the previous string (the one with
 #. ndebating in it) if (and only if) nbypassing is greater than 0.
 #. "It" refers to this round.
-#: availability/views.py:142
+#: availability/views.py:146
 #, python-format
 msgid "; %(nbypassing)d team is bypassing it"
 msgid_plural "; %(nbypassing)d teams are bypassing it"
@@ -358,91 +370,122 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: nadvancing in this string is always at least 2
-#: availability/views.py:161
+#: availability/views.py:165
 #, python-format
 msgid "%(nadvancing)s advancing team is debating this round"
 msgid_plural "%(nadvancing)s advancing teams are debating this round"
 msgstr[0] ""
 msgstr[1] ""
 
-#: availability/views.py:201
+#: availability/views.py:216
 msgid "Active Now"
 msgstr ""
 
-#: availability/views.py:212
+#: availability/views.py:227
 #, python-format
 msgid "Active in %(prev_round)s"
 msgstr ""
 
-#: availability/views.py:218
+#: availability/views.py:233
 msgid "Checked-In"
 msgstr ""
 
-#: availability/views.py:233
+#: availability/views.py:248
 msgid "Team Availability"
 msgstr ""
 
-#: availability/views.py:256
+#: availability/views.py:277
 msgid "Adjudicator Availability"
 msgstr ""
 
-#: availability/views.py:279
-msgid "Room Availability"
+#: availability/views.py:300
+msgid "Score"
 msgstr ""
 
-#: availability/views.py:294
-msgid "Display Name (for the draw)"
+#: availability/views.py:301
+msgid "Score used by the auto-allocator this round (base score weighted with feedback)"
 msgstr ""
 
-#: availability/views.py:297
-msgid "Room"
-msgstr ""
-
-#: availability/views.py:298
-msgid "Categories"
-msgstr ""
-
-#: availability/views.py:299
-msgid "Priority"
-msgstr ""
-
-#: availability/views.py:320
-msgid "Failed to update some or all availabilities due to an integrityerror. You should retry this action or make individual updates."
-msgstr ""
-
-#: availability/views.py:328
-msgid "Checked in all teams, adjudicators and rooms."
-msgstr ""
-
-#: availability/views.py:335
-msgid "Checked in all breaking adjudicators."
-msgstr ""
-
-#: availability/views.py:343
-msgid "Checked in all teams, adjudicators and rooms from previous round."
-msgstr ""
-
-#: availability/views.py
+#: availability/views.py:314
 msgid "Trainee: marked as always trainee"
 msgstr ""
 
-#: availability/views.py
+#: availability/views.py:316
 #, python-format
 msgid "Trainee: score %(score).1f is below the minimum voting score of %(min)s"
 msgstr ""
 
-#: availability/views.py
+#: availability/views.py:321
+msgctxt "trainee icon"
+msgid "Ⓣ"
+msgstr ""
+
+#: availability/views.py:326
 msgid "Trainee"
 msgstr ""
 
-#: availability/views.py
+#: availability/views.py:327
 msgid "Below the minimum score to vote, or marked as always trainee"
 msgstr ""
 
-#: availability/views.py
-msgid "Score"
+#: availability/views.py:339
+msgid "Room Availability"
 msgstr ""
 
-#: availability/views.py
-msgid "Score used by the auto-allocator this round (base score weighted with feedback)"
+#: availability/views.py:354
+msgid "Display Name (for the draw)"
+msgstr ""
+
+#: availability/views.py:357 availability/views.py:456
+msgid "Room"
+msgstr ""
+
+#: availability/views.py:358
+msgid "Categories"
+msgstr ""
+
+#: availability/views.py:359
+msgid "Priority"
+msgstr ""
+
+#: availability/views.py:420
+#, python-format
+msgid "%(participant)s available in %(round)s"
+msgstr ""
+
+#: availability/views.py:427
+msgid "Team Availabilities"
+msgstr ""
+
+#: availability/views.py:436
+msgid "Adjudicator Availabilities"
+msgstr ""
+
+#: availability/views.py:448
+msgid "Room Availabilities"
+msgstr ""
+
+#: availability/views.py:474
+msgid "Failed to update some or all availabilities due to an integrityerror. You should retry this action or make individual updates."
+msgstr ""
+
+#: availability/views.py:482
+msgid "Checked in all teams, adjudicators and rooms."
+msgstr ""
+
+#: availability/views.py:489
+msgid "Checked in all breaking adjudicators."
+msgstr ""
+
+#: availability/views.py:497
+msgid "Checked in all teams, adjudicators and rooms from previous round."
+msgstr ""
+
+#: availability/views.py:527 availability/views.py:529
+#: availability/views.py:557
+msgid "Invalid availability update."
+msgstr ""
+
+#: availability/views.py:561 availability/views.py:566
+msgid "Invalid participant ID."
 msgstr ""

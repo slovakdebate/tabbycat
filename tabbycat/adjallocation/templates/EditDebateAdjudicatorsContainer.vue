@@ -38,11 +38,11 @@ const adjudicators = useEditEitherAdjudicators({
   allDebatesOrPanels: container.allDebatesOrPanels,
 })
 
-const intro = `Sharding narrows the panels displayed to show only a specific subset of all
-  panels available.`
-const prioritiseIntro = `Using auto-prioritise will remove all existing debate priorities and assign
-  new ones.`
-const noDebatesInline = 'There are no debates created for this round.'
+const intro = gettext(`Sharding narrows the panels displayed to show only a specific subset of all
+  panels available.`)
+const prioritiseIntro = gettext(`Using auto-prioritise will remove all existing debate priorities and assign
+  new ones.`)
+const noDebatesInline = gettext('There are no debates created for this round.')
 
 const unallocatedComponent = DraggableAdjudicator
 const allowRepeatAdjudicators = computed(() => props.initialData?.extra?.repeatAdjudicatorAllocation ?? false)
@@ -173,13 +173,13 @@ const { moveAdjudicator, swapPanels, showShard, showAllocate, showPrioritise } =
         class="text-center lead mx-5 p-5"
       >
         <p class="mx-5 lead mt-2 px-5">
-          {{ gettext(noDebatesInline) }}
+          {{ noDebatesInline }}
         </p>
       </div>
     </template>
 
     <template #modals>
-      <modal-for-sharding :intro-text="gettext(intro)" />
+      <modal-for-sharding :intro-text="intro" />
       <modal-for-allocating
         :intro-text="
           gettext(`Auto-allocate will remove adjudicators from all debates
@@ -188,7 +188,7 @@ const { moveAdjudicator, swapPanels, showShard, showAllocate, showPrioritise } =
         :context-of-action="'allocate_debate_adjs'"
       />
       <modal-for-prioritising
-        :intro-text="gettext(prioritiseIntro)"
+        :intro-text="prioritiseIntro"
         :context-of-action="'prioritise_debates'"
       />
     </template>

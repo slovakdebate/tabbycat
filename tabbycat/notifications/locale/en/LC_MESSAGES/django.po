@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2019-07-11 23:49\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: English\n"
@@ -18,6 +18,10 @@ msgstr ""
 
 #: notifications/apps.py:7
 msgid "Notifications"
+msgstr ""
+
+#: notifications/compass_views.py:43
+msgid "Invalid device."
 msgstr ""
 
 #: notifications/forms.py:14
@@ -46,212 +50,212 @@ msgstr ""
 msgid "The {{ URL }} variable must be unlinked for it to work"
 msgstr ""
 
-#: notifications/models.py:13 notifications/models.py:28
+#: notifications/models.py:16 notifications/models.py:31
 msgid "email"
 msgstr ""
 
-#: notifications/models.py:14
+#: notifications/models.py:17
 msgid "SMS"
 msgstr ""
 
-#: notifications/models.py:23
+#: notifications/models.py:26
 msgid "recipient"
 msgstr ""
 
-#: notifications/models.py:25
+#: notifications/models.py:28
 msgid "method"
 msgstr ""
 
-#: notifications/models.py:30 notifications/models.py:114
+#: notifications/models.py:33 notifications/models.py:117
 msgid "context"
 msgstr ""
 
-#: notifications/models.py:33
+#: notifications/models.py:36
 msgid "notification"
 msgstr ""
 
-#: notifications/models.py:35 notifications/models.py:67
-#: notifications/models.py:110
+#: notifications/models.py:38 notifications/models.py:70
+#: notifications/models.py:113
 msgid "timestamp"
 msgstr ""
 
-#: notifications/models.py:38
+#: notifications/models.py:41
 msgid "sent message"
 msgstr ""
 
-#: notifications/models.py:39
+#: notifications/models.py:42
 msgid "sent messages"
 msgstr ""
 
-#: notifications/models.py:48
+#: notifications/models.py:51
 msgid "team points"
 msgstr ""
 
-#: notifications/models.py:49
+#: notifications/models.py:52
 msgid "ballot confirmed"
 msgstr ""
 
-#: notifications/models.py:50
+#: notifications/models.py:53
 msgid "feedback URL"
 msgstr ""
 
-#: notifications/models.py:51
+#: notifications/models.py:54
 msgid "ballot URL"
 msgstr ""
 
-#: notifications/models.py:52
+#: notifications/models.py:55
 msgid "landing page URL"
 msgstr ""
 
-#: notifications/models.py:53
+#: notifications/models.py:56
 msgid "adjudicator draw released"
 msgstr ""
 
-#: notifications/models.py:54
+#: notifications/models.py:57
 msgid "team registration"
 msgstr ""
 
-#: notifications/models.py:55
+#: notifications/models.py:58
 msgid "adjudicator registration"
 msgstr ""
 
-#: notifications/models.py:56
+#: notifications/models.py:59
 msgid "motion(s) released"
 msgstr ""
 
-#: notifications/models.py:57
+#: notifications/models.py:60
 msgid "team draw released"
 msgstr ""
 
-#: notifications/models.py:58
+#: notifications/models.py:61
 msgid "institution registration"
 msgstr ""
 
-#: notifications/models.py:59
+#: notifications/models.py:62
 msgid "participant slots allocated"
 msgstr ""
 
-#: notifications/models.py:60
+#: notifications/models.py:63
 msgid "user invitation"
 msgstr ""
 
-#: notifications/models.py:61
+#: notifications/models.py:64
 msgid "custom institution message"
 msgstr ""
 
-#: notifications/models.py:62
+#: notifications/models.py:65
 msgid "custom message"
 msgstr ""
 
-#: notifications/models.py:65 notifications/models.py:112
+#: notifications/models.py:68 notifications/models.py:115
 msgid "event"
 msgstr ""
 
-#: notifications/models.py:70 notifications/models.py:148
+#: notifications/models.py:73 notifications/models.py:151
 msgid "tournament"
 msgstr ""
 
-#: notifications/models.py:72
+#: notifications/models.py:75
 msgid "round"
 msgstr ""
 
-#: notifications/models.py:75
+#: notifications/models.py:78
 msgid "subject template"
 msgstr ""
 
-#: notifications/models.py:77
+#: notifications/models.py:80
 msgid "body template"
 msgstr ""
 
-#: notifications/models.py:80
+#: notifications/models.py:83
 msgid "bulk notification"
 msgstr ""
 
-#: notifications/models.py:81
+#: notifications/models.py:84
 msgid "bulk notifications"
 msgstr ""
 
-#: notifications/models.py:94
+#: notifications/models.py:97
 msgid "Processed"
 msgstr ""
 
-#: notifications/models.py:95
+#: notifications/models.py:98
 msgid "Dropped"
 msgstr ""
 
-#: notifications/models.py:96
+#: notifications/models.py:99
 msgid "Deferred"
 msgstr ""
 
-#: notifications/models.py:97
+#: notifications/models.py:100
 msgid "Delivered"
 msgstr ""
 
-#: notifications/models.py:98
+#: notifications/models.py:101
 msgid "Bounced"
 msgstr ""
 
-#: notifications/models.py:99
+#: notifications/models.py:102
 msgid "Opened"
 msgstr ""
 
-#: notifications/models.py:100
+#: notifications/models.py:103
 msgid "Clicked"
 msgstr ""
 
-#: notifications/models.py:101
+#: notifications/models.py:104
 msgid "Unsubscribed"
 msgstr ""
 
-#: notifications/models.py:102
+#: notifications/models.py:105
 msgid "Marked as spam"
 msgstr ""
 
-#: notifications/models.py:103
+#: notifications/models.py:106
 msgid "Unsubscribed from group"
 msgstr ""
 
-#: notifications/models.py:104
+#: notifications/models.py:107
 msgid "Resubscribed to group"
 msgstr ""
 
-#: notifications/models.py:105
+#: notifications/models.py:108
 msgid "Failed to send"
 msgstr ""
 
-#: notifications/models.py:108
+#: notifications/models.py:111
 msgid "email message"
 msgstr ""
 
-#: notifications/models.py:117
+#: notifications/models.py:120
 msgid "email status"
 msgstr ""
 
-#: notifications/models.py:118
+#: notifications/models.py:121
 msgid "email statuses"
 msgstr ""
 
-#: notifications/models.py:137
+#: notifications/models.py:140
 msgid "participant"
 msgstr ""
 
-#: notifications/models.py:138
+#: notifications/models.py:141
 msgid "The participant (adjudicator or speaker) who owns this device"
 msgstr ""
 
-#: notifications/models.py:144
+#: notifications/models.py:147
 msgid "language"
 msgstr ""
 
-#: notifications/models.py:145
+#: notifications/models.py:148
 msgid "The language preference of the participant at subscription time"
 msgstr ""
 
-#: notifications/models.py:151
+#: notifications/models.py:154
 msgid "WebPush device"
 msgstr ""
 
-#: notifications/models.py:152
+#: notifications/models.py:155
 msgid "WebPush devices"
 msgstr ""
 
@@ -289,7 +293,7 @@ msgstr ""
 msgid "Emails can be sent by Tabbycat for a variety of purposes. Emails are sent when specific preferences are enabled (i.e. enabling Ballot Receipts) or through actions available on specific pages (i.e. the Draw Display page for matchups; or the Participants page for team registration). This page shows the status of previously-sent emails."
 msgstr ""
 
-#: notifications/templates/notifications_nav.html:5 notifications/views.py:89
+#: notifications/templates/notifications_nav.html:5 notifications/views.py:88
 msgid "Email Statuses"
 msgstr ""
 
@@ -379,21 +383,21 @@ msgstr ""
 msgid ", "
 msgstr ""
 
-#: notifications/views.py:61
+#: notifications/views.py:60
 #, python-format
 msgid "The email (SMTP) server returned an error sending the test email: [SMTP code %(code)d] %(error)s"
 msgstr ""
 
-#: notifications/views.py:65
+#: notifications/views.py:64
 msgid "Hint: If the error is about sender identity verification in SendGrid, and you've already completed the steps in SendGrid, it may be that you need to update the DEFAULT_FROM_EMAIL config var in Heroku to match your verified sender identity."
 msgstr ""
 
-#: notifications/views.py:74
+#: notifications/views.py:73
 #, python-format
 msgid "There was an error sending the test email: %(error)s"
 msgstr ""
 
-#: notifications/views.py:79
+#: notifications/views.py:78
 #, python-format
 msgid "A test email has been sent to %(recipient)s."
 msgstr ""

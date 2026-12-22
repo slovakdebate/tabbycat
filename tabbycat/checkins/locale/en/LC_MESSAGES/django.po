@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,15 +30,15 @@ msgstr ""
 msgid "Check-Ins"
 msgstr ""
 
-#: checkins/consumers.py:45
+#: checkins/consumers.py:37
 msgid "Sent checkin identifier doesn't exist"
 msgstr ""
 
-#: checkins/consumers.py:46 checkins/consumers.py:78
+#: checkins/consumers.py:38 checkins/consumers.py:70
 msgid "Checkins"
 msgstr ""
 
-#: checkins/consumers.py:77
+#: checkins/consumers.py:69
 msgid "No checkin identifiers exist for sent barcodes"
 msgstr ""
 
@@ -143,83 +143,83 @@ msgstr ""
 msgid "To scan an identifier type the number below (it will auto-submit). You can also use a barcode scanner (configured to work as a keyboard) or scan from a webcam or phone camera using the button below."
 msgstr ""
 
-#: checkins/utils.py:61
+#: checkins/utils.py:62
 #, python-format
 msgid "Not checked in (barcode %(barcode)s)"
 msgstr ""
 
-#: checkins/utils.py:65
+#: checkins/utils.py:66
 msgid "Not checked in; no barcode assigned"
 msgstr ""
 
-#: checkins/utils.py:72
+#: checkins/utils.py:73
 #, python-format
 msgid "checked in at %(time)s"
 msgstr ""
 
-#: checkins/utils.py:84
+#: checkins/utils.py:86
 #, python-format
 msgid "%(speaker)s checked in at %(time)s."
 msgstr ""
 
-#: checkins/utils.py:86
+#: checkins/utils.py:88
 #, python-format
 msgid "%(speaker)s is missing."
 msgstr ""
 
-#: checkins/views.py:32
+#: checkins/views.py:29
 msgid "Scan Identifiers"
 msgstr ""
 
-#: checkins/views.py:67
+#: checkins/views.py:73
 msgid "People's Check-In Statuses"
 msgstr ""
 
-#: checkins/views.py:157
+#: checkins/views.py:159
 msgid "Rooms' Check-In Statuses"
 msgstr ""
 
-#: checkins/views.py:208
+#: checkins/views.py:207
 msgid "Make Identifiers"
 msgstr ""
 
-#: checkins/views.py:215
+#: checkins/views.py:214
 msgid "Speakers"
 msgstr ""
 
-#: checkins/views.py:220
+#: checkins/views.py:219
 msgid "Adjudicators"
 msgstr ""
 
-#: checkins/views.py:225
+#: checkins/views.py:224
 msgid "Rooms"
 msgstr ""
 
-#: checkins/views.py:267
+#: checkins/views.py:266
 #, python-format
 msgid "Generated identifiers for %s"
 msgstr ""
 
-#: checkins/views.py:274
+#: checkins/views.py:273
 msgid "Identifiers"
 msgstr ""
 
-#: checkins/views.py:310
+#: checkins/views.py:309
 msgid "Could not check you in as you do not have an identifying code — your tab director may need to make you an identifier."
 msgstr ""
 
-#: checkins/views.py:321
+#: checkins/views.py:320
 msgid "You have revoked your check-in."
 msgstr ""
 
-#: checkins/views.py:323
+#: checkins/views.py:322
 msgid "Whoops! Looks like your check-in was already revoked."
 msgstr ""
 
-#: checkins/views.py:327
+#: checkins/views.py:326
 msgid "Whoops! Looks like you're already checked in."
 msgstr ""
 
-#: checkins/views.py:333
+#: checkins/views.py:332
 msgid "You are now checked in."
 msgstr ""

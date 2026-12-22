@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-27 15:04+0200\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,160 +18,139 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: adjallocation/allocators/base.py:34
-msgid ""
-"There are no available adjudicators. Ensure there are adjudicators who have "
-"been marked as available for this round before auto-allocating."
+msgid "There are no available adjudicators. Ensure there are adjudicators who have been marked as available for this round before auto-allocating."
 msgstr ""
 
-#: adjallocation/allocators/hungarian.py:50
+#: adjallocation/allocators/hungarian.py:55
 #, python-format
-msgid ""
-"%(count)s score is larger than the maximum permitted adjudicator score "
-"(%(score).1f)."
-msgid_plural ""
-"%(count)s scores are larger than the maximum permitted adjudicator score "
-"(%(score).1f)."
+msgid "%(count)s score is larger than the maximum permitted adjudicator score (%(score).1f)."
+msgid_plural "%(count)s scores are larger than the maximum permitted adjudicator score (%(score).1f)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/allocators/hungarian.py:59
+#: adjallocation/allocators/hungarian.py:64
 #, python-format
-msgid ""
-"%(count)s score is smaller than the minimum permitted adjudicator score "
-"(%(score).1f)."
-msgid_plural ""
-"%(count)s scores are smaller than the minimum permitted adjudicator score "
-"(%(score).1f)."
+msgid "%(count)s score is smaller than the minimum permitted adjudicator score (%(score).1f)."
+msgid_plural "%(count)s scores are smaller than the minimum permitted adjudicator score (%(score).1f)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/allocators/hungarian.py:111
-msgid ""
-"There are no adjudicators eligible to be a chair or panellist. Try changing "
-"the \"Minimum feedback score required to be allocated as chair or "
-"panellist\" setting to something lower than at least some adjudicators' "
-"current scores, and try again."
-msgstr ""
-
-#: adjallocation/allocators/hungarian.py:119
-msgid ""
-"There are no debates for this round. Maybe you haven't created a draw yet?"
-msgstr ""
-
-#: adjallocation/allocators/hungarian.py:166
+#: adjallocation/allocators/hungarian.py:184
 #, python-format
-msgid ""
-"There are %(debate_count)s debates but only %(adj_count)s voting "
-"adjudicators."
+msgid "%(count)s trainee was not allocated because no room has an assessor who can assess them: %(names)s"
+msgid_plural "%(count)s trainees were not allocated because no room has an assessor who can assess them: %(names)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: adjallocation/allocators/hungarian.py:193
+msgid "There are no adjudicators eligible to be a chair or panellist. Try changing the \"Minimum feedback score required to be allocated as chair or panellist\" setting to something lower than at least some adjudicators' current scores, and try again."
 msgstr ""
 
-#: adjallocation/allocators/hungarian.py:172
-#, python-format
-msgid ""
-"There are %(panel_debates)s panel debates but only %(panellists)s available "
-"panellists (less than %(needed)s)."
+#: adjallocation/allocators/hungarian.py:201
+msgid "There are no debates for this round. Maybe you haven't created a draw yet?"
 msgstr ""
 
-#: adjallocation/allocators/hungarian.py:282
+#: adjallocation/allocators/hungarian.py:248
 #, python-format
-msgid ""
-"There are %(debates_count)s debates but only %(voting_count)s voting "
-"adjudicators."
+msgid "There are %(debate_count)s debates but only %(adj_count)s voting adjudicators."
+msgstr ""
+
+#: adjallocation/allocators/hungarian.py:254
+#, python-format
+msgid "There are %(panel_debates)s panel debates but only %(panellists)s available panellists (less than %(needed)s)."
+msgstr ""
+
+#: adjallocation/allocators/hungarian.py:364
+#, python-format
+msgid "There are %(debates_count)s debates but only %(voting_count)s voting adjudicators."
 msgstr ""
 
 #: adjallocation/apps.py:7
 msgid "Adjudicator Allocation"
 msgstr ""
 
-#: adjallocation/consumers.py:62
+#: adjallocation/consumers.py:65
 msgid "Draw is already released, unrelease draw to redo auto-allocations."
 msgstr ""
 
-#: adjallocation/consumers.py:66
+#: adjallocation/consumers.py:69
 msgid "Draw is not confirmed, confirm draw to run auto-allocations."
 msgstr ""
 
-#: adjallocation/consumers.py:70
-msgid ""
-"Auto-allocation is disabled for solo speech formats because one adjudicator "
-"may judge multiple speeches. Assign adjudicators manually."
+#: adjallocation/consumers.py:73
+msgid "Auto-allocation is disabled for solo speech formats because one adjudicator may judge multiple speeches. Assign adjudicators manually."
 msgstr ""
 
-#: adjallocation/consumers.py:76
+#: adjallocation/consumers.py:82
 msgid "There are no preformed panels available to allocate."
 msgstr ""
 
-#: adjallocation/consumers.py:93
+#: adjallocation/consumers.py:98
 msgid "Successfully auto-allocated preformed panels to debates."
 msgstr ""
 
-#: adjallocation/consumers.py:119
+#: adjallocation/consumers.py:125
 #, python-format
-msgid ""
-"Successfully auto-allocated adjudicators to debates. However, there was a "
-"warning:"
-msgid_plural ""
-"Successfully auto-allocated adjudicators to debates. However, there were "
-"%(count)d warnings:"
+msgid "Successfully auto-allocated adjudicators to debates. However, there was a warning:"
+msgid_plural "Successfully auto-allocated adjudicators to debates. However, there were %(count)d warnings:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/consumers.py:125
+#: adjallocation/consumers.py:131
 msgid "Successfully auto-allocated adjudicators to debates."
 msgstr ""
 
-#: adjallocation/consumers.py:141
+#: adjallocation/consumers.py:148
 msgid "There aren't any panels to fill. Create panels first."
 msgstr ""
 
-#: adjallocation/consumers.py:165
+#: adjallocation/consumers.py:172
 #, python-format
-msgid ""
-"Successfully auto-allocated adjudicators to preformed panels. However, there "
-"was a warning:"
-msgid_plural ""
-"Successfully auto-allocated adjudicators to preformed panels. However, there "
-"were %(count)d warnings:"
+msgid "Successfully auto-allocated adjudicators to preformed panels. However, there was a warning:"
+msgid_plural "Successfully auto-allocated adjudicators to preformed panels. However, there were %(count)d warnings:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/consumers.py:171
+#: adjallocation/consumers.py:178
 msgid "Successfully auto-allocated adjudicators to preformed panels."
 msgstr ""
 
-#: adjallocation/consumers.py:217
-msgid ""
-"You have no break category set as 'is general' so debate importances can't "
-"be calculated."
+#: adjallocation/consumers.py:225
+msgid "You have no break category set as 'is general' so debate importances can't be calculated."
 msgstr ""
 
-#: adjallocation/consumers.py:225
+#: adjallocation/consumers.py:233
 msgid "Succesfully auto-prioritised debates."
 msgstr ""
 
-#: adjallocation/consumers.py:247
-msgid ""
-"You have no break category set as 'is general' so panel importances can't be "
-"calculated."
+#: adjallocation/consumers.py:256
+msgid "You have no break category set as 'is general' so panel importances can't be calculated."
 msgstr ""
 
-#: adjallocation/consumers.py:256
+#: adjallocation/consumers.py:265
 msgid "Succesfully auto-prioritised preformed panels."
 msgstr ""
 
-#: adjallocation/consumers.py:274
-msgid ""
-"Since this is the first round, the preformed panels aren't annotated with "
-"brackets and liveness."
+#: adjallocation/consumers.py:278
+msgid "Since this is the first round, the preformed panels aren't annotated with brackets and liveness."
 msgstr ""
 
-#: adjallocation/consumers.py:277
-msgid ""
-"The previous round's draw doesn't exist, so preformed panels can't be "
-"annotated with brackets and liveness."
+#: adjallocation/consumers.py:281
+msgid "The previous round's draw doesn't exist, so preformed panels can't be annotated with brackets and liveness."
 msgstr ""
 
-#: adjallocation/consumers.py:280
+#: adjallocation/consumers.py:284
+msgid "Successfully refreshed the brackets and liveness of the preformed panels for this round."
+msgstr ""
+
+#: adjallocation/consumers.py:288
+#, python-format
+msgid "%(count)d new preformed panel was also created."
+msgid_plural "%(count)d new preformed panels were also created."
+msgstr[0] ""
+msgstr[1] ""
+
+#: adjallocation/consumers.py:292
 msgid "Succesfully created new preformed panels for this round."
 msgstr ""
 
@@ -321,29 +300,19 @@ msgid "preformed panel adjudicators"
 msgstr ""
 
 #: adjallocation/preformed/base.py:41
-msgid ""
-"There are no preformed panels to use. Have you allocated preformed panels "
-"for this round? If not, try just auto-allocating adjudicators instead."
+msgid "There are no preformed panels to use. Have you allocated preformed panels for this round? If not, try just auto-allocating adjudicators instead."
 msgstr ""
 
-#: adjallocation/templates/preformed_index.html:5 adjallocation/views.py:191
+#: adjallocation/templates/preformed_index.html:5 adjallocation/views.py:192
 msgid "Preformed Panels"
 msgstr ""
 
 #: adjallocation/templates/preformed_index.html:10
-msgid ""
-"A preformed panel is a defined group of adjudicators that is specified for a "
-"round before its draw has been generated. You can then manually or "
-"automatically apply these panels during the normal adjudicator allocation "
-"process. This can make allocations faster or allow you to create more "
-"considered panels of adjudicators."
+msgid "A preformed panel is a defined group of adjudicators that is specified for a round before its draw has been generated. You can then manually or automatically apply these panels during the normal adjudicator allocation process. This can make allocations faster or allow you to create more considered panels of adjudicators."
 msgstr ""
 
 #: adjallocation/templates/preformed_index.html:16
-msgid ""
-"Note that only adjudicators who have been marked as 'available' for that "
-"round will be able to be allocated for that round, so you may need to set "
-"their availability in advance."
+msgid "Note that only adjudicators who have been marked as 'available' for that round will be able to be allocated for that round, so you may need to set their availability in advance."
 msgstr ""
 
 #: adjallocation/templates/preformed_index.html:37
@@ -353,30 +322,22 @@ msgstr ""
 
 #: adjallocation/utils.py:29
 #, python-format
-msgid ""
-"Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> "
-"(personal)"
+msgid "Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> (personal)"
 msgstr ""
 
 #: adjallocation/utils.py:35
 #, python-format
-msgid ""
-"Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> via "
-"institution <strong>%(institution)s</strong>"
+msgid "Conflict: <strong>%(adjudicator)s</strong> & <strong>%(team)s</strong> via institution <strong>%(institution)s</strong>"
 msgstr ""
 
 #: adjallocation/utils.py:47
 #, python-format
-msgid ""
-"Conflict: <strong>%(adjudicator1)s</strong> & <strong>%(adjudicator2)s</"
-"strong> (personal)"
+msgid "Conflict: <strong>%(adjudicator1)s</strong> & <strong>%(adjudicator2)s</strong> (personal)"
 msgstr ""
 
 #: adjallocation/utils.py:53
 #, python-format
-msgid ""
-"Conflict: <strong>%(adjudicator1)s</strong> & <strong>%(adjudicator2)s</"
-"strong> via institution <strong>%(institution)s</strong>"
+msgid "Conflict: <strong>%(adjudicator1)s</strong> & <strong>%(adjudicator2)s</strong> via institution <strong>%(institution)s</strong>"
 msgstr ""
 
 #: adjallocation/views.py:42
@@ -395,128 +356,122 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: adjallocation/views.py:100
+#: adjallocation/views.py:101
 msgid "Edit Allocation"
 msgstr ""
 
-#: adjallocation/views.py:118
+#: adjallocation/views.py:119
 msgid "Edit Allocation (Concurrent Rounds)"
 msgstr ""
 
-#: adjallocation/views.py:165
+#: adjallocation/views.py:166
 msgid "Edit Panels"
 msgstr ""
 
-#: adjallocation/views.py:174
+#: adjallocation/views.py:175
 msgid "Return to Panels Overview"
 msgstr ""
 
-#: adjallocation/views.py:276
+#: adjallocation/views.py:277
 msgid "Adjudicator-Team Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:277
+#: adjallocation/views.py:278
 msgid "Save Adjudicator-Team Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:304
+#: adjallocation/views.py:305
 #, python-format
 msgid "Saved %(count)d adjudicator-team conflict."
 msgid_plural "Saved %(count)d adjudicator-team conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:310
+#: adjallocation/views.py:311
 #, python-format
 msgid "Deleted %(count)d adjudicator-team conflict."
 msgid_plural "Deleted %(count)d adjudicator-team conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:315
+#: adjallocation/views.py:316
 msgid "No changes were made to adjudicator-team conflicts."
 msgstr ""
 
-#: adjallocation/views.py:325
+#: adjallocation/views.py:326
 msgid "Adjudicator-Adjudicator Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:326
+#: adjallocation/views.py:327
 msgid "Save Adjudicator-Adjudicator Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:350
+#: adjallocation/views.py:351
 #, python-format
 msgid "Saved %(count)d adjudicator-adjudicator conflict."
 msgid_plural "Saved %(count)d adjudicator-adjudicator conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:356
+#: adjallocation/views.py:357
 #, python-format
 msgid "Deleted %(count)d adjudicator-adjudicator conflict."
 msgid_plural "Deleted %(count)d adjudicator-adjudicator conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:361
+#: adjallocation/views.py:362
 msgid "No changes were made to adjudicator-adjudicator conflicts."
 msgstr ""
 
-#: adjallocation/views.py:371
+#: adjallocation/views.py:372
 msgid "Adjudicator-Institution Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:372
+#: adjallocation/views.py:373
 msgid "Save Adjudicator-Institution Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:397
+#: adjallocation/views.py:398
 #, python-format
 msgid "Saved %(count)d adjudicator-institution conflict."
 msgid_plural "Saved %(count)d adjudicator-institution conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:403
+#: adjallocation/views.py:404
 #, python-format
 msgid "Deleted %(count)d adjudicator-institution conflict."
 msgid_plural "Deleted %(count)d adjudicator-institution conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:408
+#: adjallocation/views.py:409
 msgid "No changes were made to adjudicator-institution conflicts."
 msgstr ""
 
-#: adjallocation/views.py:418
+#: adjallocation/views.py:419
 msgid "Team-Institution Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:419
+#: adjallocation/views.py:420
 msgid "Save Team-Institution Conflicts"
 msgstr ""
 
-#: adjallocation/views.py:447
+#: adjallocation/views.py:448
 #, python-format
 msgid "Saved %(count)d team-institution conflict."
 msgid_plural "Saved %(count)d team-institution conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:453
+#: adjallocation/views.py:454
 #, python-format
 msgid "Deleted %(count)d team-institution conflict."
 msgid_plural "Deleted %(count)d team-institution conflicts."
 msgstr[0] ""
 msgstr[1] ""
 
-#: adjallocation/views.py:458
+#: adjallocation/views.py:459
 msgid "No changes were made to team-institution conflicts."
 msgstr ""
-
-#: adjallocation/allocators/hungarian.py
-msgid "%(count)s trainee was not allocated because no room has an assessor who can assess them: %(names)s"
-msgid_plural "%(count)s trainees were not allocated because no room has an assessor who can assess them: %(names)s"
-msgstr[0] ""
-msgstr[1] ""

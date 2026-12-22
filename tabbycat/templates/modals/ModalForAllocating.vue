@@ -81,7 +81,7 @@ const id = 'confirmAllocateModal'
               <div class="list-group-item p-3">
                 <button
                   type="submit"
-                  :class="['btn btn-block btn-success', loading ? 'disabled': '']"
+                  :class="['btn w-100 btn-success', loading ? 'disabled': '']"
                   @click="smartAllocateWithPreformed"
                 >
                   {{ loading ? gettext('Loading...') : gettext('Smart Allocate') }}
@@ -93,7 +93,7 @@ const id = 'confirmAllocateModal'
               <div class="list-group-item p-3">
                 <button
                   type="submit"
-                  :class="['btn btn-block btn-success', loading ? 'disabled': '']"
+                  :class="['btn w-100 btn-success', loading ? 'disabled': '']"
                   @click="directAllocateWithPreformed"
                 >
                   {{ loading ? gettext('Loading...') : gettext('Direct Allocate') }}
@@ -234,7 +234,7 @@ const id = 'confirmAllocateModal'
             <div class="list-group-item pt-2 px-3 pb-0">
               <button
                 type="submit"
-                :class="['btn btn-block btn-success my-2', loading ? 'disabled': '']"
+                :class="['btn w-100 btn-success my-2', loading ? 'disabled': '']"
                 @click="allocateIndividualAdjs"
               >
                 {{ loading ? gettext('Loading...') : gettext('Auto-Allocate Adjudicators') }}
