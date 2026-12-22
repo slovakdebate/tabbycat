@@ -246,6 +246,11 @@
   }
   @include media-breakpoint-up(xl) {
 
+    // Anchors the absolutely positioned panel; Bootstrap 5 columns are static.
+    .side-allocation-manual-column {
+      position: relative;
+    }
+
     .side-allocation-manual-panel {
       position: absolute;
       top: 0;

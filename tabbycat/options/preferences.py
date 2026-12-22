@@ -1629,6 +1629,15 @@ class EmailWebhookKey(StringPreference):
 
 
 @tournament_preferences_registry.register
+class ShowEnableNotificationsButton(BooleanPreference):
+    help_text = _("Shows the button for turning on browser notifications on private URL pages. Hiding it does not stop notifications from being sent.")
+    verbose_name = _("Show \"Enable notifications\" on private URLs")
+    section = email
+    name = 'show_enable_notifications'
+    default = False
+
+
+@tournament_preferences_registry.register
 class EnableEmailBallotReceipts(BooleanPreference):
     help_text = _("Enables a copy of adjudicators' ballots to be automatically sent to them (by email) after they are entered in Tabbycat (for confirmation or checking)")
     verbose_name = _("Ballot receipts")
