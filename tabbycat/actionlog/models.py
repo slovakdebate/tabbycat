@@ -82,6 +82,8 @@ class ActionLogEntry(models.Model):
         PREFORMED_PANELS_DELETE           = 'pp.del', _("Deleted preformed panels")
         PREFORMED_PANELS_IMPORTANCE_AUTO  = 'pp.im.auto', _("Auto-prioritized preformed panels")
         PREFORMED_PANELS_IMPORTANCE_EDIT  = 'pp.im.edit', _("Edited preformed panel importance")
+        REMIND_BALLOTS                    = 're.ball', _("Reminded adjudicators of missing ballots")
+        REMIND_FEEDBACK                   = 're.feed', _("Reminded adjudicators of missing feedback")
         ROUND_ADVANCE                     = 'rd.adva', _("Advanced the current round to")   # obsolete
         ROUND_COMPLETE                    = 'rd.comp', _("Marked round as completed")
         ROUND_CREATE                      = 'rd.crea', _("Created round")

@@ -233,7 +233,7 @@ class TickTests(ChangesTestMixin, TestCase):
         self.messages_at(0)
         with (
             patch('notifications.changes.assignment_message', side_effect=[ValueError, "text"]),
-            self.assertLogs('notifications.changes', level='ERROR'),
+            self.assertLogs('notifications.push', level='ERROR'),
         ):
             self.assertEqual([message for _, message in self.messages_at(60)], ["Change: text"])
 

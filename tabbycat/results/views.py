@@ -24,6 +24,7 @@ from draw.types import DebateSide
 from motions.models import RoundMotion
 from motions.utils import merge_motion_vetos, merge_motions
 from notifications.models import BulkNotification
+from notifications.reminders import BallotReminders
 from options.utils import use_team_code_names, use_team_code_names_data_entry
 from participants.display import name_with_online_status
 from participants.models import Adjudicator
@@ -205,6 +206,7 @@ class AdminResultsEntryForRoundView(AdministratorMixin, BaseResultsEntryForRound
         if get_ballot_exporter(self.tournament) is not None:
             kwargs["ballot_export_summary"] = ballot_export_summary(round=self.round)
 
+        kwargs["reminders"] = BallotReminders(self.round)
         return super().get_context_data(**kwargs)
 
 
