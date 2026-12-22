@@ -6,3 +6,4 @@
 web: honcho -f ProcfileMulti start
 worker: python tabbycat/manage.py runworker notifications adjallocation venues
 exports: python tabbycat/manage.py feedbackexport worker
+notifier: python tabbycat/manage.py notifychanges

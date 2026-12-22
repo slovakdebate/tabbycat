@@ -28,6 +28,7 @@ class DrawReleaseNotificationTests(TestCase):
         with (
             patch.object(self.view, 'send_push_notifications', side_effect=error) as send,
             patch.object(self.view, 'log_action'),
+            patch('draw.views.remember_release'),
             patch.object(DrawStatusEdit, 'post', return_value=HttpResponseRedirect('/draw/')),
             self.assertLogs('django.test', level='ERROR') as logs,
             self.captureOnCommitCallbacks(execute=True),

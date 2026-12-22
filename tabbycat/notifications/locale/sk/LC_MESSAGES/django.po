@@ -21,6 +21,15 @@ msgstr ""
 msgid "Notifications"
 msgstr "Notifikácie"
 
+#: notifications/changes.py:103
+msgid "You no longer have a debate in this round."
+msgstr "V tomto kole už nemáš debatu."
+
+#: notifications/changes.py:106
+#, python-format
+msgid "Change: %(assignment)s"
+msgstr "Zmena: %(assignment)s"
+
 #: notifications/compass_views.py:43
 msgid "Invalid device."
 msgstr "Neplatné zariadenie."
