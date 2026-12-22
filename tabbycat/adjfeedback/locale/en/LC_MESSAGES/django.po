@@ -941,3 +941,11 @@ msgstr ""
 #: adjfeedback/views.py:936
 msgid "Configured in feedback settings."
 msgstr ""
+
+#: adjfeedback/compass_views.py:41
+msgid "You can't give feedback on anyone in this debate."
+msgstr ""
+
+#: adjfeedback/compass_views.py:44
+msgid "Feedback can't be given with private URLs in this tournament."
+msgstr ""

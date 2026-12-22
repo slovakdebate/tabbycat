@@ -9,13 +9,15 @@ from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.utils.decorators import method_decorator
 from django.utils.html import strip_tags
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import View
 
 from adjallocation.allocation import AdjudicatorAllocation
 from adjallocation.models import DebateAdjudicator
+from adjfeedback.forms import make_feedback_form_class
+from adjfeedback.models import AdjudicatorFeedback
 from draw.models import Debate
 from draw.types import DebateSide
 from options.utils import use_team_code_names, use_team_code_names_data_entry
@@ -118,6 +120,25 @@ def serialize_form(form):
     }
 
 
+def feedback_progress(adjudicator, tournament):
+    """How many judges the adjudicator may give feedback on in each debate, and how
+    many of those they already have. The feedback form itself decides who's allowed."""
+    if tournament.pref('participant_feedback') != 'private-urls':
+        return {}
+    done = set(AdjudicatorFeedback.objects.filter(
+        source_adjudicator__adjudicator=adjudicator, confirmed=True,
+    ).values_list('source_adjudicator__debate_id', 'adjudicator_id'))
+    progress = {}
+    form_class = make_feedback_form_class(adjudicator, tournament, {})
+    for _round, targets in form_class.base_fields['target'].choices[1:]:
+        for value, _name in targets:
+            debate_id, target_id = map(int, value.split('-'))
+            counts = progress.setdefault(debate_id, {'targets': 0, 'submitted': 0})
+            counts['targets'] += 1
+            counts['submitted'] += (debate_id, target_id) in done
+    return progress
+
+
 def error_response(message, status):
     return JsonResponse({'error': str(message)}, status=status)
 
@@ -125,12 +146,14 @@ def error_response(message, status):
 @method_decorator([csrf_exempt, never_cache], name='dispatch')
 class CompassJsonMixin:
 
+    not_found_message = gettext_lazy("Ballot not found.")
+
     def dispatch(self, request, *args, **kwargs):
         try:
             return super().dispatch(request, *args, **kwargs)
         except Http404:
             # An HTML 404 tells Compass that this server lacks these endpoints.
-            return error_response(_("Ballot not found."), 404)
+            return error_response(self.not_found_message, 404)
 
     def render_page_disabled_error_page(self):
         return error_response(_("Ballots can't be entered with private URLs in this tournament."), 403)
@@ -169,6 +192,7 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
         viewable = set(ballots.values_list('debate_id', flat=True))
 
         use_codes = use_team_code_names_data_entry(t, False)
+        feedback = feedback_progress(adjudicator, t)
         return JsonResponse({
             'can_submit': t.pref('participant_ballots') == 'private-urls',
             'show_draw': t.pref('public_draw') != 'off',
@@ -182,6 +206,7 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
                 **debate_info(debate, use_codes),
                 'submissions': own.count(debate.id),
                 'viewable': debate.id in viewable,
+                'feedback': feedback.get(debate.id),
             } for debate in debates],
         })
 

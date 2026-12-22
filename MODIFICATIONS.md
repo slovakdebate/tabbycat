@@ -29,6 +29,7 @@ As of 2026-06-15, the fork includes changes in areas such as:
 - JSON versions of the private-URL ballot pages, so judges can submit and view ballots in the Compass app
 - Push notifications for judges in the Compass app when a pairing is released
 - Released pairings as JSON for the Compass app, showing only what the public draw page would
+- The private-URL feedback form as JSON, so judges can give feedback on other judges in the Compass app
 - Slovak localisation additions and fixes (side names, ballots, JDL export, browser gettext catalogs)
 
 ## Source Code for Hosted Version
