@@ -1,6 +1,7 @@
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from django.conf import settings
 from django.test import override_settings, TestCase
 
 from adjallocation.models import DebateAdjudicator
@@ -311,3 +312,10 @@ class TournamentCompletedBannerTests(TestCase):
         self.assertContains(response, reverse_tournament('tournament-public-index', self.tournament))
         self.assertNotContains(response, reverse_tournament('standings-public-tab-team', self.tournament))
         self.assertNotContains(response, reverse_tournament('standings-public-tab-speaker', self.tournament))
+
+    def test_enable_notifications_button_is_hidden_unless_turned_on(self):
+        push_settings = {**settings.PUSH_NOTIFICATIONS_SETTINGS, 'application_server_key': 'public'}
+        with override_settings(PUSH_NOTIFICATIONS_SETTINGS=push_settings):
+            self.assertNotContains(self._get(), 'id="subscribePushNotifications"')
+            self.tournament.preferences['email__show_enable_notifications'] = True
+            self.assertContains(self._get(), 'id="subscribePushNotifications"')
