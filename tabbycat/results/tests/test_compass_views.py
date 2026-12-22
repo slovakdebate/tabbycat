@@ -24,6 +24,9 @@ class CompassTestMixin:
     def setUp(self):
         self.tournament = Tournament.objects.create(slug="compass", name="Compass")
         self.preset.save(self.tournament)
+        # Ballots without score criteria, unless a test case adds them
+        self.tournament.scorecriterion_set.all().delete()
+        self.tournament.crossexamination_set.all().delete()
         self.round = Round.objects.create(tournament=self.tournament, seq=1, name="Round 1",
             abbreviation="R1", draw_status=Round.Status.RELEASED)
         institution = Institution.objects.create(code="SDA", name="SDA")

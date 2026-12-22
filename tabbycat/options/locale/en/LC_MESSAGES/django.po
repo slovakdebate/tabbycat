@@ -2056,6 +2056,10 @@ msgstr ""
 msgid "Replace score criteria with the WSDC criteria"
 msgstr ""
 
+#: options/presets.py
+msgid "Replace score criteria with the SDA Default Criteria preset (skipped if ballots already have criterion scores)"
+msgstr ""
+
 #: options/presets.py:505
 msgid "SDL Format"
 msgstr ""

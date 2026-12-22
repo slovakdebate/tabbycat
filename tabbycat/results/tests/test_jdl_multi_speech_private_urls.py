@@ -19,6 +19,8 @@ class JDLMultiSpeechPrivateUrlTests(TestCase):
     def setUp(self):
         self.tournament = Tournament.objects.create(slug="jdl-multi", name="JDL Multi Speech")
         JDLFirstCategoryPreferences.save(self.tournament)
+        # These tests cover ballots without score criteria
+        self.tournament.scorecriterion_set.all().delete()
         self.round = Round.objects.create(tournament=self.tournament, seq=1, name="Round 1", abbreviation="R1")
         self.venue = Venue.objects.create(name="Room A", priority=1)
         self.institution = Institution.objects.create(code="SDA", name="SDA")
@@ -94,6 +96,7 @@ class JDLMultiSpeechPrivateUrlTests(TestCase):
     def test_private_url_can_submit_jdl_second_category_draft_ballot(self):
         tournament = Tournament.objects.create(slug="jdl-second", name="JDL Second Category")
         JDLFormatPreferences.save(tournament)
+        tournament.scorecriterion_set.all().delete()
         round = Round.objects.create(
             tournament=tournament,
             seq=1,
