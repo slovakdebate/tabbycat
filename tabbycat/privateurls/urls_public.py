@@ -1,5 +1,6 @@
 from django.urls import path
 
+from notifications.compass_views import CompassPushView
 from results.compass_views import CompassDebatesView
 
 from . import views
@@ -11,4 +12,7 @@ urlpatterns = [
     path('<slug:url_key>/debates.json',
         CompassDebatesView.as_view(),
         name='privateurls-compass-debates'),
+    path('<slug:url_key>/push.json',
+        CompassPushView.as_view(),
+        name='privateurls-compass-push'),
 ]

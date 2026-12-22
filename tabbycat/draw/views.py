@@ -857,20 +857,27 @@ class DrawReleaseView(DrawStatusEdit):
         for debate in debates:
             matchup = debate.matchup_codes if use_code_names else debate.matchup
             for d_adjudicator in debate.debateadjudicator_set.all():
+                n = 1 if d_adjudicator.type == 'C' else 2
                 for device in d_adjudicator.adjudicator.participantwebpushdevice_set.all():
                     with override(device.language or 'en'):
+                        if debate.venue is None:
+                            message = ngettext(
+                                "You are the %(type)s, room to be announced: %(matchup)s",
+                                "You are a %(type)s, room to be announced: %(matchup)s", n,
+                            ) % {'type': d_adjudicator.get_type_display(), 'matchup': matchup}
+                        else:
+                            message = ngettext(
+                                "You are the %(type)s in %(venue)s, adjudicating %(matchup)s",
+                                "You are a %(type)s in %(venue)s, adjudicating %(matchup)s", n,
+                            ) % {
+                                'type': d_adjudicator.get_type_display(),
+                                'venue': debate.venue.display_name,
+                                'matchup': matchup,
+                            }
                         device.send_message(
                             message=json.dumps({
                                 "title": notification_title,
-                                "message": ngettext(
-                                    "You are the %(type)s in %(venue)s, adjudicating %(matchup)s",
-                                    "You are a %(type)s in %(venue)s, adjudicating %(matchup)s",
-                                    1 if d_adjudicator.type == 'C' else 2,
-                                ) % {
-                                    'type': d_adjudicator.get_type_display(),
-                                    'venue': getattr(debate.venue, 'display_name', _('Room TBA')),
-                                    'matchup': matchup,
-                                },
+                                "message": message,
                                 "url": self.request.build_absolute_uri(reverse_tournament(
                                     'privateurls-person-index', self.tournament, kwargs={'url_key': d_adjudicator.adjudicator.url_key},
                                 )),

@@ -64,3 +64,24 @@ class DrawReleaseNotificationTests(SimpleTestCase):
             self.assertEqual(payload['url'], self.request.build_absolute_uri(reverse_tournament(
                 'privateurls-person-index', self.view.tournament, kwargs={'url_key': url_key},
             )))
+
+    def test_slovak_message_to_adjudicators(self):
+        room = Mock(display_name="204")
+        for adj_type, role, venue, expected in [
+            ('C', "chair", room, "Si chair v 204: Tím A vs Tím B"),
+            ('P', "panelista", room, "Si panelista v 204: Tím A vs Tím B"),
+            ('C', "chair", None, "Si chair, miestnosť bude oznámená: Tím A vs Tím B"),
+        ]:
+            with self.subTest(expected):
+                device = Mock(language='sk')
+                adjudicator = Mock(url_key='key')
+                adjudicator.participantwebpushdevice_set.all.return_value = [device]
+                debate = Mock(matchup="Tím A vs Tím B", venue=venue)
+                debate.debateadjudicator_set.all.return_value = [
+                    Mock(adjudicator=adjudicator, type=adj_type, get_type_display=Mock(return_value=role))]
+                debate.debateteam_set.all.return_value = []
+                self.view.round.debate_set.select_related.return_value.prefetch_related.return_value.all.return_value = [debate]
+                with patch('draw.views.use_team_code_names', return_value=False):
+                    self.view.send_push_notifications()
+                payload = json.loads(device.send_message.call_args.kwargs['message'])
+                self.assertEqual(payload['message'], expected)

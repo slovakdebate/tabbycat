@@ -1873,10 +1873,19 @@ msgstr "%(tournament)s – %(round)s"
 #, python-format
 msgid "You are the %(type)s in %(venue)s, adjudicating %(matchup)s"
 msgid_plural "You are a %(type)s in %(venue)s, adjudicating %(matchup)s"
-msgstr[0] "Si %(type)s v %(venue)s, rozhoduješ %(matchup)s"
-msgstr[1] "Si %(type)s v %(venue)s, rozhoduješ %(matchup)s"
-msgstr[2] "Si %(type)s v %(venue)s, rozhoduješ %(matchup)s"
-msgstr[3] "Si %(type)s v %(venue)s, rozhoduješ %(matchup)s"
+msgstr[0] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[1] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[2] "Si %(type)s v %(venue)s: %(matchup)s"
+msgstr[3] "Si %(type)s v %(venue)s: %(matchup)s"
+
+#: draw/views.py
+#, python-format
+msgid "You are the %(type)s, room to be announced: %(matchup)s"
+msgid_plural "You are a %(type)s, room to be announced: %(matchup)s"
+msgstr[0] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
+msgstr[1] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
+msgstr[2] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
+msgstr[3] "Si %(type)s, miestnosť bude oznámená: %(matchup)s"
 
 #: draw/views.py:871 draw/views.py:888
 msgid "Room TBA"

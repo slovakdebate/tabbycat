@@ -1,8 +1,11 @@
+import logging
+
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from push_notifications.exceptions import WebPushError
 from push_notifications.models import WebPushDevice
+
+logger = logging.getLogger(__name__)
 
 
 class SentMessage(models.Model):
@@ -160,7 +163,8 @@ class ParticipantWebPushDevice(WebPushDevice):
         if not self.active:
             return
         try:
-            super().send_message(message, ttl=200)
-        except WebPushError:
-            self.active = False
-            self.save(update_fields=['active'])
+            # The library itself deactivates devices that the push service says are gone.
+            super().send_message(message, ttl=1800, timeout=5)
+        except Exception as e:
+            # Callers send to many devices in a row, so one failure mustn't stop the rest.
+            logger.warning("Push notification to device %s failed: %s", self.pk, type(e).__name__)
