@@ -326,6 +326,7 @@ class RemindersViewTests(RemindersTestMixin, TestCase):
             self.assertEqual(self.post(url), [])
             self.assertEqual(self.response.status_code, 403)
         UserPermission.objects.create(user=user, tournament=self.tournament, permission='send.emails')
-        cache.clear()
+        cache.clear()  # of permissions, but the session may be there too
+        self.client.force_login(user)
         self.assertContains(self.client.get(self.results_url), self.ballots_url)
         self.assertEqual(self.client.get(self.ballots_url).status_code, 200)
