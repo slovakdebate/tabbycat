@@ -163,7 +163,7 @@ class BaseTestDebateResult(TestCase):
             post_create(result)
 
         for side, team in zip(self.SIDES, self.teams):
-            speakers = team.speaker_set.all()[0:nspeakers]
+            speakers = team.speaker_set.order_by('pk')[0:nspeakers]
             for pos, speaker in enumerate(speakers, start=1):
                 result.set_speaker(side, pos, speaker)
             result.set_speaker(side, nspeakers+1, speakers[0])
@@ -966,7 +966,7 @@ class TestVotingDebateResultWithScores(GeneralSpeakerTestsMixin, BaseTestDebateR
         result = self.debate_result_class(blank_result.ballotsub, criteria=criteria)
 
         for side, team in zip(self.SIDES, self.teams):
-            speakers = team.speaker_set.all()[:2]
+            speakers = team.speaker_set.order_by('pk')[:2]
             for pos, speaker in enumerate(speakers, start=1):
                 result.set_speaker(side, pos, speaker)
             result.set_speaker(side, 3, speakers[0])
