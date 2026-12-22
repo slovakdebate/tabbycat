@@ -39,6 +39,7 @@
 {% endblock %}
 
 {% block page-subnav-actions %}
+  {% include "reminders_button.html" %}
   <a class="btn btn-outline-success" href="{% tournamenturl 'adjfeedback-update-scores-bulk' %}">
     {% trans "Bulk Update Scores" %}
   </a>

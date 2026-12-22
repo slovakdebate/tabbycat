@@ -508,5 +508,75 @@ msgstr[1] "E-maily pre %(recipients)s neboli zaradené do frontu, pretože ich e
 msgstr[2] "E-maily pre %(recipients)s neboli zaradené do frontu, pretože ich e-mailové adresy sú neplatné."
 msgstr[3] "E-maily pre %(recipients)s neboli zaradené do frontu, pretože ich e-mailové adresy sú neplatné."
 
+#: notifications/views.py
+msgid "There is nobody to remind."
+msgstr "Nie je komu poslať pripomienku."
+
+#: notifications/views.py
+#, python-format
+msgid "%(count)d reminder is being sent."
+msgid_plural "%(count)d reminders are being sent."
+msgstr[0] "Odosiela sa %(count)d pripomienka."
+msgstr[1] "Odosielajú sa %(count)d pripomienky."
+msgstr[2] "Odosiela sa %(count)d pripomienok."
+msgstr[3] "Odosiela sa %(count)d pripomienok."
+
+#: notifications/reminders.py
+msgid "Remind about ballots"
+msgstr "Pripomenúť balloty"
+
+#: notifications/reminders.py
+msgid "Remind about feedback"
+msgstr "Pripomenúť spätnú väzbu"
+
+#: notifications/reminders.py
+#, python-format
+msgid "Your ballot is still missing: %(round)s, %(room)s"
+msgstr "Ešte chýba tvoj ballot: %(round)s, %(room)s"
+
+#: notifications/reminders.py
+#, python-format
+msgid "feedback on %(count)d adjudicator"
+msgid_plural "feedback on %(count)d adjudicators"
+msgstr[0] "spätná väzba na %(count)d rozhodcu"
+msgstr[1] "spätná väzba na %(count)d rozhodcov"
+msgstr[2] "spätná väzba na %(count)d rozhodcov"
+msgstr[3] "spätná väzba na %(count)d rozhodcov"
+
+#: notifications/reminders.py
+#, python-format
+msgid "You still owe feedback on %(count)d adjudicator"
+msgid_plural "You still owe feedback on %(count)d adjudicators"
+msgstr[0] "Ešte ti chýba spätná väzba na %(count)d rozhodcu"
+msgstr[1] "Ešte ti chýba spätná väzba na %(count)d rozhodcov"
+msgstr[2] "Ešte ti chýba spätná väzba na %(count)d rozhodcov"
+msgstr[3] "Ešte ti chýba spätná väzba na %(count)d rozhodcov"
+
+#: notifications/templates/reminders.html
+msgid "Back"
+msgstr "Späť"
+
+#: notifications/templates/reminders.html
+msgid "Will be notified"
+msgstr "Dostanú upozornenie"
+
+#: notifications/templates/reminders.html
+#, python-format
+msgid "Send %(n)s reminder"
+msgid_plural "Send %(n)s reminders"
+msgstr[0] "Odoslať %(n)s pripomienku"
+msgstr[1] "Odoslať %(n)s pripomienky"
+msgstr[2] "Odoslať %(n)s pripomienok"
+msgstr[3] "Odoslať %(n)s pripomienok"
+
+#: notifications/templates/reminders.html
+#, python-format
+msgid "Last sent: %(time)s"
+msgstr "Naposledy odoslané: %(time)s"
+
+#: notifications/templates/reminders.html
+msgid "Don't have notifications on, tell them in person"
+msgstr "Nemajú zapnuté upozornenia, oslovte ich osobne"
+
 #~ msgid "No emails were sent — likely because no recipients were selected."
 #~ msgstr "Žiadne e-maily neboli odoslané — pravdepodobne preto, že nebol vybraný žiadny príjemca."

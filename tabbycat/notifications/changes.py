@@ -1,24 +1,19 @@
 """Notifies adjudicators whose assignment changes after the draw was released."""
 
-import json
-import logging
-
 from django.db import transaction
-from django.utils.translation import gettext as _, override
+from django.utils.translation import gettext as _
 
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate
 from draw.utils import assignment_message
 from options.utils import use_team_code_names
 from tournaments.models import Round
-from utils.misc import reverse_tournament
 
-from .models import ParticipantWebPushDevice, ReleasedAssignments
+from .models import ReleasedAssignments
+from .push import send_to_adjudicators
 
 SETTLE_SECONDS = 60
 BATCH_SIZE = 20  # adjudicators per check, so that a restart while sending loses little
-
-logger = logging.getLogger(__name__)
 
 
 def current_assignments(round):
@@ -100,20 +95,15 @@ def send_changes(round, base_url, changes):
 
     tournament = round.tournament
     use_code_names = use_team_code_names(tournament, admin=False)
-    for device in ParticipantWebPushDevice.objects.filter(
-            participant__in=adj_ids, tournament=tournament).select_related('participant'):
-        try:
-            with override(device.language or 'en'):
-                message = "\n".join(
-                    assignment_message(da.debate, da, da.debate.matchup_codes if use_code_names else da.debate.matchup)
-                    for da in debateadjs.get(device.participant_id, [])
-                ) or _("You no longer have a debate in this round.")
-                device.send_message(json.dumps({
-                    'title': _("%(tournament)s - %(round)s") % {'tournament': tournament.short_name, 'round': round.name},
-                    'message': _("Change: %(assignment)s") % {'assignment': message},
-                    'url': base_url + reverse_tournament('privateurls-person-index', tournament,
-                        kwargs={'url_key': device.participant.url_key}),
-                }))
-        except Exception:
-            # The others must still get theirs.
-            logger.exception("Notifying adjudicator %s of a change failed", device.participant_id)
+
+    def compose(adj_id):
+        message = "\n".join(
+            assignment_message(da.debate, da, da.debate.matchup_codes if use_code_names else da.debate.matchup)
+            for da in debateadjs.get(adj_id, [])
+        ) or _("You no longer have a debate in this round.")
+        return (
+            _("%(tournament)s - %(round)s") % {'tournament': tournament.short_name, 'round': round.name},
+            _("Change: %(assignment)s") % {'assignment': message},
+        )
+
+    send_to_adjudicators(tournament, base_url, adj_ids, compose)

@@ -7,19 +7,22 @@ from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 from django.conf import settings
 from django.contrib import messages
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db.models import Prefetch, Q
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.utils import formats
 from django.utils.html import escape
 from django.utils.timezone import get_default_timezone
 from django.utils.translation import gettext as _, gettext_lazy, ngettext
-from django.views.generic.base import View
+from django.views.generic.base import TemplateView, View
 from django.views.generic.edit import FormView
 
-from participants.models import Person
+from actionlog.mixins import LogActionMixin
+from actionlog.models import ActionLogEntry
+from participants.models import Adjudicator, Person
 from tournaments.mixins import RoundMixin, TournamentMixin
 from users.permissions import Permission
 from utils.channels import send_on_commit
@@ -28,12 +31,12 @@ from utils.tables import TabbycatTableBuilder
 from utils.views import VueTableTemplateView
 
 from .forms import BasicEmailForm, TestEmailForm
-from .models import BulkNotification, EmailStatus, SentMessage
+from .models import BulkNotification, EmailStatus, ParticipantWebPushDevice, SentMessage
+from .reminders import BallotReminders, BaseReminders, FeedbackReminders
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
     from django.http.request import HttpRequest
-    from django.http.response import HttpResponseRedirect
 
 logger = logging.getLogger(__name__)
 
@@ -417,3 +420,74 @@ class RoundTemplateEmailCreateView(TemplateEmailCreateView, RoundMixin):
     def get_extra(self) -> Dict[str, Any]:
         extra = {'round_id': self.round.id}
         return extra
+
+
+class BaseRemindersView(AdministratorMixin, LogActionMixin, TournamentMixin, TemplateView):
+    """Lists the adjudicators who haven't submitted something, and on POST reminds them with a push notification."""
+    template_name = 'reminders.html'
+    edit_permission = Permission.SEND_EMAILS
+
+    def get_reminders(self) -> BaseReminders:
+        raise NotImplementedError
+
+    def get_job(self) -> Dict[str, int]:
+        """Identifies the reminders to the worker."""
+        raise NotImplementedError
+
+    def get_adjudicators(self) -> Dict[str, Any]:
+        reminders = self.get_reminders()
+        if not reminders.enabled:
+            raise Http404
+        owed = reminders.owed()
+        with_push = set(ParticipantWebPushDevice.objects.filter(
+            tournament=self.tournament, active=True, participant__in=owed).values_list('participant_id', flat=True))
+        lists = {'reachable': [], 'unreachable': []}
+        for adj in Adjudicator.objects.filter(pk__in=owed).order_by('name'):
+            lists['reachable' if adj.pk in with_push else 'unreachable'].append((adj, reminders.describe(owed[adj.pk])))
+        return lists
+
+    def get_context_data(self, **kwargs) -> Dict[str, Any]:
+        kwargs.update(self.get_adjudicators())
+        kwargs['page_title'] = self.get_reminders().title
+        kwargs['back_url'] = self.get_redirect_url()
+        kwargs['last_sent'] = ActionLogEntry.objects.filter(
+            type=self.action_log_type, **self.get_job()).order_by('-timestamp').values_list('timestamp', flat=True).first()
+        return super().get_context_data(**kwargs)
+
+    def post(self, request: 'HttpRequest', *args, **kwargs) -> 'HttpResponseRedirect':
+        count = len(self.get_adjudicators()['reachable'])
+        if not count:
+            messages.warning(request, _("There is nobody to remind."))
+            return HttpResponseRedirect(self.get_redirect_url())
+
+        # A double click must not remind anyone twice.
+        if cache.add('reminders_%s_%s' % (self.action_log_type, tuple(self.get_job().values())[0]), True, 10):
+            send_on_commit("notifications", {
+                "type": "remind", "base_url": request.build_absolute_uri('/').rstrip('/'), **self.get_job(),
+            })
+            self.log_action()
+        messages.success(request, ngettext(
+            "%(count)d reminder is being sent.", "%(count)d reminders are being sent.", count) % {'count': count})
+        return HttpResponseRedirect(self.get_redirect_url())
+
+
+class RemindBallotsView(RoundMixin, BaseRemindersView):
+    action_log_type = ActionLogEntry.ActionType.REMIND_BALLOTS
+    round_redirect_pattern_name = 'results-round-list'
+
+    def get_reminders(self) -> BallotReminders:
+        return BallotReminders(self.round)
+
+    def get_job(self) -> Dict[str, int]:
+        return {'round_id': self.round.pk}
+
+
+class RemindFeedbackView(BaseRemindersView):
+    action_log_type = ActionLogEntry.ActionType.REMIND_FEEDBACK
+    tournament_redirect_pattern_name = 'adjfeedback-progress'
+
+    def get_reminders(self) -> FeedbackReminders:
+        return FeedbackReminders(self.tournament)
+
+    def get_job(self) -> Dict[str, int]:
+        return {'tournament_id': self.tournament.pk}

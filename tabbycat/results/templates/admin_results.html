@@ -72,6 +72,7 @@
 {% endblock %}
 
 {% block page-subnav-actions %}
+  {% include "reminders_button.html" %}
   {% haspermission "silence.round" as silence_round_perm %}
   {% if silence_round_perm %}
     <form action="{% roundurl 'results-round-toggle-silent' %}" method="POST">

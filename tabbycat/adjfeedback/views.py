@@ -17,6 +17,7 @@ from django.views.generic.edit import FormView
 
 from actionlog.mixins import LogActionMixin
 from actionlog.models import ActionLogEntry
+from notifications.reminders import FeedbackReminders
 from options.utils import use_team_code_names, use_team_code_names_data_entry
 from participants.display import name_with_online_status
 from participants.models import Adjudicator, Speaker, Team
@@ -814,6 +815,10 @@ class BaseFeedbackProgressView(TournamentMixin, VueTableTemplateView):
 class FeedbackProgress(AdministratorMixin, BaseFeedbackProgressView):
     template_name = 'feedback_base.html'
     view_permission = Permission.VIEW_FEEDBACK_UNSUBMITTED
+
+    def get_context_data(self, **kwargs):
+        kwargs['reminders'] = FeedbackReminders(self.tournament, self.get_feedback_progress())
+        return super().get_context_data(**kwargs)
 
 
 class PublicFeedbackProgress(PublicTournamentPageMixin, BaseFeedbackProgressView):
