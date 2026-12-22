@@ -73,7 +73,7 @@
 
   <div class="list-group">
 
-    {% if vapid_application_server_key %}
+    {% if pref.show_enable_notifications and vapid_application_server_key %}
       {% trans "Enable notifications" as text %}
       {% include "components/item-action.html" with id="subscribePushNotifications" url="" icon="bell" child=False %}
     {% endif %}

@@ -2347,6 +2347,14 @@ msgstr "Použiť prednastavenie: %s"
 msgid "Tournament options saved based on preset %(name)s."
 msgstr "Nastavenia turnaja uložené podľa prednastavenia %(name)s."
 
+#: options/preferences.py
+msgid "Shows the button for turning on browser notifications on private URL pages. Hiding it does not stop notifications from being sent."
+msgstr "Zobrazí na stránkach súkromných URL tlačidlo na zapnutie notifikácií v prehliadači. Jeho skrytie nezastaví odosielanie notifikácií."
+
+#: options/preferences.py
+msgid "Show \"Enable notifications\" on private URLs"
+msgstr "Zobraziť „Zapnúť notifikácie“ na súkromných URL"
+
 #~ msgid "Whether and how to use code names for teams"
 #~ msgstr "Či a ako používať kódové názvy pre tímy"
 
