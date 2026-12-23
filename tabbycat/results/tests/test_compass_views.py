@@ -401,6 +401,12 @@ class CompassDrawTests(CompassTestMixin, TestCase):
     def test_unconfirmed_sides_are_not_named(self):
         Debate.objects.filter(pk=self.debate.pk).update(sides_confirmed=False)
         self.assertEqual(self.get_draw().json()['sides'], ["Team 1", "Team 2"])
+        self.assertEqual(self.list_debates().json()['debates'][0]['sides'], ["Team 1", "Team 2"])
+
+    def test_listed_debates_name_their_sides(self):
+        debate = self.list_debates().json()['debates'][0]
+        self.assertEqual(debate['sides'], self.get_draw().json()['sides'])
+        self.assertEqual(debate['teams'], ["Team 0", "Team 1"])
 
     def test_unreleased_draw_is_hidden(self):
         self.release(Round.Status.CONFIRMED)
