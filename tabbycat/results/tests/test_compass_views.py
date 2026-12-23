@@ -477,7 +477,9 @@ class CompassCurrentRoundTests(CompassTestMixin, TestCase):
             ('judge-2', 'trainee', [("Judge 0", True, False), ("Judge 1", False, False)]),
         ):
             with self.subTest(key):
-                debate = self.list_debates(key).json()['debates'][0]
+                listing = self.list_debates(key).json()
+                self.assertEqual(listing['name'], key.replace('judge-', "Judge "))
+                debate = listing['debates'][0]
                 self.assertEqual(debate['role'], role)
                 self.assertEqual([(a['name'], a['chair'], a['trainee']) for a in debate['panel']], panel)
 

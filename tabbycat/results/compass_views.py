@@ -248,6 +248,7 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
         feedback = feedback_progress(adjudicator, t)
         current_rounds = t.current_rounds
         return JsonResponse({
+            'name': adjudicator.name,  # each debate's panel lists only the others
             'can_submit': t.pref('participant_ballots') == 'private-urls',
             'show_draw': t.pref('public_draw') != 'off',
             # A motion can be released before its draw.
