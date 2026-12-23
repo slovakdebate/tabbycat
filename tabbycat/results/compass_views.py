@@ -52,6 +52,11 @@ def debate_info(debate, use_codes):
     }
 
 
+def side_names(tournament, sides, confirmed):
+    return [get_side_name(tournament, side, 'full').capitalize() if confirmed else _("Team %(num)d") % {'num': i}
+        for i, side in enumerate(sides, start=1)]
+
+
 ROLES = {
     DebateAdjudicator.TYPE_CHAIR: 'chair',
     DebateAdjudicator.TYPE_PANEL: 'panellist',
@@ -252,6 +257,8 @@ class CompassDebatesView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Per
             ],
             'debates': [{
                 **debate_info(debate, use_codes),
+                # In the order of the teams.
+                'sides': side_names(t, sorted(dt.side for dt in debate.debateteam_set.all()), debate.sides_confirmed),
                 'role': roles[debate.id],
                 'panel': [
                     serialize_adjudicator(adj, t, type == DebateAdjudicator.TYPE_CHAIR, type == DebateAdjudicator.TYPE_TRAINEE)
@@ -311,8 +318,7 @@ class CompassDrawView(CompassJsonMixin, SingleObjectByRandomisedUrlMixin, Person
         return JsonResponse({
             'name': round.name,
             'adjudicators_released': released,
-            'sides': [get_side_name(self.tournament, side, 'full').capitalize() if sides_confirmed
-                else _("Team %(num)d") % {'num': i} for i, side in enumerate(self.tournament.sides, start=1)],
+            'sides': side_names(self.tournament, self.tournament.sides, sides_confirmed),
             'debates': debates,
         })
 
