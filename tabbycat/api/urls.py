@@ -2,7 +2,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView
 from rest_framework.routers import SimpleRouter
 
-from . import views
+from . import compass_views, views
 
 pref_router = SimpleRouter(trailing_slash=False)
 pref_router.register('preferences', views.TournamentPreferenceViewSet)
@@ -100,6 +100,10 @@ urlpatterns = [
                         path('/side-allocations',
                             views.SideAllocationsView.as_view(),
                             name='api-sideallocation-list'),
+
+                        path('/ballot-status',
+                            compass_views.CompassBallotStatusView.as_view(),
+                            name='api-compass-ballot-status'),
 
                         path('/pairings', include([
                             path('',
