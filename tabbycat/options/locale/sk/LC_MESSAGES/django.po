@@ -1399,6 +1399,17 @@ msgid "Show break categories on participants page"
 msgstr "Zobraziť postupové kategórie na stránke účastníkov"
 
 #: options/preferences.py:1372
+msgid "Shows adjudicators' base scores on the participants page and sorts adjudicators by them, highest first. Only visible to users who can view the feedback overview, never on the public page."
+msgstr ""
+"Zobrazí na stránke účastníkov základné skóre rozhodcov a zoradí ich od "
+"najvyššieho. Vidia ho len používatelia s prístupom k prehľadu feedbacku, "
+"nikdy nie verejnosť."
+
+#: options/preferences.py:1374
+msgid "Show base scores on participants page"
+msgstr "Zobraziť základné skóre na stránke účastníkov"
+
+#: options/preferences.py:1372
 msgid "Enables the public page listing pre-allocated sides"
 msgstr "Zapína verejnú stránku so zoznamom vopred priradených strán"
 
