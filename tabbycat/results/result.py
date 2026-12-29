@@ -132,6 +132,7 @@ class ByeDebateResult:
         self.tournament = kwargs.get('tournament') or self.debate.round.tournament
         self.sides = [DebateSide.BYE]
         self.positions = list(self.tournament.positions)
+        self.criteria = []  # Bye ballots don't have criterion scores
         self.crosses = list(self.tournament.crossexamination_set.order_by('seq'))
         self.using_cross_examinations = (
             self.tournament.pref('teams_in_debate') == 2 and
@@ -219,13 +220,29 @@ class ByeDebateResult:
     def get_speaker(self, side, position):
         return self.speakers[side].get(position)
 
+    def get_ghost(self, side, position):
+        return self.ghosts[side].get(position, False)
+
+    def get_speaker_rank(self, side, position):
+        return None
+
     def get_score(self, side, position):
         return self.scores[side].get(position)
+
+    speakerscore_field_score = get_score
 
     def get_team_total(self, side):
         if side != DebateSide.BYE:
             return None
         return self._team_score
+
+    teamscore_field_score = get_team_total
+
+    def teamscore_field_points(self, side):
+        return 1
+
+    def teamscore_field_win(self, side):
+        return True
 
     def get_cross_score(self, side, cross):
         return self.cross_scores[side].get(cross.id)
@@ -260,6 +277,9 @@ class ByeDebateResult:
             'speakers': speakers,
             'using_cross_examinations': self.using_cross_examinations,
         }]}])
+
+    def get_result_info(self):
+        return DebateResultInfo(self)
 
 
 def is_integer_step(tournament: 'Tournament', ss: Union['SpeakerScore', 'SpeakerScoreByAdj']) -> bool:

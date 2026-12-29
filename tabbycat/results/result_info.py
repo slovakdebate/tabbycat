@@ -63,14 +63,14 @@ class SpeechInfo:
             if srank is not None:
                 self.rank = srank
             if len(result.criteria) > 0:
-                self.criteria = [CriterionScore(key, val) for key, val in result.scoresheet.criteria_scores.items()]
+                self.criteria = [CriterionScore(key, val) for key, val in result.scoresheet.criteria_scores[side][pos].items()]
         else:
             self.score = result.speakerscorebyadj_field_score(adj, side, pos)
             srank = result.get_speaker_rank(adj, side, pos)
             if srank is not None:
                 self.rank = srank
             if len(result.criteria) > 0:
-                self.criteria = [CriterionScore(key, val) for key, val in result.scoresheets[adj].criteria_scores.items()]
+                self.criteria = [CriterionScore(key, val) for key, val in result.scoresheets[adj].criteria_scores[side][pos].items()]
 
 
 class TeamSheetInfo:
