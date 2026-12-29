@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, patch
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db import connection
-from django.test import Client
+from django.test import Client, TestCase
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from rest_framework.fields import DateTimeField
@@ -12,20 +12,25 @@ from rest_framework.response import Response
 from rest_framework.test import APITestCase
 
 from actionlog.models import ActionLogEntry
-from adjallocation.models import PreformedPanel
+from adjallocation.models import DebateAdjudicator, PreformedPanel
 from adjfeedback.models import AdjudicatorFeedback, AdjudicatorFeedbackQuestion
 from availability.models import RoundAvailability
 from availability.utils import set_availability
 from breakqual.models import BreakingTeam
 from checkins.models import Event, PersonIdentifier
-from draw.models import TeamSideAllocation
+from draw.models import Debate, DebateTeam, TeamSideAllocation
+from draw.types import DebateSide
 from options.models import TournamentPreferenceModel
+from options.presets import JDLFirstCategoryPreferences, JDLFormatPreferences, SDLFormatPreferences
 from participants.models import Adjudicator, Institution, RegistrationStatus, Speaker, Team, TournamentInstitution
-from results.models import BallotSubmission, SpeakerScore
+from results.bye_scores import refresh_bye_ballots
+from results.criterion_utils import apply_preset_to_tournament
+from results.models import BallotSubmission, CriterionPreset, SpeakerCriterionScore, SpeakerCriterionScoreByAdj, SpeakerScore
+from results.tests.test_compass_views import CompassTestMixin
 from tournaments.models import Round, Tournament
 from users.models import UserPermission
 from users.permissions import Permission
-from utils.misc import reverse_tournament
+from utils.misc import reverse_round, reverse_tournament
 from utils.tests import CompletedTournamentTestMixin, V1_ROOT_URL
 from venues.models import Venue
 
@@ -824,6 +829,120 @@ class BallotViewSetTests(CompletedTournamentTestMixin, APITestCase):
 
         self.tournament.preferences['tab_release__ballots_released'] = True
         self.assertEqual(self.client.get(url).status_code, 200)
+
+
+class BallotCriteriaTestsMixin(CompassTestMixin):
+    """Ballots entered with SDA's criteria can be read back through the API."""
+    cross_examinations = False
+
+    def setUp(self):
+        super().setUp()
+        apply_preset_to_tournament(CriterionPreset.objects.get(name='SDA Default Criteria'), self.tournament)
+        self.client.force_login(get_user_model().objects.create_superuser('api-admin', 'admin@example.com', 'admin'))
+
+    def get_ballots(self, debate=None):
+        response = self.client.get(reverse_round('api-ballot-list', self.round, kwargs={'debate_pk': (debate or self.debate).pk}))
+        self.assertEqual(response.status_code, 200)
+        return {ballot['id']: ballot['result']['sheets'] for ballot in response.json()}
+
+    def assertSheetsMatchDatabase(self, ballot, sheets, by_adj=False):  # noqa: N802
+        """Compares every criterion score in the response with the saved ones."""
+        if by_adj:
+            saved = {
+                (score.speaker_score_by_adj.debate_adjudicator.adjudicator_id, score.speaker_score_by_adj.debate_team.team_id,
+                    score.speaker_score_by_adj.position, score.criterion_id): float(score.score)
+                for score in SpeakerCriterionScoreByAdj.objects.filter(speaker_score_by_adj__ballot_submission=ballot)
+            }
+        else:
+            saved = {
+                (None, score.speaker_score.debate_team.team_id, score.speaker_score.position, score.criterion_id): float(score.score)
+                for score in SpeakerCriterionScore.objects.filter(speaker_score__ballot_submission=ballot)
+            }
+        self.assertTrue(saved)
+
+        def pk(url):
+            return url and int(url.rstrip('/').rsplit('/', 1)[1])
+
+        weights = dict(self.tournament.scorecriterion_set.values_list('pk', 'weight'))
+        returned = {}
+        for sheet in sheets:
+            self.assertEqual(len(sheet['teams']), self.n_teams)
+            for team in sheet['teams']:
+                self.assertEqual(len(team['speeches']), len(self.tournament.positions))
+                for pos, speech in enumerate(team['speeches'], 1):
+                    self.assertAlmostEqual(speech['score'], sum(c['score'] * weights[pk(c['criterion'])] for c in speech['criteria']))
+                    for c in speech['criteria']:
+                        returned[pk(sheet['adjudicator']), pk(team['team']), pos, pk(c['criterion'])] = c['score']
+                speech_total = sum(speech['score'] for speech in team['speeches'])
+                if self.cross_examinations:
+                    self.assertGreater(team['score'], speech_total)
+                else:
+                    self.assertAlmostEqual(team['score'], speech_total)
+        self.assertEqual(returned, saved)
+
+    def test_ballot(self):
+        self.assertEqual(self.submit().status_code, 201)
+        ballot = BallotSubmission.objects.get()
+        self.assertSheetsMatchDatabase(ballot, self.get_ballots()[ballot.pk], by_adj=ballot.result.is_voting)
+
+
+class SDLBallotCriteriaTests(BallotCriteriaTestsMixin, TestCase):
+    preset = SDLFormatPreferences
+    cross_examinations = True
+
+    def add_panellists(self):
+        for i in (1, 2):
+            adj = Adjudicator.objects.create(tournament=self.tournament, name=f"Judge {i}", url_key=f"judge-{i}", base_score=5)
+            DebateAdjudicator.objects.create(debate=self.debate, adjudicator=adj, type=DebateAdjudicator.TYPE_PANEL)
+
+    def test_individual_and_merged_ballots(self):
+        self.tournament.preferences['data_entry__disable_ballot_confirms'] = True
+        self.add_panellists()
+        for i, winner in enumerate((0, 1, 0)):
+            self.assertEqual(self.submit(f'judge-{i}', winner=winner).status_code, 201)
+
+        ballots = self.get_ballots()
+        singles = BallotSubmission.objects.filter(single_adj=True)
+        merged = BallotSubmission.objects.get(single_adj=False)
+        self.assertEqual(len(ballots), 4)
+        for ballot in singles:
+            self.assertSheetsMatchDatabase(ballot, ballots[ballot.pk])
+        self.assertEqual(len(ballots[merged.pk]), 3)
+        self.assertSheetsMatchDatabase(merged, ballots[merged.pk], by_adj=True)
+
+    def test_automatic_bye_ballot(self):
+        self.assertEqual(self.submit().status_code, 201)
+        bye = Debate.objects.create(round=self.round)
+        team = Team.objects.get(tournament=self.tournament, reference="Team 0")
+        DebateTeam.objects.create(debate=bye, team=team, side=DebateSide.BYE)
+
+        for mode in ('average', 'points'):
+            with self.subTest(mode=mode):
+                self.tournament.preferences['draw_rules__bye_team_results'] = mode
+                refresh_bye_ballots(self.tournament)
+                ballot = bye.ballotsubmission_set.get()
+                saved = ballot.teamscore_set.get()
+
+                [[sheet]] = self.get_ballots(bye).values()
+                [result] = sheet['teams']
+                self.assertIsNone(sheet['adjudicator'])
+                self.assertEqual(result['side'], 'bye')
+                self.assertTrue(result['team'].endswith(f'/teams/{team.pk}'))
+                self.assertEqual((result['points'], result['win'], result['score']), (saved.points, saved.win, saved.score))
+                self.assertEqual(
+                    [speech['score'] for speech in result['speeches'] if speech['score'] is not None],
+                    list(ballot.speakerscore_set.order_by('position').values_list('score', flat=True)))
+
+
+class JDLSecondCategoryBallotCriteriaTests(BallotCriteriaTestsMixin, TestCase):
+    preset = JDLFormatPreferences
+    n_speakers = 2
+
+
+class JDLFirstCategoryBallotCriteriaTests(BallotCriteriaTestsMixin, TestCase):
+    preset = JDLFirstCategoryPreferences
+    n_teams = 1
+    n_speakers = 1
 
 
 class ParticipantCheckinTests(CompletedTournamentTestMixin, APITestCase):
