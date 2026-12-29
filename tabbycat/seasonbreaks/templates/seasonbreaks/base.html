@@ -50,7 +50,7 @@
 
     {# Secondary navigation: only shown for groups that have more than one tab. #}
     {% if active_nav_links|length > 1 %}
-      <div class="btn-group btn-group mb-2 mb-lg-0 ml-lg-2">
+      <div class="btn-group btn-group mb-2 mb-lg-0 ms-lg-2">
         {% for label, href, key, caption in active_nav_links %}
           {% if key != 'access' or can_manage_breaks_access %}
             {% if key != 'settings' or can_edit_breaks %}
@@ -71,12 +71,12 @@
     <div class="btn-group btn-group">
       <a href="{% url 'seasonbreaks-index' %}"
          class="btn btn-outline-primary {% if not active_league %}active{% endif %}">
-        {% trans "All" %} <span class="badge badge-light ml-1">{{ seasons.count }}</span>
+        {% trans "All" %} <span class="badge text-bg-light ms-1">{{ seasons.count }}</span>
       </a>
       {% for league in leagues %}
         <a href="{% url 'seasonbreaks-index' %}?league={{ league.slug }}"
            class="btn btn-outline-primary {% if active_league == league %}active{% endif %}">
-          {{ league.name }} <span class="badge badge-light ml-1">{{ league.seasons.count }}</span>
+          {{ league.name }} <span class="badge text-bg-light ms-1">{{ league.seasons.count }}</span>
         </a>
       {% endfor %}
     </div>
@@ -91,11 +91,11 @@
     </a>
   {% else %}
     {% if can_edit_breaks %}
-      <a class="btn btn-outline-primary" data-toggle="collapse" href="#manage-leagues" role="button"
+      <a class="btn btn-outline-primary" data-bs-toggle="collapse" href="#manage-leagues" role="button"
          aria-expanded="false" aria-controls="manage-leagues">
         {% trans "Manage leagues" %}
       </a>
-      <a class="btn btn-primary" data-toggle="collapse" href="#create-season" role="button"
+      <a class="btn btn-primary" data-bs-toggle="collapse" href="#create-season" role="button"
          aria-expanded="false" aria-controls="create-season">
         <i data-icon="circle-plus"></i> {% trans "Create season" %}
       </a>

@@ -43,12 +43,7 @@ msgstr "Nie je nastavené kódové meno"
 msgid "Auto-Allocate Preformed Panels"
 msgstr "Automaticky prideliť predpripravené panely"
 
-#: templates/modals/ModalForAllocating.vue:87
-#: templates/modals/ModalForAllocating.vue:99
-#: templates/modals/ModalForAllocating.vue:223
-#: templates/modals/ModalForCreatingPreformedPanels.vue:45
-#: templates/modals/ModalForPrioritising.vue:57
-#: templates/modals/ModalForPrioritising.vue:64
+#: templates/modals/ModalForAllocating.vue:87 templates/modals/ModalForAllocating.vue:99 templates/modals/ModalForAllocating.vue:223 templates/modals/ModalForCreatingPreformedPanels.vue:45 templates/modals/ModalForPrioritising.vue:57 templates/modals/ModalForPrioritising.vue:64
 msgid "Loading..."
 msgstr "Načítavam..."
 
@@ -57,32 +52,20 @@ msgid "Smart Allocate"
 msgstr "Inteligentné pridelenie"
 
 #: templates/modals/ModalForAllocating.vue:90
-msgid ""
-"Allocates preformed panels to debates of similar priority level, while "
-"avoiding conflicts."
-msgstr ""
-"Prideľuje predpripravené panely debatám s podobnou úrovňou priority a "
-"zároveň sa vyhýba konfliktom."
+msgid "Allocates preformed panels to debates of similar priority level, while avoiding conflicts."
+msgstr "Prideľuje predpripravené panely debatám s podobnou úrovňou priority a zároveň sa vyhýba konfliktom."
 
 #: templates/modals/ModalForAllocating.vue:99
 msgid "Direct Allocate"
 msgstr "Priame pridelenie"
 
 #: templates/modals/ModalForAllocating.vue:102
-msgid ""
-"Allocates panels in exact order going from top to bottom (ignoring debate "
-"priority and conflicts.)"
-msgstr ""
-"Prideľuje panely v presnom poradí zhora nadol (ignoruje prioritu debaty a "
-"konflikty)."
+msgid "Allocates panels in exact order going from top to bottom (ignoring debate priority and conflicts.)"
+msgstr "Prideľuje panely v presnom poradí zhora nadol (ignoruje prioritu debaty a konflikty)."
 
 #: templates/modals/ModalForAllocating.vue:111
-msgid ""
-"No preformed panels exist for this round. You can create some by going to "
-"Setup, and then Preformed Panels."
-msgstr ""
-"Pre toto kolo neexistujú žiadne predpripravené panely. Môžeš ich vytvoriť v "
-"časti Nastavenie a potom Predpripravené panely."
+msgid "No preformed panels exist for this round. You can create some by going to Setup, and then Preformed Panels."
+msgstr "Pre toto kolo neexistujú žiadne predpripravené panely. Môžeš ich vytvoriť v časti Nastavenie a potom Predpripravené panely."
 
 #: templates/modals/ModalForAllocating.vue:119
 msgid "Auto-Allocate Individual Adjudicators"
@@ -108,9 +91,7 @@ msgid ""
 msgstr "Penalizácia za históriu — čím vyššie číslo, tým dôslednejšie sa algoritmus vyhne prideleniu rozhodcov k tímom alebo panelistom, s ktorými sa už stretli"
 
 #: templates/modals/ModalForAllocating.vue:196
-msgid ""
-"Conflict penalty — higher numbers will more strongly avoid recorded "
-"conflicts"
+msgid "Conflict penalty — higher numbers will more strongly avoid recorded conflicts"
 msgstr "Penalizácia za konflikt — čím vyššie číslo, tým dôslednejšie sa algoritmus vyhne zaznamenaným konfliktom"
 
 #: templates/modals/ModalForAllocating.vue:210
@@ -130,8 +111,7 @@ msgid ""
 "                                  stronger panels to debates in higher brackets."
 msgstr "Algoritmus prideľovania vytvorí silnejšie panely pre debaty s vyššou dôležitosťou. Ak dôležitosti neboli nastavené, priradí silnejšie panely debatám vo vyšších košoch."
 
-#: templates/modals/ModalForCreatingPreformedPanels.vue:34
-#: templates/modals/ModalForCreatingPreformedPanels.vue:45
+#: templates/modals/ModalForCreatingPreformedPanels.vue:34 templates/modals/ModalForCreatingPreformedPanels.vue:45
 msgid "Create Preformed Panels"
 msgstr "Vytvoriť predpripravené panely"
 
@@ -145,9 +125,7 @@ msgstr "Vytvor predpripravené panely na základe odhadu košov, ktoré v tomto 
 msgid ""
 "Prioritise by bracket will split the draw into quartiles by bracket\n"
 "                              and give higher priorities to higher brackets."
-msgstr ""
-"Prioritizácia podľa koša rozdelí pairing do kvartilov podľa koša a priradí "
-"vyšším košom vyššie priority."
+msgstr "Prioritizácia podľa koša rozdelí pairing do kvartilov podľa koša a priradí vyšším košom vyššie priority."
 
 #: templates/modals/ModalForPrioritising.vue:41
 msgid ""
@@ -180,17 +158,9 @@ msgstr "Shard Mix"
 msgid "Shard Split"
 msgstr "Shard Split"
 
-#: templates/modals/ModalForSharding.vue:136
-msgid "In "
-msgstr "V "
-
 #: templates/modals/ModalForSharding.vue:148
 msgid "Shard Sort"
 msgstr "Shard Sort"
-
-#: templates/modals/ModalForSharding.vue:156
-msgid "By "
-msgstr "Podľa "
 
 #: templates/modals/ModalForSharding.vue:169
 msgid "Select a count, sort, and mix to open a shard"
@@ -246,6 +216,698 @@ msgstr "P"
 msgid "Assessor: gives feedback on adjudicators with a base score below %s"
 msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre nižším ako %s"
 
+#: templates/modals/ModalForAllocating.vue
+msgid ""
+"Assign trainees only to assessors — trainees go only to rooms with\n"
+"                                         someone who can assess them, preferring assessors they\n"
+"                                         have not had before"
+msgstr "Prideľovať shadows iba posudzovateľom — shadows pôjdu iba do miestností s niekým, kto ich môže posúdiť, prednostne k posudzovateľom, ktorých ešte nemali"
+
+msgid "Some changes could not be saved."
+msgstr "Niektoré zmeny sa nepodarilo uložiť."
+
+msgid "%s, an adjudicator from %s with no identifier"
+msgstr "%s, rozhodca/rozhodkyňa z klubu %s bez identifikátora"
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s položka"
+msgstr[1] "%s položky"
+msgstr[2] "%s položiek"
+msgstr[3] "%s položiek"
+
+msgid "End time"
+msgstr "Čas konca"
+
+msgid "Click to toggle visibility"
+msgstr "Kliknutím prepneš viditeľnosť"
+
+msgid "Delete event"
+msgstr "Odstrániť udalosť"
+
+msgid "Open the latest version in a new tab to compare changes"
+msgstr "Otvoriť najnovšiu verziu na novej karte a porovnať zmeny"
+
+msgid "Close"
+msgstr "Zavrieť"
+
+msgid "Destination selected. Choose an item."
+msgstr "Cieľ je vybraný. Vyber položku."
+
+msgid "Space to toggle"
+msgstr "Prepneš medzerníkom"
+
+msgid "Expand"
+msgstr "Rozbaliť"
+
+msgid "%s, a speaker of no institutional affiliation with identifier of %s"
+msgstr "%s, rečník/rečníčka bez debatného klubu s identifikátorom %s"
+
+msgid "Built-in questions"
+msgstr "Vstavané otázky"
+
+msgid "Uncheck selected"
+msgstr "Zrušiť zaškrtnutie vybraných"
+
+msgid "Check selected"
+msgstr "Zaškrtnúť vybrané"
+
+msgid "Saving changes…"
+msgstr "Ukladajú sa zmeny…"
+
+msgid "Absent participants"
+msgstr "Neprítomní účastníci"
+
+msgid "%s, a speaker of no institutional affiliation with no identifier"
+msgstr "%s, rečník/rečníčka bez debatného klubu a bez identifikátora"
+
+msgid "availability changes"
+msgstr "zmeny dostupnosti"
+
+msgid "Unallocated items"
+msgstr "Nepriradené položky"
+
+msgid "%s, an adjudicator of no institutional affiliation with identifier of %s"
+msgstr "%s, rozhodca/rozhodkyňa bez debatného klubu s identifikátorom %s"
+
+msgid "The bracket range of the hypothetical debate"
+msgstr "Rozsah bracketu hypotetickej debaty"
+
+msgid "Search check-ins"
+msgstr "Hľadať v príchodoch"
+
+msgid "Add question"
+msgstr "Pridať otázku"
+
+msgid "Average score of voting majority in panel"
+msgstr "Priemerné skóre hlasovacej väčšiny v paneli"
+
+msgid "%s, an adjudicator of no institutional affiliation with no identifier"
+msgstr "%s, rozhodca/rozhodkyňa bez debatného klubu a bez identifikátora"
+
+msgid "Collapse"
+msgstr "Zbaliť"
+
+msgid "Delete"
+msgstr "Odstrániť"
+
+msgid "Neg Veto"
+msgstr "Veto Neg"
+
+msgid "Move to another day"
+msgstr "Presunúť na iný deň"
+
+msgid "Confirmed"
+msgstr "Potvrdené"
+
+msgid "result"
+msgid_plural "results"
+msgstr[0] "výsledok"
+msgstr[1] "výsledky"
+msgstr[2] "výsledkov"
+msgstr[3] "výsledkov"
+
+msgid "Unknown"
+msgstr "Neznáme"
+
+msgid "%s of %s item"
+msgid_plural "%s of %s items"
+msgstr[0] "%s z %s položky"
+msgstr[1] "%s z %s položiek"
+msgstr[2] "%s z %s položiek"
+msgstr[3] "%s z %s položiek"
+
+msgid "Changes save automatically."
+msgstr "Zmeny sa ukladajú automaticky."
+
+msgid "Postponed"
+msgstr "Odložené"
+
+msgid "Collapse all"
+msgstr "Zbaliť všetko"
+
+msgid "Checked-In"
+msgstr "Príchod potvrdený"
+
+msgid ""
+"The maximum possible number of live teams in\n"
+"              the hypothetical debate for the open category"
+msgstr "Maximálny možný počet live tímov v hypotetickej debate pre open kategóriu"
+
+msgid "Add option"
+msgstr "Pridať možnosť"
+
+msgid "Clear selection"
+msgstr "Zrušiť výber"
+
+msgid "The checked-in count includes partial teams missing at most one substantive speaker. Partial teams keep their distinct pattern."
+msgstr "Do počtu prítomných sa rátajú aj neúplné tímy, ktorým chýba najviac jeden hlavný rečník/rečníčka. Neúplné tímy sú naďalej odlíšené vzorom."
+
+msgid "Included by tournament settings"
+msgstr "Zahrnuté podľa nastavení turnaja"
+
+msgid "Save Questions"
+msgstr "Uložiť otázky"
+
+msgid "Start time"
+msgstr "Čas začiatku"
+
+msgid "This adjudicator or team has an unmet room constraint."
+msgstr "Tento rozhodca alebo tím má nesplnené obmedzenie miestnosti."
+
+msgid "Debate has no room."
+msgstr "Debata nemá priradenú miestnosť."
+
+msgid "Search folders & tournaments"
+msgstr "Hľadať priečinky a turnaje"
+
+msgid "Drag to reorder; use arrow keys for keyboard reordering"
+msgstr "Poradie zmeníš potiahnutím alebo šípkami na klávesnici"
+
+msgid "Click to undo a check-in"
+msgstr "Kliknutím zrušíš potvrdenie príchodu"
+
+msgid "Editing built-in questions requires permission to edit tournament settings."
+msgstr "Na úpravu vstavaných otázok potrebuješ oprávnenie upravovať nastavenia turnaja."
+
+msgid "selected"
+msgstr "vybrané"
+
+msgid "%s, a speaker from %s with identifier of %s"
+msgstr "%s, rečník/rečníčka z klubu %s s identifikátorom %s"
+
+msgid "Not checked in; no barcode assigned"
+msgstr "Prítomnosť nie je potvrdená; nebol priradený žiadny čiarový kód"
+
+msgid ""
+"Re-estimate the general brackets and liveness of the existing preformed\n"
+"                              panels using the latest results. Panels keep their adjudicators and\n"
+"                              priorities, and new panels are added if more debates are expected."
+msgstr "Prepočíta všeobecné brackety a liveness existujúcich predpripravených panelov podľa najnovších výsledkov. Panely si ponechajú rozhodcov aj priority a ak sa čaká viac debát, pridajú sa nové panely."
+
+msgid "Copy table data to clipboard in a CSV format"
+msgstr "Kopírovať údaje tabuľky do schránky vo formáte CSV"
+
+msgid "Move up"
+msgstr "Posunúť vyššie"
+
+msgid "Drag to reorder question"
+msgstr "Potiahnutím zmeníš poradie otázky"
+
+msgid "Undo removal"
+msgstr "Vrátiť odstránenie"
+
+msgid "checked in at %(time)s"
+msgstr "príchod potvrdený o %(time)s"
+
+msgid "New question"
+msgstr "Nová otázka"
+
+msgid "Selected checkboxes"
+msgstr "Vybrané políčka"
+
+msgid "Copied absent participants."
+msgstr "Neprítomní účastníci boli skopírovaní."
+
+msgid "%(speaker)s checked in at %(time)s."
+msgstr "%(speaker)s má potvrdený príchod o %(time)s."
+
+msgid "Start typing to search"
+msgstr "Začni písať a vyhľadávaj"
+
+msgid "Unconfirmed"
+msgstr "Nepotvrdené"
+
+msgid "All changes saved."
+msgstr "Všetky zmeny sú uložené."
+
+msgid "Copied!"
+msgstr "Skopírované!"
+
+msgid "Move question down"
+msgstr "Posunúť otázku nižšie"
+
+msgid "These sections changed while you were editing. Your draft is still on this page."
+msgstr "Tieto sekcie sa počas tvojich úprav zmenili. Tvoj rozpracovaný návrh je stále na tejto stránke."
+
+msgid "Debated"
+msgstr "Debatované"
+
+msgid "Move down"
+msgstr "Posunúť nižšie"
+
+msgid "This debate's priority"
+msgstr "Priorita tejto debaty"
+
+msgid "This person does not have a check-in identifier so they can't be checked in"
+msgstr "Táto osoba nemá identifikátor, preto jej príchod nejde potvrdiť"
+
+msgid "%s, a speaker from %s with no identifier"
+msgstr "%s, rečník/rečníčka z klubu %s bez identifikátora"
+
+msgid "Click to check-in manually"
+msgstr "Kliknutím potvrdíš príchod ručne"
+
+msgid "Click to toggle whether this folder is shown"
+msgstr "Kliknutím prepneš, či sa priečinok zobrazuje"
+
+msgid "%s, an adjudicator"
+msgstr "%s, rozhodca/rozhodkyňa"
+
+msgid "Allocation destination"
+msgstr "Cieľ priradenia"
+
+msgid "Checked in"
+msgstr "Príchod potvrdený"
+
+msgid "Drag to reorder"
+msgstr "Potiahnutím zmeníš poradie"
+
+msgid "Drag to move"
+msgstr "Potiahnutím presunieš"
+
+msgid "Rooms"
+msgstr "Miestnosti"
+
+msgid "Expand all"
+msgstr "Rozbaliť všetko"
+
+msgid "Refresh Brackets and Liveness"
+msgstr "Obnoviť brackety a liveness"
+
+msgid "%(speaker)s is missing."
+msgstr "%(speaker)s chýba."
+
+msgid "%s, a speaker"
+msgstr "%s, rečník/rečníčka"
+
+msgid "Find in Table"
+msgstr "Hľadať v tabuľke"
+
+msgid "Remove"
+msgstr "Odstrániť"
+
+msgid "Required"
+msgstr "Povinné"
+
+msgid "Set all availabilities to exactly match check-ins."
+msgstr "Nastaví všetku dostupnosť presne podľa potvrdených príchodov."
+
+msgid "assessor badge"
+msgstr "odznak posudzovateľa/posudzovateľky"
+
+msgid "Selected"
+msgstr "Vybrané"
+
+msgid "Copy table data to clipboard"
+msgstr "Kopírovať údaje tabuľky do schránky"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Not checked in (barcode %(barcode)s)"
+msgstr "Prítomnosť nie je potvrdená (čiarový kód %(barcode)s)"
+
+msgid ""
+"Set people who are not checked in as unavailable\n"
+"                                     (leave people who are checked in unchanged)"
+msgstr "Nastaví neprihlásených ľudí ako nedostupných (prihlásených ponechá bez zmeny)."
+
+msgid "Move question up"
+msgstr "Posunúť otázku vyššie"
+
+msgid ""
+"Set people who are checked in as available\n"
+"                                     (leave people not checked in unchanged)"
+msgstr "Nastaví prihlásených ľudí ako dostupných (neprihlásených ponechá bez zmeny)."
+
+msgid "Cancel selection (Escape)"
+msgstr "Zrušiť výber (Escape)"
+
+msgid "Drag across checkbox cells to select a range."
+msgstr "Rozsah vyberieš ťahaním cez políčka."
+
+msgid "Saving will delete this question and its existing answers."
+msgstr "Uložením sa odstráni táto otázka aj jej doterajšie odpovede."
+
+msgid "Aff Veto"
+msgstr "Veto Aff"
+
+msgid "Copy absent participants matching the participant filter and search"
+msgstr "Kopírovať neprítomných účastníkov podľa filtra a vyhľadávania"
+
+msgid "%s, an adjudicator from %s with identifier of %s"
+msgstr "%s, rozhodca/rozhodkyňa z klubu %s s identifikátorom %s"
+
+msgid "Duplicate event"
+msgstr "Duplikovať udalosť"
+
+msgid "Not Checked-In"
+msgstr "Príchod nepotvrdený"
+
+msgid "Inactive · no audience"
+msgstr "Neaktívna · bez adresátov"
+
+msgid "The debate's bracket"
+msgstr "Bracket debaty"
+
+msgid "Changes were not saved"
+msgstr "Zmeny neboli uložené"
+
+msgid "Could not copy. Please select and copy the list below."
+msgstr "Kopírovanie sa nepodarilo. Označ a skopíruj zoznam nižšie."
+
+msgid "Cancel selection"
+msgstr "Zrušiť výber"
+
+msgid "Adjudicator"
+msgstr "Rozhodca/rozhodkyňa"
+
+msgid "New subfolder"
+msgstr "Nový podpriečinok"
+
+msgid "The time of the last saved change (changes are automatically saved)"
+msgstr "Čas poslednej uloženej zmeny (zmeny sa ukladajú automaticky)"
+
+msgid "Auto-generated on save"
+msgstr "Vytvorí sa automaticky pri uložení"
+
+msgid "Clear"
+msgstr "Vymazať"
+
+msgid "Copy Absent"
+msgstr "Kopírovať neprítomných"
+
+msgid ""
+"Set all the availabilities to exactly match\n"
+"                                     what they were in the previous round."
+msgstr "Nastaví všetku dostupnosť presne podľa predchádzajúceho kola."
+
+msgid "Speaker"
+msgstr "Rečník/rečníčka"
+
+msgid "Item selected. Choose a destination."
+msgstr "Položka je vybraná. Vyber cieľ."
+
+msgid "Deficit"
+msgstr "Chýba"
+
+msgid "You cannot confirm this ballot because you entered it"
+msgstr "Tento ballot nemôžeš potvrdiť, lebo si ho zadal/a ty"
+
+msgid ""
+"The total number of live break categories across\n"
+"              all teams"
+msgstr "Celkový počet live break kategórií naprieč všetkými tímami"
+
+msgid "The debate's room rank (break rank of highest-ranked team)"
+msgstr "Poradie miestnosti debaty (poradie postupu najvyššie umiestneného tímu)"
+
+msgid "Average score of panel (excluding trainees)"
+msgstr "Priemerné skóre panelu (bez shadows)"
+
+msgid "Double-click to rename"
+msgstr "Dvojklikom premenuješ"
+
+msgid "Sharding narrows the panels displayed to show only a specific subset of all\n  panels available."
+msgstr "Sharding zúži zobrazené panely tak, aby sa zobrazila iba konkrétna podmnožina všetkých dostupných panelov."
+
+msgid "Using auto-prioritise will remove all existing debate priorities and assign\n  new ones."
+msgstr "Automatická prioritizácia odstráni všetky existujúce priority debát a priradí nové."
+
+msgid "There are no debates created for this round."
+msgstr "Pre toto kolo neboli vytvorené žiadne debaty."
+
+msgid "Sharding narrows the debates displayed to show only a specific subset of the\n  overall draw"
+msgstr "Sharding zúži zobrazené debaty tak, aby sa zobrazila iba konkrétna podmnožina celkového pairingu."
+
+msgid "Auto-allocate will remove adjudicators from panels and create a new\n  allocation in their place."
+msgstr "Automatické pridelenie odstráni rozhodcov z panelov a vytvorí nové pridelenie na ich mieste."
+
+msgid "Using auto-prioritise will remove all existing panel priorities and\n  assign new ones."
+msgstr "Automatická prioritizácia odstráni všetky existujúce priority panelov a priradí nové."
+
+msgid "There are no Preformed Panels for this round. You will need to create\n  some first by using the button in the top-left."
+msgstr "Pre toto kolo neexistujú žiadne predpripravené panely. Najprv ich musíš vytvoriť pomocou tlačidla v ľavom hornom rohu."
+
+#, javascript-format
+msgid "<span class=\"font-monospace\">%s checked in %s:</span> %s"
+msgstr "<span class=\"font-monospace\">%s príchod %s:</span> %s"
+
+msgid "Only Adjudicators"
+msgstr "Iba rozhodcovia"
+
+msgid "Only Teams"
+msgstr "Iba tímy"
+
+msgid "Only Breaking"
+msgstr "Iba postupujúci"
+
+msgid "By Person"
+msgstr "Podľa osoby"
+
+msgid "By Team"
+msgstr "Podľa tímu"
+
+#, javascript-format
+msgid "%s (Absent; no id)"
+msgstr "%s (neprítomný/á; bez ID)"
+
+#, javascript-format
+msgid "%s (Present; id=%s)"
+msgstr "%s (prítomný/á; ID=%s)"
+
+#, javascript-format
+msgid "%s (Absent; id=%s)"
+msgstr "%s (neprítomný/á; ID=%s)"
+
+#, javascript-format
+msgid "%s, a team with speakers %s"
+msgstr "%s, tím s rečníkmi %s"
+
+#, javascript-format
+msgid "%s (%s) with identifier of %s"
+msgstr "%s (%s) s identifikátorom %s"
+
+#, javascript-format
+msgid "%s (%s) with no identifier"
+msgstr "%s (%s) bez identifikátora"
+
+#, javascript-format
+msgid "%s (no category) with identifier of %s"
+msgstr "%s (bez kategórie) s identifikátorom %s"
+
+#, javascript-format
+msgid "%s (no category) with no identifier"
+msgstr "%s (bez kategórie) bez identifikátora"
+
+msgid "Priority %1"
+msgstr "Priorita %1"
+
+#, javascript-format
+msgid "%s (%s, %s)"
+msgstr "%s (%s, %s)"
+
+#, javascript-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#, javascript-format
+msgid "Check in %s"
+msgstr "Potvrdiť príchod: %s"
+
+#, javascript-format
+msgid "Undo check-in for %s"
+msgstr "Zrušiť príchod: %s"
+
+#, javascript-format
+msgid "%s from %s"
+msgstr "%s, %s"
+
+#, javascript-format
+msgid "%s from %s on %s (Chair)"
+msgstr "%s, %s, debata %s (chair)"
+
+#, javascript-format
+msgid "%s from %s on %s (Panellist)"
+msgstr "%s, %s, debata %s (panelista)"
+
+#, javascript-format
+msgid "%s from %s on %s (Trainee)"
+msgstr "%s, %s, debata %s (shadow)"
+
+#, javascript-format
+msgid "%s from %s on %s (unknown position)"
+msgstr "%s, %s, debata %s (neznáma pozícia)"
+
+#, javascript-format
+msgid "ID %s,"
+msgstr "ID %s,"
+
+#, javascript-format
+msgid "Adjudicating with %s."
+msgstr "Spolurozhodcovia: %s."
+
+#, javascript-format
+msgid "Mark speeches %s to %s; <strong>%s</strong>."
+msgstr "Reči hodnoť od %s do %s; <strong>%s</strong>."
+
+#, javascript-format
+msgid "Mark replies %s to %s; <strong>%s</strong>."
+msgstr "Záverečné reči hodnoť od %s do %s; <strong>%s</strong>."
+
+#, javascript-format
+msgid "Return ballots to %s."
+msgstr "Balloty odovzdaj: %s."
+
+#, javascript-format
+msgid "The motion is <em>%s</em>"
+msgstr "Téza je <em>%s</em>"
+
+#, javascript-format
+msgid "Circle %s"
+msgstr "Zakrúžkuj %s"
+
+#, javascript-format
+msgid "<strong>%s</strong>: %s"
+msgstr "<strong>%s</strong>: %s"
+
+#, javascript-format
+msgid "%s:"
+msgstr "%s:"
+
+#, javascript-format
+msgid "Did %s deliver the adjudication?"
+msgstr "Oznamoval/a rozhodnutie %s?"
+
+#, javascript-format
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#, javascript-format
+msgid "Circle the last digit of the %s's score:"
+msgstr "Zakrúžkuj poslednú číslicu skóre (%s):"
+
+#, javascript-format
+msgid "Option %s"
+msgstr "Možnosť %s"
+
+#, javascript-format
+msgid "Remove option %s"
+msgstr "Odstrániť možnosť %s"
+
+msgid "Break"
+msgstr "Postup"
+
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Gender"
+msgstr "Rod"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Rank"
+msgstr "Poradie"
+
+msgid "Region"
+msgstr "Región"
+
+msgid "Sort By Drag Order"
+msgstr "Zoradiť podľa presunutia"
+
+msgid "Sort By Name"
+msgstr "Zoradiť podľa mena"
+
+msgid "Sort By Score"
+msgstr "Zoradiť podľa skóre"
+
+msgid "Won"
+msgstr "Výhra"
+
+msgid "Lost"
+msgstr "Prehra"
+
+msgid "Tie"
+msgstr "Remíza"
+
+msgid "TIE"
+msgstr "REMÍZA"
+
+msgid "The total score for this block must be a whole number."
+msgstr "Celkové body musia byť celé číslo."
+
+msgid "Please set all scores in this block."
+msgstr "Prosím zadajte všetky skóre pre túto sekciu."
+
+msgid "Not set"
+msgstr "Nenastavené"
+
+msgid "Total"
+msgstr "Celkovo"
+
+#, javascript-format
+msgid "Total for %s"
+msgstr "Celkovo pre %s"
+
+msgid "Score"
+msgstr "Skóre"
+
+msgid "Use classic ballot UI"
+msgstr "Použiť klasické UI ballotu"
+
+msgid "Use slider ballot UI"
+msgstr "Použiť slider UI ballotu"
+
+msgid "In Halves"
+msgstr "Na polovice"
+
+msgid "In Thirds"
+msgstr "Na tretiny"
+
+msgid "In Quarters"
+msgstr "Na štvrtiny"
+
+msgid "In Fifths"
+msgstr "Na pätiny"
+
+msgid "In Sixths"
+msgstr "Na šestiny"
+
+msgid "Top-to-Bottom"
+msgstr "Zhora nadol"
+
+msgid "Interleaved"
+msgstr "Striedavo"
+
+msgid "By Bracket"
+msgstr "Podľa koša"
+
+msgid "By Importance"
+msgstr "Podľa dôležitosti"
+
+msgid "This helps allow this page to be edited across several computers as it\n    guarantees that changes made in one shard wont affect the others. However, you need to\n    ensure that each computer uses identical split/mix/sort settings and selects a different\n    shard from the others"
+msgstr "Toto umožňuje úpravu tejto stránky na viacerých počítačoch súčasne, pretože zaručuje, že zmeny vykonané v jednom shard neovplyvnia ostatné. Musíš však zabezpečiť, aby každý počítač používal rovnaké nastavenia rozdelenia/miešania/zoradenia a zvolil iný shard."
+
+msgid "Top-to-Bottom mixing will sort the draw so the first shard contains the\n    top-most brackets, priority, or liveness while the last shard contains the bottom-most\n    brackets, priority, or liveness. In contrast, Interleave will distribute an even mix of each\n    characteristic amongst each shard"
+msgstr "Miešanie zhora nadol zoradí pairing tak, že prvý shard bude obsahovať najvyššie koše, priority alebo liveness, zatiaľ čo posledný shard bude obsahovať najnižšie. Naopak, Interleave rozdelí rovnomernú zmes každej vlastnosti medzi jednotlivé shardy."
+
+#, javascript-format
+msgid "Times shown in %s"
+msgstr "Časy sú v pásme %s"
+
+#, javascript-format
+msgid "%s h"
+msgstr "%s h"
+
+#, javascript-format
+msgid "%s min"
+msgstr "%s min"
+
 #~ msgid "Scan Using Camera"
 #~ msgstr "Skenovanie pomocou fotoaparátu"
 
@@ -270,12 +932,8 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "No matching people found."
 #~ msgstr "Nenašli sa žiadne zodpovedajúce osoby."
 
-#~ msgid ""
-#~ "This page will live-update with new check-ins as they occur although the "
-#~ "initial list may be up to a minute old."
-#~ msgstr ""
-#~ "Táto stránka sa bude aktualizovať v reálnom čase s novými registráciami, ako"
-#~ " sa budú vyskytovať, hoci počiatočný zoznam môže byť starý až jednu minútu."
+#~ msgid "This page will live-update with new check-ins as they occur although the initial list may be up to a minute old."
+#~ msgstr "Táto stránka sa bude aktualizovať v reálnom čase s novými registráciami, ako sa budú vyskytovať, hoci počiatočný zoznam môže byť starý až jednu minútu."
 
 #~ msgid "<strong>✓</strong> All"
 #~ msgstr "<strong>✓</strong> Všetkých"
@@ -283,30 +941,14 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "<strong>☓</strong> All"
 #~ msgstr "<strong>☓</strong> Všetkých"
 
-#~ msgid "Click to check-in manually"
-#~ msgstr "Kliknite pre manuálnu registráciu"
-
 #~ msgid "saving..."
 #~ msgstr "ukladám.."
 
-#~ msgid ""
-#~ "This person does not have a check-in identifier so they can't be checked in"
-#~ msgstr ""
-#~ "Táto osoba nemá identifikačný kód na registráciu, preto nemôže byť "
-#~ "zaregistrovaný"
-
-#~ msgid ""
-#~ "If you want to view this page without the sidebar (i.e. for displaying to an"
-#~ " auditorium) you can use the assistant version."
-#~ msgstr ""
-#~ "Ak chcete zobraziť túto stránku bez bočného panela (napr. pre zobrazenie v "
-#~ "prednáškovej sále), môžete použiť \"assitenciu\"."
+#~ msgid "If you want to view this page without the sidebar (i.e. for displaying to an auditorium) you can use the assistant version."
+#~ msgstr "Ak chcete zobraziť túto stránku bez bočného panela (napr. pre zobrazenie v prednáškovej sále), môžete použiť \"assitenciu\"."
 
 #~ msgid "Open the assistant version."
 #~ msgstr "Otvoriť asistenciu."
-
-#~ msgid "Click to undo a check-in"
-#~ msgstr "Kliknite pre zvrátenie registrácie"
 
 #~ msgid "%1, a %2 of no institutional affiliation with identifier of %3"
 #~ msgstr "%1, %2 bez klubovej príslušnosti s identifikátorom %3"
@@ -359,9 +1001,6 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "No Category"
 #~ msgstr "Bez kategórie"
 
-#~ msgid "Priority %1"
-#~ msgstr "Priorita %1"
-
 #~ msgid "%1 %2 from %3"
 #~ msgstr "%1 %2 od %3"
 
@@ -410,20 +1049,11 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "The motion is <em>%1</em>"
 #~ msgstr "Téza je <em>%1</em>"
 
-#~ msgid "Debated"
-#~ msgstr "Debatované"
-
 #~ msgid "Circle %1"
 #~ msgstr "Zakrúžkuj %1"
 
 #~ msgid "<strong>%1</strong>: %2"
 #~ msgstr "<strong>%1</strong>: %2"
-
-#~ msgid "Aff Veto"
-#~ msgstr "Veto súhlasu"
-
-#~ msgid "Neg Veto"
-#~ msgstr "Veto nesúhlasu"
 
 #~ msgid "%1:"
 #~ msgstr "%1:"
@@ -479,11 +1109,8 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "%1, %2"
 #~ msgstr "%1, %2"
 
-#~ msgid ""
-#~ "IMPORTANT: Check and explicitly note if a speaker gives multiple speeches"
-#~ msgstr ""
-#~ "DÔLEŽITÉ: Skontrolujte a explicitne zaznačte, či rečník prednesie viacero "
-#~ "rečí"
+#~ msgid "IMPORTANT: Check and explicitly note if a speaker gives multiple speeches"
+#~ msgstr "DÔLEŽITÉ: Skontrolujte a explicitne zaznačte, či rečník prednesie viacero rečí"
 
 #~ msgid "Score:"
 #~ msgstr "Skóre:"
@@ -500,27 +1127,14 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "Circle the last digit of the team's total:"
 #~ msgstr "Zakrúžkuj poslednú číslicu tímového súčtu:"
 
-#~ msgid "Find in Table"
-#~ msgstr "Hľadať v tabuľke"
-
 #~ msgid "Set All Breaking as Available"
 #~ msgstr "Nastaviť všetkých breakujúcich ako dostupných"
 
-#~ msgid ""
-#~ "Set all the availabilities to exactly match what they were in the previous "
-#~ "round."
+#~ msgid "Set all the availabilities to exactly match what they were in the previous round."
 #~ msgstr "Nastaví všetku dostupnosť presne podľa predchádzajúceho kola."
 
-#~ msgid "Set all availabilities to exactly match check-ins."
-#~ msgstr ""
-#~ "Nastavte všetky dostupné termíny tak, aby presne zodpovedali registrácií."
-
-#~ msgid ""
-#~ "Set people as available only if they have a check-in and are currently "
-#~ "unavailable — i.e. it will not overwrite any existing availabilities."
-#~ msgstr ""
-#~ "Nastaví ľudí ako dostupných iba vtedy, ak majú check-in a momentálne sú "
-#~ "nedostupní, teda neprepíše existujúcu dostupnosť."
+#~ msgid "Set people as available only if they have a check-in and are currently unavailable — i.e. it will not overwrite any existing availabilities."
+#~ msgstr "Nastaví ľudí ako dostupných iba vtedy, ak majú check-in a momentálne sú nedostupní, teda neprepíše existujúcu dostupnosť."
 
 #~ msgid "Copy From Check-Ins"
 #~ msgstr "Kopírovať z check-inov"
@@ -582,29 +1196,11 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "No Adjudicator-Adjudicator Feedback Information"
 #~ msgstr "Žiadne informácie o spätnej väzbe rozhodca-rozhodca"
 
-#~ msgid "Checked-In"
-#~ msgstr "Zaregistrovaný"
-
-#~ msgid "Not Checked-In"
-#~ msgstr "Nezaregistrovaný"
-
 #~ msgid "Ballot Check-Ins"
 #~ msgstr "Registrácia ballotov"
 
-#~ msgid "Unknown"
-#~ msgstr "Neznáme"
-
-#~ msgid "Unconfirmed"
-#~ msgstr "Nepotrvrdené"
-
-#~ msgid "Confirmed"
-#~ msgstr "Potvrdené"
-
 #~ msgid "Ballot Statuses"
 #~ msgstr "Status Ballotov"
-
-#~ msgid "You cannot confirm this ballot because you entered it"
-#~ msgstr "Nemôžeš potvrdiť ballot, ktorý ste zadali vy"
 
 #~ msgid "Add Ballot"
 #~ msgstr "Pridať Ballot"
@@ -627,69 +1223,14 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "Auto-Allocate"
 #~ msgstr "Automatické prideľovanie"
 
-#~ msgid "Break"
-#~ msgstr "Postup"
-
-#~ msgid "Gender"
-#~ msgstr "Pohlavie"
-
-#~ msgid "Rank"
-#~ msgstr "Poradie"
-
-#~ msgid "Region"
-#~ msgstr "Región"
-
-#~ msgid "Category"
-#~ msgstr "Kategória"
-
-#~ msgid "The debate's bracket"
-#~ msgstr "Bracket debaty"
-
-#~ msgid "The bracket range of the hypothetical debate"
-#~ msgstr "Rozsah bracketu hypotetickej debaty"
-
 #~ msgid "The total number of live break categories across all teams"
 #~ msgstr "Súčet všetkých break kategórií napireč všetkými tímami"
 
-#~ msgid ""
-#~ "The estimated total number of live break categories across all teams of the "
-#~ "hypothetical debate"
-#~ msgstr ""
-#~ "Predpokladané celé číslo live break kategórií naprieč všetkými tímami v "
-#~ "hypotetickej debate"
-
-#~ msgid "This debate's priority"
-#~ msgstr "Priorita tejto debaty"
-
-#~ msgid "The total score for this block must be a whole number."
-#~ msgstr "Celkové body musia byť celé číslo."
-
-#~ msgid "Please set all scores in this block."
-#~ msgstr "Prosím zadajte všetky skóre pre túto sekciu."
-
-#~ msgid "Not set"
-#~ msgstr "Nenastavené"
+#~ msgid "The estimated total number of live break categories across all teams of the hypothetical debate"
+#~ msgstr "Predpokladané celé číslo live break kategórií naprieč všetkými tímami v hypotetickej debate"
 
 #~ msgid "Total for"
 #~ msgstr "Spolu pre"
-
-#~ msgid "Use classic ballot UI"
-#~ msgstr "Použiť klasické UI ballotu"
-
-#~ msgid "Use slider ballot UI"
-#~ msgstr "Použiť slider UI ballotu"
-
-#~ msgid "Won"
-#~ msgstr "Výhra"
-
-#~ msgid "Lost"
-#~ msgstr "Prehra"
-
-#~ msgid "Tie"
-#~ msgstr "Remíza"
-
-#~ msgid "TIE"
-#~ msgstr "REMÍZA"
 
 #~ msgid "Chair"
 #~ msgstr "Chair"
@@ -706,9 +1247,6 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "Order"
 #~ msgstr "Poradie"
 
-#~ msgid "Postponed"
-#~ msgstr "Odložené"
-
 #~ msgid "confirmed"
 #~ msgstr "potvrdené"
 
@@ -721,22 +1259,7 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid ""
 #~ "Auto-allocate will remove adjudicators from all debates\n"
 #~ "        and create new panels in their place."
-#~ msgstr ""
-#~ "Automatické pridelenie odstráni rozhodcov zo všetkých debát a vytvorí nové "
-#~ "panely na ich mieste."
-
-#~ msgid ""
-#~ "Auto-allocate will remove adjudicators from panels and create a new\n"
-#~ "  allocation in their place."
-#~ msgstr ""
-#~ "Automatické pridelenie odstráni rozhodcov z panelov a vytvorí nové "
-#~ "pridelenie na ich mieste."
-
-#~ msgid "Average score of panel (excluding trainees)"
-#~ msgstr "Priemerné skóre panelu (bez shadows)"
-
-#~ msgid "Average score of voting majority in panel"
-#~ msgstr "Priemerné skóre hlasovacej väčšiny v paneli"
+#~ msgstr "Automatické pridelenie odstráni rozhodcov zo všetkých debát a vytvorí nové panely na ich mieste."
 
 #~ msgid "Conflict"
 #~ msgstr "Konflikt"
@@ -746,9 +1269,6 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 
 #~ msgid "Create Panels"
 #~ msgstr "Vytvoriť panely"
-
-#~ msgid "Debate has no room."
-#~ msgstr "Debata nemá priradenú miestnosť."
 
 #~ msgid "Incomplete"
 #~ msgstr "Neúplné"
@@ -771,9 +1291,7 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid ""
 #~ "Note: You should almost certainly not being using this page once results\n"
 #~ "                               have been released. Be sure to fill all gaps before leaving."
-#~ msgstr ""
-#~ "Poznámka: po zverejnení výsledkov by si túto stránku takmer určite nemal/a "
-#~ "používať. Pred odchodom sa uisti, že si vyplnil/a všetky medzery."
+#~ msgstr "Poznámka: po zverejnení výsledkov by si túto stránku takmer určite nemal/a používať. Pred odchodom sa uisti, že si vyplnil/a všetky medzery."
 
 #~ msgid "Real Names"
 #~ msgstr "Skutočné mená"
@@ -781,48 +1299,8 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid "Seen"
 #~ msgstr "Videný"
 
-#~ msgid ""
-#~ "Set all the availabilities to exactly match\n"
-#~ "                                     what they were in the previous round."
-#~ msgstr "Nastaví všetku dostupnosť presne podľa predchádzajúceho kola."
-
-#~ msgid ""
-#~ "Set people who are checked in as available\n"
-#~ "                                     (leave people not checked in unchanged)"
-#~ msgstr ""
-#~ "Nastaví prihlásených ľudí ako dostupných (neprihlásených ponechá bez zmeny)."
-
-#~ msgid ""
-#~ "Set people who are not checked in as unavailable\n"
-#~ "                                     (leave people who are checked in unchanged)"
-#~ msgstr ""
-#~ "Nastaví neprihlásených ľudí ako nedostupných (prihlásených ponechá bez "
-#~ "zmeny)."
-
-#~ msgid ""
-#~ "Sharding narrows the debates displayed to show only a specific subset of the\n"
-#~ "  overall draw"
-#~ msgstr ""
-#~ "Sharding zúži zobrazené debaty tak, aby sa zobrazila iba konkrétna "
-#~ "podmnožina celkového pairingu."
-
-#~ msgid ""
-#~ "Sharding narrows the panels displayed to show only a specific subset of all\n"
-#~ "  panels available."
-#~ msgstr ""
-#~ "Sharding zúži zobrazené panely tak, aby sa zobrazila iba konkrétna "
-#~ "podmnožina všetkých dostupných panelov."
-
-#~ msgid ""
-#~ "Solo speech mode: adjudicators can be assigned to multiple speeches in this "
-#~ "round. Drag a judge from the bottom pool to every speech they judge; drag "
-#~ "from a speech back to the pool to remove only that assignment. Auto-"
-#~ "allocation is disabled for this format."
-#~ msgstr ""
-#~ "Režim sólovej reči: rozhodcov možno priradiť k viacerým rečiam v tomto kole."
-#~ " Pretiahni rozhodcu zo spodného zoznamu ku každej reči, ktorú posudzuje; "
-#~ "pretiahnutím reči späť do zoznamu odstrániš iba toto priradenie. Automatické"
-#~ " pridelenie je pre tento formát vypnuté."
+#~ msgid "Solo speech mode: adjudicators can be assigned to multiple speeches in this round. Drag a judge from the bottom pool to every speech they judge; drag from a speech back to the pool to remove only that assignment. Auto-allocation is disabled for this format."
+#~ msgstr "Režim sólovej reči: rozhodcov možno priradiť k viacerým rečiam v tomto kole. Pretiahni rozhodcu zo spodného zoznamu ku každej reči, ktorú posudzuje; pretiahnutím reči späť do zoznamu odstrániš iba toto priradenie. Automatické pridelenie je pre tento formát vypnuté."
 
 #~ msgid "TKTK"
 #~ msgstr "TKTK"
@@ -830,79 +1308,10 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 #~ msgid ""
 #~ "The allocator assigns rooms to debates while trying to match\n"
 #~ "                               all of the room constraints that have been specified."
-#~ msgstr ""
-#~ "Prideľovač priradí miestnosti debatám a pritom sa snaží splniť všetky zadané"
-#~ " obmedzenia miestností."
-
-#~ msgid "The debate's room rank (break rank of highest-ranked team)"
-#~ msgstr ""
-#~ "Poradie miestnosti debaty (poradie postupu najvyššie umiestneného tímu)"
-
-#~ msgid ""
-#~ "The maximum possible number of live teams in\n"
-#~ "              the hypothetical debate for the open category"
-#~ msgstr ""
-#~ "Maximálny možný počet live tímov v hypotetickej debate pre open kategóriu"
-
-#~ msgid "The time of the last saved change (changes are automatically saved)"
-#~ msgstr "Čas poslednej uloženej zmeny (zmeny sa ukladajú automaticky)"
-
-#~ msgid ""
-#~ "The total number of live break categories across\n"
-#~ "              all teams"
-#~ msgstr "Celkový počet live break kategórií naprieč všetkými tímami"
-
-#~ msgid ""
-#~ "There are no Preformed Panels for this round. You will need to create\n"
-#~ "  some first by using the button in the top-left."
-#~ msgstr ""
-#~ "Pre toto kolo neexistujú žiadne predpripravené panely. Najprv ich musíš "
-#~ "vytvoriť pomocou tlačidla v ľavom hornom rohu."
-
-#~ msgid "There are no debates created for this round."
-#~ msgstr "Pre toto kolo neboli vytvorené žiadne debaty."
-
-#~ msgid "This adjudicator or team has an unmet room constraint."
-#~ msgstr "Tento rozhodca alebo tím má nesplnené obmedzenie miestnosti."
-
-#~ msgid ""
-#~ "This helps allow this page to be edited across several computers as it\n"
-#~ "    guarantees that changes made in one shard wont affect the others. However, you need to\n"
-#~ "    ensure that each computer uses identical split/mix/sort settings and selects a different\n"
-#~ "    shard from the others"
-#~ msgstr ""
-#~ "Toto umožňuje úpravu tejto stránky na viacerých počítačoch súčasne, pretože "
-#~ "zaručuje, že zmeny vykonané v jednom shard neovplyvnia ostatné. Musíš však "
-#~ "zabezpečiť, aby každý počítač používal rovnaké nastavenia "
-#~ "rozdelenia/miešania/zoradenia a zvolil iný shard."
-
-#~ msgid ""
-#~ "Top-to-Bottom mixing will sort the draw so the first shard contains the\n"
-#~ "    top-most brackets, priority, or liveness while the last shard contains the bottom-most\n"
-#~ "    brackets, priority, or liveness. In contrast, Interleave will distribute an even mix of each\n"
-#~ "    characteristic amongst each shard"
-#~ msgstr ""
-#~ "Miešanie zhora nadol zoradí pairing tak, že prvý shard bude obsahovať "
-#~ "najvyššie koše, priority alebo liveness, zatiaľ čo posledný shard bude "
-#~ "obsahovať najnižšie. Naopak, Interleave rozdelí rovnomernú zmes každej "
-#~ "vlastnosti medzi jednotlivé shardy."
+#~ msgstr "Prideľovač priradí miestnosti debatám a pritom sa snaží splniť všetky zadané obmedzenia miestností."
 
 #~ msgid "Unknown Adj"
 #~ msgstr "Neznámy rozhodca"
-
-#~ msgid ""
-#~ "Using auto-prioritise will remove all existing debate priorities and assign\n"
-#~ "  new ones."
-#~ msgstr ""
-#~ "Automatická prioritizácia odstráni všetky existujúce priority debát a "
-#~ "priradí nové."
-
-#~ msgid ""
-#~ "Using auto-prioritise will remove all existing panel priorities and\n"
-#~ "  assign new ones."
-#~ msgstr ""
-#~ "Automatická prioritizácia odstráni všetky existujúce priority panelov a "
-#~ "priradí nové."
 
 #~ msgid "feedback scores analysed"
 #~ msgstr "analyzovaných skóre spätnej väzby"
@@ -918,10 +1327,3 @@ msgstr "Posudzovateľ: dáva spätnú väzbu rozhodcom so základným skóre ni�
 
 #~ msgid "✓ All"
 #~ msgstr "✓ Všetky"
-
-#: templates/modals/ModalForAllocating.vue
-msgid ""
-"Assign trainees only to assessors — trainees go only to rooms with\n"
-"                                         someone who can assess them, preferring assessors they\n"
-"                                         have not had before"
-msgstr "Prideľovať shadows iba posudzovateľom — shadows pôjdu iba do miestností s niekým, kto ich môže posúdiť, prednostne k posudzovateľom, ktorých ešte nemali"

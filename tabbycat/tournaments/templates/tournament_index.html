@@ -7,11 +7,11 @@
     {% with s=ballot_export_summary %}
       <a class="btn {% if s.complete %}btn-outline-primary{% else %}btn-outline-warning{% endif %}"
          href="{% tournamenturl 'results-tournament-download-ballots' %}"
-         data-toggle="tooltip"
+         data-bs-toggle="tooltip"
          title="{% blocktrans trimmed with submitted=s.submitted total=s.debates notes=s.with_notes %}{{ submitted }} of {{ total }} ballots submitted; {{ notes }} of {{ submitted }} have notes.{% endblocktrans %}">
         <i data-icon="download"></i> {% trans "Download All Ballots" %}
-        <span class="badge badge-light ml-1">{% blocktrans trimmed with submitted=s.submitted total=s.debates %}{{ submitted }}/{{ total }} ballots{% endblocktrans %}</span>
-        <span class="badge badge-light ml-1">{% blocktrans trimmed with notes=s.with_notes total=s.submitted %}{{ notes }}/{{ total }} notes{% endblocktrans %}</span>
+        <span class="badge text-bg-light ms-1">{% blocktrans trimmed with submitted=s.submitted total=s.debates %}{{ submitted }}/{{ total }} ballots{% endblocktrans %}</span>
+        <span class="badge text-bg-light ms-1">{% blocktrans trimmed with notes=s.with_notes total=s.submitted %}{{ notes }}/{{ total }} notes{% endblocktrans %}</span>
       </a>
     {% endwith %}
   {% endif %}

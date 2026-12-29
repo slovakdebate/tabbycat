@@ -3,9 +3,19 @@ from unittest.mock import patch
 
 from django.test import override_settings, TestCase
 
+from adjallocation.models import DebateAdjudicator
+from draw.models import Debate, DebateTeam
+from draw.types import DebateSide
 from options.fields import EMPTY_CHOICE
-from options.presets import APDAPreferences, get_preset_from_slug, KarlPopperPreferences, PreferencesPreset, WSDCPreferences
-from results.models import ScoreCriterion
+from options.presets import (
+    APDAPreferences, get_preset_from_slug, JDLFirstCategoryPreferences, JDLFormatPreferences,
+    KarlPopperPreferences, NonLeagueTournamentsPreferences, PreferencesPreset, SDLFormatPreferences,
+    WSDCPreferences,
+)
+from participants.models import Adjudicator, Team
+from results.models import (
+    BallotSubmission, CriterionPreset, CrossExaminationScoreByAdj, ScoreCriterion,
+)
 from tournaments.models import Round, Tournament
 
 
@@ -239,3 +249,64 @@ class TestPresets(TestCase):
         )
         self.assertFalse(WSDCPreferences._wsdc_score_criteria_would_change(tournament))
         tournament.delete()
+
+
+class SDLPresetTests(TestCase):
+
+    def setUp(self):
+        self.tournament = Tournament.objects.create(slug="sdl", name="SDL")
+
+    def criterion_names(self):
+        return (
+            list(self.tournament.scorecriterion_set.order_by('seq').values_list('speech_type', 'name')),
+            list(self.tournament.crossexamination_set.order_by('seq').values_list('name', flat=True)),
+        )
+
+    def test_values_and_criteria_apply_to_all_sdl_based_presets(self):
+        items = CriterionPreset.objects.get(name='SDA Default Criteria').items
+        expected = (
+            list(items.filter(section='substantive').order_by('seq').values_list('section', 'name')) +
+            list(items.filter(section='reply').order_by('seq').values_list('section', 'name')),
+            list(items.filter(section='cross').order_by('seq').values_list('name', flat=True)),
+        )
+        for preset in [SDLFormatPreferences, JDLFormatPreferences, JDLFirstCategoryPreferences, NonLeagueTournamentsPreferences]:
+            with self.subTest(preset=preset):
+                self.tournament = Tournament.objects.create(slug=preset.__name__.lower(), name=preset.__name__)
+                preset.save(self.tournament)
+                prefs = self.tournament.preferences
+                self.assertEqual(prefs['scoring__iron_person_behaviour'], 'minimum')
+                self.assertEqual(prefs['standings__exclude_iron_person_results'], True)
+                self.assertEqual(prefs['standings__speaker_standings_precedence'], ['total', 'average', 'trimmed_total'])
+                self.assertEqual(self.criterion_names(), expected)
+                self.assertFalse(preset.get_form(self.tournament).preset_action_rows_pending)
+
+    def test_replaces_other_criteria_and_is_idempotent(self):
+        ScoreCriterion.objects.create(
+            tournament=self.tournament, name='Other', seq=1, weight=1, min_score=1, max_score=5, step=1)
+        self.assertTrue(SDLFormatPreferences.get_form(self.tournament).preset_action_rows_pending)
+        SDLFormatPreferences.save(self.tournament)
+        self.assertNotIn('Other', [name for _, name in self.criterion_names()[0]])
+
+        ids = list(self.tournament.scorecriterion_set.values_list('id', flat=True))
+        SDLFormatPreferences.save(self.tournament)
+        self.assertEqual(list(self.tournament.scorecriterion_set.values_list('id', flat=True)), ids)
+
+    def test_keeps_criteria_that_ballots_have_scores_on(self):
+        SDLFormatPreferences.save(self.tournament)
+        cross = self.tournament.crossexamination_set.first()
+        cross.name = 'Renamed'
+        cross.save()
+        round = Round.objects.create(tournament=self.tournament, seq=1)
+        debate = Debate.objects.create(round=round)
+        team = Team.objects.create(tournament=self.tournament, reference="A", use_institution_prefix=False)
+        adj = Adjudicator.objects.create(tournament=self.tournament, name="Adj", base_score=5)
+        score = CrossExaminationScoreByAdj.objects.create(
+            ballot_submission=BallotSubmission.objects.create(debate=debate),
+            debate_adjudicator=DebateAdjudicator.objects.create(debate=debate, adjudicator=adj, type=DebateAdjudicator.TYPE_CHAIR),
+            debate_team=DebateTeam.objects.create(debate=debate, team=team, side=DebateSide.AFF),
+            cross_examination=cross, score=4)
+
+        with self.assertLogs('options.presets', level='WARNING'):
+            SDLFormatPreferences.save(self.tournament)
+
+        self.assertTrue(CrossExaminationScoreByAdj.objects.filter(pk=score.pk).exists())

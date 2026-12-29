@@ -85,6 +85,11 @@
   <div class="col">
 
     <ul class="list-group">
+      {% tournamenturl 'tournament-icon-edit' as url %}
+      {% trans "Tournament Icon" as title %}
+      {% trans "The picture judges see next to this tournament in the Compass app" as description %}
+      {% include "components/item-action.html" with type="primary" icon="aperture" text=title extra=description %}
+
       {% tournamenturl 'tournament-set-current-round' as url %}
       {% trans "Manually Set Current Round" as title %}
       {% trans "Tabbycat will prompt you to advance the current round on each round's results page. However, if there are special circumstances that require you to override this and set the current round to something else, use this page." as description %}

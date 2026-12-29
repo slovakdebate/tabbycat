@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,111 +17,111 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: settings/core.py:69
+#: settings/core.py:77
 msgid "Arabic"
 msgstr ""
 
-#: settings/core.py:70
+#: settings/core.py:78
 msgid "Asturian"
 msgstr ""
 
-#: settings/core.py:71
+#: settings/core.py:79
 msgid "Bengali"
 msgstr ""
 
-#: settings/core.py:72
+#: settings/core.py:80
 msgid "Bulgarian"
 msgstr ""
 
-#: settings/core.py:73
+#: settings/core.py:81
 msgid "Catalan"
 msgstr ""
 
-#: settings/core.py:74
+#: settings/core.py:82
 msgid "Czech"
 msgstr ""
 
-#: settings/core.py:75
+#: settings/core.py:83
 msgid "German"
 msgstr ""
 
-#: settings/core.py:76
+#: settings/core.py:84
 msgid "Greek"
 msgstr ""
 
-#: settings/core.py:77
+#: settings/core.py:85
 msgid "English"
 msgstr ""
 
-#: settings/core.py:78
+#: settings/core.py:86
 msgid "Spanish"
 msgstr ""
 
-#: settings/core.py:79
+#: settings/core.py:87
 msgid "French"
 msgstr ""
 
-#: settings/core.py:80
+#: settings/core.py:88
 msgid "Hebrew"
 msgstr ""
 
-#: settings/core.py:81
+#: settings/core.py:89
 msgid "Hindi"
 msgstr ""
 
-#: settings/core.py:82
+#: settings/core.py:90
 msgid "Indonesian"
 msgstr ""
 
-#: settings/core.py:83
+#: settings/core.py:91
 msgid "Italian"
 msgstr ""
 
-#: settings/core.py:84
+#: settings/core.py:92
 msgid "Japanese"
 msgstr ""
 
-#: settings/core.py:85
+#: settings/core.py:93
 msgid "Kazakh"
 msgstr ""
 
-#: settings/core.py:86
+#: settings/core.py:94
 msgid "Malay"
 msgstr ""
 
-#: settings/core.py:87
+#: settings/core.py:95
 msgid "Portuguese"
 msgstr ""
 
-#: settings/core.py:88
+#: settings/core.py:96
 msgid "Romanian"
 msgstr ""
 
-#: settings/core.py:89
+#: settings/core.py:97
 msgid "Russian"
 msgstr ""
 
-#: settings/core.py:90
+#: settings/core.py:98
 msgid "Slovak"
 msgstr ""
 
-#: settings/core.py:91
+#: settings/core.py:99
 msgid "Turkish"
 msgstr ""
 
-#: settings/core.py:92
+#: settings/core.py:100
 msgid "Ukrainian"
 msgstr ""
 
-#: settings/core.py:93
+#: settings/core.py:101
 msgid "Vietnamese"
 msgstr ""
 
-#: settings/core.py:94
+#: settings/core.py:102
 msgid "Simplified Chinese"
 msgstr ""
 
-#: settings/core.py:95
+#: settings/core.py:103
 msgid "Translation"
 msgstr ""
 
@@ -156,16 +156,16 @@ msgctxt "button"
 msgid "I forgot my password"
 msgstr ""
 
-#: templates/base.html:10
+#: templates/base.html:49
 msgid "Tabbycat"
 msgstr ""
 
-#: templates/base.html:13
+#: templates/base.html:52
 #, python-format
 msgid "The tab for %(tournament)s runs on Tabbycat, a source-available tab system for a variety of parliamentary debating formats"
 msgstr ""
 
-#: templates/base.html:17
+#: templates/base.html:56
 msgid "This tab runs on Tabbycat, a source-available tab system for a variety of parliamentary debating formats"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgid "This site runs on Tabbycat %(tabbycat_version)s (%(tabbycat_codename)s)"
 msgstr ""
 
 #: templates/footer.html:20
-msgid "This SDA-hosted version is an unofficial modified fork maintained by <strong class=\"font-weight-bold text-dark\">Sebastian Grof</strong>. The official Tabbycat project is available at <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. See <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">Modifications</a> and <a href=\"https://github.com/slovakdebate/tabbycat\">Source Code</a>."
+msgid "This SDA-hosted version is an unofficial modified fork maintained by <strong class=\"fw-bold text-body\">Sebastian Grof</strong>. The official Tabbycat project is available at <strong><a href=\"https://tabbycat-debate.org/\">tabbycat-debate.org</a></strong>. See <a href=\"https://github.com/slovakdebate/tabbycat/blob/SDA/MODIFICATIONS.md\">Modifications</a> and <a href=\"https://github.com/slovakdebate/tabbycat\">Source Code</a>."
 msgstr ""
 
 #: templates/footer.html:25
@@ -272,43 +272,59 @@ msgstr ""
 msgid "Tabbycat is supported by the <a href=\"https://tabbycat-debate.org/\">Tabbycat Debate Association</a>, a non-profit for advancing open debate technology."
 msgstr ""
 
-#: templates/footer.html:70
+#: templates/footer.html:71
+msgid "Light theme"
+msgstr ""
+
+#: templates/footer.html:75
+msgid "Dark theme"
+msgstr ""
+
+#: templates/footer.html:79
+msgid "System theme"
+msgstr ""
+
+#: templates/footer.html:81
+msgid "Theme"
+msgstr ""
+
+#: templates/footer.html:87
 msgid "Language"
 msgstr ""
 
-#: templates/footer.html:77
+#: templates/footer.html:94
 msgid "GitHub"
 msgstr ""
 
-#: templates/footer.html:83
+#: templates/footer.html:100
 msgid "Source Code"
 msgstr ""
 
-#: templates/footer.html:89
+#: templates/footer.html:106
 msgid "Modifications"
 msgstr ""
 
-#: templates/footer.html:95
+#: templates/footer.html:112
 msgid "Documentation"
 msgstr ""
 
-#: templates/footer.html:101
+#: templates/footer.html:118
 msgid "Support"
 msgstr ""
 
-#: templates/footer.html:107
+#: templates/footer.html:124
 msgid "Facebook"
 msgstr ""
 
-#: templates/footer.html:113
+#: templates/footer.html:130
 msgid "Set Up A Copy"
 msgstr ""
 
-#: templates/footer.html:129
+#: templates/footer.html:146
 msgid "Change Language"
 msgstr ""
 
-#: templates/footer.html:146
+#: templates/footer.html:162
 msgid "Use this language"
 msgstr ""
 
@@ -340,195 +356,203 @@ msgstr ""
 msgid "Public Area"
 msgstr ""
 
-#: templates/nav/admin_nav.html:66 templates/nav/admin_nav.html:189
-#: templates/nav/admin_nav.html:244 templates/nav/admin_nav.html:311
+#: templates/nav/admin_nav.html:66 templates/nav/admin_nav.html:197
+#: templates/nav/admin_nav.html:254 templates/nav/admin_nav.html:321
 msgid "Overview"
 msgstr ""
 
-#: templates/nav/admin_nav.html:73
+#: templates/nav/admin_nav.html:74
 msgid "Setup"
 msgstr ""
 
-#: templates/nav/admin_nav.html:80
+#: templates/nav/admin_nav.html:81
 msgid "Configuration"
 msgstr ""
 
-#: templates/nav/admin_nav.html:83
+#: templates/nav/admin_nav.html:84
 msgid "Import Data"
 msgstr ""
 
-#: templates/nav/admin_nav.html:87 templates/nav/assistant_nav.html:18
+#: templates/nav/admin_nav.html:88 templates/nav/assistant_nav.html:18
 #: templates/nav/public_nav.html:186
 msgid "Participants"
 msgstr ""
 
-#: templates/nav/admin_nav.html:91
+#: templates/nav/admin_nav.html:92
 msgid "Private URLs"
 msgstr ""
 
-#: templates/nav/admin_nav.html:95 templates/nav/public_nav.html:201
+#: templates/nav/admin_nav.html:96 templates/nav/public_nav.html:201
 msgid "Schedule"
 msgstr ""
 
-#: templates/nav/admin_nav.html:99
-msgid "Emails"
-msgstr ""
-
-#: templates/nav/admin_nav.html:103
-msgid "Preformed Panels"
+#: templates/nav/admin_nav.html:102
+msgid "Availabilities"
 msgstr ""
 
 #: templates/nav/admin_nav.html:107
+msgid "Emails"
+msgstr ""
+
+#: templates/nav/admin_nav.html:111
+msgid "Preformed Panels"
+msgstr ""
+
+#: templates/nav/admin_nav.html:115
 msgid "Export XML"
 msgstr ""
 
-#: templates/nav/admin_nav.html:117 templates/nav/public_nav.html:171
+#: templates/nav/admin_nav.html:125 templates/nav/public_nav.html:171
 msgid "Sides"
 msgstr ""
 
-#: templates/nav/admin_nav.html:125
+#: templates/nav/admin_nav.html:133
 msgid "Registration"
 msgstr ""
 
-#: templates/nav/admin_nav.html:132 templates/nav/assistant_nav.html:25
+#: templates/nav/admin_nav.html:140 templates/nav/assistant_nav.html:25
 #: templates/nav/public_nav.html:191
 msgid "Institutions"
 msgstr ""
 
-#: templates/nav/admin_nav.html:135 templates/nav/admin_nav.html:250
+#: templates/nav/admin_nav.html:143 templates/nav/admin_nav.html:260
 msgid "Teams"
 msgstr ""
 
-#: templates/nav/admin_nav.html:139 templates/nav/public_nav.html:156
+#: templates/nav/admin_nav.html:147 templates/nav/public_nav.html:156
 msgid "Adjudicators"
 msgstr ""
 
-#: templates/nav/admin_nav.html:148 templates/nav/assistant_nav.html:38
+#: templates/nav/admin_nav.html:156 templates/nav/assistant_nav.html:38
 #: templates/nav/public_nav.html:116
 msgid "Check-Ins"
 msgstr ""
 
-#: templates/nav/admin_nav.html:155
+#: templates/nav/admin_nav.html:163
 msgid "Make Identifiers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:159 templates/nav/assistant_nav.html:42
+#: templates/nav/admin_nav.html:167 templates/nav/assistant_nav.html:42
 msgid "Scan Identifiers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:163 templates/nav/assistant_nav.html:48
+#: templates/nav/admin_nav.html:171 templates/nav/assistant_nav.html:48
 msgid "People's Status"
 msgstr ""
 
-#: templates/nav/admin_nav.html:167
+#: templates/nav/admin_nav.html:175
 msgid "Rooms' Status"
 msgstr ""
 
-#: templates/nav/admin_nav.html:182
+#: templates/nav/admin_nav.html:190
 msgid "Feedback"
 msgstr ""
 
-#: templates/nav/admin_nav.html:194
+#: templates/nav/admin_nav.html:202
 msgid "Latest"
 msgstr ""
 
-#: templates/nav/admin_nav.html:197
+#: templates/nav/admin_nav.html:205
+msgid "From Testers"
+msgstr ""
+
+#: templates/nav/admin_nav.html:208
 msgid "Important"
 msgstr ""
 
-#: templates/nav/admin_nav.html:200
+#: templates/nav/admin_nav.html:211
 msgid "Comments"
 msgstr ""
 
-#: templates/nav/admin_nav.html:203
+#: templates/nav/admin_nav.html:214
 msgid "Find by Source"
 msgstr ""
 
-#: templates/nav/admin_nav.html:206
+#: templates/nav/admin_nav.html:217
 msgid "Find by Target"
 msgstr ""
 
-#: templates/nav/admin_nav.html:211
+#: templates/nav/admin_nav.html:222
 msgid "Unsubmitted"
 msgstr ""
 
-#: templates/nav/admin_nav.html:216
+#: templates/nav/admin_nav.html:227
 msgid "Feedback Questions"
 msgstr ""
 
-#: templates/nav/admin_nav.html:221
+#: templates/nav/admin_nav.html:232
 msgid "Add Feedback"
 msgstr ""
 
-#: templates/nav/admin_nav.html:226
+#: templates/nav/admin_nav.html:237
 msgid "Bulk Update"
 msgstr ""
 
-#: templates/nav/admin_nav.html:237 templates/nav/public_nav.html:176
+#: templates/nav/admin_nav.html:247 templates/nav/public_nav.html:176
 msgid "Standings"
 msgstr ""
 
-#: templates/nav/admin_nav.html:248
+#: templates/nav/admin_nav.html:258
 msgid "All Teams"
 msgstr ""
 
-#: templates/nav/admin_nav.html:255 templates/nav/public_nav.html:13
+#: templates/nav/admin_nav.html:265 templates/nav/public_nav.html:13
 #, python-format
 msgid "%(category)s Teams"
 msgstr ""
 
-#: templates/nav/admin_nav.html:262
+#: templates/nav/admin_nav.html:272
 msgid "All Speakers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:264
+#: templates/nav/admin_nav.html:274
 msgid "Speakers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:269 templates/nav/public_nav.html:30
+#: templates/nav/admin_nav.html:279 templates/nav/public_nav.html:30
 #, python-format
 msgid "%(category)s Speakers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:277
+#: templates/nav/admin_nav.html:287
 msgid "Replies"
 msgstr ""
 
-#: templates/nav/admin_nav.html:283
+#: templates/nav/admin_nav.html:293
 #, python-format
 msgid "%(criterion)s Speakers"
 msgstr ""
 
-#: templates/nav/admin_nav.html:289 templates/nav/public_nav.html:166
+#: templates/nav/admin_nav.html:299 templates/nav/public_nav.html:166
 msgid "Motions"
 msgstr ""
 
-#: templates/nav/admin_nav.html:292 templates/nav/public_nav.html:181
+#: templates/nav/admin_nav.html:302 templates/nav/public_nav.html:181
 msgid "Diversity"
 msgstr ""
 
-#: templates/nav/admin_nav.html:305
+#: templates/nav/admin_nav.html:315
 msgid "Breaks"
 msgstr ""
 
-#: templates/nav/admin_nav.html:315
+#: templates/nav/admin_nav.html:325
 #, python-format
 msgid "%(category)s"
 msgstr ""
 
-#: templates/nav/admin_nav.html:319
+#: templates/nav/admin_nav.html:329
 msgid "Adjudicators'"
 msgstr ""
 
-#: templates/nav/admin_nav.html:322
+#: templates/nav/admin_nav.html:332
 msgid "Edit Categories"
 msgstr ""
 
-#: templates/nav/admin_nav.html:325
+#: templates/nav/admin_nav.html:335
 msgid "Edit Eligibility"
 msgstr ""
 
-#: templates/nav/admin_nav.html:341 templates/nav/top_nav_base.html:135
+#: templates/nav/admin_nav.html:351 templates/nav/top_nav_base.html:135
 msgid "Log Out"
 msgstr ""
 
@@ -842,11 +866,11 @@ msgstr ""
 msgid "Password reset on Tabbycat site at %(domain)s"
 msgstr ""
 
-#: urls.py:135
+#: urls.py:144
 #, python-format
 msgid "Hi, %(user)s — you just logged in!"
 msgstr ""
 
-#: urls.py:138
+#: urls.py:147
 msgid "Welcome! You just logged in!"
 msgstr ""

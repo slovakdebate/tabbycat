@@ -6,6 +6,7 @@ from django.utils.translation import gettext as _, ngettext
 from munkres import Munkres
 
 from adjfeedback.utils import can_assess
+from participants.prefetch import populate_feedback_scores
 
 from .base import AdjudicatorAllocationError, BaseAdjudicatorAllocator, register
 from ..allocation import AdjudicatorAllocation
@@ -37,6 +38,7 @@ class BaseHungarianAllocator(BaseAdjudicatorAllocator):
         return self.run_allocation(), self.user_warnings
 
     def populate_adj_scores(self, adjudicators):
+        populate_feedback_scores(adjudicators)
         score_min = self.min_score
         score_range = self.max_score - score_min
 

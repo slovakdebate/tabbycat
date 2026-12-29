@@ -3,10 +3,10 @@
 
 {% block page-subnav-actions %}
   <div class="d-flex flex-wrap align-items-start">
-    <a class="btn btn-outline-primary mr-2 mb-2" href="{% tournamenturl 'reg-team-list' %}">
+    <a class="btn btn-outline-primary me-2 mb-2" href="{% tournamenturl 'reg-team-list' %}">
       <i data-icon="chevron-left"></i> {% trans "Back to teams" %}
     </a>
-    <button type="button" class="btn btn-outline-danger mb-2" data-toggle="modal" data-target="#deleteTeamModal">
+    <button type="button" class="btn btn-outline-danger mb-2" data-bs-toggle="modal" data-bs-target="#deleteTeamModal">
       {% trans "Delete team" %} <i data-icon="trash"></i>
     </button>
   </div>
@@ -51,7 +51,7 @@
                 <strong>
                   {% if speaker_form.instance.name %}{{ speaker_form.instance.name }}{% else %}{% trans "Speaker" %} {{ forloop.counter }}{% endif %}
                 </strong>
-                <button class="btn btn-sm btn-link p-0" type="button" data-toggle="collapse" data-target="#speaker-extra-{{ forloop.counter0 }}" aria-expanded="false" aria-controls="speaker-extra-{{ forloop.counter0 }}">
+                <button class="btn btn-sm btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#speaker-extra-{{ forloop.counter0 }}" aria-expanded="false" aria-controls="speaker-extra-{{ forloop.counter0 }}">
                   {% trans "Additional settings" %}
                 </button>
               </div>
@@ -106,7 +106,7 @@
   <div class="card mb-3">
     <div class="card-header d-flex align-items-center justify-content-between py-2">
       <strong>{% trans "New speaker" %}</strong>
-      <button class="btn btn-sm btn-link p-0" type="button" data-toggle="collapse" data-target="#speaker-extra-__prefix__" aria-expanded="false" aria-controls="speaker-extra-__prefix__">
+      <button class="btn btn-sm btn-link p-0" type="button" data-bs-toggle="collapse" data-bs-target="#speaker-extra-__prefix__" aria-expanded="false" aria-controls="speaker-extra-__prefix__">
         {% trans "Additional settings" %}
       </button>
     </div>
@@ -138,9 +138,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="deleteTeamModalLabel">{% trans "Delete team" %}</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans 'Close' %}">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
       </div>
       <div class="modal-body">
         <p>{% blocktrans trimmed with name=team.short_name %}
@@ -149,7 +147,7 @@
         <p class="text-muted mb-0">{% trans "This also removes its speakers and registration response, and cannot be undone." %}</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">{% trans "Cancel" %}</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
         <form action="{% tournamenturl 'reg-team-delete' team.pk %}" method="POST">
           {% csrf_token %}
           <button type="submit" class="btn btn-danger">{% trans "Delete team" %}</button>

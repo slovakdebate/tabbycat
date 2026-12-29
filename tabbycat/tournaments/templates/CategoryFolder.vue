@@ -202,8 +202,8 @@ const removeFolder = () => {
 <style scoped>
 .cm-folder { border-radius: 9px; }
 .cm-folder.cm-drop-active > .cm-folder-row {
-  background: rgba(102, 61, 160, .11);
-  box-shadow: inset 0 0 0 2px #663da0;
+  background: rgba(var(--bs-primary-rgb), .11);
+  box-shadow: inset 0 0 0 2px var(--bs-primary);
 }
 
 .cm-row {
@@ -216,7 +216,7 @@ const removeFolder = () => {
   font-size: 14px;
 }
 .cm-folder-row { cursor: grab; transition: background .12s; }
-.cm-folder-row:hover { background: #f7f5fb; }
+.cm-folder-row:hover { background: var(--bs-tertiary-bg); }
 
 .cm-chevron {
   flex: 0 0 22px;
@@ -227,16 +227,16 @@ const removeFolder = () => {
   justify-content: center;
   border: none;
   background: transparent;
-  color: #9aa0a8;
+  color: var(--bs-secondary-color);
   border-radius: 6px;
   cursor: pointer;
   padding: 0;
 }
 .cm-chevron svg { width: 14px; height: 14px; }
-.cm-chevron:hover { background: #ece8f5; color: #663da0; }
+.cm-chevron:hover { background: var(--bs-primary-bg-subtle); color: var(--bs-primary); }
 .cm-chevron.cm-hidden { visibility: hidden; }
 
-.cm-ficon { display: inline-flex; color: #663da0; flex: 0 0 auto; }
+.cm-ficon { display: inline-flex; color: var(--bs-primary); flex: 0 0 auto; }
 .cm-ficon svg { width: 18px; height: 18px; }
 
 .cm-name {
@@ -245,10 +245,10 @@ const removeFolder = () => {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 260px;
-  color: #272c36;
+  color: var(--bs-body-color);
 }
-.cm-input { font: inherit; padding: 4px 9px; border: 1px solid #d7d3e2; border-radius: 7px; }
-.cm-input:focus { outline: none; border-color: #663da0; box-shadow: 0 0 0 3px rgba(102, 61, 160, .18); }
+.cm-input { font: inherit; padding: 4px 9px; border: 1px solid var(--bs-border-color); border-radius: 7px; }
+.cm-input:focus { outline: none; border-color: var(--bs-primary); box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), .18); }
 .cm-name-input { max-width: 260px; font-weight: 600; }
 
 .cm-pill {
@@ -268,12 +268,12 @@ const removeFolder = () => {
 }
 .cm-pill:hover { box-shadow: 0 0 0 3px rgba(20, 20, 40, .05); }
 .cm-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 6px; }
-.cm-pill-public { background: #e6f2f6; color: #1488a1; }
-.cm-pill-private { background: #fceadd; color: #cc6a20; }
-.cm-pill-active { background: #e1f5ed; color: #069270; }
-.cm-pill-hidden { background: #eceef1; color: #828a93; }
+.cm-pill-public { background: var(--bs-info-bg-subtle); color: var(--bs-info-text-emphasis); }
+.cm-pill-private { background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); }
+.cm-pill-active { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+.cm-pill-hidden { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
 
-.cm-count { font-size: 12px; color: #a2a8b0; white-space: nowrap; }
+.cm-count { font-size: 12px; color: var(--bs-secondary-color); white-space: nowrap; }
 .cm-spacer { flex: 1 1 auto; }
 
 .cm-actions { display: flex; align-items: center; gap: 2px; opacity: 0; transition: opacity .12s; }
@@ -287,32 +287,32 @@ const removeFolder = () => {
   justify-content: center;
   border: none;
   background: transparent;
-  color: #8b929a;
+  color: var(--bs-secondary-color);
   border-radius: 7px;
   cursor: pointer;
   padding: 0;
 }
 .cm-iconbtn svg { width: 15px; height: 15px; }
-.cm-iconbtn:hover { background: #ece8f5; color: #663da0; }
-.cm-iconbtn.cm-on { background: #ece8f5; color: #663da0; }
-.cm-iconbtn.cm-danger:hover { background: #fbe7ee; color: #d1185e; }
+.cm-iconbtn:hover { background: var(--bs-primary-bg-subtle); color: var(--bs-primary); }
+.cm-iconbtn.cm-on { background: var(--bs-primary-bg-subtle); color: var(--bs-primary); }
+.cm-iconbtn.cm-danger:hover { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); }
 
 .cm-settings {
   display: flex;
   gap: 14px;
   padding: 12px 14px;
   margin: 2px 0 6px 30px;
-  background: #faf9fc;
-  border: 1px solid #efedf4;
+  background: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
   border-radius: 10px;
 }
 .cm-field { display: flex; flex-direction: column; gap: 5px; }
 .cm-field-slug { flex: 0 0 40%; }
 .cm-field-desc { flex: 1 1 auto; }
-.cm-field label { font-size: 11px; font-weight: 600; color: #7a818a; }
+.cm-field label { font-size: 11px; font-weight: 600; color: var(--bs-secondary-color); }
 .cm-field .cm-input { width: 100%; max-width: none; }
 
 /* Nesting + tree guide line */
-.cm-children { padding-left: 11px; margin-left: 19px; border-left: 1.5px solid #e9e7ef; }
-.cm-empty { font-style: italic; color: #aab0b8; font-size: 13px; padding: 4px 8px; margin: 0; }
+.cm-children { padding-left: 11px; margin-left: 19px; border-left: 1.5px solid var(--bs-border-color); }
+.cm-empty { font-style: italic; color: var(--bs-secondary-color); font-size: 13px; padding: 4px 8px; margin: 0; }
 </style>

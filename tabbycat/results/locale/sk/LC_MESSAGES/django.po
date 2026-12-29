@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-27 09:44+0200\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: Slovak\n"
@@ -36,26 +36,52 @@ msgstr[3] "Znovu uložené výsledky pre %(count)d odovzdaní ballotov."
 msgid "Speaker"
 msgstr "Rečník"
 
-#: results/apps.py:7 results/templates/public_results_index.html:4
-#: results/templates/public_results_index.html:5 results/views.py:287
+#: results/apps.py:7 results/templates/public_results_index.html:4 results/templates/public_results_index.html:5 results/views.py:286
 msgid "Results"
 msgstr "Výsledky"
 
-#: results/criterion_forms.py:10 results/templates/criterion_management.html:96
-#: results/templates/criterion_management.html:154
-#: results/templates/criterion_management.html:212
+#: results/compass_views.py:106 results/templates/ballot/ballot_scoresheet.html:14
+msgid "Forfeit"
+msgstr "Kontumácia"
+
+#: results/compass_views.py:114 results/templates/public_ballot_set.html:95
+msgid "Motion"
+msgstr "Téza"
+
+#: results/compass_views.py:133
+msgid "Ballot not found."
+msgstr "Ballot sa nenašiel."
+
+#: results/compass_views.py:136
+msgid "Ballots can't be entered with private URLs in this tournament."
+msgstr "V tomto turnaji sa balloty nedajú zadávať cez súkromné URL."
+
+#: results/compass_views.py:200
+msgid "The draw isn't public in this tournament."
+msgstr "Pairing v tomto turnaji nie je verejný."
+
+#: results/compass_views.py:226
+msgid "The draw for this round hasn't been released."
+msgstr "Pairing pre toto kolo ešte nebol zverejnený."
+
+#: results/compass_views.py:237
+#, python-format
+msgid "Team %(num)d"
+msgstr "Tím %(num)d"
+
+#: results/compass_views.py:315 results/views.py:1016 results/views.py:1046
+msgid "Notes can only be added after submitting your own ballot."
+msgstr "Poznámky je možné pridať až po odoslaní vlastného ballotu."
+
+#: results/criterion_forms.py:10 results/templates/criterion_management.html:96 results/templates/criterion_management.html:154 results/templates/criterion_management.html:212
 msgid "Order"
 msgstr "Poradie"
 
-#: results/criterion_forms.py:11 results/templates/criterion_management.html:97
-#: results/templates/criterion_management.html:155
-#: results/templates/criterion_management.html:213
+#: results/criterion_forms.py:11 results/templates/criterion_management.html:97 results/templates/criterion_management.html:155 results/templates/criterion_management.html:213
 msgid "Name"
 msgstr "Názov"
 
-#: results/criterion_forms.py:12 results/templates/criterion_management.html:98
-#: results/templates/criterion_management.html:156
-#: results/templates/criterion_management.html:214
+#: results/criterion_forms.py:12 results/templates/criterion_management.html:98 results/templates/criterion_management.html:156 results/templates/criterion_management.html:214
 msgid "Weight"
 msgstr "Váha"
 
@@ -67,32 +93,19 @@ msgstr "Minimum"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: results/criterion_forms.py:15
-#: results/templates/criterion_management.html:101
-#: results/templates/criterion_management.html:159
-#: results/templates/criterion_management.html:217
+#: results/criterion_forms.py:15 results/templates/criterion_management.html:101 results/templates/criterion_management.html:159 results/templates/criterion_management.html:217
 msgid "Step"
 msgstr "Krok"
 
-#: results/criterion_forms.py:16
-#: results/templates/criterion_management.html:102
-#: results/templates/criterion_management.html:160
-#: results/templates/criterion_management.html:218
+#: results/criterion_forms.py:16 results/templates/criterion_management.html:102 results/templates/criterion_management.html:160 results/templates/criterion_management.html:218
 msgid "Required"
 msgstr "Povinné"
 
-#: results/criterion_forms.py:17
-#: results/templates/criterion_management.html:103
-#: results/templates/criterion_management.html:161
-#: results/templates/criterion_management.html:219
-#: results/templates/criterion_management.html:376
+#: results/criterion_forms.py:17 results/templates/criterion_management.html:103 results/templates/criterion_management.html:161 results/templates/criterion_management.html:219 results/templates/criterion_management.html:376
 msgid "Delete"
 msgstr "Vymazať"
 
-#: results/criterion_forms.py:41 results/forms.py:688 results/forms.py:1082
-#: results/forms.py:1095 results/forms.py:1107 results/forms.py:1115
-#: results/forms.py:1211 results/forms.py:1447 results/forms.py:1460
-#: results/forms.py:1472 results/forms.py:1480
+#: results/criterion_forms.py:41 results/forms.py:689 results/forms.py:1083 results/forms.py:1096 results/forms.py:1108 results/forms.py:1116 results/forms.py:1213 results/forms.py:1449 results/forms.py:1462 results/forms.py:1474 results/forms.py:1482
 msgid "This field is required."
 msgstr "Toto pole je povinné."
 
@@ -124,8 +137,7 @@ msgstr "Predvolená konfigurácia na odstránenie"
 msgid "Choose a preset"
 msgstr "Vyber predvolenú konfiguráciu"
 
-#: results/criterion_views.py:24 results/templates/criterion_management.html:4
-#: results/templates/criterion_management.html:5
+#: results/criterion_views.py:24 results/templates/criterion_management.html:4 results/templates/criterion_management.html:5
 msgid "Criterion Management"
 msgstr "Správa kritérií"
 
@@ -148,72 +160,67 @@ msgstr "Globálna predvolená konfigurácia kritérií \"%(preset)s\" bola ulož
 msgid "Deleted criterion preset '%(preset)s'."
 msgstr "Predvolená konfigurácia kritérií \"%(preset)s\" bola vymazaná."
 
-#: results/forms.py:49
+#: results/forms.py:50
 msgid "Tournament password"
 msgstr "Heslo turnaja"
 
-#: results/forms.py:55
+#: results/forms.py:56
 msgid "That password isn't correct."
 msgstr "Heslo je nesprávne."
 
-#: results/forms.py:149 results/templates/ballot_text_feedback_form.html:6
-#: results/templates/ballot_text_feedback_list.html:6
+#: results/forms.py:150 results/templates/ballot_text_feedback_form.html:6 results/templates/ballot_text_feedback_list.html:6
 msgid "Notes"
 msgstr "Poznámky"
 
-#: results/forms.py:153 results/templates/ballot_text_feedback_form.html:59
+#: results/forms.py:154 results/templates/ballot_text_feedback_form.html:59
 msgid "Add notes that teams will read in their private ballot view."
 msgstr "Pridaj poznámky, ktoré si tímy prečítajú v súkromnom zobrazení ballotu."
 
-#: results/forms.py:243
+#: results/forms.py:249
 msgid "The ballot set can't be both discarded and confirmed."
 msgstr "Set ballotov nemôže byť naraz potvrdený aj zahodený."
 
-#: results/forms.py:250
+#: results/forms.py:256
 msgid "The debate status can't be confirmed unless one of the ballot sets is confirmed."
 msgstr "Stav debaty nemôže byť potvrdený, pokiaľ nie je potvrdený aspoň jeden set ballotov."
 
-#: results/forms.py:354
+#: results/forms.py:352
 msgid "Self-split requires an enabled solo-adjudicated voting ballot without a bye or forfeit."
 msgstr "Rozhodnutie 2 : 1 jediného rozhodcu je možné iba pri zapnutom hlasovacom ballote s jediným rozhodcom a len v debate bez bye či kontumácie."
 
-#: results/forms.py:401 results/forms.py:436
+#: results/forms.py:399 results/forms.py:434
 msgid "---------"
 msgstr "---------"
 
-#: results/forms.py:403
+#: results/forms.py:401
 #, python-format
 msgid "%(aff_team)s affirmed, %(neg_team)s negated"
 msgstr "%(aff_team)s na strane súhlasu, %(neg_team)s na strane nesúhlasu"
 
-#: results/forms.py:423
+#: results/forms.py:421
 #, python-format
 msgid "%(side)s's motion veto"
 msgstr "Veto tézy strany %(side)s"
 
-#: results/forms.py:432 results/forms.py:1615
+#: results/forms.py:430 results/forms.py:1618
 #, python-format
 msgid "%(team)s (%(side)s)"
 msgstr "%(team)s (%(side)s)"
 
-#: results/forms.py:435
+#: results/forms.py:433
 msgid "Winner"
 msgstr "Víťaz"
 
-#: results/forms.py:622
+#: results/forms.py:621
 msgid "Mark as a duplicate speech"
 msgstr "Označiť reč ako duplicitnú"
 
-#: results/utils.py:50
-msgid "Double forfeit"
-msgstr "Obojstranná kontumácia"
-
-#: results/forms.py:695
+#: results/forms.py:696
 #, python-format
 msgid "The speaker %(speaker)s doesn't appear to be on team %(team)s."
 msgstr "Zdá sa, že rečník %(speaker)s nie je v tíme %(team)s."
 
-#: results/forms.py:709
+#: results/forms.py:710
 #, python-format
 msgid "%(speaker)s appears to have given %(count)d substantive speech."
 msgid_plural "%(speaker)s appears to have given %(count)d substantive speeches."
@@ -222,73 +229,72 @@ msgstr[1] "Zdá sa, že %(speaker)s mal/a %(count)d substantívne reči."
 msgstr[2] "Zdá sa, že %(speaker)s mal/a %(count)d substantívnych rečí."
 msgstr[3] "Zdá sa, že %(speaker)s mal/a %(count)d substantívnych rečí."
 
-#: results/forms.py:726
+#: results/forms.py:727
 msgid "The last substantive speaker and reply speaker can't be the same."
 msgstr "Posledný substantívny rečník a rečník záverečnej reči nemôže byť tá istá osoba."
 
-#: results/forms.py:733
+#: results/forms.py:734
 msgid "The reply speaker for this team did not give a substantive speech."
 msgstr "Rečník záverečnej reči za tento tím nemal substantívnu reč."
 
-#: results/forms.py:764
+#: results/forms.py:765
 msgid "The total score for this block must be a whole number."
 msgstr "Celkové skóre tohto bloku musí byť celé číslo."
 
-#: results/forms.py:891 results/models.py:554 results/models.py:623
-#: results/templates/public_ballot_set.html:161
+#: results/forms.py:892 results/models.py:575 results/models.py:644 results/templates/public_ballot_set.html:161
 msgid "Cross-examinations"
 msgstr "Krížové výsluchy"
 
-#: results/forms.py:1004 results/forms.py:1371
+#: results/forms.py:1005 results/forms.py:1373
 msgid "This was a 2:1 split decision (self-declared)"
 msgstr "Rozhodnutie bolo 2 : 1 (určil jediný rozhodca)"
 
-#: results/forms.py:1174
+#: results/forms.py:1175
 msgid "The total scores for the teams are the same (i.e. a draw)."
 msgstr "Celkové body tímov sú rovnaké (t. j. remíza)."
 
-#: results/forms.py:1182
+#: results/forms.py:1184
 msgid "The declared winner does not correspond to the team with the highest score."
 msgstr "Označený víťaz nezodpovedá tímu s najvyšším skóre."
 
-#: results/forms.py:1191
+#: results/forms.py:1193
 #, python-format
 msgid "The total scores for the following teams are the same: %(teams)s"
 msgstr "Celkové body nasledujúcich tímov sú rovnaké: %(teams)s"
 
-#: results/forms.py:1201
+#: results/forms.py:1203
 #, python-format
 msgid "The margin (%(margin).1f) exceeds the maximum allowable margin (%(max_margin).1f)."
 msgstr "Bodový rozdiel (%(margin).1f) prekračuje maximálny povolený rozdiel (%(max_margin).1f)."
 
-#: results/forms.py:1217
+#: results/forms.py:1219
 msgid "Ranks cannot be tied."
 msgstr "Poradia nemôžu byť zhodné."
 
-#: results/forms.py:1222
+#: results/forms.py:1224
 msgid "Ranks must correspond to speaker scores"
 msgstr "Poradia musia zodpovedať rečníckym bodom"
 
-#: results/forms.py:1538
+#: results/forms.py:1540
 #, python-format
 msgid "The total scores for the teams are the same (i.e. a draw) for adjudicator %(adjudicator)s."
 msgstr "Celkové body tímov sú rovnaké (t. j. remíza) pri rozhodcovi %(adjudicator)s."
 
-#: results/forms.py:1546
+#: results/forms.py:1549
 #, python-format
 msgid "The declared winner does not correspond to the team with the highest score for adjudicator %(adjudicator)s."
 msgstr "Označený víťaz nezodpovedá tímu s najvyšším skóre pri rozhodcovi %(adjudicator)s."
 
-#: results/forms.py:1554
+#: results/forms.py:1557
 #, python-format
 msgid "The margin (%(margin).1f) in the ballot of adjudicator %(adjudicator)s exceeds the maximum allowable margin (%(max_margin).1f)."
 msgstr "Bodový rozdiel (%(margin).1f) v ballote rozhodcu %(adjudicator)s prekračuje maximálny povolený rozdiel (%(max_margin).1f)."
 
-#: results/forms.py:1635
+#: results/forms.py:1638
 msgid "Sides for this debate are not confirmed. You can't save a result for this debate until the sides have been confirmed in the draw."
 msgstr "Strany v tejto debate nie sú potvrdené. Výsledok pre túto debatu nemôžeš uložiť, kým strany nebudú potvrdené v pairingu."
 
-#: results/forms.py:1678
+#: results/forms.py:1681
 #, python-format
 msgid "There must be exactly %(n)d team advancing."
 msgid_plural "There must be exactly %(n)d teams advancing."
@@ -297,7 +303,7 @@ msgstr[1] "Musia postupovať presne %(n)d tímy."
 msgstr[2] "Musí postupovať presne %(n)d tímov."
 msgstr[3] "Musí postupovať presne %(n)d tímov."
 
-#: results/forms.py:1721
+#: results/forms.py:1724
 msgid "There must be exactly 1 team advancing."
 msgstr "Musí postúpiť presne 1 tím."
 
@@ -353,366 +359,361 @@ msgstr "čas potvrdenia"
 msgid "IP address"
 msgstr "IP adresa"
 
-#: results/models.py:103
+#: results/models.py:112
 msgid "A tab room ballot must have a user associated."
 msgstr "Ballot z tab roomu musí mať priradeného používateľa."
 
-#: results/models.py:111
+#: results/models.py:120
 msgid "debate"
 msgstr "debata"
 
-#: results/models.py:113
+#: results/models.py:122
 msgid "motion"
 msgstr "téza"
 
-#: results/models.py:115
+#: results/models.py:124
 msgid "discarded"
 msgstr "zahodené"
 
-#: results/models.py:117
+#: results/models.py:126
 msgid "single adjudicator"
 msgstr "samostatný rozhodca"
 
-#: results/models.py:118
+#: results/models.py:127
 msgid "Whether this submission represents only the submitting adjudicator on a panel, when individual adjudicator ballots are enabled."
 msgstr "Určuje, či toto odovzdanie reprezentuje iba odosielajúceho rozhodcu v paneli, keď sú zapnuté individuálne balloty rozhodcov."
 
-#: results/models.py:121
+#: results/models.py:130
 msgid "forfeit"
 msgstr "kontumácia"
 
-#: results/models.py:122
+#: results/models.py:131
 msgid "Whether a team had forfeited the debate and so speaker scores were exceptionally not attributed."
 msgstr "Určuje, či sa tím vzdal debaty, a preto mu výnimočne neboli priradené rečnícke body."
 
-#: results/models.py:124
+#: results/models.py:133
 msgid "self-declared split"
 msgstr "rozhodnutie 2 : 1 jediného rozhodcu"
 
-#: results/models.py:125
+#: results/models.py:134
 msgid "For solo-adjudicated debates: whether the adjudicator has declared their decision as a 2:1 split (rather than unanimous), per Karl Popper rules."
 msgstr "Pri debatách s jediným rozhodcom: či rozhodca označil svoje rozhodnutie ako 2 : 1 namiesto jednomyseľného rozhodnutia podľa pravidiel formátu Karl Popper."
 
-#: results/models.py:130 results/models.py:248 results/models.py:272
-#: results/models.py:316 results/models.py:365 results/models.py:408
-#: results/models.py:473 results/models.py:509
+#: results/models.py:143 results/models.py:269 results/models.py:293 results/models.py:337 results/models.py:386 results/models.py:429 results/models.py:494 results/models.py:530
 msgid "ballot submission"
 msgstr "odovzdanie ballotu"
 
-#: results/models.py:131
+#: results/models.py:144
 msgid "ballot submissions"
 msgstr "odovzdania ballotov"
 
-#: results/models.py:163
+#: results/models.py:184
 #, python-format
 msgid "Debate is in %(round)s but motion (%(motion)s) is not in round"
 msgstr "Debata je v kole %(round)s, ale téza (%(motion)s) nie je v tomto kole"
 
-#: results/models.py:170
+#: results/models.py:191
 msgid "A ballot can't be both confirmed and discarded!"
 msgstr "Ballot nemôže byť naraz potvrdený aj zahodený!"
 
-#: results/models.py:249
+#: results/models.py:270
 msgid "text feedback"
 msgstr "textová spätná väzba"
 
-#: results/models.py:252
+#: results/models.py:273
 msgid "updated by adjudicator"
 msgstr "aktualizoval/a rozhodca"
 
-#: results/models.py:255
+#: results/models.py:276
 msgid "updated by user"
 msgstr "aktualizoval/a používateľ"
 
-#: results/models.py:256 results/models.py:605
+#: results/models.py:277 results/models.py:626
 msgid "created at"
 msgstr "vytvorené"
 
-#: results/models.py:257 results/models.py:606
+#: results/models.py:278 results/models.py:627
 msgid "updated at"
 msgstr "aktualizované"
 
-#: results/models.py:261 results/models.py:262
+#: results/models.py:282 results/models.py:283
 msgid "ballot text feedback"
 msgstr "textová spätná väzba k ballotu"
 
-#: results/models.py:265
+#: results/models.py:286
 #, python-format
 msgid "Text feedback for %(ballot)s"
 msgstr "Textová spätná väzba k %(ballot)s"
 
-#: results/models.py:274 results/models.py:318 results/models.py:511
+#: results/models.py:295 results/models.py:339 results/models.py:532
 msgid "debate adjudicator"
 msgstr "rozhodca debaty"
 
-#: results/models.py:276 results/models.py:320 results/models.py:367
-#: results/models.py:410 results/models.py:475 results/models.py:513
+#: results/models.py:297 results/models.py:341 results/models.py:388 results/models.py:431 results/models.py:496 results/models.py:534
 msgid "debate team"
 msgstr "tím debaty"
 
-#: results/models.py:279 results/models.py:372
+#: results/models.py:300 results/models.py:393
 msgid "win"
 msgstr "výhra"
 
-#: results/models.py:281 results/models.py:374
+#: results/models.py:302 results/models.py:395
 msgid "margin"
 msgstr "rozdiel"
 
-#: results/models.py:283 results/models.py:321 results/models.py:376
-#: results/models.py:415 results/models.py:478 results/models.py:516
-#: results/models.py:649 results/models.py:666
+#: results/models.py:304 results/models.py:342 results/models.py:397 results/models.py:436 results/models.py:499 results/models.py:537 results/models.py:670 results/models.py:687
 msgid "score"
 msgstr "skóre"
 
-#: results/models.py:290
+#: results/models.py:311
 msgid "team score by adjudicator"
 msgstr "tímové body od rozhodcu"
 
-#: results/models.py:291
+#: results/models.py:312
 msgid "team scores by adjudicator"
 msgstr "tímové body od rozhodcov"
 
-#: results/models.py:307 results/models.py:352 results/models.py:541
+#: results/models.py:328 results/models.py:373 results/models.py:562
 msgid "The debate team, debate adjudicator and ballot submission must all relate to the same debate."
 msgstr "Tím debaty, rozhodca debaty aj odovzdanie ballotu musia patriť k rovnakej debate."
 
-#: results/models.py:322 results/models.py:416
+#: results/models.py:343 results/models.py:437
 msgid "position"
 msgstr "pozícia"
 
-#: results/models.py:336
+#: results/models.py:357
 msgid "speaker score by adjudicator"
 msgstr "rečnícke body od rozhodcu"
 
-#: results/models.py:337
+#: results/models.py:358
 msgid "speaker scores by adjudicator"
 msgstr "rečnícke body od rozhodcov"
 
-#: results/models.py:370
+#: results/models.py:391
 msgid "points"
 msgstr "body"
 
-#: results/models.py:378
+#: results/models.py:399
 msgid "votes given"
 msgstr "udelené hlasy"
 
-#: results/models.py:380
+#: results/models.py:401
 msgid "votes possible"
 msgstr "možné hlasy"
 
-#: results/models.py:381
+#: results/models.py:402
 msgid "has ghost score"
 msgstr "má nezapočítané skóre"
 
-#: results/models.py:385
+#: results/models.py:406
 msgid "team score"
 msgstr "tímové body"
 
-#: results/models.py:386
+#: results/models.py:407
 msgid "team scores"
 msgstr "tímové body"
 
-#: results/models.py:412
+#: results/models.py:433
 msgid "speaker"
 msgstr "rečník/rečníčka"
 
-#: results/models.py:414
+#: results/models.py:435
 msgid "rank"
 msgstr "poradie"
 
-#: results/models.py:418
+#: results/models.py:439
 msgid "ghost"
 msgstr "nezapočítané"
 
-#: results/models.py:419
+#: results/models.py:440
 msgid "If checked, this score does not count towards the speaker tab. This is typically checked for speeches where someone spoke twice to make up for an absent teammate (sometimes known as \"iron-person\" or \"iron-man\" speeches)."
 msgstr "Ak je zaškrtnuté, toto skóre sa nezapočíta do tabu rečníkov. Zvyčajne sa to používa pri rečiach, v ktorých niekto hovoril dvakrát namiesto chýbajúceho tímového kolegu (niekedy označované ako \"iron-person\" alebo \"iron-man\" reči)."
 
-#: results/models.py:428
+#: results/models.py:449
 msgid "speaker score"
 msgstr "rečnícke body"
 
-#: results/models.py:429
+#: results/models.py:450
 msgid "speaker scores"
 msgstr "rečnícke body"
 
-#: results/models.py:439
+#: results/models.py:460
 msgid "The debate team and speaker must be from the same team."
 msgstr "Tím debaty a rečník musia patriť do rovnakého tímu."
 
-#: results/models.py:442 results/models.py:500
+#: results/models.py:463 results/models.py:521
 msgid "The ballot submission and debate team must relate to the same debate."
 msgstr "Odovzdanie ballotu a tím debaty musia patriť k rovnakej debate."
 
-#: results/models.py:452 results/models.py:557
+#: results/models.py:473 results/models.py:578
 msgid "tournament"
 msgstr "turnaj"
 
-#: results/models.py:453 results/models.py:560 results/models.py:629
+#: results/models.py:474 results/models.py:581 results/models.py:650
 msgid "sequence"
 msgstr "poradie"
 
-#: results/models.py:454 results/models.py:602 results/models.py:630
+#: results/models.py:475 results/models.py:623 results/models.py:651
 msgid "name"
 msgstr "názov"
 
-#: results/models.py:455 results/models.py:561 results/models.py:631
+#: results/models.py:476 results/models.py:582 results/models.py:652
 msgid "weight"
 msgstr "váha"
 
-#: results/models.py:456 results/models.py:562 results/models.py:632
+#: results/models.py:477 results/models.py:583 results/models.py:653
 msgid "minimum score"
 msgstr "minimálne skóre"
 
-#: results/models.py:457 results/models.py:563 results/models.py:633
+#: results/models.py:478 results/models.py:584 results/models.py:654
 msgid "maximum score"
 msgstr "maximálne skóre"
 
-#: results/models.py:458 results/models.py:564 results/models.py:634
+#: results/models.py:479 results/models.py:585 results/models.py:655
 msgid "step"
 msgstr "krok"
 
-#: results/models.py:459 results/models.py:635
+#: results/models.py:480 results/models.py:656
 msgid "required"
 msgstr "povinné"
 
-#: results/models.py:464 results/models.py:477 results/models.py:515
+#: results/models.py:485 results/models.py:498 results/models.py:536
 msgid "cross-examination"
 msgstr "krížový výsluch"
 
-#: results/models.py:465
+#: results/models.py:486
 msgid "cross-examinations"
 msgstr "krížové výsluchy"
 
-#: results/models.py:485
+#: results/models.py:506
 msgid "cross-examination score"
 msgstr "body za krížový výsluch"
 
-#: results/models.py:486
+#: results/models.py:507
 msgid "cross-examination scores"
 msgstr "body za krížové výsluchy"
 
-#: results/models.py:502 results/models.py:543
+#: results/models.py:523 results/models.py:564
 msgid "Cross-examination must be from the same tournament as this ballot submission."
 msgstr "Krížový výsluch musí byť z rovnakého turnaja ako toto odovzdanie ballotu."
 
-#: results/models.py:523
+#: results/models.py:544
 msgid "cross-examination score by adjudicator"
 msgstr "body za krížový výsluch od rozhodcu"
 
-#: results/models.py:524
+#: results/models.py:545
 msgid "cross-examination scores by adjudicator"
 msgstr "body za krížové výsluchy od rozhodcov"
 
-#: results/models.py:551
+#: results/models.py:572
 msgid "All speeches"
 msgstr "Všetky reči"
 
-#: results/models.py:552 results/models.py:621
+#: results/models.py:573 results/models.py:642
 msgid "Substantive speeches"
 msgstr "Vecné reči"
 
-#: results/models.py:553 results/models.py:622
+#: results/models.py:574 results/models.py:643
 msgid "Reply speeches"
 msgstr "Záverečné reči"
 
-#: results/models.py:569
+#: results/models.py:590
 msgid "speech type"
 msgstr "typ reči"
 
-#: results/models.py:575 results/models.py:651 results/models.py:668
+#: results/models.py:596 results/models.py:672 results/models.py:689
 msgid "score criterion"
 msgstr "bodovacie kritérium"
 
-#: results/models.py:576
+#: results/models.py:597
 msgid "score criteria"
 msgstr "bodovacie kritériá"
 
-#: results/models.py:603
+#: results/models.py:624
 msgid "description"
 msgstr "popis"
 
-#: results/models.py:604
+#: results/models.py:625
 msgid "built-in"
 msgstr "zabudované"
 
-#: results/models.py:610
+#: results/models.py:631
 msgid "criterion preset"
 msgstr "predvolená konfigurácia kritérií"
 
-#: results/models.py:611
+#: results/models.py:632
 msgid "criterion presets"
 msgstr "predvolené konfigurácie kritérií"
 
-#: results/models.py:626
+#: results/models.py:647
 msgid "preset"
 msgstr "predvolená konfigurácia"
 
-#: results/models.py:628
+#: results/models.py:649
 msgid "section"
 msgstr "sekcia"
 
-#: results/models.py:640
+#: results/models.py:661
 msgid "criterion preset item"
 msgstr "položka predvolenej konfigurácie kritérií"
 
-#: results/models.py:641
+#: results/models.py:662
 msgid "criterion preset items"
 msgstr "položky predvolenej konfigurácie kritérií"
 
-#: results/models.py:657
+#: results/models.py:678
 msgid "speaker score for criterion"
 msgstr "rečnícke body za kritérium"
 
-#: results/models.py:658
+#: results/models.py:679
 msgid "speaker scores for criteria"
 msgstr "rečnícke body za kritériá"
 
-#: results/models.py:674
+#: results/models.py:695
 msgid "speaker score for criterion by adjudicator"
 msgstr "rečnícke body za kritérium od rozhodcu"
 
-#: results/models.py:675
+#: results/models.py:696
 msgid "speaker scores for criteria by adjudicator"
 msgstr "rečnícke body za kritériá od rozhodcov"
 
-#: results/result.py:249 results/utils.py:174
+#: results/result.py:250 results/utils.py:177
 msgid "Reply"
 msgstr "Záverečná reč"
 
-#: results/result.py:256
+#: results/result.py:257
 msgid "Bye"
 msgstr "Bye"
 
-#: results/result.py:1010
+#: results/result.py:1005
 msgid "Inconsistent speaker order"
 msgstr "Nekonzistentné poradie rečníkov"
 
-#: results/result.py:1016
+#: results/result.py:1011
 msgid "Inconsistent marking of duplicate (iron-person) speeches"
 msgstr "Nekonzistentné označenie duplicitných iron-person rečí"
 
-#: results/result.py:1261
+#: results/result.py:1257
 msgid "Winners are not identical"
 msgstr "Víťazi nie sú zhodní"
 
-#: results/result.py:1420
+#: results/result.py:1433
 msgid "Criterion scores are not identical"
 msgstr "Body za kritériá nie sú zhodné"
 
-#: results/result.py:1425
+#: results/result.py:1438
 msgid "Scores are not identical"
 msgstr "Body nie sú zhodné"
 
-#: results/result.py:1430
+#: results/result.py:1443
 msgid "Speech ranks are not identical"
 msgstr "Poradia rečí nie sú zhodné"
 
-#: results/result.py:1438
+#: results/result.py:1451
 msgid "Cross-examination scores are not identical"
 msgstr "Body za krížové výsluchy nie sú zhodné"
 
-#: results/result.py:1444
+#: results/result.py:1457
 msgid "Cross-examination totals are not identical"
 msgstr "Súčty krížových výsluchov nie sú zhodné"
 
@@ -771,37 +772,37 @@ msgstr "Nedávne iron-person reči"
 msgid "Teams who have recently missed a speaker"
 msgstr "Tímy, ktorým nedávno chýbal rečník"
 
-#: results/templates/admin_results.html:48
+#: results/templates/admin_results.html:47
 #, python-format
 msgid "A speaker from %(team)s gave multiple speeches in the previous round"
 msgstr "Rečník z tímu %(team)s mal v predchádzajúcom kole viac rečí"
 
-#: results/templates/admin_results.html:55
+#: results/templates/admin_results.html:54
 #, python-format
 msgid "A speaker from %(team)s gave multiple speeches in the current round"
 msgstr "Rečník z tímu %(team)s mal v aktuálnom kole viac rečí"
 
-#: results/templates/admin_results.html:64
+#: results/templates/admin_results.html:63
 msgid "No known cases in the current or previous round"
 msgstr "Žiadne známe prípady v aktuálnom ani predchádzajúcom kole"
 
-#: results/templates/admin_results.html:84
+#: results/templates/admin_results.html:83
 msgid "Unmark as Silent"
 msgstr "Zrušiť označenie tichého kola"
 
-#: results/templates/admin_results.html:86
+#: results/templates/admin_results.html:85
 msgid "Mark as Silent"
 msgstr "Označiť ako tiché kolo"
 
-#: results/templates/admin_results.html:93
+#: results/templates/admin_results.html:92
 msgid "Complete Round"
 msgstr "Dokončiť kolo"
 
-#: results/templates/admin_results.html:103
+#: results/templates/admin_results.html:102
 msgid "This page automatically updates with the new ballot entries and checkins as they occur. You will, however, need to reload it once all ballots are completed in order to advance the round."
 msgstr "Táto stránka sa automaticky aktualizuje pri nových ballotoch a príchodoch. Keď budú všetky balloty dokončené, stránku bude potrebné znovu načítať, aby bolo možné posunúť kolo ďalej."
 
-#: results/templates/admin_results.html:115
+#: results/templates/admin_results.html:114
 #, python-format
 msgid "The following debate appears to have scoresheets from trainees: %(debates_list)s."
 msgid_plural "The following %(ndebates)s debates appear to have scoresheets from trainees: %(debates_list)s."
@@ -810,43 +811,40 @@ msgstr[1] "Zdá sa, že nasledujúce %(ndebates)s debaty majú bodovacie hárky 
 msgstr[2] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od shadowov: %(debates_list)s."
 msgstr[3] "Zdá sa, že nasledujúcich %(ndebates)s debát má bodovacie hárky od shadowov: %(debates_list)s."
 
-#: results/templates/admin_results.html:121
+#: results/templates/admin_results.html:120
 #, python-format
 msgid "This can happen if you demote a panellist to trainee after a result has been submitted for that debate. This may indicate that there is an inconsistency in results data, which may cause unexpected results (or crashes). Please consider going to the Edit Database area and deleting the offending <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"speaker scores by adj\" objects</a>, and then opening and resaving the result here."
 msgstr "Toto sa môže stať, ak po odoslaní výsledku pre danú debatu zmeníš panelistu na shadowa. Môže to naznačovať nekonzistentné dáta výsledkov, čo môže spôsobiť neočakávané výsledky alebo pády aplikácie. Odporúčame prejsť do časti Upraviť databázu, vymazať problematické objekty <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"rečnícke body podľa rozhodcu\"</a> a potom tu výsledok otvoriť a znova uložiť."
 
-#: results/templates/admin_results.html:140
+#: results/templates/admin_results.html:139
 msgid "One or more debates in this round appear to have more than one confirmed ballot submission. This can cause unexpected results (or crashes), because Tabbycat assumes that each debate has at most one confirmed ballot submission. This inconsistency can generally only arise if you manipulate the database with SQL queries directly. You'll need to find the offending debate(s) and ballot submissions yourself in the Edit Database area, or if that doesn't work, you might need to find them using SQL queries directly."
 msgstr "Zdá sa, že jedna alebo viac debát v tomto kole má viac než jedno potvrdené odovzdanie ballotu. Môže to spôsobiť neočakávané výsledky alebo pády aplikácie, pretože Tabbycat predpokladá, že každá debata má najviac jedno potvrdené odovzdanie ballotu. Táto nekonzistentnosť zvyčajne vznikne iba pri priamej úprave databázy cez SQL dotazy. Problematické debaty a odovzdania ballotov budeš musieť nájsť v časti Upraviť databázu, prípadne priamo pomocou SQL dotazov."
 
-#: results/templates/admin_results.html:154
+#: results/templates/admin_results.html:153
 #, python-format
 msgid "This tournament's configuration is set to <strong>British Parliamentary</strong> with <strong>one ballot per voting adjudicator</strong>. This combination isn't allowed: BP tournaments must use consensus ballots. Results can't be entered while this configuration is in place. Please <a href=\"%(debate_rules_url)s\">revise this tournament's configuration</a> before you try to enter results."
 msgstr "Turnaj je nastavený na formát <strong>British Parliamentary</strong> s <strong>ballotom od každého hlasujúceho rozhodcu</strong>. Táto kombinácia nie je povolená: turnaje BP musia používať konsenzuálne balloty. Kým platí toto nastavenie, výsledky nie je možné zadávať. Pred zadávaním výsledkov <a href=\"%(debate_rules_url)s\">uprav konfiguráciu turnaja</a>."
 
-#: results/templates/admin_results.html:162
+#: results/templates/admin_results.html:161
 #, python-format
 msgid "Currently there are no motions entered for this round, so debate results cannot be entered. <a href=\"%(motions_url)s\" class=\"alert-link\">Add Motions.</a>"
 msgstr "Pre toto kolo momentálne nie sú zadané žiadne tézy, preto nie je možné zadať výsledky debát. <a href=\"%(motions_url)s\" class=\"alert-link\">Pridať tézy.</a>"
 
-#: results/templates/admin_results.html:171
+#: results/templates/admin_results.html:170
 #, python-format
 msgid "Your tournament configuration allows ballots to be submitted online by adjudicators. The draw <a href=\"%(display_url)s\" class=\"alert-link\">must be released</a> before they can do so for this round."
 msgstr "Konfigurácia turnaja umožňuje rozhodcom odovzdávať balloty online. Pairing <a href=\"%(display_url)s\" class=\"alert-link\">musí byť zverejnený</a>, až potom ich môžu v tomto kole odovzdávať."
 
-#: results/templates/admin_results.html:178
+#: results/templates/admin_results.html:177
 #, python-format
 msgid "Your tournament configuration allows feedback to be submitted online by participants. The draw <a href=\"%(display_url)s\" class=\"alert-link\">must be released</a> before they can do so for this round."
 msgstr "Konfigurácia turnaja umožňuje účastníkom odovzdávať spätnú väzbu online. Pairing <a href=\"%(display_url)s\" class=\"alert-link\">musí byť zverejnený</a>, až potom ju môžu v tomto kole odovzdávať."
 
-#: results/templates/assistant_enter_results.html:7
-#: results/templates/ballot_entry_base.html:11
+#: results/templates/assistant_enter_results.html:7 results/templates/ballot_entry_base.html:11
 msgid "Back to All Results"
 msgstr "Späť na všetky výsledky"
 
-#: results/templates/assistant_enter_results.html:11
-#: results/templates/ballot_entry_base.html:16
-#: results/templates/ballot_entry_base.html:20
+#: results/templates/assistant_enter_results.html:11 results/templates/ballot_entry_base.html:16 results/templates/ballot_entry_base.html:20
 msgid "Create a new ballot set for this debate"
 msgstr "Vytvoriť nový set ballotov pre túto debatu"
 
@@ -866,13 +864,11 @@ msgstr "Potvrdiť výsledky"
 msgid "Results are incorrect"
 msgstr "Výsledky sú nesprávne"
 
-#: results/templates/assistant_enter_results.html:54
-#: results/templates/enter_results.html:53
+#: results/templates/assistant_enter_results.html:54 results/templates/enter_results.html:53
 msgid "Emails will be sent to adjudicators when the ballot is confirmed."
 msgstr "Po potvrdení ballotu budú rozhodcom odoslané e-maily."
 
-#: results/templates/assistant_results.html:4
-#: results/templates/assistant_results.html:5 results/views.py:682
+#: results/templates/assistant_results.html:4 results/templates/assistant_results.html:5 results/views.py:675
 msgid "Enter Results"
 msgstr "Zadať výsledky"
 
@@ -914,10 +910,6 @@ msgstr "Žiadny rečník nehovoril dvakrát (žiadne iron-person reči)"
 msgid "A speaker spoke twice (an 'iron-person' speech)"
 msgstr "Rečník hovoril dvakrát (iron-person reč)"
 
-#: results/templates/ballot/ballot_scoresheet.html:14
-msgid "Forfeit"
-msgstr "Kontumácia"
-
 #: results/templates/ballot/ballot_scoresheet.html:35
 msgid "Result"
 msgstr "Výsledok"
@@ -938,25 +930,21 @@ msgstr "V tomto ballote sú chyby. Skontroluj ho a oprav ich."
 msgid "Use slider ballot UI"
 msgstr "Použiť posuvné rozhranie ballotu"
 
-#: results/templates/ballot/ballot_set.html:176
-#: results/templates/ballot/ballot_set.html:177
+#: results/templates/ballot/ballot_set.html:176 results/templates/ballot/ballot_set.html:177
 msgid "Use classic ballot UI"
 msgstr "Použiť klasické rozhranie ballotu"
 
-#: results/templates/ballot/ballot_set.html:191
-#: results/templates/ballot_entry_form.html:24
+#: results/templates/ballot/ballot_set.html:191 results/templates/ballot_entry_form.html:24
 #, python-format
 msgid "Ballot from %(name)s (%(institution)s)"
 msgstr "Ballot od %(name)s (%(institution)s)"
 
-#: results/templates/ballot/ballot_set.html:195
-#: results/templates/ballot_entry_form.html:28
+#: results/templates/ballot/ballot_set.html:195 results/templates/ballot_entry_form.html:28
 #, python-format
 msgid "Ballot from %(name)s"
 msgstr "Ballot od %(name)s"
 
-#: results/templates/ballot/ballot_set.html:203
-#: results/templates/public_ballot_set.html:113
+#: results/templates/ballot/ballot_set.html:203 results/templates/public_ballot_set.html:113
 msgid "Scoresheet"
 msgstr "Rozhodcovský zápis"
 
@@ -964,13 +952,11 @@ msgstr "Rozhodcovský zápis"
 msgid "Solo Chair"
 msgstr "Solo chair"
 
-#: results/templates/ballot/ballot_set.html:207
-#: results/templates/ballot_entry_form.html:33
+#: results/templates/ballot/ballot_set.html:207 results/templates/ballot_entry_form.html:33
 msgid "Chair"
 msgstr "Chair"
 
-#: results/templates/ballot/ballot_set.html:207
-#: results/templates/ballot_entry_form.html:35
+#: results/templates/ballot/ballot_set.html:207 results/templates/ballot_entry_form.html:35
 msgid "Panellist"
 msgstr "Panelista"
 
@@ -1113,8 +1099,7 @@ msgstr "Tieto poznámky sa zobrazia tímom v ich súkromnom zobrazení ballotu. 
 msgid "Last saved: %(time)s"
 msgstr "Naposledy uložené: %(time)s"
 
-#: results/templates/ballot_text_feedback_form.html:18
-#: results/templates/ballot_text_feedback_form.html:23
+#: results/templates/ballot_text_feedback_form.html:18 results/templates/ballot_text_feedback_form.html:23
 #, python-format
 msgid "edited by %(name)s"
 msgstr "upravil/a %(name)s"
@@ -1139,8 +1124,7 @@ msgstr "Ak pole necháš prázdne a uložíš, poznámky sa odstránia."
 msgid "Save notes"
 msgstr "Uložiť poznámky"
 
-#: results/templates/ballot_text_feedback_list.html:13
-#: results/templates/ballot_text_feedback_list.html:18
+#: results/templates/ballot_text_feedback_list.html:13 results/templates/ballot_text_feedback_list.html:18
 #, python-format
 msgid "From %(name)s"
 msgstr "Od %(name)s"
@@ -1165,8 +1149,7 @@ msgstr "Kritériá turnaja"
 msgid "Edit the criteria used on ballots for this tournament."
 msgstr "Uprav kritériá používané v ballotoch pre tento turnaj."
 
-#: results/templates/criterion_management.html:77
-#: results/templates/criterion_management.html:256
+#: results/templates/criterion_management.html:77 results/templates/criterion_management.html:256
 msgid "Save Criteria"
 msgstr "Uložiť kritériá"
 
@@ -1178,21 +1161,15 @@ msgstr "Vecné reči"
 msgid "Criteria shown for non-reply speeches."
 msgstr "Kritériá zobrazené pre vecné reči."
 
-#: results/templates/criterion_management.html:88
-#: results/templates/criterion_management.html:146
-#: results/templates/criterion_management.html:204
+#: results/templates/criterion_management.html:88 results/templates/criterion_management.html:146 results/templates/criterion_management.html:204
 msgid "Add Criterion"
 msgstr "Pridať kritérium"
 
-#: results/templates/criterion_management.html:99
-#: results/templates/criterion_management.html:157
-#: results/templates/criterion_management.html:215
+#: results/templates/criterion_management.html:99 results/templates/criterion_management.html:157 results/templates/criterion_management.html:215
 msgid "Min"
 msgstr "Min"
 
-#: results/templates/criterion_management.html:100
-#: results/templates/criterion_management.html:158
-#: results/templates/criterion_management.html:216
+#: results/templates/criterion_management.html:100 results/templates/criterion_management.html:158 results/templates/criterion_management.html:216
 msgid "Max"
 msgstr "Max"
 
@@ -1212,8 +1189,7 @@ msgstr "Krížové výsluchy"
 msgid "Criteria shown in the cross-examination section of the ballot."
 msgstr "Kritériá zobrazené v časti krížového výsluchu ballotu."
 
-#: results/templates/criterion_management.html:264
-#: results/templates/criterion_management.html:284
+#: results/templates/criterion_management.html:264 results/templates/criterion_management.html:284
 msgid "Apply Preset"
 msgstr "Použiť predvolenú konfiguráciu"
 
@@ -1237,8 +1213,7 @@ msgstr "Vytvor globálnu predvolenú konfiguráciu z aktuálnych kritérií toht
 msgid "Save Global Preset"
 msgstr "Uložiť globálnu predvolenú konfiguráciu"
 
-#: results/templates/criterion_management.html:320
-#: results/templates/criterion_management.html:338
+#: results/templates/criterion_management.html:320 results/templates/criterion_management.html:338
 msgid "Remove Preset"
 msgstr "Odstrániť predvolenú konfiguráciu"
 
@@ -1304,16 +1279,12 @@ msgstr "Zrušiť zadávanie"
 msgid "The URL of this page is personalised to you, %(name)s. <strong>Do not share it with anyone;</strong> anyone who knows this URL can submit results and/or feedback for your debates. You may bookmark this page and return here after each debate for the available actions."
 msgstr "URL tejto stránky je personalizovaná pre teba, %(name)s. <strong>Nezdieľaj ju s nikým;</strong> ktokoľvek, kto pozná túto URL, môže odovzdávať výsledky a/alebo spätnú väzbu k tvojim debatám. Túto stránku si môžeš uložiť do záložiek a po každej debate sa sem vrátiť k dostupným akciám."
 
-#: results/templates/privateurl_ballot_set.html:7
-#: results/templates/privateurl_ballot_set_error.html:12
+#: results/templates/privateurl_ballot_set.html:7 results/templates/privateurl_ballot_set_error.html:12
 #, python-format
 msgid "The page is provided to allow you, <strong>%(name)s</strong>, to verify your own scoresheet. <strong>You must not share this URL with anyone.</strong> Sharing the URL will allow others to access <strong>all</strong> actions from your personal landing page."
 msgstr "Táto stránka slúži na to, aby si ty, <strong>%(name)s</strong>, mohol/mohla overiť svoj vlastný bodovací hárok. <strong>Túto URL nesmieš s nikým zdieľať.</strong> Zdieľanie URL umožní ostatným prístup ku <strong>všetkým</strong> akciám z tvojej osobnej stránky."
 
-#: results/templates/privateurl_ballot_set_error.html:4
-#: results/templates/privateurl_ballot_set_error.html:6
-#: results/templates/public_ballot_set_error.html:4
-#: results/templates/public_ballot_set_error.html:6
+#: results/templates/privateurl_ballot_set_error.html:4 results/templates/privateurl_ballot_set_error.html:6 results/templates/public_ballot_set_error.html:4 results/templates/public_ballot_set_error.html:6
 msgid "Ballot Not Available"
 msgstr "Ballot nie je dostupný"
 
@@ -1322,9 +1293,7 @@ msgstr "Ballot nie je dostupný"
 msgid "<a href=\"%(url)s\">Back to your private landing page.</a>"
 msgstr "<a href=\"%(url)s\">Späť na tvoju súkromnú stránku.</a>"
 
-#: results/templates/public_add_ballot.html:4
-#: results/templates/public_add_ballot_unreleased.html:4
-#: results/templates/public_add_ballot_unreleased.html:5
+#: results/templates/public_add_ballot.html:4 results/templates/public_add_ballot_unreleased.html:4 results/templates/public_add_ballot_unreleased.html:5
 msgid "Enter Ballot"
 msgstr "Zadať ballot"
 
@@ -1341,10 +1310,7 @@ msgstr "(klikni na svoje meno v zozname)"
 msgid "The draw and/or motions for %(round)s have yet to be released."
 msgstr "Pairing a/alebo tézy pre %(round)s ešte neboli zverejnené."
 
-#: results/templates/public_ballot_set.html:6
-#: results/templates/public_ballot_set.html:10
-#: results/templates/public_ballot_set.html:17
-#: results/templates/public_ballot_set.html:21
+#: results/templates/public_ballot_set.html:6 results/templates/public_ballot_set.html:10 results/templates/public_ballot_set.html:17 results/templates/public_ballot_set.html:21
 #, python-format
 msgid "Ballot for %(matchup)s"
 msgstr "Ballot pre %(matchup)s"
@@ -1367,10 +1333,6 @@ msgstr "Stiahnuť ballot"
 msgid "Return to Results for %(round)s"
 msgstr "Vrátiť sa na výsledky pre %(round)s"
 
-#: results/templates/public_ballot_set.html:95
-msgid "Motion"
-msgstr "Téza"
-
 #: results/templates/public_ballot_set.html:109
 #, python-format
 msgid "From %(name)s (%(institution)s)"
@@ -1384,14 +1346,12 @@ msgstr "Pre túto reč nie je dostupné rozdelenie podľa kritérií."
 msgid "Cross-examinations total"
 msgstr "Celkom za krížové výsluchy"
 
-#: results/templates/public_ballot_set.html:188
-#: results/templates/public_ballot_set.html:192
+#: results/templates/public_ballot_set.html:188 results/templates/public_ballot_set.html:192
 #, python-format
 msgid "<em>Total for %(name)s (%(side)s)</em>"
 msgstr "<em>Spolu pre %(name)s (%(side)s)</em>"
 
-#: results/templates/public_ballot_set.html:203
-#: results/templates/public_ballot_set.html:207
+#: results/templates/public_ballot_set.html:203 results/templates/public_ballot_set.html:207
 #, python-format
 msgid "<em>%(name)s (%(side)s)</em>"
 msgstr "<em>%(name)s (%(side)s)</em>"
@@ -1427,9 +1387,7 @@ msgstr[1] "Tento formulár už bol odoslaný <strong>%(nsubmissions)s</strong>-k
 msgstr[2] "Tento formulár už bol odoslaný <strong>%(nsubmissions)s</strong>-krát. Po odoslaní kontaktuj tab tím."
 msgstr[3] "Tento formulár už bol odoslaný <strong>%(nsubmissions)s</strong>-krát. Po odoslaní kontaktuj tab tím."
 
-#: results/templates/public_enter_results.html:65
-#: results/tests/test_jdl_multi_speech_private_urls.py:192
-#: results/tests/test_jdl_multi_speech_private_urls.py:213
+#: results/templates/public_enter_results.html:65 results/tests/test_jdl_multi_speech_private_urls.py:192 results/tests/test_jdl_multi_speech_private_urls.py:213
 msgid "Submit Ballot"
 msgid_plural "Submit Ballots"
 msgstr[0] "Odoslať ballot"
@@ -1463,10 +1421,7 @@ msgstr "Zobraziť podľa debaty"
 msgid "Results for %(round)s"
 msgstr "Výsledky pre %(round)s"
 
-#: results/templates/public_results_not_available.html:4
-#: results/templates/public_results_not_available.html:6
-#: results/templates/public_results_silent.html:4
-#: results/templates/public_results_silent.html:6
+#: results/templates/public_results_not_available.html:4 results/templates/public_results_not_available.html:6 results/templates/public_results_silent.html:4 results/templates/public_results_silent.html:6
 msgid "Results Not Available"
 msgstr "Výsledky nie sú dostupné"
 
@@ -1508,32 +1463,36 @@ msgid "%(team)s received a bye"
 msgstr "%(team)s dostal bye"
 
 #: results/utils.py:50
+msgid "Double forfeit"
+msgstr "Obojstranná kontumácia"
+
+#: results/utils.py:53
 #, python-format
 msgid "%(team)s (%(side)s) won"
 msgstr "%(team)s (%(side)s) vyhral"
 
 #. Translators: The team here is the losing team
-#: results/utils.py:52
+#: results/utils.py:55
 #, python-format
 msgid "vs %(team)s (%(side)s)"
 msgstr "vs %(team)s (%(side)s)"
 
-#: results/utils.py:54
+#: results/utils.py:57
 #, python-format
 msgid "Advancing: %(advancing_list)s<br>"
 msgstr "Postupujú: %(advancing_list)s<br>"
 
-#: results/utils.py:57
+#: results/utils.py:60
 #, python-format
 msgid "Eliminated: %(eliminated_list)s"
 msgstr "Vypadli: %(eliminated_list)s"
 
-#: results/utils.py:65
+#: results/utils.py:68
 #, python-format
 msgid "1st: %(first_team)s<br>"
 msgstr "1.: %(first_team)s<br>"
 
-#: results/utils.py:66
+#: results/utils.py:69
 #, python-format
 msgid ""
 "2nd: %(second_team)s<br>\n"
@@ -1544,186 +1503,181 @@ msgstr ""
 "3.: %(third_team)s<br>\n"
 "4.: %(fourth_team)s"
 
-#: results/utils.py:81
+#: results/utils.py:84
 #, python-format
 msgid "Error with result for %(debate)s"
 msgstr "Chyba vo výsledku pre %(debate)s"
 
 #. Translators: Abbreviation for Prime Minister
-#: results/utils.py:132
+#: results/utils.py:135
 msgid "PM"
 msgstr "PM"
 
 #. Translators: Abbreviation for Deputy Prime Minister
-#: results/utils.py:134
+#: results/utils.py:137
 msgid "DPM"
 msgstr "DPM"
 
 #. Translators: Abbreviation for Leader of the Opposition
-#: results/utils.py:136
+#: results/utils.py:139
 msgid "LO"
 msgstr "LO"
 
 #. Translators: Abbreviation for Deputy Leader of the Opposition
-#: results/utils.py:138
+#: results/utils.py:141
 msgid "DLO"
 msgstr "DLO"
 
 #. Translators: Abbreviation for Member for the Government
-#: results/utils.py:140
+#: results/utils.py:143
 msgid "MG"
 msgstr "MG"
 
 #. Translators: Abbreviation for Government Whip
-#: results/utils.py:142
+#: results/utils.py:145
 msgid "GW"
 msgstr "GW"
 
 #. Translators: Abbreviation for Member for the Opposition
-#: results/utils.py:144
+#: results/utils.py:147
 msgid "MO"
 msgstr "MO"
 
 #. Translators: Abbreviation for Opposition Whip
-#: results/utils.py:146
+#: results/utils.py:149
 msgid "OW"
 msgstr "OW"
 
-#: results/views.py:240
+#: results/views.py:239
 msgid "There are no ballots available to download yet."
 msgstr "Zatiaľ nie sú k dispozícii žiadne balloty na stiahnutie."
 
-#: results/views.py:402 results/views.py:404
+#: results/views.py:398 results/views.py:400
 msgid " vs "
 msgstr " vs "
 
-#: results/views.py:405
+#: results/views.py:401
 #, python-format
 msgid "%(matchup)s: %(round)s @ %(room)s"
 msgstr "%(matchup)s: %(round)s @ %(room)s"
 
-#: results/views.py:407
+#: results/views.py:403
 msgid "N/A"
 msgstr "N/A"
 
-#: results/views.py:566
+#: results/views.py:559
 msgid "New Ballot Set"
 msgstr "Nový set ballotov"
 
-#: results/views.py:569
+#: results/views.py:562
 #, python-format
 msgid "Ballot set for %(debate)s added."
 msgstr "Set ballotov pre %(debate)s bol pridaný."
 
-#: results/views.py:571 results/views.py:644
+#: results/views.py:564 results/views.py:637
 msgid " Email receipts queued to be sent."
 msgstr " E-mailové potvrdenia boli zaradené na odoslanie."
 
-#: results/views.py:588
+#: results/views.py:581
 #, python-format
 msgid "Whoops! The debate %(debate)s doesn't have a chair, so you can't enter results for it."
 msgstr "Ups! Debata %(debate)s nemá chaira, takže pre ňu nemôžeš zadať výsledky."
 
-#: results/views.py:594
+#: results/views.py:587
 #, python-format
 msgid "Whoops! The debate %(debate)s doesn't have its sides confirmed, so you can't enter results for it."
 msgstr "Ups! Debata %(debate)s nemá potvrdené strany, takže pre ňu nemôžeš zadať výsledky."
 
-#: results/views.py:620
+#: results/views.py:613
 msgid "Edit Ballot Set"
 msgstr "Upraviť set ballotov"
 
-#: results/views.py:637
+#: results/views.py:630
 #, python-format
 msgid "Ballot set for %(matchup)s discarded."
 msgstr "Set ballotov pre %(matchup)s bol zahodený."
 
-#: results/views.py:639
+#: results/views.py:632
 #, python-format
 msgid "Ballot set for %(matchup)s confirmed."
 msgstr "Set ballotov pre %(matchup)s bol potvrdený."
 
-#: results/views.py:641
+#: results/views.py:634
 #, python-format
 msgid "Edits to ballot set for %(matchup)s saved."
 msgstr "Úpravy setu ballotov pre %(matchup)s boli uložené."
 
-#: results/views.py:699
+#: results/views.py:692
 #, python-format
 msgid "Thanks, %(user)s! Your ballot for %(debate)s has been recorded."
 msgstr "Ďakujeme, %(user)s! Tvoj ballot pre %(debate)s bol zaznamenaný."
 
-#: results/views.py:721
+#: results/views.py:714
 msgid "The draw for this round hasn't been released yet."
 msgstr "Pairing pre toto kolo ešte nebol zverejnený."
 
-#: results/views.py:725
+#: results/views.py:718
 msgid "The motions for this round haven't been released yet."
 msgstr "Tézy pre toto kolo ešte neboli zverejnené."
 
-#: results/views.py:730
+#: results/views.py:723
 msgid "It looks like you don't have a debate this round."
 msgstr "Vyzerá to, že v tomto kole nemáš debatu."
 
-#: results/views.py:735
+#: results/views.py:728
 msgid "It looks like you're assigned to two or more debates this round. Please contact a tab room official."
 msgstr "Vyzerá to, že si v tomto kole priradený/priradená k dvom alebo viacerým debatám. Kontaktuj tab tím."
 
-#: results/views.py:765
+#: results/views.py:758
 msgid "Your debate doesn't have a chair, so you can't enter results for it. Please contact a tab room official."
 msgstr "Tvoja debata nemá chaira, takže pre ňu nemôžeš zadať výsledky. Kontaktuj prosím tab tím."
 
-#: results/views.py:770
+#: results/views.py:763
 msgid "It looks like the sides for this debate haven't yet been confirmed, so you can't enter results for it. Please contact a tab room official."
 msgstr "Vyzerá to, že strany v tejto debate ešte neboli potvrdené, takže pre ňu nemôžeš zadať výsledky. Kontaktuj tab tím."
 
-#: results/views.py:942 results/views.py:1008 results/views.py:1059
-#: results/views.py:1134 results/views.py:1177
+#: results/views.py:888 results/views.py:954 results/views.py:1005 results/views.py:1080 results/views.py:1123
 msgid "It looks like you were assigned to two or more debates. Please contact a tab room official."
 msgstr "Vyzerá to, že si priradený/priradená k dvom alebo viacerým debatám. Kontaktuj tab tím."
 
-#: results/views.py:960
+#: results/views.py:906
 #, python-format
 msgid "This debate is in %s, which is a silent round."
 msgstr "Táto debata je v kole %s, ktoré je tiché."
 
-#: results/views.py:963
+#: results/views.py:909
 #, python-format
 msgid "This debate is in %s, the results for which aren't available yet."
 msgstr "Táto debata je v kole %s, ktorého výsledky ešte nie sú dostupné."
 
-#: results/views.py:967
+#: results/views.py:913
 #, python-format
 msgid "The result for debate %s is not confirmed."
 msgstr "Výsledok debaty %s nie je potvrdený."
 
-#: results/views.py:970
+#: results/views.py:916
 #, python-format
 msgid "The debate %s does not have a confirmed ballot."
 msgstr "Debata %s nemá potvrdený ballot."
 
-#: results/views.py:999
+#: results/views.py:945
 #, python-format
 msgid "There is no result yet for debate %s."
 msgstr "Pre debatu %s ešte nie je výsledok."
 
-#: results/views.py:1070 results/views.py:1100
-msgid "Notes can only be added after submitting your own ballot."
-msgstr "Poznámky je možné pridať až po odoslaní vlastného ballotu."
-
-#: results/views.py:1076
+#: results/views.py:1022
 msgid "Notes saved."
 msgstr "Poznámky boli uložené."
 
-#: results/views.py:1220
+#: results/views.py:1166
 #, python-format
 msgid "Add result from %(adjudicator)s"
 msgstr "Pridať výsledok od %(adjudicator)s"
 
-#: results/views.py:1224
+#: results/views.py:1170
 msgid "Adjudicator"
 msgstr "Rozhodca"
 
-#: results/views.py:1261
+#: results/views.py:1207
 msgid "Merge Ballots"
 msgstr "Zlúčiť balloty"

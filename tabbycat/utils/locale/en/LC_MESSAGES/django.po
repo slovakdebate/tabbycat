@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2019-07-11 23:48\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: English\n"
@@ -16,11 +16,11 @@ msgstr ""
 "X-Crowdin-Language: en\n"
 "X-Crowdin-File: /develop/tabbycat/utils/locale/en/LC_MESSAGES/django.po\n"
 
-#: utils/admin.py:41 utils/tables.py:589
+#: utils/admin.py:41 utils/tables.py:601
 msgid "Round"
 msgstr ""
 
-#: utils/admin.py:48 utils/tables.py:757
+#: utils/admin.py:48 utils/tables.py:783
 msgid "Team"
 msgstr ""
 
@@ -28,15 +28,15 @@ msgstr ""
 msgid "Speaker"
 msgstr ""
 
-#: utils/admin.py:56 utils/tables.py:580
+#: utils/admin.py:56 utils/tables.py:592
 msgid "Tournament"
 msgstr ""
 
-#: utils/admin.py:63 utils/tables.py:1060
+#: utils/admin.py:63 utils/tables.py:1087
 msgid "Side"
 msgstr ""
 
-#: utils/admin.py:67 utils/tables.py:742
+#: utils/admin.py:67 utils/tables.py:768
 msgid "Motion"
 msgstr ""
 
@@ -48,333 +48,338 @@ msgstr ""
 msgid "Adjudicator"
 msgstr ""
 
-#: utils/tables.py:85
+#: utils/tables.py:92
 msgid "No Data Available"
 msgstr ""
 
-#: utils/tables.py:229 utils/tables.py:230
+#: utils/tables.py:236 utils/tables.py:237
 msgid "Ⓒ"
 msgstr ""
 
-#: utils/tables.py:231
+#: utils/tables.py:238
 msgid "Ⓣ"
 msgstr ""
 
-#: utils/tables.py:235
+#: utils/tables.py:242
 msgid "chair"
 msgstr ""
 
-#: utils/tables.py:236
+#: utils/tables.py:243
 msgid "panellist"
 msgstr ""
 
-#: utils/tables.py:237
+#: utils/tables.py:244
 msgid "trainee"
 msgstr ""
 
-#: utils/tables.py:240
+#: utils/tables.py:247
 msgid "—"
 msgstr ""
 
-#: utils/tables.py:241
+#: utils/tables.py:248
 msgid "Redacted"
 msgstr ""
 
-#: utils/tables.py:310 utils/tables.py:316
+#: utils/tables.py:317 utils/tables.py:323
 #, python-format
 msgid "View %(a)s's %(d)s Record"
 msgstr ""
 
-#: utils/tables.py:326 utils/tables.py:331
+#: utils/tables.py:333 utils/tables.py:338
 #, python-format
 msgid "View %(team)s's Record"
 msgstr ""
 
-#: utils/tables.py:353
+#: utils/tables.py:360
 #, python-format
 msgid "Code name: <strong>%(name)s</strong>"
 msgstr ""
 
-#: utils/tables.py:355
+#: utils/tables.py:362
 #, python-format
 msgid "Real name: <strong>%(name)s</strong>"
 msgstr ""
 
-#: utils/tables.py:375
+#: utils/tables.py:382
 #, python-format
 msgid "%(team)s won"
 msgstr ""
 
-#: utils/tables.py:380
+#: utils/tables.py:387
 #, python-format
 msgid "%(team)s lost"
 msgstr ""
 
-#: utils/tables.py:385 utils/tables.py:397 utils/tables.py:422
+#: utils/tables.py:392 utils/tables.py:404 utils/tables.py:429
 #, python-format
 msgid "%(team)s—no result"
 msgstr ""
 
-#: utils/tables.py:402
+#: utils/tables.py:409
 #, python-format
 msgid "%(team)s placed %(place)s"
 msgstr ""
 
-#: utils/tables.py:412
+#: utils/tables.py:419
 #, python-format
 msgid "%(team)s is advancing"
 msgstr ""
 
-#: utils/tables.py:417
+#: utils/tables.py:424
 #, python-format
 msgid "%(team)s was eliminated"
 msgstr ""
 
-#: utils/tables.py:430
+#: utils/tables.py:437
 msgid "View/edit debate ballot"
 msgstr ""
 
-#: utils/tables.py:436
+#: utils/tables.py:443
 msgid "View debate ballot"
 msgstr ""
 
-#: utils/tables.py:447 utils/tables.py:1082
+#: utils/tables.py:454 utils/tables.py:1109
 msgid "Bye"
 msgstr ""
 
-#: utils/tables.py:448 utils/tables.py:452
+#: utils/tables.py:455 utils/tables.py:459
 msgid "Team was given a bye"
-msgstr ""
-
-#: utils/tables.py:466
-#, python-format
-msgid " vs %(opposition)s"
 msgstr ""
 
 #: utils/tables.py:473
 #, python-format
+msgid " vs %(opposition)s"
+msgstr ""
+
+#: utils/tables.py:480
+#, python-format
 msgid "Won against %(team)s"
 msgstr ""
 
-#: utils/tables.py:475
+#: utils/tables.py:482
 #, python-format
 msgid "Lost to %(team)s"
 msgstr ""
 
-#: utils/tables.py:477
+#: utils/tables.py:484
 #, python-format
 msgid "No result for debate against %(team)s"
 msgstr ""
 
-#: utils/tables.py:502
+#: utils/tables.py:509
 #, python-format
 msgid "%(side)s speech"
 msgstr ""
 
-#: utils/tables.py:503
+#: utils/tables.py:510
 msgid "Solo speech"
 msgstr ""
 
-#: utils/tables.py:521
+#: utils/tables.py:528
 #, python-format
 msgid "Total speaker score: <strong>%s</strong>"
 msgstr ""
 
-#: utils/tables.py:529
+#: utils/tables.py:538
 msgid "Teams in debate:"
 msgstr ""
 
-#: utils/tables.py:532
-#, python-format
-msgid "%(team)s (%(side)s)"
-msgstr ""
-
-#: utils/tables.py:533 utils/tables.py:537 utils/tables.py:563
-#: utils/tables.py:739
+#: utils/tables.py:540 utils/tables.py:543 utils/tables.py:575
+#: utils/tables.py:765
 msgid "??"
 msgstr ""
 
-#: utils/tables.py:551
+#: utils/tables.py:544
+#, python-format
+msgid "%(team)s (%(place)s)"
+msgstr ""
+
+#: utils/tables.py:546
+#, python-format
+msgid "%(side)s: %(team)s"
+msgstr ""
+
+#: utils/tables.py:563
 msgid "advancing"
 msgstr ""
 
-#: utils/tables.py:552
+#: utils/tables.py:564
 msgid "Advancing"
 msgstr ""
 
-#: utils/tables.py:554
+#: utils/tables.py:566
 msgid "eliminated"
 msgstr ""
 
-#: utils/tables.py:555
+#: utils/tables.py:567
 msgid "Eliminated"
 msgstr ""
 
-#: utils/tables.py:558 utils/tables.py:568
+#: utils/tables.py:570 utils/tables.py:580
 msgid "No result for debate"
 msgstr ""
 
-#: utils/tables.py:565
+#: utils/tables.py:577
 #, python-format
 msgid "Placed %(place)s"
 msgstr ""
 
-#: utils/tables.py:616 utils/tables.py:794
+#: utils/tables.py:628 utils/tables.py:820
 msgid "Name"
 msgstr ""
 
-#: utils/tables.py:622 utils/tables.py:771
+#: utils/tables.py:634 utils/tables.py:797
 msgid "Institution"
 msgstr ""
 
-#: utils/tables.py:628
+#: utils/tables.py:641
 msgid "Member of the Adjudication Core"
 msgstr ""
 
-#: utils/tables.py:635
+#: utils/tables.py:648
 msgid "Independent Adjudicator"
 msgstr ""
 
-#: utils/tables.py:643
+#: utils/tables.py:656
 msgid "Always Trainee"
 msgstr ""
 
-#: utils/tables.py:679
+#: utils/tables.py:693
 msgid "self-declared split"
 msgstr ""
 
-#: utils/tables.py:681
+#: utils/tables.py:695
 msgid "in minority"
 msgstr ""
 
-#: utils/tables.py:716
+#: utils/tables.py:738
 msgid "Debate Adjudicators"
 msgstr ""
 
-#: utils/tables.py:762 utils/tables.py:816
+#: utils/tables.py:788 utils/tables.py:842
 msgid "Categories"
 msgstr ""
 
-#: utils/tables.py:814
+#: utils/tables.py:840
 msgid "Category"
 msgstr ""
 
-#: utils/tables.py:841
+#: utils/tables.py:867
 #, python-format
 msgid "This room %(predicate)s."
 msgstr ""
 
-#: utils/tables.py:843
+#: utils/tables.py:869
 #, python-format
 msgid "This room %(predicates)s, and %(last_predicate)s."
 msgstr ""
 
-#: utils/tables.py:858
+#: utils/tables.py:884
 msgid "Room"
 msgstr ""
 
-#: utils/tables.py:877
+#: utils/tables.py:903
 msgid "Scheduled time"
 msgstr ""
 
-#: utils/tables.py:892
+#: utils/tables.py:918
 #, python-format
 msgid "Pull-up team (%(ordinal)s pull-up)"
 msgstr ""
 
-#: utils/tables.py:903
+#: utils/tables.py:929
 #, python-format
 msgid "Teams have met once"
 msgid_plural "Teams have met %(count)d times"
 msgstr[0] ""
 msgstr[1] ""
 
-#: utils/tables.py:909
+#: utils/tables.py:935
 msgid "Teams are from the same institution"
 msgstr ""
 
-#: utils/tables.py:915
+#: utils/tables.py:941
 msgid "Conflicts/Flags"
 msgstr ""
 
-#: utils/tables.py:972
+#: utils/tables.py:998
 msgid "The confirmed ballot"
 msgstr ""
 
-#: utils/tables.py:977
+#: utils/tables.py:1003
 msgid "No ballot"
 msgstr ""
 
-#: utils/tables.py:979 utils/tables.py:1013
+#: utils/tables.py:1005 utils/tables.py:1040
 msgid "No scores"
 msgstr ""
 
-#: utils/tables.py:982 utils/tables.py:1021 utils/tables.py:1036
+#: utils/tables.py:1008 utils/tables.py:1048 utils/tables.py:1063
 msgid "View Ballot"
 msgstr ""
 
-#: utils/tables.py:990
+#: utils/tables.py:1017
 msgid "The ballot you submitted"
 msgstr ""
 
-#: utils/tables.py:991
+#: utils/tables.py:1018
 msgid "No Ballot"
 msgstr ""
 
-#: utils/tables.py:995
+#: utils/tables.py:1022
 msgid "View/Edit Ballot"
 msgstr ""
 
-#: utils/tables.py:1044
+#: utils/tables.py:1071
 msgid "Result"
 msgstr ""
 
 #. Translators: "TBC" stands for "to be confirmed".
-#: utils/tables.py:1052
+#: utils/tables.py:1079
 msgid "TBC"
 msgstr ""
 
-#: utils/tables.py:1084
+#: utils/tables.py:1111
 msgid "Team was given a bye this round"
 msgstr ""
 
-#: utils/tables.py:1116
+#: utils/tables.py:1143
 msgid "Team iron-personed this round and the last."
 msgstr ""
 
-#: utils/tables.py:1119
+#: utils/tables.py:1146
 msgid "Team iron-personed this round."
 msgstr ""
 
-#: utils/tables.py:1122
+#: utils/tables.py:1149
 msgid "Team iron-personed last round."
 msgstr ""
 
-#: utils/tables.py:1139 utils/tables.py:1140
+#: utils/tables.py:1166 utils/tables.py:1167
 #, python-format
 msgid "Team %(num)d"
 msgstr ""
 
-#: utils/tables.py:1150
+#: utils/tables.py:1177
 msgid "Postponed"
 msgstr ""
 
-#: utils/tables.py:1154
+#: utils/tables.py:1181
 msgid "Postpone"
 msgstr ""
 
-#: utils/tables.py:1171
+#: utils/tables.py:1198
 msgid "Event"
 msgstr ""
 
-#: utils/tables.py:1185
+#: utils/tables.py:1212
 msgid "Start Time"
 msgstr ""
 
-#: utils/tables.py:1192
+#: utils/tables.py:1219
 msgid "End Time"
 msgstr ""
 
-#: utils/views.py:38
+#: utils/views.py:47
 msgid "Whoops! You're not meant to type that URL into your browser."
 msgstr ""

@@ -3,13 +3,13 @@
 {% if position.is_cross_group %}
 <div class="list-group-item side-{{ team.side_code }} cross-group">
   <div class="row flex-column flex-md-row">
-    <div class="col-4 col-md-2 pt-2 p-lg-2 pr-0 p-md-1 speaker-position-label">
+    <div class="col-4 col-md-2 pt-2 p-lg-2 pe-0 p-md-1 speaker-position-label">
       {{ position.name }}
     </div>
 
-    <div class="col mb-0 mb-3 pr-md-2 pr-1 form-group"></div>
+    <div class="col mb-0 mb-3 pe-md-2 pe-1 form-group"></div>
 
-    <div class="col col-md-4 form-group side-{{ team.side_code }} pr-md-2 pr-1 cross ballot-sliderized-target" data-slider-title="{{ position.name }}">
+    <div class="col col-md-4 form-group side-{{ team.side_code }} pe-md-2 pe-1 cross ballot-sliderized-target" data-slider-title="{{ position.name }}">
       {% for cross in position.crosses %}
       <div class="criterion mb-3 w-auto {{ cross.field.errors|yesno:'error,' }}">
         <label class="criterion-name d-block mb-1">{{ cross.name }}</label>
@@ -30,20 +30,20 @@
 {% else %}
 <div class="list-group-item js-team-speakers side-{{ team.side_code }} s{{ position.pos }}">
   <div class="row flex-column flex-md-row align-items-center">
-    <div class="col-4 col-md-2 pr-0 speaker-position-label">
+    <div class="col-4 col-md-2 pe-0 speaker-position-label">
       {{ position.name }}
     </div>
 
-    <div class="col mb-0 pr-md-2 pr-1 form-group {{ position.speaker.errors|yesno:'error,' }}">
+    <div class="col mb-0 pe-md-2 pe-1 form-group {{ position.speaker.errors|yesno:'error,' }}">
 
       {% if forloop.parentloop.parentloop.first %}
 
         {# On the first form, display the speaker selection dropdown. #}
-        {{ position.speaker|addcss:"js-speaker form-control custom-select" }}
+        {{ position.speaker|addcss:"js-speaker form-control form-select" }}
         {{ position.speaker.errors }}
 
         <div class="iron-person small pt-0 m-0 form-check form-check-inline" style="display: none;"
-               data-toggle="tooltip" data-placement="bottom"
+               data-bs-toggle="tooltip" data-bs-placement="bottom"
                title="{% trans "Duplicate speeches are hidden from the speaker tab. If a speaker is 'iron-personing' you would typically mark only the lesser of their scores as a duplicate." %}">
           {{ position.ghost|addcss:"form-check-input" }}
           <span class="mt-2"></span>
@@ -61,13 +61,13 @@
     </div>
 
     {% if position.srank %}
-      <div class="col-4 form-group side-{{ team.side_code }} pr-md-2 pr-1 srank {{ position.srank_errors|yesno:'error,' }}">
+      <div class="col-4 form-group side-{{ team.side_code }} pe-md-2 pe-1 srank {{ position.srank_errors|yesno:'error,' }}">
         {{ position.srank|addcss:"form-control" }}
         {{ position.srank.errors }}
       </div>
     {% endif %}
 
-    <div class="col col-md-4 form-group side-{{ team.side_code }} pr-md-2 pr-1 score ballot-sliderized-target {{ position.score_errors|yesno:'error,' }}" data-slider-title="{{ position.name }}">
+    <div class="col col-md-4 form-group side-{{ team.side_code }} pe-md-2 pe-1 score ballot-sliderized-target {{ position.score_errors|yesno:'error,' }}" data-slider-title="{{ position.name }}">
       {% for criterion, field in position.criteria %}
       <div class="criterion mb-3 w-auto">
         <label class="criterion-name d-block mb-1">{{ criterion.name }}</label>

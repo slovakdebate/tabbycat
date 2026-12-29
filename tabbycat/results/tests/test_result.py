@@ -2,7 +2,9 @@ import logging
 from statistics import mean
 from unittest.mock import patch
 
+from django.db import connection
 from django.test import override_settings, TestCase
+from django.test.utils import CaptureQueriesContext
 
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate, DebateTeam
@@ -10,6 +12,7 @@ from draw.types import DebateSide
 from participants.models import Adjudicator, Institution, Speaker, Team
 from results.forms import SingleBallotSetForm
 from results.models import BallotSubmission, ScoreCriterion, SpeakerScore, SpeakerScoreByAdj, TeamScore
+from results.prefetch import populate_confirmed_ballots
 from results.result import ConsensusDebateResultWithScores, DebateResultByAdjudicatorWithScores, ResultError    # absolute import to keep logger's name consistent
 from results.views import BaseMergeLatestBallotsView, BaseNewBallotSetView
 from tournaments.models import Round, Tournament
@@ -160,7 +163,7 @@ class BaseTestDebateResult(TestCase):
             post_create(result)
 
         for side, team in zip(self.SIDES, self.teams):
-            speakers = team.speaker_set.all()[0:nspeakers]
+            speakers = team.speaker_set.order_by('pk')[0:nspeakers]
             for pos, speaker in enumerate(speakers, start=1):
                 result.set_speaker(side, pos, speaker)
             result.set_speaker(side, nspeakers+1, speakers[0])
@@ -963,7 +966,7 @@ class TestVotingDebateResultWithScores(GeneralSpeakerTestsMixin, BaseTestDebateR
         result = self.debate_result_class(blank_result.ballotsub, criteria=criteria)
 
         for side, team in zip(self.SIDES, self.teams):
-            speakers = team.speaker_set.all()[:2]
+            speakers = team.speaker_set.order_by('pk')[:2]
             for pos, speaker in enumerate(speakers, start=1):
                 result.set_speaker(side, pos, speaker)
             result.set_speaker(side, 3, speakers[0])
@@ -1052,6 +1055,19 @@ class TestConsensusDebateResultWithScores(GeneralSpeakerTestsMixin, BaseTestDeba
 
     debate_result_class = ConsensusDebateResultWithScores
     testdata = dict()
+
+    def test_bulk_results_load_regular_and_bye_sides_in_one_team_query(self):
+        bye = Debate.objects.create(round=self.debate.round)
+        DebateTeam.objects.create(debate=bye, team=self.teams[0], side=DebateSide.BYE)
+        for debate in (self.debate, bye):
+            BallotSubmission.objects.create(debate=debate, confirmed=True, submitter_type=BallotSubmission.Submitter.AUTOMATION)
+
+        with CaptureQueriesContext(connection) as queries:
+            populate_confirmed_ballots([self.debate, bye], results=True)
+
+        self.assertEqual(list(self.debate.confirmed_ballot.result.sides), self.SIDES)
+        self.assertEqual(list(bye.confirmed_ballot.result.sides), [DebateSide.BYE])
+        self.assertEqual(sum('FROM "draw_debateteam"' in query['sql'] for query in queries), 1)
 
     @override_settings(LANGUAGE_CODE='en')
     def test_merge_criterion_conflicts(self):

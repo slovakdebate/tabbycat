@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -246,14 +246,14 @@ msgstr ""
 #: breakqual/templates/breaking_teams.html:4
 #: breakqual/templates/breaking_teams.html:14
 #: breakqual/templates/breakqual_subnav.html:9
-#: breakqual/templates/public_break_index.html:15 breakqual/views.py:81
+#: breakqual/templates/public_break_index.html:15 breakqual/views.py:80
 #, python-format
 msgid "%(category)s Break"
 msgstr ""
 
 #: breakqual/templates/breaking_index.html:52
 #, python-format
-msgid "<span class=\"badge float-right badge-light\"> %(size)s Spots </span>"
+msgid "<span class=\"badge float-end text-bg-light\"> %(size)s Spots </span>"
 msgstr ""
 
 #: breakqual/templates/breaking_index.html:64
@@ -356,8 +356,8 @@ msgid "It looks like there aren't any break categories are defined. If you'd lik
 msgstr ""
 
 #: breakqual/templates/public_break_index.html:4
-#: breakqual/templates/public_break_index.html:5 breakqual/views.py:74
-#: breakqual/views.py:103
+#: breakqual/templates/public_break_index.html:5 breakqual/views.py:73
+#: breakqual/views.py:102
 msgid "Break"
 msgstr ""
 
@@ -366,194 +366,194 @@ msgid "Adjudicators"
 msgstr ""
 
 #. Translators: abbreviation for "grand final"
-#: breakqual/utils.py:130
+#: breakqual/utils.py:137
 msgid "Grand Final"
 msgstr ""
 
-#: breakqual/utils.py:130
+#: breakqual/utils.py:137
 msgid "GF"
 msgstr ""
 
 #. Translators: abbreviation for "semifinals"
-#: breakqual/utils.py:132
+#: breakqual/utils.py:139
 msgid "Semifinals"
 msgstr ""
 
-#: breakqual/utils.py:132
+#: breakqual/utils.py:139
 msgid "SF"
 msgstr ""
 
 #. Translators: abbreviation for "quarterfinals"
-#: breakqual/utils.py:134
+#: breakqual/utils.py:141
 msgid "Quarterfinals"
 msgstr ""
 
-#: breakqual/utils.py:134
+#: breakqual/utils.py:141
 msgid "QF"
 msgstr ""
 
 #. Translators: abbreviation for "octofinals"
-#: breakqual/utils.py:136
+#: breakqual/utils.py:143
 msgid "Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:136
+#: breakqual/utils.py:143
 msgid "OF"
 msgstr ""
 
 #. Translators: abbreviation for "double-octofinals"
-#: breakqual/utils.py:138
+#: breakqual/utils.py:145
 msgid "Double-Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:138
+#: breakqual/utils.py:145
 msgid "DOF"
 msgstr ""
 
 #. Translators: abbreviation for "triple-octofinals"
-#: breakqual/utils.py:140
+#: breakqual/utils.py:147
 msgid "Triple-Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:140
+#: breakqual/utils.py:147
 msgid "TOF"
 msgstr ""
 
 #. Translators: abbreviation for "finals" - first character of category name
-#: breakqual/utils.py:147
+#: breakqual/utils.py:154
 #, python-format
 msgid "%s Finals"
 msgstr ""
 
-#: breakqual/utils.py:147
+#: breakqual/utils.py:154
 #, python-format
 msgid "%sF"
 msgstr ""
 
 #. Translators: abbreviation for "semifinals" - first character of category name
-#: breakqual/utils.py:149
+#: breakqual/utils.py:156
 #, python-format
 msgid "%s Semifinals"
 msgstr ""
 
-#: breakqual/utils.py:149
+#: breakqual/utils.py:156
 #, python-format
 msgid "%sSF"
 msgstr ""
 
 #. Translators: abbreviation for "quarterfinals" - first character of category name
-#: breakqual/utils.py:151
+#: breakqual/utils.py:158
 #, python-format
 msgid "%s Quarterfinals"
 msgstr ""
 
-#: breakqual/utils.py:151
+#: breakqual/utils.py:158
 #, python-format
 msgid "%sQF"
 msgstr ""
 
 #. Translators: abbreviation for "octofinals" - first character of category name
-#: breakqual/utils.py:153
+#: breakqual/utils.py:160
 #, python-format
 msgid "%s Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:153
+#: breakqual/utils.py:160
 #, python-format
 msgid "%sOF"
 msgstr ""
 
 #. Translators: abbreviation for "double-octofinals" - first character of category name
-#: breakqual/utils.py:155
+#: breakqual/utils.py:162
 #, python-format
 msgid "%s Double-Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:155
+#: breakqual/utils.py:162
 #, python-format
 msgid "%sDOF"
 msgstr ""
 
 #. Translators: abbreviation for "triple-octofinals" - first character of category name
-#: breakqual/utils.py:157
+#: breakqual/utils.py:164
 #, python-format
 msgid "%s Triple-Octofinals"
 msgstr ""
 
-#: breakqual/utils.py:157
+#: breakqual/utils.py:164
 #, python-format
 msgid "%sTOF"
 msgstr ""
 
 #. Translators: "UBR" stands for "unknown break round" (used as a fallback when we don't know what it's called)
-#: breakqual/utils.py:170
+#: breakqual/utils.py:177
 #, python-format
 msgid "Unknown %s break round"
 msgstr ""
 
-#: breakqual/utils.py:170
+#: breakqual/utils.py:177
 #, python-format
 msgid "U%sBR"
 msgstr ""
 
-#: breakqual/utils.py:171
+#: breakqual/utils.py:178
 msgid "Unknown break round"
 msgstr ""
 
-#: breakqual/utils.py:171
+#: breakqual/utils.py:178
 msgid "UBR"
 msgstr ""
 
-#: breakqual/views.py:122
+#: breakqual/views.py:121
 #, python-format
 msgid "There was an error generating the break for category %(category)s: %(message)s"
 msgstr ""
 
-#: breakqual/views.py:167
+#: breakqual/views.py:166
 msgid "Eligible for"
 msgstr ""
 
-#: breakqual/views.py:171
+#: breakqual/views.py:170
 msgid "Edit Remark"
 msgstr ""
 
-#: breakqual/views.py:187
+#: breakqual/views.py:186
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for the following break categories: %(categories)s."
 msgstr ""
 
-#: breakqual/views.py:194
+#: breakqual/views.py:193
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for break category %(category)s."
 msgstr ""
 
-#: breakqual/views.py:199
+#: breakqual/views.py:198
 msgid "Changes to breaking team remarks saved."
 msgstr ""
 
-#: breakqual/views.py:224
+#: breakqual/views.py:223
 #, python-format
 msgid "Teams break generated for the following break categories: %(categories)s."
 msgstr ""
 
-#: breakqual/views.py:237
+#: breakqual/views.py:236
 msgid "Breaking Adjudicators"
 msgstr ""
 
-#: breakqual/views.py:272
+#: breakqual/views.py:271
 msgid "Four-team formats require the break size to be either six times or four times a power of two."
 msgstr ""
 
-#: breakqual/views.py:314
+#: breakqual/views.py:313
 msgid "Break Eligibility"
 msgstr ""
 
-#: breakqual/views.py:346
+#: breakqual/views.py:345
 #, python-format
 msgid "%s Speakers"
 msgstr ""
 
-#: breakqual/views.py:349
+#: breakqual/views.py:348
 #, python-format
 msgid "Team has %(nspeakers)s speaker with the %(category)s speaker category assigned"
 msgid_plural "Team has %(nspeakers)s speakers with the %(category)s speaker category assigned"

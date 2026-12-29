@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tabbycat DR exports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-10-23 09:00+0200\n"
 "Last-Translator: Tabbycat contributors\n"
 "Language-Team: English\n"
@@ -36,12 +36,12 @@ msgstr "All statuses"
 msgid "Pending"
 msgstr "Pending"
 
-#: feedbackexport/forms.py:39 feedbackexport/models.py:198
+#: feedbackexport/forms.py:39 feedbackexport/models.py:310
 #: feedbackexport/templates/feedbackexport/job.html:16
 msgid "Sent"
 msgstr "Sent"
 
-#: feedbackexport/forms.py:40 feedbackexport/models.py:200
+#: feedbackexport/forms.py:40 feedbackexport/models.py:312
 #: feedbackexport/templates/feedbackexport/job.html:19
 msgid "Failed"
 msgstr "Failed"
@@ -74,160 +74,216 @@ msgstr "global feedback export permission"
 msgid "global feedback export permissions"
 msgstr "global feedback export permissions"
 
-#: feedbackexport/models.py:31 feedbackexport/models.py:90
+#: feedbackexport/models.py:34 feedbackexport/models.py:95
+#: feedbackexport/models.py:167 feedbackexport/models.py:224
 msgid "pending"
 msgstr "pending"
 
-#: feedbackexport/models.py:32 feedbackexport/models.py:91
+#: feedbackexport/models.py:35 feedbackexport/models.py:96
+#: feedbackexport/models.py:168 feedbackexport/models.py:225
 #: feedbackexport/templates/feedbackexport/history.html:12
 msgid "sent"
 msgstr "sent"
 
-#: feedbackexport/models.py:33 feedbackexport/models.py:92
+#: feedbackexport/models.py:36 feedbackexport/models.py:97
+#: feedbackexport/models.py:169 feedbackexport/models.py:226
 #: feedbackexport/templates/feedbackexport/history.html:12
 msgid "failed"
 msgstr "failed"
 
-#: feedbackexport/models.py:34 feedbackexport/models.py:93
+#: feedbackexport/models.py:37 feedbackexport/models.py:98
+#: feedbackexport/models.py:170 feedbackexport/models.py:227
 msgid "permanently failed"
 msgstr "permanently failed"
 
-#: feedbackexport/models.py:39
+#: feedbackexport/models.py:42
 msgid "feedback"
 msgstr "feedback"
 
-#: feedbackexport/models.py:41 feedbackexport/models.py:106
+#: feedbackexport/models.py:44 feedbackexport/models.py:111
+#: feedbackexport/models.py:184 feedbackexport/models.py:240
 msgid "status"
 msgstr "status"
 
-#: feedbackexport/models.py:42 feedbackexport/models.py:107
+#: feedbackexport/models.py:45 feedbackexport/models.py:112
+#: feedbackexport/models.py:185 feedbackexport/models.py:241
 msgid "idempotency key"
 msgstr "idempotency key"
 
-#: feedbackexport/models.py:43 feedbackexport/models.py:108
+#: feedbackexport/models.py:46 feedbackexport/models.py:113
+#: feedbackexport/models.py:186 feedbackexport/models.py:242
 msgid "attempts"
 msgstr "attempts"
 
-#: feedbackexport/models.py:44 feedbackexport/models.py:109
+#: feedbackexport/models.py:47 feedbackexport/models.py:114
+#: feedbackexport/models.py:187 feedbackexport/models.py:243
 msgid "next attempt at"
 msgstr "next attempt at"
 
-#: feedbackexport/models.py:45 feedbackexport/models.py:110
+#: feedbackexport/models.py:48 feedbackexport/models.py:115
+#: feedbackexport/models.py:188 feedbackexport/models.py:244
 msgid "last error"
 msgstr "last error"
 
-#: feedbackexport/models.py:46 feedbackexport/models.py:111
+#: feedbackexport/models.py:49 feedbackexport/models.py:116
+#: feedbackexport/models.py:189 feedbackexport/models.py:245
 msgid "last HTTP status"
 msgstr "last HTTP status"
 
-#: feedbackexport/models.py:48 feedbackexport/models.py:113
+#: feedbackexport/models.py:51 feedbackexport/models.py:118
+#: feedbackexport/models.py:191 feedbackexport/models.py:247
 msgid "payload hash"
 msgstr "payload hash"
 
-#: feedbackexport/models.py:49 feedbackexport/models.py:114
+#: feedbackexport/models.py:52 feedbackexport/models.py:119
+#: feedbackexport/models.py:192 feedbackexport/models.py:248
 msgid "payload"
 msgstr "payload"
 
-#: feedbackexport/models.py:50 feedbackexport/models.py:115
+#: feedbackexport/models.py:53 feedbackexport/models.py:120
+#: feedbackexport/models.py:193 feedbackexport/models.py:249
 msgid "remote response"
 msgstr "remote response"
 
-#: feedbackexport/models.py:51 feedbackexport/models.py:116
+#: feedbackexport/models.py:54 feedbackexport/models.py:121
+#: feedbackexport/models.py:194 feedbackexport/models.py:250
 msgid "sent at"
 msgstr "sent at"
 
-#: feedbackexport/models.py:52 feedbackexport/models.py:117
+#: feedbackexport/models.py:55 feedbackexport/models.py:122
+#: feedbackexport/models.py:195 feedbackexport/models.py:251
 msgid "created at"
 msgstr "created at"
 
-#: feedbackexport/models.py:53 feedbackexport/models.py:118
+#: feedbackexport/models.py:56 feedbackexport/models.py:123
+#: feedbackexport/models.py:196 feedbackexport/models.py:252
 msgid "updated at"
 msgstr "updated at"
 
-#: feedbackexport/models.py:57
+#: feedbackexport/models.py:60
 msgid "feedback export event"
 msgstr "feedback export event"
 
-#: feedbackexport/models.py:58
+#: feedbackexport/models.py:61
 msgid "feedback export events"
 msgstr "feedback export events"
 
-#: feedbackexport/models.py:96
+#: feedbackexport/models.py:101 feedbackexport/models.py:173
 msgid "tournament"
 msgstr "tournament"
 
-#: feedbackexport/models.py:98
+#: feedbackexport/models.py:103
 msgid "break tournament"
 msgstr "break tournament"
 
-#: feedbackexport/models.py:100
+#: feedbackexport/models.py:105 feedbackexport/models.py:175
 msgid "source tournament ID"
 msgstr "source tournament ID"
 
-#: feedbackexport/models.py:101
+#: feedbackexport/models.py:106 feedbackexport/models.py:176
 msgid "source tournament slug"
 msgstr "source tournament slug"
 
-#: feedbackexport/models.py:102
+#: feedbackexport/models.py:107 feedbackexport/models.py:177
 msgid "source tournament name"
 msgstr "source tournament name"
 
-#: feedbackexport/models.py:104
+#: feedbackexport/models.py:109 feedbackexport/models.py:179
 msgid "source tournament short name"
 msgstr "source tournament short name"
 
-#: feedbackexport/models.py:122
+#: feedbackexport/models.py:127
 msgid "adjudicator stats export event"
 msgstr "adjudicator stats export event"
 
-#: feedbackexport/models.py:123
+#: feedbackexport/models.py:128
 msgid "adjudicator stats export events"
 msgstr "adjudicator stats export events"
 
-#: feedbackexport/models.py:158
+#: feedbackexport/models.py:182 feedbackexport/models.py:238
+msgid "generated at"
+msgstr ""
+
+#: feedbackexport/models.py:200
+msgid "results export event"
+msgstr ""
+
+#: feedbackexport/models.py:201
+msgid "results export events"
+msgstr ""
+
+#: feedbackexport/models.py:230
+msgid "break season"
+msgstr ""
+
+#: feedbackexport/models.py:232
+msgid "source season ID"
+msgstr ""
+
+#: feedbackexport/models.py:233
+msgid "source season slug"
+msgstr ""
+
+#: feedbackexport/models.py:234
+msgid "source season name"
+msgstr ""
+
+#: feedbackexport/models.py:235
+msgid "published at"
+msgstr ""
+
+#: feedbackexport/models.py:256
+msgid "season breaks export event"
+msgstr ""
+
+#: feedbackexport/models.py:257
+msgid "season breaks export events"
+msgstr ""
+
+#: feedbackexport/models.py:269
 msgid "Queued"
 msgstr "Queued"
 
-#: feedbackexport/models.py:159 feedbackexport/models.py:193
+#: feedbackexport/models.py:270 feedbackexport/models.py:305
 msgid "Preparing"
 msgstr "Preparing"
 
-#: feedbackexport/models.py:160 feedbackexport/models.py:195
+#: feedbackexport/models.py:271 feedbackexport/models.py:307
 msgid "Sending"
 msgstr "Sending"
 
-#: feedbackexport/models.py:161 feedbackexport/models.py:196
+#: feedbackexport/models.py:272 feedbackexport/models.py:308
 #: feedbackexport/templates/feedbackexport/job.html:18
 msgid "Waiting for retry"
 msgstr "Waiting for retry"
 
-#: feedbackexport/models.py:162
+#: feedbackexport/models.py:273
 msgid "Paused"
 msgstr "Paused"
 
-#: feedbackexport/models.py:163 feedbackexport/models.py:197
+#: feedbackexport/models.py:274 feedbackexport/models.py:309
 #: feedbackexport/templates/feedbackexport/job.html:20
 msgid "Needs attention"
 msgstr "Needs attention"
 
-#: feedbackexport/models.py:164
+#: feedbackexport/models.py:275
 msgid "Completed"
 msgstr "Completed"
 
-#: feedbackexport/models.py:165
+#: feedbackexport/models.py:276
 msgid "Completed with errors"
 msgstr "Completed with errors"
 
-#: feedbackexport/models.py:194
+#: feedbackexport/models.py:306
 msgid "Ready"
 msgstr "Ready"
 
-#: feedbackexport/models.py:199
+#: feedbackexport/models.py:311
 #: feedbackexport/templates/feedbackexport/job.html:17
 msgid "Unchanged"
 msgstr "Unchanged"
 
-#: feedbackexport/models.py:203
+#: feedbackexport/models.py:316
 #: feedbackexport/templates/feedbackexport/base.html:26
 #: feedbackexport/templates/feedbackexport/history.html:8
 #: feedbackexport/templates/feedbackexport/history.html:12
@@ -236,7 +292,7 @@ msgstr "Unchanged"
 msgid "Feedback"
 msgstr "Feedback"
 
-#: feedbackexport/models.py:203
+#: feedbackexport/models.py:316
 #: feedbackexport/templates/feedbackexport/base.html:27
 #: feedbackexport/templates/feedbackexport/history.html:8
 #: feedbackexport/templates/feedbackexport/history.html:12
@@ -244,6 +300,24 @@ msgstr "Feedback"
 #: feedbackexport/templates/feedbackexport/job.html:29
 msgid "Judge activity"
 msgstr "Judge activity"
+
+#: feedbackexport/models.py:316
+#: feedbackexport/templates/feedbackexport/base.html:28
+#: feedbackexport/templates/feedbackexport/history.html:8
+#: feedbackexport/templates/feedbackexport/history.html:11
+#: feedbackexport/templates/feedbackexport/history.html:12
+#: feedbackexport/templates/feedbackexport/index.html:35
+#: feedbackexport/templates/feedbackexport/job.html:29
+msgid "Results"
+msgstr "Results"
+
+#: feedbackexport/models.py:317
+#: feedbackexport/templates/feedbackexport/base.html:29
+#: feedbackexport/templates/feedbackexport/history.html:8
+#: feedbackexport/templates/feedbackexport/history.html:12
+#: feedbackexport/templates/feedbackexport/job.html:29
+msgid "Season breaks"
+msgstr ""
 
 #: feedbackexport/templates/feedbackexport/access.html:7
 #: feedbackexport/views.py:41
@@ -303,15 +377,19 @@ msgstr "Worker unavailable"
 
 #: feedbackexport/templates/feedbackexport/base.html:26
 #: feedbackexport/templates/feedbackexport/base.html:27
+#: feedbackexport/templates/feedbackexport/base.html:28
+#: feedbackexport/templates/feedbackexport/base.html:29
 msgid "Configured"
 msgstr "Configured"
 
 #: feedbackexport/templates/feedbackexport/base.html:26
 #: feedbackexport/templates/feedbackexport/base.html:27
+#: feedbackexport/templates/feedbackexport/base.html:28
+#: feedbackexport/templates/feedbackexport/base.html:29
 msgid "Disabled or unconfigured"
 msgstr "Disabled or unconfigured"
 
-#: feedbackexport/templates/feedbackexport/base.html:29
+#: feedbackexport/templates/feedbackexport/base.html:31
 msgid "The export worker is not responding. Jobs are saved safely and will continue when it returns. Contact your site administrator."
 msgstr "The export worker is not responding. Jobs are saved safely and will continue when it returns. Contact your site administrator."
 
@@ -371,12 +449,8 @@ msgstr "Scope"
 msgid "Started by"
 msgstr "Started by"
 
-#: feedbackexport/templates/feedbackexport/history.html:11
-msgid "Results"
-msgstr "Results"
-
 #: feedbackexport/templates/feedbackexport/history.html:12
-#: feedbackexport/templates/feedbackexport/index.html:46
+#: feedbackexport/templates/feedbackexport/index.html:47
 #: feedbackexport/templates/feedbackexport/job.html:5
 msgid "Existing backlog"
 msgstr "Existing backlog"
@@ -498,55 +572,63 @@ msgstr "Both"
 msgid "Feedback and judge activity together"
 msgstr "Feedback and judge activity together"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:35
+msgid "Complete results, tabs and breaks of each tournament"
+msgstr ""
+
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Selected tournaments"
 msgstr "Selected tournaments"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Eligible feedback"
 msgstr "Eligible feedback"
 
-#: feedbackexport/templates/feedbackexport/index.html:36
+#: feedbackexport/templates/feedbackexport/index.html:37
 msgid "Activity snapshots"
 msgstr "Activity snapshots"
 
 #: feedbackexport/templates/feedbackexport/index.html:37
+msgid "Results snapshots"
+msgstr ""
+
+#: feedbackexport/templates/feedbackexport/index.html:38
 msgid "Unchanged records are skipped. Exact totals are calculated as the export is prepared."
 msgstr "Unchanged records are skipped. Exact totals are calculated as the export is prepared."
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Advanced options"
 msgstr "Advanced options"
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Force re-export"
 msgstr "Force re-export"
 
-#: feedbackexport/templates/feedbackexport/index.html:38
+#: feedbackexport/templates/feedbackexport/index.html:39
 msgid "Send unchanged records again using their existing DR identifiers."
 msgstr "Send unchanged records again using their existing DR identifiers."
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "Export to DR"
 msgstr "Export to DR"
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "Enable JavaScript to select tournaments and start an export."
 msgstr "Enable JavaScript to select tournaments and start an export."
 
-#: feedbackexport/templates/feedbackexport/index.html:39
+#: feedbackexport/templates/feedbackexport/index.html:40
 msgid "You have view-only access. Ask an export manager to start a job."
 msgstr "You have view-only access. Ask an export manager to start a job."
 
-#: feedbackexport/templates/feedbackexport/index.html:40
+#: feedbackexport/templates/feedbackexport/index.html:41
 msgid "You can close this page after starting. Sending and retries continue in the background."
 msgstr "You can close this page after starting. Sending and retries continue in the background."
 
-#: feedbackexport/templates/feedbackexport/index.html:46
+#: feedbackexport/templates/feedbackexport/index.html:47
 msgid "Previously queued records are waiting for a manual start."
 msgstr "Previously queued records are waiting for a manual start."
 
-#: feedbackexport/templates/feedbackexport/index.html:46
+#: feedbackexport/templates/feedbackexport/index.html:47
 msgid "Resume existing backlog"
 msgstr "Resume existing backlog"
 
@@ -632,59 +714,19 @@ msgstr "No records match this filter yet."
 msgid "Record pages"
 msgstr "Record pages"
 
+#: feedbackexport/tests/test_season_breaks.py:355
+msgid "Publish the public snapshot before sending it to Databáza SDA."
+msgstr ""
+
+#: feedbackexport/tests/test_season_breaks.py:362
+msgid "Sending season breaks to Databáza SDA is turned off or not configured."
+msgstr ""
+
 #: feedbackexport/views.py:40
 msgid "History"
 msgstr "History"
 
-#: feedbackexport/views.py:214
+#: feedbackexport/views.py:216
 #, python-format
 msgid "API export access updated for %(user)s."
 msgstr "API export access updated for %(user)s."
-
-#: feedbackexport/templates/feedbackexport/index.html:35
-msgid "Complete results, tabs and breaks of each tournament"
-msgstr ""
-
-#: feedbackexport/templates/feedbackexport/index.html:37
-msgid "Results snapshots"
-msgstr ""
-
-#: feedbackexport/models.py:179
-msgid "generated at"
-msgstr ""
-
-#: feedbackexport/models.py:194
-msgid "results export event"
-msgstr ""
-
-#: feedbackexport/models.py:195
-msgid "results export events"
-msgstr ""
-
-#: feedbackexport/templates/feedbackexport/base.html:29 feedbackexport/templates/feedbackexport/history.html:8 feedbackexport/templates/feedbackexport/history.html:12 feedbackexport/templates/feedbackexport/job.html:29 feedbackexport/models.py:317
-msgid "Season breaks"
-msgstr ""
-
-#: feedbackexport/models.py:256
-msgid "season breaks export event"
-msgstr ""
-
-#: feedbackexport/models.py:257
-msgid "season breaks export events"
-msgstr ""
-
-#: feedbackexport/models.py:232
-msgid "source season ID"
-msgstr ""
-
-#: feedbackexport/models.py:233
-msgid "source season slug"
-msgstr ""
-
-#: feedbackexport/models.py:234
-msgid "source season name"
-msgstr ""
-
-#: feedbackexport/models.py:235
-msgid "published at"
-msgstr ""

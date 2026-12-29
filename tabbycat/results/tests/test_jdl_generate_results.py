@@ -62,4 +62,5 @@ class JDLSoloGenerateResultsTests(TestCase):
         self.assertTrue(result.is_valid())
         self.assertEqual(1, BallotSubmission.objects.filter(debate=self.debate, confirmed=True).count())
         self.assertEqual(1, TeamScore.objects.filter(ballot_submission__debate=self.debate).count())
-        self.assertEqual(1, SpeakerScore.objects.filter(ballot_submission__debate=self.debate).count())
+        score = SpeakerScore.objects.get(ballot_submission__debate=self.debate).score
+        self.assertTrue(3 * 10 <= score <= 3 * 30, score)  # weighted to three ballots

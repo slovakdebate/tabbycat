@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-26 00:00+0200\n"
 "Last-Translator: \n"
 "Language-Team: Slovak\n"
@@ -206,9 +206,7 @@ msgstr "postupujúci tím"
 msgid "Bracket"
 msgstr "Pavúk"
 
-#: breakqual/templates/break_categories_edit.html:4
-#: breakqual/templates/break_categories_edit.html:5
-#: breakqual/templates/breaking_index.html:30
+#: breakqual/templates/break_categories_edit.html:4 breakqual/templates/break_categories_edit.html:5 breakqual/templates/breaking_index.html:30
 msgid "Break Categories"
 msgstr "Postupové kategórie"
 
@@ -231,8 +229,7 @@ msgstr "Uložiť postupové kategórie"
 msgid "Adjudicators can be marked as breaking in the <a href=\"%(feedback_url)s\">Feedback Overview</a> section."
 msgstr "Rozhodcov možno označiť ako postupujúcich v sekcii <a href=\"%(feedback_url)s\">Prehľad spätnej väzby</a>."
 
-#: breakqual/templates/breaking_index.html:4
-#: breakqual/templates/breaking_index.html:5
+#: breakqual/templates/breaking_index.html:4 breakqual/templates/breaking_index.html:5
 msgid "Breaks"
 msgstr "Postupy"
 
@@ -244,19 +241,15 @@ msgstr "Tento turnaj nemá nastavené žiadne postupové kategórie. Môžeš si
 msgid "Team Eligibility"
 msgstr "Oprávnenosť tímov"
 
-#: breakqual/templates/breaking_index.html:49
-#: breakqual/templates/breaking_teams.html:4
-#: breakqual/templates/breaking_teams.html:14
-#: breakqual/templates/breakqual_subnav.html:9
-#: breakqual/templates/public_break_index.html:15 breakqual/views.py:81
+#: breakqual/templates/breaking_index.html:49 breakqual/templates/breaking_teams.html:4 breakqual/templates/breaking_teams.html:14 breakqual/templates/breakqual_subnav.html:9 breakqual/templates/public_break_index.html:15 breakqual/views.py:80
 #, python-format
 msgid "%(category)s Break"
 msgstr "Postup %(category)s"
 
 #: breakqual/templates/breaking_index.html:52
 #, python-format
-msgid "<span class=\"badge float-right badge-light\"> %(size)s Spots </span>"
-msgstr "<span class=\"badge float-right badge-light\"> %(size)s miest </span>"
+msgid "<span class=\"badge float-end text-bg-light\"> %(size)s Spots </span>"
+msgstr "<span class=\"badge float-end text-bg-light\"> %(size)s miest </span>"
 
 #: breakqual/templates/breaking_index.html:64
 msgid "Teams Eligible"
@@ -357,9 +350,7 @@ msgstr "Postup rozhodcov"
 msgid "It looks like there aren't any break categories are defined. If you'd like to create new break categories you'll need to first <a href=\"%(categories_url)s\" class=\"alert-link\"> add them in the Edit Database area</a>, then return to this page to set team's eligibility."
 msgstr "Zdá sa, že nie sú definované žiadne postupové kategórie. Ak chceš vytvoriť nové postupové kategórie, najprv ich budeš musieť <a href=\"%(categories_url)s\" class=\"alert-link\"> pridať v sekcii Upraviť databázu</a>, potom sa vrátiť na túto stránku a nastaviť oprávnenosť tímov."
 
-#: breakqual/templates/public_break_index.html:4
-#: breakqual/templates/public_break_index.html:5 breakqual/views.py:74
-#: breakqual/views.py:103
+#: breakqual/templates/public_break_index.html:4 breakqual/templates/public_break_index.html:5 breakqual/views.py:73 breakqual/views.py:102
 msgid "Break"
 msgstr "Postup"
 
@@ -368,194 +359,194 @@ msgid "Adjudicators"
 msgstr "Rozhodcovia"
 
 #. Translators: abbreviation for "grand final"
-#: breakqual/utils.py:130
+#: breakqual/utils.py:137
 msgid "Grand Final"
 msgstr "Veľké finále"
 
-#: breakqual/utils.py:130
+#: breakqual/utils.py:137
 msgid "GF"
 msgstr "GF"
 
 #. Translators: abbreviation for "semifinals"
-#: breakqual/utils.py:132
+#: breakqual/utils.py:139
 msgid "Semifinals"
 msgstr "Semifinále"
 
-#: breakqual/utils.py:132
+#: breakqual/utils.py:139
 msgid "SF"
 msgstr "SF"
 
 #. Translators: abbreviation for "quarterfinals"
-#: breakqual/utils.py:134
+#: breakqual/utils.py:141
 msgid "Quarterfinals"
 msgstr "Štvrťfinále"
 
-#: breakqual/utils.py:134
+#: breakqual/utils.py:141
 msgid "QF"
 msgstr "QF"
 
 #. Translators: abbreviation for "octofinals"
-#: breakqual/utils.py:136
+#: breakqual/utils.py:143
 msgid "Octofinals"
 msgstr "Osemfinále"
 
-#: breakqual/utils.py:136
+#: breakqual/utils.py:143
 msgid "OF"
 msgstr "OF"
 
 #. Translators: abbreviation for "double-octofinals"
-#: breakqual/utils.py:138
+#: breakqual/utils.py:145
 msgid "Double-Octofinals"
 msgstr "Dvojité osemfinále"
 
-#: breakqual/utils.py:138
+#: breakqual/utils.py:145
 msgid "DOF"
 msgstr "DOF"
 
 #. Translators: abbreviation for "triple-octofinals"
-#: breakqual/utils.py:140
+#: breakqual/utils.py:147
 msgid "Triple-Octofinals"
 msgstr "Trojité osemfinále"
 
-#: breakqual/utils.py:140
+#: breakqual/utils.py:147
 msgid "TOF"
 msgstr "TOF"
 
 #. Translators: abbreviation for "finals" - first character of category name
-#: breakqual/utils.py:147
+#: breakqual/utils.py:154
 #, python-format
 msgid "%s Finals"
 msgstr "%s finále"
 
-#: breakqual/utils.py:147
+#: breakqual/utils.py:154
 #, python-format
 msgid "%sF"
 msgstr "%sF"
 
 #. Translators: abbreviation for "semifinals" - first character of category name
-#: breakqual/utils.py:149
+#: breakqual/utils.py:156
 #, python-format
 msgid "%s Semifinals"
 msgstr "%s semifinále"
 
-#: breakqual/utils.py:149
+#: breakqual/utils.py:156
 #, python-format
 msgid "%sSF"
 msgstr "%sSF"
 
 #. Translators: abbreviation for "quarterfinals" - first character of category name
-#: breakqual/utils.py:151
+#: breakqual/utils.py:158
 #, python-format
 msgid "%s Quarterfinals"
 msgstr "%s štvrťfinále"
 
-#: breakqual/utils.py:151
+#: breakqual/utils.py:158
 #, python-format
 msgid "%sQF"
 msgstr "%sQF"
 
 #. Translators: abbreviation for "octofinals" - first character of category name
-#: breakqual/utils.py:153
+#: breakqual/utils.py:160
 #, python-format
 msgid "%s Octofinals"
 msgstr "%s osemfinále"
 
-#: breakqual/utils.py:153
+#: breakqual/utils.py:160
 #, python-format
 msgid "%sOF"
 msgstr "%sOF"
 
 #. Translators: abbreviation for "double-octofinals" - first character of category name
-#: breakqual/utils.py:155
+#: breakqual/utils.py:162
 #, python-format
 msgid "%s Double-Octofinals"
 msgstr "%s dvojité osemfinále"
 
-#: breakqual/utils.py:155
+#: breakqual/utils.py:162
 #, python-format
 msgid "%sDOF"
 msgstr "%sDOF"
 
 #. Translators: abbreviation for "triple-octofinals" - first character of category name
-#: breakqual/utils.py:157
+#: breakqual/utils.py:164
 #, python-format
 msgid "%s Triple-Octofinals"
 msgstr "%s trojité osemfinále"
 
-#: breakqual/utils.py:157
+#: breakqual/utils.py:164
 #, python-format
 msgid "%sTOF"
 msgstr "%sTOF"
 
 #. Translators: "UBR" stands for "unknown break round" (used as a fallback when we don't know what it's called)
-#: breakqual/utils.py:170
+#: breakqual/utils.py:177
 #, python-format
 msgid "Unknown %s break round"
 msgstr "Neznáme kolo postupu %s"
 
-#: breakqual/utils.py:170
+#: breakqual/utils.py:177
 #, python-format
 msgid "U%sBR"
 msgstr "U%sBR"
 
-#: breakqual/utils.py:171
+#: breakqual/utils.py:178
 msgid "Unknown break round"
 msgstr "Neznáme kolo postupu"
 
-#: breakqual/utils.py:171
+#: breakqual/utils.py:178
 msgid "UBR"
 msgstr "UBR"
 
-#: breakqual/views.py:122
+#: breakqual/views.py:121
 #, python-format
 msgid "There was an error generating the break for category %(category)s: %(message)s"
 msgstr "Pri generovaní postupu pre kategóriu %(category)s nastala chyba: %(message)s"
 
-#: breakqual/views.py:167
+#: breakqual/views.py:166
 msgid "Eligible for"
 msgstr "Oprávnený na"
 
-#: breakqual/views.py:171
+#: breakqual/views.py:170
 msgid "Edit Remark"
 msgstr "Upraviť poznámku"
 
-#: breakqual/views.py:187
+#: breakqual/views.py:186
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for the following break categories: %(categories)s."
 msgstr "Zmeny poznámok postupujúcich tímov boli uložené a postup tímov bol aktualizovaný pre nasledujúce postupové kategórie: %(categories)s."
 
-#: breakqual/views.py:194
+#: breakqual/views.py:193
 #, python-format
 msgid "Changes to breaking team remarks saved and teams break updated for break category %(category)s."
 msgstr "Zmeny poznámok postupujúcich tímov boli uložené a postup tímov bol aktualizovaný pre postupovú kategóriu %(category)s."
 
-#: breakqual/views.py:199
+#: breakqual/views.py:198
 msgid "Changes to breaking team remarks saved."
 msgstr "Zmeny poznámok postupujúcich tímov boli uložené."
 
-#: breakqual/views.py:224
+#: breakqual/views.py:223
 #, python-format
 msgid "Teams break generated for the following break categories: %(categories)s."
 msgstr "Postup tímov bol vygenerovaný pre nasledujúce postupové kategórie: %(categories)s."
 
-#: breakqual/views.py:237
+#: breakqual/views.py:236
 msgid "Breaking Adjudicators"
 msgstr "Postupujúci rozhodcovia"
 
-#: breakqual/views.py:272
+#: breakqual/views.py:271
 msgid "Four-team formats require the break size to be either six times or four times a power of two."
 msgstr "Vo formátoch so štyrmi tímami v debate musí byť veľkosť postupu šesťnásobkom alebo štvornásobkom mocniny dvoch."
 
-#: breakqual/views.py:314
+#: breakqual/views.py:313
 msgid "Break Eligibility"
 msgstr "Oprávnenosť na postup"
 
-#: breakqual/views.py:346
+#: breakqual/views.py:345
 #, python-format
 msgid "%s Speakers"
 msgstr "%s rečníci"
 
-#: breakqual/views.py:349
+#: breakqual/views.py:348
 #, python-format
 msgid "Team has %(nspeakers)s speaker with the %(category)s speaker category assigned"
 msgid_plural "Team has %(nspeakers)s speakers with the %(category)s speaker category assigned"

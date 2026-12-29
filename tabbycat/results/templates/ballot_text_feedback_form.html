@@ -30,7 +30,7 @@
 
     <div class="list-group-item">
       {% if ballot_text_feedback %}
-        <div class="border rounded p-3 bg-light">{{ ballot_text_feedback.text|linebreaks }}</div>
+        <div class="border rounded p-3 bg-body-tertiary">{{ ballot_text_feedback.text|linebreaks }}</div>
       {% else %}
         <p class="text-muted mb-0">{% trans "No notes have been saved yet." %}</p>
       {% endif %}

@@ -39,12 +39,13 @@ module.exports = defineConfig(({ command }) => {
       // production server has spare. Set VITE_SOURCEMAP=1 to build them.
       sourcemap: process.env.VITE_SOURCEMAP === '1',
       rollupOptions: {
-        input: {
-          app: path.resolve(templatesRoot, 'js-bundles/main.js'),
-        },
+        // Keep Django's fingerprinted entry point separate from the shared
+        // code that lazy chunks import by its Vite filename.
+        preserveEntrySignatures: 'strict',
+        input: path.resolve(templatesRoot, 'js-bundles/main.js'),
         output: {
-          entryFileNames: 'js/[name].js',
-          chunkFileNames: '[name].js',
+          entryFileNames: 'js/app.js',
+          chunkFileNames: 'chunks/[name]-[hash].js',
           assetFileNames: 'assets/[name][extname]',
         },
       },

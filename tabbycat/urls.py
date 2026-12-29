@@ -16,6 +16,8 @@ from users.views import BlankSiteStartView
 admin.autodiscover()
 hide_in_admin(admin.site)
 
+handler500 = 'utils.views.server_error'
+
 # ==============================================================================
 # Base Patterns
 # ==============================================================================

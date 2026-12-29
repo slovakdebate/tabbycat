@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2019-07-11 23:49\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: English\n"
@@ -16,64 +16,77 @@ msgstr ""
 "X-Crowdin-Language: en\n"
 "X-Crowdin-File: /develop/tabbycat/participants/locale/en/LC_MESSAGES/django.po\n"
 
-#: participants/admin.py:143
+#: participants/admin.py:113
+#, python-format
+msgid "The speaker can't be in a category of a different tournament. Please remove: %(category)s"
+msgstr ""
+
+#: participants/admin.py:163
 msgid "Create institution conflict"
 msgstr ""
 
-#: participants/admin.py:144
+#: participants/admin.py:164
 msgid "Automatically create a conflict between the selected institution and this participant."
 msgstr ""
 
-#: participants/admin.py:196
+#: participants/admin.py:170
+msgid "Remove previous institution conflict"
+msgstr ""
+
+#: participants/admin.py:171
+msgid "When changing or clearing institution, remove the conflict with the previous institution. Uncheck to keep that conflict."
+msgstr ""
+
+#: participants/admin.py:227
 #, python-format
 msgid "The team can't be in a break category of a different tournament. Please remove: %(category)s"
 msgstr ""
 
-#: participants/admin.py:237
+#: participants/admin.py:268
 msgid "Emoji & Code"
 msgstr ""
 
-#: participants/admin.py:252 participants/admin.py:341
+#: participants/admin.py:283 participants/admin.py:372
 msgid "Delete URL Key"
 msgstr ""
 
-#: participants/admin.py:258
+#: participants/admin.py:289
 #, python-format
 msgid "%(count)d speaker had their URL key removed."
 msgid_plural "%(count)d speakers had their URL keys removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: participants/admin.py:263
+#: participants/admin.py:294
 msgid "Reset emoji"
 msgstr ""
 
-#: participants/admin.py:272
+#: participants/admin.py:303
 #, python-format
 msgid "%(count)d team had their emoji reset."
 msgid_plural "%(count)d teams had their emojis reset."
 msgstr[0] ""
 msgstr[1] ""
 
-#: participants/admin.py:277
+#: participants/admin.py:308
 msgid "Reset code name"
 msgstr ""
 
-#: participants/admin.py:284
+#: participants/admin.py:315
 #, python-format
 msgid "%(count)d team had their code name reset."
 msgid_plural "%(count)d teams had their code names reset."
 msgstr[0] ""
 msgstr[1] ""
 
-#: participants/admin.py:347
+#: participants/admin.py:378
 #, python-format
 msgid "%(count)d adjudicator had their URL key removed."
 msgid_plural "%(count)d adjudicators had their URL keys removed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: participants/apps.py:7 participants/views.py:51
+#: participants/apps.py:7 participants/views.py:52
 msgid "Participants"
 msgstr ""
 
@@ -139,7 +152,7 @@ msgid "What the institution is typically called for short, e.g., \"Cambridge\", 
 msgstr ""
 
 #: participants/models.py:66 participants/models.py:78
-#: participants/models.py:250 participants/models.py:467
+#: participants/models.py:250 participants/models.py:476
 msgid "institution"
 msgstr ""
 
@@ -148,7 +161,7 @@ msgid "institutions"
 msgstr ""
 
 #: participants/models.py:75 participants/models.py:109
-#: participants/models.py:252 participants/models.py:470
+#: participants/models.py:252 participants/models.py:479
 msgid "tournament"
 msgstr ""
 
@@ -218,7 +231,7 @@ msgstr ""
 msgid "speaker category"
 msgstr ""
 
-#: participants/models.py:135 participants/models.py:437
+#: participants/models.py:135 participants/models.py:446
 msgid "speaker categories"
 msgstr ""
 
@@ -362,7 +375,7 @@ msgstr ""
 msgid "Used as initial ranking to power-pair the first round, and to order teams for round-robin draws (including BP preset schedules, which require unique seeds 1 through n)."
 msgstr ""
 
-#: participants/models.py:266 participants/models.py:478
+#: participants/models.py:266 participants/models.py:487
 msgid "institution conflicts"
 msgstr ""
 
@@ -390,7 +403,7 @@ msgstr ""
 msgid "emoji"
 msgstr ""
 
-#: participants/models.py:293 participants/models.py:509
+#: participants/models.py:293 participants/models.py:523
 msgid "registration status"
 msgstr ""
 
@@ -398,7 +411,7 @@ msgstr ""
 msgid "Whether the team's registration has been confirmed by tournament staff"
 msgstr ""
 
-#: participants/models.py:311 participants/models.py:435
+#: participants/models.py:311 participants/models.py:444
 msgid "team"
 msgstr ""
 
@@ -406,83 +419,91 @@ msgstr ""
 msgid "teams"
 msgstr ""
 
-#: participants/models.py:418
+#: participants/models.py:427
 msgid "Teams must have an institution if they are using the institutional prefix."
 msgstr ""
 
-#: participants/models.py:420
+#: participants/models.py:429
 msgid "Teams must have a full name if they don't use the institutional prefix."
 msgstr ""
 
-#: participants/models.py:440
+#: participants/models.py:449
 msgid "speaker"
 msgstr ""
 
-#: participants/models.py:441
+#: participants/models.py:450
 msgid "speakers"
 msgstr ""
 
-#: participants/models.py:471
+#: participants/models.py:480
 msgid "Adjudicators not assigned to any tournament can be shared between tournaments"
 msgstr ""
 
-#: participants/models.py:473
+#: participants/models.py:482
 msgid "base score"
 msgstr ""
 
-#: participants/models.py:482
+#: participants/models.py:491
 msgid "team conflicts"
 msgstr ""
 
-#: participants/models.py:486
+#: participants/models.py:495
 msgid "adjudicator conflicts"
 msgstr ""
 
-#: participants/models.py:489
+#: participants/models.py:498
 msgid "always trainee"
 msgstr ""
 
-#: participants/models.py:490
+#: participants/models.py:499
 msgid "If checked, this adjudicator will never be auto-allocated a voting position, regardless of their score"
 msgstr ""
 
-#: participants/models.py:492
+#: participants/models.py:501
 msgid "breaking"
 msgstr ""
 
-#: participants/models.py:494
+#: participants/models.py:503
 msgid "independent"
 msgstr ""
 
-#: participants/models.py:496
+#: participants/models.py:505
 msgid "adjudication core"
 msgstr ""
 
-#: participants/models.py:498
+#: participants/models.py:507
 msgid "Mark as online"
 msgstr ""
 
-#: participants/models.py:499
+#: participants/models.py:508
 msgid "This adjudicator participates remotely. This does not change their check-in or round availability."
 msgstr ""
 
-#: participants/models.py:501
+#: participants/models.py:510
 msgid "tester"
 msgstr ""
 
-#: participants/models.py:502
+#: participants/models.py:511
 msgid "Whether this adjudicator tests other adjudicators. Members of the adjudication core count as testers whether or not this is checked"
 msgstr ""
 
-#: participants/models.py:510
+#: participants/models.py:514
+msgid "assessor level"
+msgstr ""
+
+#: participants/models.py:515
+msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
+msgstr ""
+
+#: participants/models.py:524
 msgid "Whether the adjudicator's registration has been confirmed by tournament staff"
 msgstr ""
 
-#: participants/models.py:520
+#: participants/models.py:534
 msgid "adjudicator"
 msgstr ""
 
-#: participants/models.py:521
+#: participants/models.py:535
 msgid "adjudicators"
 msgstr ""
 
@@ -494,15 +515,15 @@ msgstr ""
 msgid "Wins after this debate"
 msgstr ""
 
-#: participants/tables.py:47
+#: participants/tables.py:53
 msgid "Speaker scores<br>(in speaking order)"
 msgstr ""
 
-#: participants/tables.py:47
+#: participants/tables.py:53
 msgid "Speaks"
 msgstr ""
 
-#: participants/templates/adjudicator_record.html:9 participants/views.py:320
+#: participants/templates/adjudicator_record.html:9 participants/views.py:323
 #, python-format
 msgid "Record for %(name)s"
 msgstr ""
@@ -1032,7 +1053,7 @@ msgstr ""
 msgid "Email Team Registrations"
 msgstr ""
 
-#: participants/templates/participants_subnav.html:34 participants/views.py:197
+#: participants/templates/participants_subnav.html:34 participants/views.py:200
 msgid "Code Names"
 msgstr ""
 
@@ -1141,171 +1162,171 @@ msgstr ""
 msgid "%(code_name)s <em>(%(real_name)s)</em>"
 msgstr ""
 
-#: participants/views.py:56
+#: participants/views.py:57
 msgid "Adjudicators"
 msgstr ""
 
-#: participants/views.py:65
+#: participants/views.py:66
 msgid "Speakers"
 msgstr ""
 
-#: participants/views.py:97
+#: participants/views.py:98
 msgid "Institutions"
 msgstr ""
 
-#: participants/views.py:113
+#: participants/views.py:116
 msgid "Code"
 msgstr ""
 
-#: participants/views.py:114
+#: participants/views.py:117
 msgid "Full name"
 msgstr ""
 
-#: participants/views.py:116
+#: participants/views.py:119
 msgid "Region"
 msgstr ""
 
-#: participants/views.py:118
+#: participants/views.py:121
 msgid "Teams"
 msgstr ""
 
-#: participants/views.py:118
+#: participants/views.py:121
 msgid "Number of teams"
 msgstr ""
 
-#: participants/views.py:120
+#: participants/views.py:123
 msgid "Adjs"
 msgstr ""
 
-#: participants/views.py:121
+#: participants/views.py:124
 msgid "Number of adjudicators, excluding independents"
 msgstr ""
 
-#: participants/views.py:123
+#: participants/views.py:126
 msgid "IAs"
 msgstr ""
 
-#: participants/views.py:124
+#: participants/views.py:127
 msgid "Number of independent adjudicators"
 msgstr ""
 
-#: participants/views.py:148
+#: participants/views.py:151
 msgid "Institution Gender Diversity"
 msgstr ""
 
-#: participants/views.py:159
+#: participants/views.py:162
 msgid "N/A"
 msgstr ""
 
-#: participants/views.py:178 participants/views.py:662
+#: participants/views.py:181 participants/views.py:685
 msgid "Institution"
 msgstr ""
 
-#: participants/views.py:183
+#: participants/views.py:186
 #, python-format
 msgid "Speakers (%(gender)s)"
 msgstr ""
 
-#: participants/views.py:188
+#: participants/views.py:191
 #, python-format
 msgid "Adjudicators (%(gender)s)"
 msgstr ""
 
-#: participants/views.py:205
+#: participants/views.py:208
 msgid "Code name"
 msgstr ""
 
-#: participants/views.py:226
+#: participants/views.py:229
 msgid "Team Registration"
 msgstr ""
 
-#: participants/views.py:234
+#: participants/views.py:237
 msgid "recipient team short name"
 msgstr ""
 
-#: participants/views.py:235
+#: participants/views.py:238
 msgid "recipient team long name"
 msgstr ""
 
-#: participants/views.py:236
+#: participants/views.py:239
 msgid "recipient team code name"
 msgstr ""
 
-#: participants/views.py:237
+#: participants/views.py:240
 msgid "recipient team emoji"
 msgstr ""
 
-#: participants/views.py:238
+#: participants/views.py:241
 msgid "break categories the recipient team is in"
 msgstr ""
 
-#: participants/views.py:239
+#: participants/views.py:242
 msgid "list of speakers in the recipient team"
 msgstr ""
 
-#: participants/views.py:240
+#: participants/views.py:243
 msgid "recipient team institution name"
 msgstr ""
 
-#: participants/views.py:312
+#: participants/views.py:315
 msgid "Results"
 msgstr ""
 
-#: participants/views.py:345
+#: participants/views.py:348
 msgid "Previous Rounds"
 msgstr ""
 
-#: participants/views.py:397
+#: participants/views.py:400
 #, python-format
 msgid "Add Speaker to %(team)s"
 msgstr ""
 
-#: participants/views.py:402
+#: participants/views.py:405
 msgid "Cancel and return to team record"
 msgstr ""
 
-#: participants/views.py:407
+#: participants/views.py:410
 #, python-format
 msgid "%(name)s was added as a speaker."
 msgstr ""
 
-#: participants/views.py:434
+#: participants/views.py:437
 #, python-format
 msgid "Delete %(name)s"
 msgstr ""
 
-#: participants/views.py:447
+#: participants/views.py:450
 #, python-format
 msgid "%(name)s was deleted."
 msgstr ""
 
-#: participants/views.py:529
+#: participants/views.py:532
 #, python-format
 msgid "Saved category: %(list)s"
 msgid_plural "Saved categories: %(list)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: participants/views.py:535
+#: participants/views.py:538
 msgid "No changes were made to the categories."
 msgstr ""
 
-#: participants/views.py:548
+#: participants/views.py:551
 msgid "Speaker Category Eligibility"
 msgstr ""
 
+#: participants/views.py:603
+msgid "Invalid eligibility update."
+msgstr ""
+
 #: participants/views.py:613
+msgid "Participants and categories must belong to this tournament."
+msgstr ""
+
+#: participants/views.py:630
 msgid "Adjudicator Requirement"
 msgstr ""
 
-#: participants/views.py:677
+#: participants/views.py:700
 msgid "Registered"
-msgstr ""
-
-#: participants/models.py
-msgid "assessor level"
-msgstr ""
-
-#: participants/models.py
-msgid "Leave empty if this adjudicator is not an assessor. An assessor is expected to give feedback on the adjudicators on their panel whose base score is below this level, when the feedback configuration is set to assessors."
 msgstr ""

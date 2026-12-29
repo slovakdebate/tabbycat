@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,7 +31,7 @@ msgid "User"
 msgstr "Používateľ"
 
 #: seasonbreaks/forms.py:136 seasonbreaks/templates/seasonbreaks/access.html:41
-#: seasonbreaks/views.py:125
+#: seasonbreaks/views.py:130
 msgid "Permissions"
 msgstr "Oprávnenia"
 
@@ -405,6 +405,7 @@ msgid "Trainee"
 msgstr "Shadow"
 
 #: seasonbreaks/templates/seasonbreaks/adjudicators.html:20
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:19
 msgid "Total"
 msgstr "Spolu"
 
@@ -425,7 +426,7 @@ msgstr "+%(count)s shadow"
 msgid "Freeze tournaments to calculate adjudicator stats."
 msgstr "Zmraz turnaje, aby sa dali vypočítať štatistiky rozhodcov."
 
-#: seasonbreaks/templates/seasonbreaks/base.html:21 seasonbreaks/views.py:25
+#: seasonbreaks/templates/seasonbreaks/base.html:21 seasonbreaks/views.py:27
 msgid "Break management"
 msgstr "Správa postupov"
 
@@ -457,14 +458,14 @@ msgstr "Spravovať ligy"
 msgid "Create season"
 msgstr "Vytvoriť sezónu"
 
-#: seasonbreaks/templates/seasonbreaks/base.html:105 seasonbreaks/views.py:84
+#: seasonbreaks/templates/seasonbreaks/base.html:105 seasonbreaks/views.py:87
 msgid "Access"
 msgstr "Prístupy"
 
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html:8
 #: seasonbreaks/templates/seasonbreaks/public_season.html:31
-#: seasonbreaks/tests/test_breaks.py:431 seasonbreaks/tests/test_breaks.py:439
-#: seasonbreaks/views.py:82 seasonbreaks/views.py:115
+#: seasonbreaks/tests/test_breaks.py:434 seasonbreaks/tests/test_breaks.py:442
+#: seasonbreaks/views.py:84 seasonbreaks/views.py:118
 msgid "Global ranking"
 msgstr "Globálne poradie"
 
@@ -478,13 +479,13 @@ msgstr "Zobrazené na verejnej stránke"
 
 #: seasonbreaks/templates/seasonbreaks/global_ranking.html:16
 #: seasonbreaks/templates/seasonbreaks/regions.html:74
-#: seasonbreaks/tests/test_breaks.py:124
+#: seasonbreaks/tests/test_breaks.py:127
 msgid "Hidden from public page"
 msgstr "Skryté na verejnej stránke"
 
 #: seasonbreaks/templates/seasonbreaks/identities.html:10
 #: seasonbreaks/templates/seasonbreaks/overview.html:37
-#: seasonbreaks/views.py:78 seasonbreaks/views.py:105
+#: seasonbreaks/views.py:80 seasonbreaks/views.py:108
 msgid "Teams"
 msgstr "Tímy"
 
@@ -506,7 +507,7 @@ msgstr "prepojenia"
 
 #: seasonbreaks/templates/seasonbreaks/identities.html:22
 #: seasonbreaks/templates/seasonbreaks/overview.html:38
-#: seasonbreaks/views.py:79 seasonbreaks/views.py:107
+#: seasonbreaks/views.py:81 seasonbreaks/views.py:110
 msgid "Speakers"
 msgstr "Rečníci"
 
@@ -516,7 +517,7 @@ msgstr "Prepoj rečníkov turnaja s rečníckymi identitami sezóny."
 
 #: seasonbreaks/templates/seasonbreaks/identities.html:34
 #: seasonbreaks/templates/seasonbreaks/overview.html:39
-#: seasonbreaks/views.py:83 seasonbreaks/views.py:118 seasonbreaks/views.py:119
+#: seasonbreaks/views.py:86 seasonbreaks/views.py:123 seasonbreaks/views.py:124
 msgid "Adjudicators"
 msgstr "Rozhodcovia"
 
@@ -706,12 +707,12 @@ msgstr "Liga"
 #: seasonbreaks/templates/seasonbreaks/index.html:121
 #: seasonbreaks/templates/seasonbreaks/overview.html:17
 #: seasonbreaks/templates/seasonbreaks/public_season.html:13
-#: seasonbreaks/views.py:75 seasonbreaks/views.py:94 seasonbreaks/views.py:95
+#: seasonbreaks/views.py:77 seasonbreaks/views.py:97 seasonbreaks/views.py:98
 msgid "Regions"
 msgstr "Regióny"
 
-#: seasonbreaks/templates/seasonbreaks/index.html:124 seasonbreaks/views.py:76
-#: seasonbreaks/views.py:98 seasonbreaks/views.py:99
+#: seasonbreaks/templates/seasonbreaks/index.html:124 seasonbreaks/views.py:78
+#: seasonbreaks/views.py:101 seasonbreaks/views.py:102
 msgid "Tournaments"
 msgstr "Turnaje"
 
@@ -776,7 +777,7 @@ msgid "Frozen"
 msgstr "Zmrazené"
 
 #: seasonbreaks/templates/seasonbreaks/overview.html:36
-#: seasonbreaks/views.py:77
+#: seasonbreaks/views.py:79
 msgid "Identities"
 msgstr "Identity"
 
@@ -792,6 +793,7 @@ msgstr "Najväčší zvyšok"
 #: seasonbreaks/templates/seasonbreaks/public_table.html:9
 #: seasonbreaks/templates/seasonbreaks/quotas.html:18
 #: seasonbreaks/templates/seasonbreaks/regions.html:90
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:18
 #: seasonbreaks/templates/seasonbreaks/teams.html:20
 #: seasonbreaks/templates/seasonbreaks/tournaments.html:49
 msgid "Region"
@@ -801,6 +803,7 @@ msgstr "Región"
 #: seasonbreaks/templates/seasonbreaks/public_table.html:14
 #: seasonbreaks/templates/seasonbreaks/quotas.html:19
 #: seasonbreaks/templates/seasonbreaks/ranking_region.html:61
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:23
 msgid "Participations"
 msgstr "Účasti"
 
@@ -836,28 +839,71 @@ msgstr "Publikovať verejný snapshot"
 msgid "Preview global ranking"
 msgstr "Náhľad globálneho poradia"
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:112
-#: seasonbreaks/views.py:123
+#: seasonbreaks/templates/seasonbreaks/overview.html:110
+msgid "Queued"
+msgstr "Zaradené"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:111
+#, python-format
+msgid "Export job status: %(status)s."
+msgstr "Stav exportu: %(status)s."
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:114
+msgid "Sent"
+msgstr "Odoslané"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:117
+msgid "Waiting to be sent"
+msgstr "Čaká na odoslanie"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:119
+msgid "Not delivered"
+msgstr "Nedoručené"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:123
+msgid "This status is for an earlier published snapshot."
+msgstr "Tento stav patrí k skôr publikovanému snapshotu."
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:126
+msgid "Not sent yet."
+msgstr "Zatiaľ neodoslané."
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:133
+#, python-format
+msgid "View export #%(id)s"
+msgstr "Zobraziť export č. %(id)s"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:137
+#: seasonbreaks/views.py:227
+msgid "Sending season breaks to Databáza SDA is turned off or not configured."
+msgstr "Odosielanie postupov sezóny do Databázy SDA je vypnuté alebo nenastavené."
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:142
+msgid "Send again to Databáza SDA"
+msgstr "Znova odoslať do Databázy SDA"
+
+#: seasonbreaks/templates/seasonbreaks/overview.html:154
+#: seasonbreaks/views.py:128
 msgid "Season settings"
 msgstr "Nastavenia sezóny"
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:134
+#: seasonbreaks/templates/seasonbreaks/overview.html:176
 msgid "Save settings"
 msgstr "Uložiť nastavenia"
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:141
+#: seasonbreaks/templates/seasonbreaks/overview.html:183
 msgid "Danger zone"
 msgstr "Nebezpečná zóna"
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:143
+#: seasonbreaks/templates/seasonbreaks/overview.html:185
 msgid "Permanently deletes the season, its regions, frozen snapshots, identities, rankings and public snapshot."
 msgstr "Natrvalo odstráni sezónu, jej regióny, zmrazené snapshoty, identity, poradia a verejný snapshot."
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:144
+#: seasonbreaks/templates/seasonbreaks/overview.html:186
 msgid "Delete this break season permanently?"
 msgstr "Natrvalo odstrániť túto postupovú sezónu?"
 
-#: seasonbreaks/templates/seasonbreaks/overview.html:148
+#: seasonbreaks/templates/seasonbreaks/overview.html:190
 msgid "Delete season"
 msgstr "Odstrániť sezónu"
 
@@ -890,6 +936,7 @@ msgstr "V tomto snapshote neboli publikované žiadne regióny."
 
 #: seasonbreaks/templates/seasonbreaks/public_table.html:6
 #: seasonbreaks/templates/seasonbreaks/rankings.html:26
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:16
 msgid "Rank"
 msgstr "Poradie"
 
@@ -910,7 +957,7 @@ msgid "Ballots"
 msgstr "Balloty"
 
 #: seasonbreaks/templates/seasonbreaks/public_table.html:13
-#: seasonbreaks/tests/test_breaks.py:418
+#: seasonbreaks/tests/test_breaks.py:421
 msgid "Speaker points"
 msgstr "Rečnícke body"
 
@@ -1092,6 +1139,35 @@ msgstr "Vytvor regióny pred priraďovaním zdrojových turnajov."
 msgid "Auto"
 msgstr "Automaticky"
 
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:7
+#: seasonbreaks/views.py:85 seasonbreaks/views.py:120
+msgid "Speaker ranking"
+msgstr "Poradie rečníkov"
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:9
+msgid "Live speaker ranking from each speaker's best N−1 frozen counting tournaments in public regions (same rule as teams), by total, then average, then trimmed total. Reply speeches are not included. Admin only."
+msgstr "Live poradie rečníkov z ich N−1 najlepších zmrazených započítavaných turnajov vo verejných regiónoch (rovnaké pravidlo ako pri tímoch), podľa súčtu, potom priemeru, potom orezaného súčtu. Replikové prejavy sa nezapočítavajú. Len pre adminov."
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:17
+msgid "Speaker"
+msgstr "Rečník"
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:20
+msgid "Average"
+msgstr "Priemer"
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:21
+msgid "Trimmed total"
+msgstr "Orezaný súčet"
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:22
+msgid "Speeches"
+msgstr "Prejavy"
+
+#: seasonbreaks/templates/seasonbreaks/speaker_ranking.html:39
+msgid "No speaker scores from frozen tournaments yet."
+msgstr "Zatiaľ nie sú žiadne rečnícke skóre zo zmrazených turnajov."
+
 #: seasonbreaks/templates/seasonbreaks/speakers.html:8
 msgid "Season speakers"
 msgstr "Rečníci sezóny"
@@ -1195,298 +1271,228 @@ msgstr "Odstrániť"
 msgid "No tournaments are assigned to this season yet."
 msgstr "Tejto sezóne zatiaľ nie sú priradené žiadne turnaje."
 
-#: seasonbreaks/views.py:74 seasonbreaks/views.py:90 seasonbreaks/views.py:91
+#: seasonbreaks/views.py:76 seasonbreaks/views.py:93 seasonbreaks/views.py:94
 msgid "Overview"
 msgstr "Prehľad"
 
-#: seasonbreaks/views.py:80 seasonbreaks/views.py:111
+#: seasonbreaks/views.py:82 seasonbreaks/views.py:114
 msgid "Quotas"
 msgstr "Kvóty"
 
-#: seasonbreaks/views.py:81 seasonbreaks/views.py:113
+#: seasonbreaks/views.py:83 seasonbreaks/views.py:116
 msgid "Rankings"
 msgstr "Poradie"
 
-#: seasonbreaks/views.py:92
+#: seasonbreaks/views.py:95
 msgid "Status, frozen data and quotas"
 msgstr "Stav, zmrazené dáta a kvóty"
 
-#: seasonbreaks/views.py:96
+#: seasonbreaks/views.py:99
 msgid "Region settings and public visibility"
 msgstr "Nastavenia regiónov a verejná viditeľnosť"
 
-#: seasonbreaks/views.py:100
+#: seasonbreaks/views.py:103
 msgid "Source tournaments and snapshots"
 msgstr "Zdrojové turnaje a snapshoty"
 
-#: seasonbreaks/views.py:102
+#: seasonbreaks/views.py:105
 msgid "Identity"
 msgstr "Identita"
 
-#: seasonbreaks/views.py:103
+#: seasonbreaks/views.py:106
 msgid "Identity hub"
 msgstr "Centrum identít"
 
-#: seasonbreaks/views.py:104
+#: seasonbreaks/views.py:107
 msgid "Teams, speakers and adjudicators"
 msgstr "Tímy, rečníci a rozhodcovia"
 
-#: seasonbreaks/views.py:106
+#: seasonbreaks/views.py:109
 msgid "Season team identities"
 msgstr "Tímové identity sezóny"
 
-#: seasonbreaks/views.py:108
+#: seasonbreaks/views.py:111
 msgid "Season speaker identities"
 msgstr "Rečnícke identity sezóny"
 
-#: seasonbreaks/views.py:110 seasonbreaks/views.py:247
+#: seasonbreaks/views.py:113 seasonbreaks/views.py:272
 msgid "Breaks"
 msgstr "Postupy"
 
-#: seasonbreaks/views.py:112
+#: seasonbreaks/views.py:115
 msgid "Regional slot calculation"
 msgstr "Výpočet regionálnych slotov"
 
-#: seasonbreaks/views.py:114
+#: seasonbreaks/views.py:117
 msgid "Team rankings and eligibility"
 msgstr "Poradie tímov a oprávnenosť"
 
-#: seasonbreaks/views.py:116
+#: seasonbreaks/views.py:119
 msgid "Cross-region ranking preview"
 msgstr "Náhľad poradia naprieč regiónmi"
 
-#: seasonbreaks/views.py:120
+#: seasonbreaks/views.py:121
+msgid "Cross-region speaker ranking"
+msgstr "Poradie rečníkov naprieč regiónmi"
+
+#: seasonbreaks/views.py:125
 msgid "Chair, panel and trainee statistics"
 msgstr "Štatistiky chairov, panelistov a shadowov"
 
-#: seasonbreaks/views.py:122
+#: seasonbreaks/views.py:127
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: seasonbreaks/views.py:124
+#: seasonbreaks/views.py:129
 msgid "Public visibility, season fields and dangerous actions"
 msgstr "Verejná viditeľnosť, polia sezóny a nebezpečné akcie"
 
-#: seasonbreaks/views.py:125
+#: seasonbreaks/views.py:130
 msgid "Global Breaks permissions"
 msgstr "Globálne povolenia pre postupy"
 
-#: seasonbreaks/views.py:166
+#: seasonbreaks/views.py:171
 #, python-format
 msgid "Break league %(league)s was created."
 msgstr "Liga %(league)s bola vytvorená."
 
-#: seasonbreaks/views.py:174
+#: seasonbreaks/views.py:179
 #, python-format
 msgid "Break league %(league)s was updated."
 msgstr "Liga %(league)s bola upravená."
 
-#: seasonbreaks/views.py:183
+#: seasonbreaks/views.py:188
 #, python-format
 msgid "Break league %(league)s cannot be deleted because it still has seasons."
 msgstr "Ligu %(league)s nemožno odstrániť, pretože má priradené sezóny."
 
-#: seasonbreaks/views.py:185
+#: seasonbreaks/views.py:190
 #, python-format
 msgid "Break league %(league)s was deleted."
 msgstr "Liga %(league)s bola odstránená."
 
-#: seasonbreaks/views.py:190
+#: seasonbreaks/views.py:195
 #, python-format
 msgid "Break season %(season)s was created."
 msgstr "Postupová sezóna %(season)s bola vytvorená."
 
-#: seasonbreaks/views.py:214
+#: seasonbreaks/views.py:225
+msgid "Publish the public snapshot before sending it to Databáza SDA."
+msgstr "Pred odoslaním do Databázy SDA najprv publikuj verejný snapshot."
+
+#: seasonbreaks/views.py:229
+msgid "The published snapshot was queued for sending to Databáza SDA."
+msgstr "Publikovaný snapshot bol zaradený na odoslanie do Databázy SDA."
+
+#: seasonbreaks/views.py:231
+msgid "The snapshot could not be queued for sending. Try again later."
+msgstr "Snapshot sa nepodarilo zaradiť na odoslanie. Skús to znova neskôr."
+
+#: seasonbreaks/views.py:239
 msgid "Public Breaks snapshot was published."
 msgstr "Verejný snapshot postupov bol zverejnený."
 
-#: seasonbreaks/views.py:217
+#: seasonbreaks/views.py:242
 msgid "A tie at the break cutoff is still unresolved. The affected teams are published as not advancing until an editor resolves the tie on the region ranking page and republishes."
 msgstr "Remíza na hranici postupu je stále nevyriešená. Dotknuté tímy sú zverejnené ako nepostupujúce, kým remízu niekto s právom úprav nevyrieši na stránke poradia regiónu a snapshot znova nezverejní."
 
-#: seasonbreaks/views.py:229
+#: seasonbreaks/views.py:254
 #, python-format
 msgid "Break season %(season)s cannot be deleted because it still has protected data."
 msgstr "Postupovú sezónu %(season)s nemožno odstrániť, pretože stále obsahuje chránené dáta."
 
-#: seasonbreaks/views.py:233
+#: seasonbreaks/views.py:258
 #, python-format
 msgid "Break season %(season)s was deleted."
 msgstr "Postupová sezóna %(season)s bola odstránená."
 
-#: seasonbreaks/views.py:238
+#: seasonbreaks/views.py:263
 msgid "Break season settings were updated."
 msgstr "Nastavenia postupovej sezóny boli aktualizované."
 
-#: seasonbreaks/views.py:327
+#: seasonbreaks/views.py:352
 #, python-format
 msgid "Region %(region)s was added."
 msgstr "Región %(region)s bol pridaný."
 
-#: seasonbreaks/views.py:335
+#: seasonbreaks/views.py:360
 #, python-format
 msgid "Region %(region)s was updated."
 msgstr "Región %(region)s bol upravený."
 
-#: seasonbreaks/views.py:358
+#: seasonbreaks/views.py:383
 #, python-format
 msgid "Tournament %(tournament)s was added."
 msgstr "Turnaj %(tournament)s bol pridaný."
 
-#: seasonbreaks/views.py:383
+#: seasonbreaks/views.py:408
 msgid "Tournament type was updated."
 msgstr "Typ turnaja bol aktualizovaný."
 
-#: seasonbreaks/views.py:405
+#: seasonbreaks/views.py:430
 #, python-format
 msgid "Tournament %(tournament)s was removed from this Breaks season."
 msgstr "Turnaj %(tournament)s bol odstránený z tejto postupovej sezóny."
 
-#: seasonbreaks/views.py:410
+#: seasonbreaks/views.py:435
 #, python-format
 msgid "Updated snapshot: %(teams)d teams, %(speakers)d speaker links, %(adjudicators)d adjudicators."
 msgstr "Aktualizovaný snapshot: %(teams)d tímov, %(speakers)d prepojení rečníkov, %(adjudicators)d rozhodcov."
 
-#: seasonbreaks/views.py:477
+#: seasonbreaks/views.py:502
 #, python-format
 msgid "Cleaned stale identities: %(teams)d teams, %(speakers)d speakers, %(adjudicators)d adjudicators."
 msgstr "Vyčistené zastarané identity: %(teams)d tímov, %(speakers)d rečníkov, %(adjudicators)d rozhodcov."
 
-#: seasonbreaks/views.py:490 seasonbreaks/views.py:533
+#: seasonbreaks/views.py:515 seasonbreaks/views.py:558
 msgid "Unknown tournament"
 msgstr "Neznámy turnaj"
 
-#: seasonbreaks/views.py:509
+#: seasonbreaks/views.py:534
 #, python-format
 msgid "Season team %(team)s was created."
 msgstr "Tím sezóny %(team)s bol vytvorený."
 
-#: seasonbreaks/views.py:518
+#: seasonbreaks/views.py:543
 msgid "Team link was updated."
 msgstr "Prepojenie tímu bolo aktualizované."
 
-#: seasonbreaks/views.py:552
+#: seasonbreaks/views.py:577
 #, python-format
 msgid "Season speaker %(speaker)s was created."
 msgstr "Rečník sezóny %(speaker)s bol vytvorený."
 
-#: seasonbreaks/views.py:561
+#: seasonbreaks/views.py:586
 msgid "Speaker link was updated."
 msgstr "Prepojenie rečníka bolo aktualizované."
 
-#: seasonbreaks/views.py:576
+#: seasonbreaks/views.py:601
 msgid "Shared adjudicators"
 msgstr "Zdieľaní rozhodcovia"
 
-#: seasonbreaks/views.py:595
+#: seasonbreaks/views.py:620
 #, python-format
 msgid "Season adjudicator %(adjudicator)s was created."
 msgstr "Rozhodca sezóny %(adjudicator)s bol vytvorený."
 
-#: seasonbreaks/views.py:604
+#: seasonbreaks/views.py:629
 msgid "Adjudicator link was updated."
 msgstr "Prepojenie rozhodcu bolo aktualizované."
 
-#: seasonbreaks/views.py:675
+#: seasonbreaks/views.py:700
 msgid "There is no tie to resolve in this region."
 msgstr "V tomto regióne nie je žiadna remíza na vyriešenie."
 
-#: seasonbreaks/views.py:690
+#: seasonbreaks/views.py:715
 #, python-format
 msgid "Select exactly %(n)d team(s) to take the remaining seat(s)."
 msgstr "Vyber presne toľko tímov, koľko zostáva miest: %(n)d."
 
-#: seasonbreaks/views.py:698
+#: seasonbreaks/views.py:723
 msgid "The tie at the cutoff was resolved."
 msgstr "Remíza na hranici postupu bola vyriešená."
 
-#: seasonbreaks/views.py:759
+#: seasonbreaks/views.py:793
 #, python-format
 msgid "Breaks access updated for %(user)s."
 msgstr "Prístup k postupom bol aktualizovaný pre %(user)s."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:111
-#, python-format
-msgid "Export job status: %(status)s."
-msgstr "Stav exportu: %(status)s."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:117
-msgid "Waiting to be sent"
-msgstr "Čaká na odoslanie"
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:119
-msgid "Not delivered"
-msgstr "Nedoručené"
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:123
-msgid "This status is for an earlier published snapshot."
-msgstr "Tento stav patrí k skôr publikovanému snapshotu."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:126
-msgid "Not sent yet."
-msgstr "Zatiaľ neodoslané."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:133
-#, python-format
-msgid "View export #%(id)s"
-msgstr "Zobraziť export č. %(id)s"
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:137 seasonbreaks/views.py:222
-msgid "Sending season breaks to Databáza SDA is turned off or not configured."
-msgstr "Odosielanie postupov sezóny do Databázy SDA je vypnuté alebo nenastavené."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:142
-msgid "Send again to Databáza SDA"
-msgstr "Znova odoslať do Databázy SDA"
-
-#: seasonbreaks/views.py:220
-msgid "Publish the public snapshot before sending it to Databáza SDA."
-msgstr "Pred odoslaním do Databázy SDA najprv publikuj verejný snapshot."
-
-#: seasonbreaks/views.py:224
-msgid "The published snapshot was queued for sending to Databáza SDA."
-msgstr "Publikovaný snapshot bol zaradený na odoslanie do Databázy SDA."
-
-#: seasonbreaks/views.py:226
-msgid "The snapshot could not be queued for sending. Try again later."
-msgstr "Snapshot sa nepodarilo zaradiť na odoslanie. Skús to znova neskôr."
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:110
-msgid "Queued"
-msgstr "Zaradené"
-
-#: seasonbreaks/templates/seasonbreaks/overview.html:114
-msgid "Sent"
-msgstr "Odoslané"
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Speaker ranking"
-msgstr "Poradie rečníkov"
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Live speaker ranking from each speaker's best N−1 frozen counting tournaments in public regions (same rule as teams), by total, then average, then trimmed total. Reply speeches are not included. Admin only."
-msgstr "Live poradie rečníkov z ich N−1 najlepších zmrazených započítavaných turnajov vo verejných regiónoch (rovnaké pravidlo ako pri tímoch), podľa súčtu, potom priemeru, potom orezaného súčtu. Replikové prejavy sa nezapočítavajú. Len pre adminov."
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Speaker"
-msgstr "Rečník"
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Average"
-msgstr "Priemer"
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Speeches"
-msgstr "Prejavy"
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "No speaker scores from frozen tournaments yet."
-msgstr "Zatiaľ nie sú žiadne rečnícke skóre zo zmrazených turnajov."
-
-#: seasonbreaks/templates/seasonbreaks/global_ranking.html
-msgid "Trimmed total"
-msgstr "Orezaný súčet"
-
-#: seasonbreaks/views.py
-msgid "Cross-region speaker ranking"
-msgstr "Poradie rečníkov naprieč regiónmi"

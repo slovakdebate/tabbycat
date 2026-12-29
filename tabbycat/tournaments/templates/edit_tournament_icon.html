@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load debate_tags add_field_css i18n %}
+
+{% block page-title %}{% trans "Tournament Icon" %}{% endblock %}
+{% block head-title %}<span class="emoji">🖼</span> {% trans "Tournament Icon" %}{% endblock %}
+
+{% block page-subnav-actions %}
+  <a class="btn btn-outline-primary" href="{% tournamenturl 'options-tournament-index' %}">
+    <i data-icon="chevron-left"></i> {% trans "Back to Configuration" %}
+  </a>
+{% endblock %}
+
+{% block content %}
+
+  <div class="alert alert-info">
+    {% trans "Judges see this picture next to the tournament in the Compass app. Changes appear there after its next sync." %}
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <img id="icon-preview" class="rounded-circle border" width="128" height="128" style="object-fit: cover"
+           alt="{% trans 'Current icon' %}" {% if icon %}src="{{ icon.get_absolute_url }}"{% else %}hidden{% endif %}>
+      {% if not icon %}<p id="icon-empty" class="text-muted mb-0">{% trans "This tournament has no icon yet, so Compass shows its initials." %}</p>{% endif %}
+    </div>
+
+    {% if can_edit %}
+    <form action="." method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include "components/form-main.html" %}
+      {% trans "Save Icon" as title %}
+      {% include "components/form-submit.html" %}
+    </form>
+    {% endif %}
+  </div>
+
+  {% if can_edit and icon %}
+  <form action="." method="POST" class="mt-3">
+    {% csrf_token %}
+    <button type="submit" name="remove" value="1" class="btn btn-outline-danger">
+      <i data-icon="trash-2"></i> {% trans "Remove Icon" %}
+    </button>
+  </form>
+  {% endif %}
+
+{% endblock %}
+
+{% block js %}
+  {{ block.super }}
+  <script>
+    // Crop to a square and shrink here, as the server has no image library.
+    (function () {
+      const SIZE = 256;
+      const input = document.getElementById('id_icon');
+      if (!input) return;
+      input.addEventListener('change', function () {
+        const file = input.files[0];
+        if (!file) return;
+        const image = new Image();
+        image.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = SIZE;
+          // An SVG without its own size reports zero.
+          const width = image.naturalWidth || SIZE, height = image.naturalHeight || SIZE;
+          const side = Math.min(width, height);
+          canvas.getContext('2d').drawImage(image, (width - side) / 2, (height - side) / 2, side, side, 0, 0, SIZE, SIZE);
+          URL.revokeObjectURL(image.src);
+          canvas.toBlob(function (blob) {
+            if (!blob || input.files[0] !== file) return;
+            const files = new DataTransfer();
+            files.items.add(new File([blob], 'icon.png', { type: 'image/png' }));
+            input.files = files.files;
+            const preview = document.getElementById('icon-preview');
+            preview.src = canvas.toDataURL();
+            preview.hidden = false;
+            document.getElementById('icon-empty')?.remove();
+          }, 'image/png');
+        };
+        // Not a picture this browser can read: send it as it is and let the server explain.
+        image.onerror = function () { URL.revokeObjectURL(image.src); };
+        image.src = URL.createObjectURL(file);
+      });
+    })();
+  </script>
+{% endblock %}

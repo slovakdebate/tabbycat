@@ -491,3 +491,11 @@ msgstr ""
 #: actionlog/models.py:207
 msgid "anonymous"
 msgstr "anonymný"
+
+#: actionlog/models.py
+msgid "Reminded adjudicators of missing ballots"
+msgstr "Pripomenuté chýbajúce balloty"
+
+#: actionlog/models.py
+msgid "Reminded adjudicators of missing feedback"
+msgstr "Pripomenutá chýbajúca spätná väzba"

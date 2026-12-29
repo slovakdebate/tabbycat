@@ -6,7 +6,7 @@
   {% if can_edit_breaks %}
     <div class="card mb-3">
       <div class="card-header">
-        <a data-toggle="collapse" href="#add-tournament" role="button" aria-expanded="{% if tournament_form.errors %}true{% else %}false{% endif %}"
+        <a data-bs-toggle="collapse" href="#add-tournament" role="button" aria-expanded="{% if tournament_form.errors %}true{% else %}false{% endif %}"
            class="d-flex justify-content-between align-items-center text-reset text-decoration-none">
           <h4 class="mb-0">{% trans "Add tournament" %}</h4>
           <i data-icon="circle-plus"></i>
@@ -60,26 +60,26 @@
                     {% csrf_token %}
                     <input type="hidden" name="action" value="update_tournament_type">
                     <input type="hidden" name="break_tournament" value="{{ bt.id }}">
-                    <select name="counts_for_break" class="form-control form-control-sm mr-2">
+                    <select name="counts_for_break" class="form-control form-control-sm me-2">
                       <option value="1" {% if bt.counts_for_break %}selected{% endif %}>{% trans "League" %}</option>
                       <option value="0" {% if not bt.counts_for_break %}selected{% endif %}>{% trans "Non-league" %}</option>
                     </select>
                     <button class="btn btn-sm btn-outline-secondary" type="submit">{% trans "Save" %}</button>
                   </form>
                 {% elif bt.counts_for_break %}
-                  <span class="badge badge-primary">{% trans "League" %}</span>
+                  <span class="badge text-bg-primary">{% trans "League" %}</span>
                 {% else %}
-                  <span class="badge badge-secondary">{% trans "Non-league" %}</span>
+                  <span class="badge text-bg-secondary">{% trans "Non-league" %}</span>
                 {% endif %}
               </td>
               <td>
                 {% if bt.frozen_at %}
-                  <span class="badge badge-info">{% trans "Frozen" %}</span> <span class="text-muted small">{{ bt.frozen_at|date:"j M Y" }}</span>
+                  <span class="badge text-bg-info">{% trans "Frozen" %}</span> <span class="text-muted small">{{ bt.frozen_at|date:"j M Y" }}</span>
                 {% else %}
-                  <span class="badge badge-warning">{% trans "Live" %}</span>
+                  <span class="badge text-bg-warning">{% trans "Live" %}</span>
                 {% endif %}
               </td>
-              <td class="text-right">
+              <td class="text-end">
                 {% if can_edit_breaks %}
                   <div class="btn-group">
                     <form method="post" class="d-inline">

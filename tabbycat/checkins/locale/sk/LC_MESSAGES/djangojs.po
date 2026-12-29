@@ -57,10 +57,10 @@ msgstr "Nepotvrdený príchod"
 #: checkins/templates/CheckInStatusContainer.vue:489
 msgid "result"
 msgid_plural "results"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "výsledok"
+msgstr[1] "výsledky"
+msgstr[2] "výsledkov"
+msgstr[3] "výsledkov"
 
 #: checkins/templates/CheckInStatusContainer.vue:502
 msgid "All"

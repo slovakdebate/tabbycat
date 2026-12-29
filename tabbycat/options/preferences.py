@@ -1521,7 +1521,7 @@ class ShowSplittingAdjudicators(BooleanPreference):
 
 @tournament_preferences_registry.register
 class TeamCodeNames(ChoicePreference):
-    help_text = _("Whether and how to use code names for teams")
+    help_text = _("Whether and how to use code names for teams. If enabled, code names can also be entered in the simple team importer")
     verbose_name = _("Team code names")
     section = ui_options
     name = 'team_code_names'
@@ -1570,7 +1570,7 @@ class ShowTeamInstitutions(BooleanPreference):
 
 @tournament_preferences_registry.register
 class ShowAdjudicatorInstitutions(BooleanPreference):
-    help_text = _("Hide the institutions of adjudicators on public pages and on printed ballots")
+    help_text = _("Show the institutions of adjudicators on public pages and on printed ballots")
     verbose_name = _("Show adjudicator institutions")
     section = ui_options
     name = 'show_adjudicator_institutions'
@@ -1636,6 +1636,15 @@ class EmailWebhookKey(StringPreference):
     required = False
     field_kwargs = {'validators': [validate_slug]}
     sensitive = True
+
+
+@tournament_preferences_registry.register
+class ShowEnableNotificationsButton(BooleanPreference):
+    help_text = _("Shows the button for turning on browser notifications on private URL pages. Hiding it does not stop notifications from being sent.")
+    verbose_name = _("Show \"Enable notifications\" on private URLs")
+    section = email
+    name = 'show_enable_notifications'
+    default = False
 
 
 @tournament_preferences_registry.register

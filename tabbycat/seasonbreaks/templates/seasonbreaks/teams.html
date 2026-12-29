@@ -27,7 +27,7 @@
               <td>{% if team.region %}{{ team.region.name }}{% endif %}</td>
               <td>
                 {% for link in team.links.all %}
-                  <span class="badge badge-light">{{ link.team.tournament }}: {{ link.team.short_name }}</span>
+                  <span class="badge text-bg-light">{{ link.team.tournament }}: {{ link.team.short_name }}</span>
                 {% empty %}
                   <span class="text-muted">{% trans "No links" %}</span>
                 {% endfor %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
 
-#: registration/admin.py:34
+#: registration/admin.py:36
 msgid "Source"
 msgstr "Zdroj"
 
-#: registration/admin.py:38
+#: registration/admin.py:40
 msgid "Receiving"
 msgstr "Prijímajúci"
 
@@ -41,8 +41,7 @@ msgstr "Nie"
 msgid "This field is required."
 msgstr "Toto pole je povinné."
 
-#: registration/forms.py:24 registration/forms.py:577
-#: registration/views.py:1358
+#: registration/forms.py:24 registration/forms.py:577 registration/views.py:1405
 msgid "Institution name"
 msgstr "Názov debatného klubu"
 
@@ -90,8 +89,7 @@ msgstr "Tím s týmto názvom je na tento turnaj už zaregistrovaný."
 msgid "Team name (excluding institution)"
 msgstr "Názov tímu (bez klubu)"
 
-#: registration/forms.py:295 registration/forms.py:352
-#: registration/forms.py:440 registration/forms.py:511
+#: registration/forms.py:295 registration/forms.py:352 registration/forms.py:440 registration/forms.py:511
 msgid "Full name for tab"
 msgstr "Celé meno do tabu"
 
@@ -108,10 +106,7 @@ msgstr "Skrátený názov/prípona tímu"
 msgid "The team can't be in a break category of a different tournament. Please remove: %(category)s"
 msgstr "Tím nemôže byť v postupovej kategórii iného turnaja. Odober: %(category)s"
 
-#: registration/forms.py:571
-#: registration/templates/registration/institution_edit.html:12
-#: registration/templates/registration/institution_view_response.html:16
-#: registration/views.py:1083
+#: registration/forms.py:571 registration/templates/registration/institution_edit.html:12 registration/templates/registration/institution_view_response.html:16 registration/views.py:1084
 msgid "Institution"
 msgstr "Debatný klub"
 
@@ -219,8 +214,7 @@ msgstr "výber viacerých možností"
 msgid "date + time"
 msgstr "dátum + čas"
 
-#: registration/models.py:90 registration/models.py:150
-#: registration/models.py:176
+#: registration/models.py:90 registration/models.py:150 registration/models.py:176
 msgid "tournament"
 msgstr "turnaj"
 
@@ -373,14 +367,88 @@ msgstr "žiadosti o prevedenie slotov"
 msgid "%(source)s → %(recipient)s (%(status)s)"
 msgstr "%(source)s → %(recipient)s (%(status)s)"
 
+#: registration/question_editor.py:20
+msgid "Options"
+msgstr "Možnosti"
+
+#: registration/question_editor.py:21
+msgid "Paste multiple lines into an empty option to add them together. Blank lines are skipped."
+msgstr "Vložením viacerých riadkov do prázdnej možnosti ich pridáš naraz. Prázdne riadky sa preskočia."
+
+#: registration/question_editor.py:30
+msgid "Question"
+msgstr "Otázka"
+
+#: registration/question_editor.py:34
+msgid "Short name for tables"
+msgstr "Krátky názov do tabuliek"
+
+#: registration/question_editor.py:35
+msgid "Optional; defaults to the first 30 characters of the question."
+msgstr "Nepovinné; predvolene sa použije prvých 30 znakov otázky."
+
+#: registration/question_editor.py:42
+msgid "Enter a list of text options."
+msgstr "Zadaj zoznam textových možností."
+
+#: registration/question_editor.py:50
+msgid "Add at least one option."
+msgstr "Pridaj aspoň jednu možnosť."
+
+#: registration/question_editor.py:53
+msgid "Maximum must be at least the minimum."
+msgstr "Maximum nesmie byť menšie ako minimum."
+
+#: registration/question_editor.py:55
+msgid "Set both bounds for an integer scale."
+msgstr "Pre celočíselnú škálu nastav obe hranice."
+
+#: registration/question_editor.py:102
+msgid "Checkbox"
+msgstr "Zaškrtávacie políčko"
+
+#: registration/question_editor.py:104
+msgid "Select multiple"
+msgstr "Výber viacerých možností"
+
+#: registration/question_editor.py:106
+msgid "Select one"
+msgstr "Výber jednej možnosti"
+
+#: registration/question_editor.py:108
+msgid "Number"
+msgstr "Číslo"
+
+#: registration/question_editor.py:110
+msgid "Email address"
+msgstr "E-mailová adresa"
+
+#: registration/question_editor.py:112
+msgid "Short answer"
+msgstr "Krátka odpoveď"
+
+#: registration/question_editor.py:115
+msgid "Asked only when the institution is not already known."
+msgstr "Pýta sa len vtedy, keď debatný klub ešte nie je známy."
+
+#: registration/question_editor.py:117
+msgid "Visibility depends on the team name generator and whether the institution is already known."
+msgstr "Zobrazenie závisí od generátora názvov tímov a od toho, či je debatný klub už známy."
+
+#: registration/question_editor.py:119
+msgid "Shown when non-general break categories are available."
+msgstr "Zobrazí sa, keď sú dostupné iné ako všeobecné postupové kategórie."
+
+#: registration/question_editor.py:121
+msgid "Included when requesting slots, except for registrations by invitation."
+msgstr "Zahrnuté pri žiadosti o miesta, okrem registrácií na pozvánku."
+
 #: registration/templates/adjudicator_registration_form.html:24
 msgctxt "button"
 msgid "Register as Adjudicator"
 msgstr "Registrovať sa ako rozhodca"
 
-#: registration/templates/adjudicator_registration_form.html:25
-#: registration/templates/speaker_registration_form.html:17
-#: registration/templates/wizard_registration_form.html:36
+#: registration/templates/adjudicator_registration_form.html:25 registration/templates/speaker_registration_form.html:17 registration/templates/wizard_registration_form.html:36
 msgid "Cancel and go back to the site home page"
 msgstr "Zrušiť a vrátiť sa na domovskú stránku"
 
@@ -400,73 +468,61 @@ msgstr "Prevedenia slotov"
 msgid "Transfer summary"
 msgstr "Prehľad prevedení"
 
-#: registration/templates/answer_tables/institutions.html:20
-#: registration/templates/answer_tables/teams.html:7
+#: registration/templates/answer_tables/institutions.html:20 registration/templates/answer_tables/teams.html:15
 msgid "Questions for"
 msgstr "Otázky pre"
 
 #: registration/templates/answer_tables/institutions.html:22
-msgid "Institutions"
-msgstr "Debatné kluby"
+msgid "Institutions and Primary Contacts"
+msgstr "Debatné kluby a hlavné kontakty"
 
-#: registration/templates/answer_tables/institutions.html:25
-msgid "Coaches"
-msgstr "Tréneri"
-
-#: registration/templates/answer_tables/institutions.html:35
-#: registration/templates/coach_private_url.html:70
+#: registration/templates/answer_tables/institutions.html:32 registration/templates/coach_private_url.html:70
 #, python-format
 msgid "Teams Requested: <strong>%(num)s</strong>"
 msgstr "Požadované tímy: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:43
-#: registration/templates/coach_private_url.html:77
+#: registration/templates/answer_tables/institutions.html:40 registration/templates/coach_private_url.html:77
 #, python-format
 msgid "Teams Allocated: <strong>%(num)s</strong>"
 msgstr "Pridelené tímy: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:51
-#: registration/templates/coach_private_url.html:85
-#: registration/templates/coach_private_url.html:96
+#: registration/templates/answer_tables/institutions.html:48 registration/templates/coach_private_url.html:85 registration/templates/coach_private_url.html:96
 #, python-format
 msgid "Teams Registered: <strong>%(num)s</strong>"
 msgstr "Registrované tímy: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:61
-#: registration/templates/coach_private_url.html:43
+#: registration/templates/answer_tables/institutions.html:58 registration/templates/coach_private_url.html:43
 #, python-format
 msgid "Adjudicators Requested: <strong>%(num)s</strong>"
 msgstr "Požadovaní rozhodcovia: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:69
-#: registration/templates/coach_private_url.html:50
+#: registration/templates/answer_tables/institutions.html:66 registration/templates/coach_private_url.html:50
 #, python-format
 msgid "Adjudicators Allocated: <strong>%(num)s</strong>"
 msgstr "Pridelení rozhodcovia: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:77
-#: registration/templates/coach_private_url.html:58
-#: registration/templates/coach_private_url.html:103
+#: registration/templates/answer_tables/institutions.html:74 registration/templates/coach_private_url.html:58 registration/templates/coach_private_url.html:103
 #, python-format
 msgid "Adjudicators Registered: <strong>%(num)s</strong>"
 msgstr "Registrovaní rozhodcovia: <strong>%(num)s</strong>"
 
-#: registration/templates/answer_tables/institutions.html:92
+#: registration/templates/answer_tables/institutions.html:89
 msgid "Save allocations"
 msgstr "Uložiť pridelenia"
 
-#: registration/templates/answer_tables/teams.html:9 registration/views.py:573
-#: registration/views.py:1267
-msgid "Teams"
-msgstr "Tímy"
+#: registration/templates/answer_tables/teams.html:7
+msgid "Hide emails"
+msgstr "Skryť e-maily"
 
-#: registration/templates/answer_tables/teams.html:12
-#: registration/templates/registration/team_edit.html:34
-msgid "Speakers"
-msgstr "Rečníci"
+#: registration/templates/answer_tables/teams.html:9
+msgid "Show emails"
+msgstr "Zobraziť e-maily"
 
-#: registration/templates/coach_private_url.html:4
-#: registration/templates/coach_private_url.html:5
+#: registration/templates/answer_tables/teams.html:17
+msgid "Teams and Speakers"
+msgstr "Tímy a rečníci/rečníčky"
+
+#: registration/templates/coach_private_url.html:4 registration/templates/coach_private_url.html:5
 msgid "Private URL"
 msgstr "Súkromná URL"
 
@@ -484,7 +540,7 @@ msgstr "URL tejto stránky je osobná pre teba, %(name)s. <strong>Nikomu ju nezd
 msgid "View your registration form response"
 msgstr "Zobraziť odpoveď na registračný formulár"
 
-#: registration/templates/coach_private_url.html:115 registration/views.py:433
+#: registration/templates/coach_private_url.html:115 registration/views.py:434
 msgid "Register Adjudicator"
 msgstr "Registrovať rozhodcu"
 
@@ -496,7 +552,7 @@ msgstr "alebo rozpošli tento odkaz, aby sa členovia mohli zaregistrovať ako r
 msgid "Adjudicator registration is not yet open"
 msgstr "Registrácia rozhodcov ešte nie je otvorená"
 
-#: registration/templates/coach_private_url.html:136 registration/views.py:210
+#: registration/templates/coach_private_url.html:136 registration/views.py:211
 msgid "Register Team"
 msgstr "Registrovať tím"
 
@@ -516,26 +572,15 @@ msgstr "Previesť sloty do iného debatného klubu"
 msgid "View invoice"
 msgstr "Zobraziť faktúru"
 
-#: registration/templates/questions_edit.html:12
-msgid "These questions appear as extra fields for participants to answer, in feedback or registration forms."
-msgstr "Tieto otázky sa zobrazia ako dodatočné polia pre účastníkov vo formulároch spätnej väzby alebo registrácie."
-
-#: registration/templates/questions_edit.html:17
-#, python-format
-msgid "If you want to delete questions (and their associated answers), use the <a href=\"%(edit_db_url)s\" class=\"alert-link\">Edit Database</a> area."
-msgstr "Ak chceš vymazať otázky aj ich súvisiace odpovede, použi časť <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
-
-#: registration/templates/questions_edit.html:23
-msgid "Save Questions"
-msgstr "Uložiť otázky"
+#: registration/templates/questions_edit.html:11
+msgid "Enable JavaScript to edit questions."
+msgstr "Na úpravu otázok zapni JavaScript."
 
 #: registration/templates/registration/adjudicator_edit.html:7
 msgid "Back to adjudicators"
 msgstr "Späť na rozhodcov"
 
-#: registration/templates/registration/adjudicator_edit.html:10
-#: registration/templates/registration/adjudicator_edit.html:84
-#: registration/templates/registration/adjudicator_edit.html:99
+#: registration/templates/registration/adjudicator_edit.html:10 registration/templates/registration/adjudicator_edit.html:85 registration/templates/registration/adjudicator_edit.html:98
 msgid "Delete adjudicator"
 msgstr "Vymazať rozhodcu/rozhodkyňu"
 
@@ -547,43 +592,37 @@ msgstr "Údaje rozhodcu"
 msgid "Common tab fields stay visible. Feedback is managed separately."
 msgstr "Bežné polia tabu ostávajú viditeľné. Spätná väzba sa spravuje osobitne."
 
-#: registration/templates/registration/adjudicator_edit.html:29
-#: registration/templates/registration/team_edit.html:55
-#: registration/templates/registration/team_edit.html:110
+#: registration/templates/registration/adjudicator_edit.html:29 registration/templates/registration/team_edit.html:55 registration/templates/registration/team_edit.html:110
 msgid "Additional settings"
 msgstr "Ďalšie nastavenia"
 
-#: registration/templates/registration/adjudicator_edit.html:71
+#: registration/templates/registration/adjudicator_edit.html:72
 msgctxt "button"
 msgid "Save adjudicator"
 msgstr "Uložiť rozhodcu"
 
-#: registration/templates/registration/adjudicator_edit.html:72
+#: registration/templates/registration/adjudicator_edit.html:73
 msgid "Back to adjudicator registration"
 msgstr "Späť na registráciu rozhodcov"
 
-#: registration/templates/registration/adjudicator_edit.html:85
-#: registration/templates/registration/team_edit.html:141
+#: registration/templates/registration/adjudicator_edit.html:86 registration/templates/registration/team_edit.html:141
 msgid "Close"
 msgstr "Zavrieť"
 
-#: registration/templates/registration/adjudicator_edit.html:90
-#: registration/templates/registration/team_edit.html:146
+#: registration/templates/registration/adjudicator_edit.html:89 registration/templates/registration/team_edit.html:144
 #, python-format
 msgid "Are you sure you want to permanently delete <strong>%(name)s</strong>?"
 msgstr "Naozaj chceš natrvalo vymazať <strong>%(name)s</strong>?"
 
-#: registration/templates/registration/adjudicator_edit.html:93
+#: registration/templates/registration/adjudicator_edit.html:92
 msgid "This also removes their registration response, and cannot be undone."
 msgstr "Tým sa odstráni aj odpoveď na registračný formulár a túto akciu nie je možné vrátiť späť."
 
-#: registration/templates/registration/adjudicator_edit.html:96
-#: registration/templates/registration/team_edit.html:152
+#: registration/templates/registration/adjudicator_edit.html:95 registration/templates/registration/team_edit.html:150
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: registration/templates/registration/institution_edit.html:19
-#: registration/templates/registration/institution_view_response.html:23
+#: registration/templates/registration/institution_edit.html:19 registration/templates/registration/institution_view_response.html:23 registration/views.py:1201
 msgid "Primary contact"
 msgstr "Hlavný kontakt"
 
@@ -608,9 +647,7 @@ msgstr "Späť na svoju súkromnú URL"
 msgid "Back to teams"
 msgstr "Späť na tímy"
 
-#: registration/templates/registration/team_edit.html:10
-#: registration/templates/registration/team_edit.html:140
-#: registration/templates/registration/team_edit.html:155
+#: registration/templates/registration/team_edit.html:10 registration/templates/registration/team_edit.html:140 registration/templates/registration/team_edit.html:153
 msgid "Delete team"
 msgstr "Vymazať tím"
 
@@ -621,6 +658,10 @@ msgstr "Údaje tímu"
 #: registration/templates/registration/team_edit.html:25
 msgid "Edit the team name, institution, emoji, categories and registration status."
 msgstr "Uprav názov tímu, klub, emoji, kategórie a stav registrácie."
+
+#: registration/templates/registration/team_edit.html:34
+msgid "Speakers"
+msgstr "Rečníci"
 
 #: registration/templates/registration/team_edit.html:35
 msgid "Name and email stay visible; less common fields are tucked away."
@@ -651,7 +692,7 @@ msgstr "Späť na registráciu tímov"
 msgid "New speaker"
 msgstr "Nový rečník"
 
-#: registration/templates/registration/team_edit.html:149
+#: registration/templates/registration/team_edit.html:147
 msgid "This also removes its speakers and registration response, and cannot be undone."
 msgstr "Tým sa odstránia aj jeho rečníci/rečníčky a registračná odpoveď a túto akciu nie je možné vrátiť späť."
 
@@ -703,293 +744,316 @@ msgstr "Schváliť"
 msgid "Status"
 msgstr "Stav"
 
-#: registration/views.py:102
+#: registration/views.py:103
 msgid "Register Institution"
 msgstr "Registrovať debatný klub"
 
-#: registration/views.py:172
+#: registration/views.py:173
 #, python-format
 msgid "Your institution %s has been registered!"
 msgstr "Tvoj debatný klub %s bol zaregistrovaný!"
 
-#: registration/views.py:212 registration/views.py:512
+#: registration/views.py:213 registration/views.py:513
 msgid "Register Speaker"
 msgid_plural "Register Speakers"
 msgstr[0] "Zaregistrovať rečníka/rečníčku"
 msgstr[1] "Zaregistrovať rečníkov/rečníčky"
 
-#: registration/views.py:228 registration/views.py:441
+#: registration/views.py:229 registration/views.py:442
 #, python-format
 msgid "from %s"
 msgstr "od %s"
 
-#: registration/views.py:232 registration/views.py:1184
+#: registration/views.py:233
 #, python-format
 msgid "for %s"
 msgstr "pre %s"
 
-#: registration/views.py:288
+#: registration/views.py:289
 #, python-format
 msgid "Your team only has %(num)d speaker! Invite the other speakers to register using this link: <a href='%(link)s'>%(link)s</a>"
 msgid_plural "Your team only has %(num)d speakers! Invite the other speakers to register using this link: <a href='%(link)s'>%(link)s</a>"
 msgstr[0] "Tvoj tím má len %(num)d rečníka/rečníčku! Pozvi ostatných rečníkov/rečníčky, aby sa zaregistrovali cez tento odkaz: <a href='%(link)s'>%(link)s</a>"
 msgstr[1] "Tvoj tím má len %(num)d rečníkov/rečníčky! Pozvi ostatných rečníkov/rečníčky, aby sa zaregistrovali cez tento odkaz: <a href='%(link)s'>%(link)s</a>"
 
-#: registration/views.py:293
+#: registration/views.py:294
 #, python-format
 msgid "Your team %s has been registered!"
 msgstr "Tvoj tím %s bol zaregistrovaný!"
 
-#: registration/views.py:449
+#: registration/views.py:450
 msgid "You have been registered as an adjudicator!"
 msgstr "Bol/a si zaregistrovaný/á ako rozhodca/rozhodkyňa!"
 
-#: registration/views.py:547
+#: registration/views.py:548
 msgid "You have been registered as a speaker!"
 msgstr "Bol/a si zaregistrovaný/á ako rečník/rečníčka!"
 
-#: registration/views.py:566 registration/views.py:1268
+#: registration/views.py:567 registration/views.py:1315
 msgid "Adjudicators"
 msgstr "Rozhodcovia"
 
-#: registration/views.py:632
+#: registration/views.py:574 registration/views.py:1314
+msgid "Teams"
+msgstr "Tímy"
+
+#: registration/views.py:633
 msgid "Edit institution registration"
 msgstr "Upraviť registráciu debatného klubu"
 
-#: registration/views.py:679
+#: registration/views.py:680
 #, python-format
 msgid "Institution %s updated."
 msgstr "Debatný klub %s bol aktualizovaný."
 
-#: registration/views.py:687
+#: registration/views.py:688
 msgid "Edit team registration"
 msgstr "Upraviť registráciu tímu"
 
-#: registration/views.py:722
+#: registration/views.py:723
 #, python-format
 msgid "Team %s updated."
 msgstr "Tím %s bol aktualizovaný."
 
-#: registration/views.py:730
+#: registration/views.py:731
 msgid "Edit adjudicator registration"
 msgstr "Upraviť registráciu rozhodcu"
 
-#: registration/views.py:762
+#: registration/views.py:763
 #, python-format
 msgid "Adjudicator %s updated."
 msgstr "Rozhodca %s bol aktualizovaný."
 
-#: registration/views.py:788
+#: registration/views.py:789
 #, python-format
 msgid "Team %s was deleted."
 msgstr "Tím %s bol vymazaný."
 
-#: registration/views.py:796
+#: registration/views.py:797
 #, python-format
 msgid "Adjudicator %s was deleted."
 msgstr "Rozhodca/rozhodkyňa %s bol/a vymazaný/á."
 
-#: registration/views.py:806
+#: registration/views.py:807
 msgid "Registration form response"
 msgstr "Odpoveď na registračný formulár"
 
-#: registration/views.py:845
+#: registration/views.py:846
 msgid "Transfer slots"
 msgstr "Previesť sloty"
 
-#: registration/views.py:869
+#: registration/views.py:870
 msgid "Your slot transfer request has been submitted and is pending approval."
 msgstr "Tvoja žiadosť o prevedenie slotov bola odoslaná a čaká na schválenie."
 
-#: registration/views.py:905
+#: registration/views.py:906
 msgid "Institutional Registration"
 msgstr "Registrácia debatného klubu"
 
-#: registration/views.py:924 registration/views.py:1118
-#: registration/views.py:1144
+#: registration/views.py:925 registration/views.py:1119 registration/views.py:1152
 msgid "Responses"
 msgstr "Odpovede"
 
-#: registration/views.py:925
+#: registration/views.py:926
 msgid "Name"
 msgstr "Meno"
 
-#: registration/views.py:929
+#: registration/views.py:930
 msgid "Code"
 msgstr "Kód"
 
-#: registration/views.py:930
+#: registration/views.py:931
 msgid "Coach"
 msgstr "Tréner"
 
-#: registration/views.py:934 registration/views.py:1127
-#: registration/views.py:1146
+#: registration/views.py:935 registration/views.py:1135 registration/views.py:1154
 msgid "Email"
 msgstr "E-mail"
 
-#: registration/views.py:946
+#: registration/views.py:947
 msgid "Teams Requested"
 msgstr "Požadované tímy"
 
-#: registration/views.py:949
+#: registration/views.py:950
 msgid "Teams Allocated"
 msgstr "Pridelené tímy"
 
-#: registration/views.py:954
+#: registration/views.py:955
 msgid "Teams Registered"
 msgstr "Registrované tímy"
 
-#: registration/views.py:957
+#: registration/views.py:958
 msgid "Adjudicators Requested"
 msgstr "Požadovaní rozhodcovia"
 
-#: registration/views.py:960
+#: registration/views.py:961
 msgid "Adjudicators Allocated"
 msgstr "Pridelení rozhodcovia"
 
-#: registration/views.py:965
+#: registration/views.py:966
 msgid "Adjudicators Registered"
 msgstr "Registrovaní rozhodcovia"
 
-#: registration/views.py:968
+#: registration/views.py:969
 msgid "Region"
 msgstr "Región"
 
-#: registration/views.py:1015
+#: registration/views.py:1016
 msgid "Successfully modified institution allocations"
 msgstr "Pridelenia debatného klubu boli úspešne upravené"
 
-#: registration/views.py:1034
+#: registration/views.py:1035
 msgid "Email Institution Coaches"
 msgstr "Poslať e-mail trénerom klubov"
 
-#: registration/views.py:1039
+#: registration/views.py:1040
 msgid "recipient institution name"
 msgstr "názov klubu príjemcu"
 
-#: registration/views.py:1040
+#: registration/views.py:1041
 msgid "recipient contact name"
 msgstr "meno kontaktnej osoby príjemcu"
 
-#: registration/views.py:1041
+#: registration/views.py:1042
 msgid "teams requested by the recipient institution"
 msgstr "tímy požadované klubom príjemcu"
 
-#: registration/views.py:1042
+#: registration/views.py:1043
 msgid "teams allocated to the recipient institution"
 msgstr "tímy pridelené klubu príjemcu"
 
-#: registration/views.py:1043
+#: registration/views.py:1044
 msgid "teams registered by the recipient institution"
 msgstr "tímy zaregistrované klubom príjemcu"
 
-#: registration/views.py:1044
+#: registration/views.py:1045
 msgid "adjudicators requested by the recipient institution"
 msgstr "rozhodcovia požadovaní klubom príjemcu"
 
-#: registration/views.py:1045
+#: registration/views.py:1046
 msgid "adjudicators allocated to the recipient institution"
 msgstr "rozhodcovia pridelení klubu príjemcu"
 
-#: registration/views.py:1046
+#: registration/views.py:1047
 msgid "adjudicators registered by the recipient institution"
 msgstr "rozhodcovia zaregistrovaní klubom príjemcu"
 
-#: registration/views.py:1047
+#: registration/views.py:1048
 msgid "private institution registration link"
 msgstr "súkromný odkaz na registráciu debatného klubu"
 
-#: registration/views.py:1086
+#: registration/views.py:1087
 msgid "Teams (req. / alloc.)"
 msgstr "Tímy (požadované / pridelené)"
 
-#: registration/views.py:1090
+#: registration/views.py:1091
 msgid "Adjudicators (req. / alloc.)"
 msgstr "Rozhodcovia (požadovaní / pridelení)"
 
-#: registration/views.py:1100
+#: registration/views.py:1101
 msgid "Team Registration"
 msgstr "Registrácia tímov"
 
-#: registration/views.py:1126
+#: registration/views.py:1131
 #, python-format
 msgid "Speaker %d"
 msgstr "Rečník/rečníčka %d"
 
-#: registration/views.py:1136
+#: registration/views.py:1144
 msgid "Adjudicator Registration"
 msgstr "Registrácia rozhodcu"
 
-#: registration/views.py:1173
-msgid "Custom Questions"
-msgstr "Vlastné otázky"
+#: registration/views.py:1169
+msgid "Registration Questions"
+msgstr "Registračné otázky"
 
-#: registration/views.py:1201
-#, python-format
-msgid "Questions for %(model)s were successfully saved."
-msgstr "Otázky pre %(model)s boli úspešne uložené."
+#: registration/views.py:1172
+msgid "Registration questions were successfully saved."
+msgstr "Registračné otázky boli úspešne uložené."
 
-#: registration/views.py:1203
-msgid "No changes were made to the questions."
-msgstr "V otázkach neboli vykonané žiadne zmeny."
+#: registration/views.py:1174
+msgid "Use Add question to add a custom question, then drag its handle or use the arrow buttons to reorder it within its section. Built-in questions appear first; optional built-in questions can be included or removed using their checkboxes."
+msgstr "Vlastnú otázku pridáš cez Pridať otázku. Poradie v rámci sekcie zmeníš potiahnutím za úchyt alebo šípkami. Vstavané otázky sú vždy prvé; nepovinné vstavané otázky zahrnieš alebo odoberieš zaškrtávacím políčkom."
 
-#: registration/views.py:1225
+#: registration/views.py:1272
 #, python-format
 msgid "%s has been confirmed."
 msgstr "%s – registrácia potvrdená."
 
-#: registration/views.py:1247 registration/views.py:1264
+#: registration/views.py:1294 registration/views.py:1311
 msgid "Slot transfer requests"
 msgstr "Žiadosti o prevedenie slotov"
 
-#: registration/views.py:1265
+#: registration/views.py:1312
 msgid "From"
 msgstr "Od"
 
-#: registration/views.py:1266
+#: registration/views.py:1313
 msgid "To"
 msgstr "Komu"
 
-#: registration/views.py:1285
+#: registration/views.py:1332
 msgid "Transfer request rejected."
 msgstr "Žiadosť o prevedenie bola zamietnutá."
 
-#: registration/views.py:1289
+#: registration/views.py:1336
 msgid "Invalid request or transfer is no longer pending."
 msgstr "Neplatná žiadosť alebo prevedenie už nečaká na schválenie."
 
-#: registration/views.py:1322
+#: registration/views.py:1369
 msgid "Transfer approved. An invitation email has been sent to the provided address. "
 msgstr "Prevedenie schválené. Na zadanú adresu bol odoslaný pozývací e-mail. "
 
-#: registration/views.py:1323
+#: registration/views.py:1370
 #, python-format
 msgid "You can also share this link: <a href=\"%(url)s\" class=\"alert-link\">%(url)s</a>"
 msgstr "Môžeš tiež zdieľať tento odkaz: <a href=\"%(url)s\" class=\"alert-link\">%(url)s</a>"
 
-#: registration/views.py:1327
+#: registration/views.py:1374
 msgid "Transfer approved."
 msgstr "Prevedenie schválené."
 
-#: registration/views.py:1336 registration/views.py:1357
+#: registration/views.py:1383 registration/views.py:1404
 msgid "Slot transfer summary"
 msgstr "Prehľad prevedení slotov"
 
-#: registration/views.py:1359
+#: registration/views.py:1406
 msgid "Teams allocated"
 msgstr "Pridelené tímy"
 
-#: registration/views.py:1360
+#: registration/views.py:1407
 msgid "Adjudicators allocated"
 msgstr "Pridelení rozhodcovia"
 
-#: registration/views.py:1361
+#: registration/views.py:1408
 msgid "Net new teams"
 msgstr "Čistý prírastok tímov"
 
-#: registration/views.py:1362
+#: registration/views.py:1409
 msgid "Net new adjudicators"
 msgstr "Čistý prírastok rozhodcov"
+
+#~ msgid "Institutions"
+#~ msgstr "Debatné kluby"
+
+#~ msgid "Coaches"
+#~ msgstr "Tréneri"
+
+#~ msgid "These questions appear as extra fields for participants to answer, in feedback or registration forms."
+#~ msgstr "Tieto otázky sa zobrazia ako dodatočné polia pre účastníkov vo formulároch spätnej väzby alebo registrácie."
+
+#, python-format
+#~ msgid "If you want to delete questions (and their associated answers), use the <a href=\"%(edit_db_url)s\" class=\"alert-link\">Edit Database</a> area."
+#~ msgstr "Ak chceš vymazať otázky aj ich súvisiace odpovede, použi časť <a href=\"%(edit_db_url)s\" class=\"alert-link\">Upraviť databázu</a>."
+
+#~ msgid "Save Questions"
+#~ msgstr "Uložiť otázky"
+
+#~ msgid "Custom Questions"
+#~ msgstr "Vlastné otázky"
+
+#~ msgid "No changes were made to the questions."
+#~ msgstr "V otázkach neboli vykonané žiadne zmeny."
 
 #~ msgid "Available variables"
 #~ msgstr "Dostupné premenné"
@@ -1014,11 +1078,3 @@ msgstr "Čistý prírastok rozhodcov"
 
 #~ msgid "alternative syntax"
 #~ msgstr "alternatívny zápis"
-
-#: registration/templates/answer_tables/teams.html
-msgid "Hide emails"
-msgstr "Skryť e-maily"
-
-#: registration/templates/answer_tables/teams.html
-msgid "Show emails"
-msgstr "Zobraziť e-maily"

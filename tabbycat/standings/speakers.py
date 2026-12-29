@@ -3,14 +3,18 @@
 import logging
 from builtins import round as round_score
 from collections import defaultdict
-from functools import partialmethod
+from functools import partialmethod, reduce
+from operator import add
 
-from django.db.models import Avg, Case, Count, F, FloatField, Max, Min, OuterRef, Q, StdDev, Subquery, Sum, Value, When
+from django.db.models import (Avg, Case, Count, F, FilteredRelation, FloatField, Max, Min, OuterRef, Q, StdDev,
+    Subquery, Sum, Value, When)
 from django.db.models.functions import Cast, Coalesce, NullIf, Round as RoundScore
+from django.db.models.lookups import Exact, In
 from django.utils.translation import gettext_lazy as _
 
+from draw.models import DebateTeam
 from results.ironperson import counted_result_q
-from results.models import SpeakerScore, TeamScore
+from results.models import BallotSubmission, SpeakerScore, TeamScore
 from tournaments.models import Round
 
 from .base import BaseStandingsGenerator, StandingsError
@@ -31,23 +35,20 @@ class SpeakerScoreQuerySetMetricAnnotator(QuerySetMetricAnnotator):
     query_group = 'speakerscore'
     function = None
     replies = False
-    field = 'speakerscore__score'
+    filter_positions = True
+    field = 'standings_speakerscore__score'
     where_value = None
     round_value = True
     preserve_sda_precision = True
 
     def get_annotation_filter(self, round):
         """Returns the Q object restricting which speeches the metric counts."""
-        annotation_filter = Q(
-            speakerscore__ballot_submission__confirmed=True,
-            speakerscore__debate_team__debate__round__seq__lte=round.seq,
-            speakerscore__debate_team__debate__round__stage=Round.Stage.PRELIMINARY,
-            speakerscore__ghost=False,
-        )
+        if not self.filter_positions:
+            return Q()
         if self.replies:
-            annotation_filter &= Q(speakerscore__position=round.tournament.reply_position)
+            annotation_filter = Q(standings_speakerscore__position=round.tournament.reply_position)
         else:
-            annotation_filter &= Q(speakerscore__position__lte=round.tournament.last_substantive_position)
+            annotation_filter = Q(standings_speakerscore__position__lte=round.tournament.last_substantive_position)
 
         return annotation_filter
 
@@ -152,7 +153,9 @@ class AverageSpeakerScoreMetricAnnotator(BaseMetricAnnotator):
 
         for speaker in speakers:
             scores = scores_by_speaker.get(speaker.id)
-            value = sum(scores) / len(scores) if scores else None
+            # Added one by one, since sum() compensates for float error from Python 3.12,
+            # which would reorder speakers in already published SDA standings.
+            value = reduce(add, scores) / len(scores) if scores else None
             # Existing SDA rankings compare these values at their original
             # precision. Rounding first can create ties or move tied speakers.
             if value is not None and not normalize_weighted_scores:
@@ -315,13 +318,16 @@ class TrimmedMeanSpeakerScoreMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator
         # that the main annotation will know what 'count' means. We can't do
         # this inline in get_annotation() because Django doesn't support the
         # syntax F('count') > 2, and we're forced to use count__gt=2 instead.
-        queryset = self.SpeechCount().get_annotated_queryset(queryset, round=round)
+        count = self.SpeechCount()
+        count.filter_positions = self.filter_positions
+        queryset = count.get_annotated_queryset(queryset, round=round)
         return super().get_annotated_queryset(queryset, round=round)
 
     def get_annotation(self, round=None):
-        total = TotalSpeakerScoreMetricAnnotator().get_aggregation(round)
-        highest = self.MaximumScore().get_aggregation(round)
-        lowest = self.MinimumScore().get_aggregation(round)
+        annotators = (TotalSpeakerScoreMetricAnnotator(), self.MaximumScore(), self.MinimumScore())
+        for annotator in annotators:
+            annotator.filter_positions = self.filter_positions
+        total, highest, lowest = (annotator.get_aggregation(round) for annotator in annotators)
 
         annotation = Case(
             When(speech_count__gt=2, then=(total - highest - lowest) / (F('speech_count') - 2)),
@@ -363,7 +369,7 @@ class SpeakerScoreRankingsMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator):
     abbr = _("SRank")
     function = Sum
     ascending = True
-    field = 'speakerscore__rank'
+    field = 'standings_speakerscore__rank'
     round_value = False
 
 
@@ -376,7 +382,7 @@ class BaseCriterionMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator):
     the criterion's seq, so use criterion_metric_annotator_classes() to build
     them for a tournament rather than instantiating these directly."""
 
-    field = 'speakerscore__speakercriterionscore__score'
+    field = 'standings_speakerscore__speakercriterionscore__score'
     preserve_sda_precision = False
     key_prefix = None  # must be set by subclasses
     name_format = None  # must be set by subclasses
@@ -410,7 +416,7 @@ class BaseCriterionMetricAnnotator(SpeakerScoreQuerySetMetricAnnotator):
         # speeches it applies to, and one scored only on replies has no
         # standings of its own.
         return super().get_annotation_filter(round) & Q(
-            speakerscore__speakercriterionscore__criterion=self.criterion)
+            standings_speakerscore__speakercriterionscore__criterion=self.criterion)
 
 
 class TotalCriterionScoreMetricAnnotator(BaseCriterionMetricAnnotator):
@@ -438,8 +444,8 @@ class AverageCriterionScoreMetricAnnotator(BaseCriterionMetricAnnotator):
             # per-round criterion columns do. Total retains weighted points.
             # Panel sizes may vary.
             votes = TeamScore.objects.filter(
-                ballot_submission_id=OuterRef('speakerscore__ballot_submission_id'),
-                debate_team_id=OuterRef('speakerscore__debate_team_id'),
+                ballot_submission_id=OuterRef('standings_speakerscore__ballot_submission_id'),
+                debate_team_id=OuterRef('standings_speakerscore__debate_team_id'),
             ).values('votes_possible')[:1]
             divisor = Coalesce(NullIf(Subquery(votes), 0), Value(1))
             score = score / Cast(divisor, FloatField())
@@ -526,6 +532,43 @@ class SpeakerStandingsGenerator(BaseStandingsGenerator):
     }
 
     tournament_field = 'team__tournament'
+
+    def get_queryset_for_metrics(self, queryset, standings, tournament, round):
+        queryset = super().get_queryset_for_metrics(queryset, standings, tournament, round)
+        score_annotators = [a for a in self.metric_annotators
+            if isinstance(a, SpeakerScoreQuerySetMetricAnnotator) and not isinstance(a, TeamMetricQuerySetMetricAnnotator)]
+        if not score_annotators:
+            return queryset
+
+        # The join already restricts positions unless substantive and reply
+        # metrics share it. Current views and API endpoints request them
+        # separately; only mixed queries need per-aggregate filters.
+        mixed_positions = len({a.replies for a in score_annotators}) > 1
+        for annotator in score_annotators:
+            annotator.filter_positions = mixed_positions
+
+        positions = Q()
+        if any(a.replies for a in score_annotators):
+            positions |= Q(speakerscore__position=round.tournament.reply_position)
+        if any(not a.replies for a in score_annotators):
+            positions |= Q(speakerscore__position__lte=round.tournament.last_substantive_position)
+
+        debate_teams = DebateTeam.objects.filter(
+            debate__round__tournament=tournament,
+            debate__round__seq__lte=round.seq,
+            debate__round__stage=Round.Stage.PRELIMINARY,
+        ).order_by().values('pk')
+        ballots = BallotSubmission.objects.filter(
+            confirmed=True, debate__round__tournament=tournament,
+        ).order_by().values('pk')
+        condition = positions & Q(speakerscore__ghost=False)
+        # Explicit comparisons retain hashed membership subplans, avoiding
+        # repeated joins for every score. Value(True) keeps "= TRUE" in SQL.
+        condition &= Q(Exact(In(F('speakerscore__debate_team_id'), Subquery(debate_teams)), Value(True)))
+        condition &= Q(Exact(In(F('speakerscore__ballot_submission_id'), Subquery(ballots)), Value(True)))
+        return queryset.annotate(standings_speakerscore=FilteredRelation(
+            'speakerscore', condition=condition,
+        ))
 
     def __init__(self, metrics, rankings, extra_metrics=(), tournament=None,
             standalone_criterion=None, **options):

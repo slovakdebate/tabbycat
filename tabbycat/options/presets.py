@@ -507,6 +507,46 @@ class SDLFormatPreferences(PreferencesPreset):
     description  = _("3 vs 3 with replies and cross-examinations, pre-allocated "
         "sides, private URL ballot entry, and SDL standings and draw rules.")
 
+    # Built-in results.CriterionPreset, created by results migration 0024
+    criterion_preset_name = 'SDA Default Criteria'
+
+    @staticmethod
+    def _get_criterion_preset():
+        from results.models import CriterionPreset
+        return CriterionPreset.objects.filter(name=SDLFormatPreferences.criterion_preset_name, builtin=True).first()
+
+    @staticmethod
+    def _sdl_score_criteria_would_change(tournament):
+        from results.criterion_utils import tournament_matches_preset
+        preset = SDLFormatPreferences._get_criterion_preset()
+        return preset is None or not tournament_matches_preset(preset, tournament)
+
+    @staticmethod
+    def _apply_sdl_score_criteria(tournament):
+        from results.criterion_utils import apply_preset_to_tournament, has_criterion_scores
+        preset = SDLFormatPreferences._get_criterion_preset()
+        if preset is None:
+            logger.warning("Criterion preset %r not found, leaving criteria of %s unchanged",
+                SDLFormatPreferences.criterion_preset_name, tournament)
+            return
+        if not SDLFormatPreferences._sdl_score_criteria_would_change(tournament):
+            return
+        # Replacing criteria cascades to the scores given on them
+        if has_criterion_scores(tournament):
+            logger.warning("Leaving criteria of %s unchanged because ballots already have criterion scores", tournament)
+            return
+        apply_preset_to_tournament(preset, tournament)
+
+    apply_actions = (
+        PresetApplyAction(
+            id='sdl_score_criteria',
+            label=_("Replace score criteria with the SDA Default Criteria preset "
+                "(skipped if ballots already have criterion scores)"),
+            apply=_apply_sdl_score_criteria,
+            would_change=_sdl_score_criteria_would_change,
+        ),
+    )
+
     # Score Rules
     scoring__score_min                         = Decimal('10')
     scoring__score_max                         = Decimal('30')
@@ -518,7 +558,7 @@ class SDLFormatPreferences(PreferencesPreset):
     scoring__cross_score_max                   = Decimal('24')
     scoring__cross_score_step                  = Decimal('1')
     scoring__margin_includes_dissenters        = False
-    scoring__iron_person_behaviour             = 'count'
+    scoring__iron_person_behaviour             = 'minimum'
 
     # Draw Rules
     draw_rules__adj_min_voting_score           = 1.0
@@ -581,9 +621,10 @@ class SDLFormatPreferences(PreferencesPreset):
     # Standings
     standings__standings_missed_debates        = 2
     standings__standings_missed_replies        = 2
+    standings__exclude_iron_person_results     = True
     standings__team_standings_precedence       = ['wins', 'num_adjs', 'speaks_sum']
     standings__team_standings_extra_metrics    = []
-    standings__speaker_standings_precedence    = ['average', 'total', 'trimmed_mean']
+    standings__speaker_standings_precedence    = ['total', 'average', 'trimmed_total']
     standings__speaker_standings_extra_metrics = []
 
     # Tab Release / Public Features
@@ -780,7 +821,6 @@ class JDLFirstCategoryPreferences(JDLFormatPreferences):
 
     standings__team_standings_precedence       = ['speaks_sum', 'num_adjs']
     standings__team_standings_extra_metrics    = []
-    standings__speaker_standings_precedence    = ['total', 'average', 'trimmed_mean']
     standings__speaker_standings_extra_metrics = []
 
 

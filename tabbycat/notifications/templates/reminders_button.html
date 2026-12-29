@@ -1,0 +1,13 @@
+{% load debate_tags %}
+{% if reminders.enabled %}
+  {% haspermission "send.emails" as send_reminders_perm %}
+  {% if send_reminders_perm %}
+    {% with count=reminders.owed|length %}
+      {% if count %}
+        <a class="btn btn-outline-primary" href="{{ reminders.url }}">
+          <i data-icon="bell"></i> {{ reminders.title }} ({{ count }})
+        </a>
+      {% endif %}
+    {% endwith %}
+  {% endif %}
+{% endif %}

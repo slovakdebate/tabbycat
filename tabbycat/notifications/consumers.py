@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Type, Union
 
 from channels.consumer import SyncConsumer
 from django.core import mail
+from django.db import transaction
 from django.template import Context, Template
 from html2text import html2text
 
@@ -15,6 +16,7 @@ from tournaments.models import Round, Tournament
 
 from .email_tracking import build_hook_id, send_tracked_emails, tournament_from_email
 from .models import BulkNotification, EmailStatus, SentMessage
+from .reminders import BallotReminders, FeedbackReminders
 from .utils import (AdjudicatorAssignmentEmailGenerator, BallotsEmailGenerator, InstitutionCustomEmailGenerator,
                     InstitutionRegistrationEmailGenerator, MotionReleaseEmailGenerator, NotificationContextGenerator,
                     RandomizedUrlEmailGenerator, SlotsAllocatedEmailGenerator, StandingsEmailGenerator,
@@ -39,6 +41,15 @@ class NotificationQueueConsumer(SyncConsumer):
         BulkNotification.EventType.CUSTOM: NotificationContextGenerator,
     }
 
+    def remind(self, event: Dict[str, Union[str, int]]) -> None:
+        # Who owes what is worked out afresh, as some may have submitted since the page was opened.
+        if 'round_id' in event:
+            reminders = BallotReminders(Round.objects.select_related('tournament').get(pk=event['round_id']))
+        else:
+            reminders = FeedbackReminders(Tournament.all_objects.get(pk=event['tournament_id']))
+        reminders.send(event['base_url'])
+
+    @transaction.atomic
     def email(self, event: Dict[str, Union[str, BulkNotification.EventType, List[int], Dict[str, Any]]]) -> None:
         # Get database objects
         if 'debate_id' in event['extra']:

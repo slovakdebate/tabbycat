@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -90,130 +90,134 @@ msgstr ""
 msgid "Do not include institution name (check the \"Prefix team name with institution name?\" field instead)"
 msgstr ""
 
-#: importer/forms.py:249
+#: importer/forms.py:241
+msgid "Leave blank to use a code name based on the team's emoji"
+msgstr ""
+
+#: importer/forms.py:250
 msgid "(Not applicable to unaffiliated teams)"
 msgstr ""
 
-#: importer/forms.py:254
+#: importer/forms.py:255
 msgid "One speaker's name per line"
 msgstr ""
 
-#: importer/forms.py:256
+#: importer/forms.py:257
 #, python-format
 msgid "Speaker %d"
 msgstr ""
 
-#: importer/forms.py:258
+#: importer/forms.py:259
 #, python-format
 msgid "speaker%d@example.edu"
 msgstr ""
 
-#: importer/forms.py:266
+#: importer/forms.py:267
 msgid "Unseeded"
 msgstr ""
 
-#: importer/forms.py:267
+#: importer/forms.py:268
 msgid "Free seed"
 msgstr ""
 
-#: importer/forms.py:268
+#: importer/forms.py:269
 msgid "Half seed"
 msgstr ""
 
-#: importer/forms.py:269
+#: importer/forms.py:270
 msgid "Full seed"
 msgstr ""
 
-#: importer/forms.py:286
+#: importer/forms.py:290
 msgid "There must be at least one speaker."
 msgstr ""
 
-#: importer/forms.py:295
+#: importer/forms.py:299
 #, python-format
 msgid "%(email)s is not a valid email address."
 msgstr ""
 
-#: importer/forms.py:308
+#: importer/forms.py:312
 msgid "There are more email addresses than speakers."
 msgstr ""
 
-#: importer/forms.py:350
+#: importer/forms.py:354
 msgid "Every team in a single tournament from the same institution must have a different name. Please correct the duplicate data."
 msgstr ""
 
-#: importer/forms.py:362
+#: importer/forms.py:366
 msgid "Rating"
 msgstr ""
 
-#: importer/forms.py:370
+#: importer/forms.py:374
 #, python-format
 msgid "This value must be between %(min)d and %(max)d."
 msgstr ""
 
-#: importer/forms.py:397
+#: importer/forms.py:401
 msgid "Unaffiliated (no institution)"
 msgstr ""
 
-#: importer/forms.py:409
+#: importer/forms.py:413
 #, python-format
 msgid "%(name)s (%(code)s)"
 msgstr ""
 
-#: importer/forms.py:430
+#: importer/forms.py:437
 #, python-format
 msgid "Sorry, you can only import up to %(max_allowed)d team at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgid_plural "Sorry, you can only import up to %(max_allowed)d teams at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgstr[0] ""
 msgstr[1] ""
 
-#: importer/forms.py:443
+#: importer/forms.py:450
 #, python-format
 msgid "Sorry, you can only import up to %(max_allowed)d adjudicator at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgid_plural "Sorry, you can only import up to %(max_allowed)d adjudicators at a time. (These numbers currently add to %(given)d.) Try splitting your import into smaller chunks."
 msgstr[0] ""
 msgstr[1] ""
 
-#: importer/forms.py:458
+#: importer/forms.py:465
 msgid "XML"
 msgstr ""
 
-#: importer/forms.py:459
+#: importer/forms.py:466
 msgid "Paste the Debate XML archive here."
 msgstr ""
 
-#: importer/forms.py:460
+#: importer/forms.py:467
 msgid "XML file"
 msgstr ""
 
-#: importer/forms.py:461
+#: importer/forms.py:468
 msgid "Or upload the exported Debate XML archive file."
 msgstr ""
 
-#: importer/forms.py:463
+#: importer/forms.py:470
 msgid "Adjudicator weighting"
 msgstr ""
 
-#: importer/forms.py:466
+#: importer/forms.py:473
 msgid "Use archive setting (Tabbycat default if the archive does not say)"
 msgstr ""
 
-#: importer/forms.py:467
+#: importer/forms.py:474
 msgid "Tabbycat default"
 msgstr ""
 
-#: importer/forms.py:468
+#: importer/forms.py:475
 msgid "Weighted to three votes"
 msgstr ""
 
-#: importer/forms.py:472
+#: importer/forms.py:479
 msgid "Choose how per-adjudicator ballots should be aggregated. For old SDA XML archives from weighted tournaments, choose \"Weighted to three votes\"."
 msgstr ""
 
-#: importer/forms.py:489
+#: importer/forms.py:496
 msgid "Provide XML text or upload an XML file."
 msgstr ""
 
-#: importer/forms.py:494
+#: importer/forms.py:501
 msgid "The provided file does not contain valid Debate XML."
 msgstr ""
 
@@ -303,7 +307,8 @@ msgid "Specify the number of new adjudicators to add per institution. In the nex
 msgstr ""
 
 #: importer/templates/simple_import_adjudicators_numbers.html:27
-msgid "You can add up to 198 adjudicators at a time. If you have more than 198 adjudicators, split them into chunks. (Please don't try to add more than 198 in one go; the system will crash, and you will lose data.)"
+#, python-format
+msgid "You can add up to %(max_allowed)s adjudicators at a time. If you have more than %(max_allowed)s adjudicators, split them into chunks. (Please don't try to add more than %(max_allowed)s in one go; the system will crash, and you will lose data.)"
 msgstr ""
 
 #: importer/templates/simple_import_adjudicators_numbers.html:59
@@ -422,7 +427,8 @@ msgid "Specify the number of new teams to add per institution. In the next step 
 msgstr ""
 
 #: importer/templates/simple_import_teams_numbers.html:28
-msgid "You can add up to 141 teams at a time. If you have more than 141 teams, split them into chunks. (Please don't try to add more than 141 in one go; the system will crash, and you will lose data.)"
+#, python-format
+msgid "You can add up to %(max_allowed)s teams at a time. If you have more than %(max_allowed)s teams, split them into chunks. (Please don't try to add more than %(max_allowed)s in one go; the system will crash, and you will lose data.)"
 msgstr ""
 
 #: importer/templates/simple_import_venues_details.html:4

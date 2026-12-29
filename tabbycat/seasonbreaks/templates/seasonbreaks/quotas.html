@@ -16,22 +16,22 @@
         <thead>
           <tr>
             <th>{% trans "Region" %}</th>
-            <th class="text-right">{% trans "Participations" %}</th>
-            <th class="text-right">{% trans "Raw quota" %}</th>
-            <th class="text-right">{% trans "Floor" %}</th>
-            <th class="text-right">{% trans "Remainder" %}</th>
-            <th class="text-right">{% trans "Allocated" %}</th>
+            <th class="text-end">{% trans "Participations" %}</th>
+            <th class="text-end">{% trans "Raw quota" %}</th>
+            <th class="text-end">{% trans "Floor" %}</th>
+            <th class="text-end">{% trans "Remainder" %}</th>
+            <th class="text-end">{% trans "Allocated" %}</th>
           </tr>
         </thead>
         <tbody>
           {% for quota in quotas %}
             <tr>
               <td><strong>{{ quota.region.name }}</strong></td>
-              <td class="text-right">{{ quota.participations }}</td>
-              <td class="text-right">{{ quota.raw_quota|floatformat:3 }}</td>
-              <td class="text-right">{{ quota.floor_quota }}</td>
-              <td class="text-right">{{ quota.remainder|floatformat:3 }}</td>
-              <td class="text-right"><strong>{{ quota.allocated }}</strong></td>
+              <td class="text-end">{{ quota.participations }}</td>
+              <td class="text-end">{{ quota.raw_quota|floatformat:3 }}</td>
+              <td class="text-end">{{ quota.floor_quota }}</td>
+              <td class="text-end">{{ quota.remainder|floatformat:3 }}</td>
+              <td class="text-end"><strong>{{ quota.allocated }}</strong></td>
             </tr>
           {% empty %}
             <tr><td colspan="6" class="text-muted">{% trans "No regions yet." %}</td></tr>

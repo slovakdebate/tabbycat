@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block page-subnav-sections %}
+  <a class="btn btn-outline-primary" href="{{ back_url }}">
+    <i data-icon="chevron-left"></i> {% trans "Back" %}
+  </a>
+{% endblock %}
+
+{% block content %}
+
+  <div class="card mt-3">
+    <div class="card-body">
+      <h4 class="card-title">{% trans "Will be notified" %} ({{ reachable|length }})</h4>
+      {% if reachable %}
+        <ul class="mb-3">
+          {% for adjudicator, owed in reachable %}<li>{{ adjudicator.name }}, {{ owed }}</li>{% endfor %}
+        </ul>
+        <form method="POST">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success">
+            {% blocktrans trimmed count n=reachable|length %}
+              Send {{ n }} reminder
+            {% plural %}
+              Send {{ n }} reminders
+            {% endblocktrans %}
+          </button>
+        </form>
+      {% else %}
+        <p class="mb-0">{% trans "There is nobody to remind." %}</p>
+      {% endif %}
+      {% if last_sent %}
+        <p class="text-muted mt-3 mb-0">
+          {% blocktrans trimmed with time=last_sent|date:"SHORT_DATETIME_FORMAT" %}Last sent: {{ time }}{% endblocktrans %}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if unreachable %}
+    <div class="card mt-3">
+      <div class="card-body">
+        <h4 class="card-title">{% trans "Don't have notifications on, tell them in person" %} ({{ unreachable|length }})</h4>
+        <ul class="mb-0">
+          {% for adjudicator, owed in unreachable %}<li>{{ adjudicator.name }}, {{ owed }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+
+{% endblock %}

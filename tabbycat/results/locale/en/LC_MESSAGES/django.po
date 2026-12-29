@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2019-07-11 23:48\n"
 "Last-Translator: philip_tc\n"
 "Language-Team: English\n"
@@ -32,8 +32,42 @@ msgid "Speaker"
 msgstr ""
 
 #: results/apps.py:7 results/templates/public_results_index.html:4
-#: results/templates/public_results_index.html:5 results/views.py:287
+#: results/templates/public_results_index.html:5 results/views.py:286
 msgid "Results"
+msgstr ""
+
+#: results/compass_views.py:106
+#: results/templates/ballot/ballot_scoresheet.html:14
+msgid "Forfeit"
+msgstr ""
+
+#: results/compass_views.py:114 results/templates/public_ballot_set.html:95
+msgid "Motion"
+msgstr ""
+
+#: results/compass_views.py:133
+msgid "Ballot not found."
+msgstr ""
+
+#: results/compass_views.py:136
+msgid "Ballots can't be entered with private URLs in this tournament."
+msgstr ""
+
+#: results/compass_views.py:200
+msgid "The draw isn't public in this tournament."
+msgstr ""
+
+#: results/compass_views.py:226
+msgid "The draw for this round hasn't been released."
+msgstr ""
+
+#: results/compass_views.py:237
+#, python-format
+msgid "Team %(num)d"
+msgstr ""
+
+#: results/compass_views.py:315 results/views.py:1016 results/views.py:1046
+msgid "Notes can only be added after submitting your own ballot."
 msgstr ""
 
 #: results/criterion_forms.py:10 results/templates/criterion_management.html:96
@@ -84,10 +118,10 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: results/criterion_forms.py:41 results/forms.py:688 results/forms.py:1082
-#: results/forms.py:1095 results/forms.py:1107 results/forms.py:1115
-#: results/forms.py:1211 results/forms.py:1447 results/forms.py:1460
-#: results/forms.py:1472 results/forms.py:1480
+#: results/criterion_forms.py:41 results/forms.py:689 results/forms.py:1083
+#: results/forms.py:1096 results/forms.py:1108 results/forms.py:1116
+#: results/forms.py:1213 results/forms.py:1449 results/forms.py:1462
+#: results/forms.py:1474 results/forms.py:1482
 msgid "This field is required."
 msgstr ""
 
@@ -143,152 +177,148 @@ msgstr ""
 msgid "Deleted criterion preset '%(preset)s'."
 msgstr ""
 
-#: results/forms.py:49
+#: results/forms.py:50
 msgid "Tournament password"
 msgstr ""
 
-#: results/forms.py:55
+#: results/forms.py:56
 msgid "That password isn't correct."
 msgstr ""
 
-#: results/forms.py:149 results/templates/ballot_text_feedback_form.html:6
+#: results/forms.py:150 results/templates/ballot_text_feedback_form.html:6
 #: results/templates/ballot_text_feedback_list.html:6
 msgid "Notes"
 msgstr ""
 
-#: results/forms.py:153 results/templates/ballot_text_feedback_form.html:59
+#: results/forms.py:154 results/templates/ballot_text_feedback_form.html:59
 msgid "Add notes that teams will read in their private ballot view."
 msgstr ""
 
-#: results/forms.py:243
+#: results/forms.py:249
 msgid "The ballot set can't be both discarded and confirmed."
 msgstr ""
 
-#: results/forms.py:250
+#: results/forms.py:256
 msgid "The debate status can't be confirmed unless one of the ballot sets is confirmed."
 msgstr ""
 
-#: results/forms.py:354
+#: results/forms.py:352
 msgid "Self-split requires an enabled solo-adjudicated voting ballot without a bye or forfeit."
 msgstr ""
 
-#: results/forms.py:401 results/forms.py:436
+#: results/forms.py:399 results/forms.py:434
 msgid "---------"
 msgstr ""
 
-#: results/forms.py:403
+#: results/forms.py:401
 #, python-format
 msgid "%(aff_team)s affirmed, %(neg_team)s negated"
 msgstr ""
 
-#: results/forms.py:423
+#: results/forms.py:421
 #, python-format
 msgid "%(side)s's motion veto"
 msgstr ""
 
-#: results/forms.py:432 results/forms.py:1615
+#: results/forms.py:430 results/forms.py:1618
 #, python-format
 msgid "%(team)s (%(side)s)"
 msgstr ""
 
-#: results/forms.py:435
+#: results/forms.py:433
 msgid "Winner"
 msgstr ""
 
-#: results/forms.py:622
+#: results/forms.py:621
 msgid "Mark as a duplicate speech"
 msgstr ""
 
-#: results/utils.py:50
-msgid "Double forfeit"
-msgstr ""
-
-#: results/forms.py:695
+#: results/forms.py:696
 #, python-format
 msgid "The speaker %(speaker)s doesn't appear to be on team %(team)s."
 msgstr ""
 
-#: results/forms.py:709
+#: results/forms.py:710
 #, python-format
 msgid "%(speaker)s appears to have given %(count)d substantive speech."
 msgid_plural "%(speaker)s appears to have given %(count)d substantive speeches."
 msgstr[0] ""
 msgstr[1] ""
 
-#: results/forms.py:726
+#: results/forms.py:727
 msgid "The last substantive speaker and reply speaker can't be the same."
 msgstr ""
 
-#: results/forms.py:733
+#: results/forms.py:734
 msgid "The reply speaker for this team did not give a substantive speech."
 msgstr ""
 
-#: results/forms.py:764
+#: results/forms.py:765
 msgid "The total score for this block must be a whole number."
 msgstr ""
 
-#: results/forms.py:891 results/models.py:554 results/models.py:623
+#: results/forms.py:892 results/models.py:575 results/models.py:644
 #: results/templates/public_ballot_set.html:161
 msgid "Cross-examinations"
 msgstr ""
 
-#: results/forms.py:1004 results/forms.py:1371
+#: results/forms.py:1005 results/forms.py:1373
 msgid "This was a 2:1 split decision (self-declared)"
 msgstr ""
 
-#: results/forms.py:1174
+#: results/forms.py:1175
 msgid "The total scores for the teams are the same (i.e. a draw)."
 msgstr ""
 
-#: results/forms.py:1182
+#: results/forms.py:1184
 msgid "The declared winner does not correspond to the team with the highest score."
 msgstr ""
 
-#: results/forms.py:1191
+#: results/forms.py:1193
 #, python-format
 msgid "The total scores for the following teams are the same: %(teams)s"
 msgstr ""
 
-#: results/forms.py:1201
+#: results/forms.py:1203
 #, python-format
 msgid "The margin (%(margin).1f) exceeds the maximum allowable margin (%(max_margin).1f)."
 msgstr ""
 
-#: results/forms.py:1217
+#: results/forms.py:1219
 msgid "Ranks cannot be tied."
 msgstr ""
 
-#: results/forms.py:1222
+#: results/forms.py:1224
 msgid "Ranks must correspond to speaker scores"
 msgstr ""
 
-#: results/forms.py:1538
+#: results/forms.py:1540
 #, python-format
 msgid "The total scores for the teams are the same (i.e. a draw) for adjudicator %(adjudicator)s."
 msgstr ""
 
-#: results/forms.py:1546
+#: results/forms.py:1549
 #, python-format
 msgid "The declared winner does not correspond to the team with the highest score for adjudicator %(adjudicator)s."
 msgstr ""
 
-#: results/forms.py:1554
+#: results/forms.py:1557
 #, python-format
 msgid "The margin (%(margin).1f) in the ballot of adjudicator %(adjudicator)s exceeds the maximum allowable margin (%(max_margin).1f)."
 msgstr ""
 
-#: results/forms.py:1635
+#: results/forms.py:1638
 msgid "Sides for this debate are not confirmed. You can't save a result for this debate until the sides have been confirmed in the draw."
 msgstr ""
 
-#: results/forms.py:1678
+#: results/forms.py:1681
 #, python-format
 msgid "There must be exactly %(n)d team advancing."
 msgid_plural "There must be exactly %(n)d teams advancing."
 msgstr[0] ""
 msgstr[1] ""
 
-#: results/forms.py:1721
+#: results/forms.py:1724
 msgid "There must be exactly 1 team advancing."
 msgstr ""
 
@@ -344,366 +374,366 @@ msgstr ""
 msgid "IP address"
 msgstr ""
 
-#: results/models.py:103
+#: results/models.py:112
 msgid "A tab room ballot must have a user associated."
 msgstr ""
 
-#: results/models.py:111
+#: results/models.py:120
 msgid "debate"
 msgstr ""
 
-#: results/models.py:113
+#: results/models.py:122
 msgid "motion"
 msgstr ""
 
-#: results/models.py:115
+#: results/models.py:124
 msgid "discarded"
 msgstr ""
 
-#: results/models.py:117
+#: results/models.py:126
 msgid "single adjudicator"
 msgstr ""
 
-#: results/models.py:118
+#: results/models.py:127
 msgid "Whether this submission represents only the submitting adjudicator on a panel, when individual adjudicator ballots are enabled."
 msgstr ""
 
-#: results/models.py:121
+#: results/models.py:130
 msgid "forfeit"
 msgstr ""
 
-#: results/models.py:122
+#: results/models.py:131
 msgid "Whether a team had forfeited the debate and so speaker scores were exceptionally not attributed."
 msgstr ""
 
-#: results/models.py:124
+#: results/models.py:133
 msgid "self-declared split"
 msgstr ""
 
-#: results/models.py:125
+#: results/models.py:134
 msgid "For solo-adjudicated debates: whether the adjudicator has declared their decision as a 2:1 split (rather than unanimous), per Karl Popper rules."
 msgstr ""
 
-#: results/models.py:130 results/models.py:248 results/models.py:272
-#: results/models.py:316 results/models.py:365 results/models.py:408
-#: results/models.py:473 results/models.py:509
+#: results/models.py:143 results/models.py:269 results/models.py:293
+#: results/models.py:337 results/models.py:386 results/models.py:429
+#: results/models.py:494 results/models.py:530
 msgid "ballot submission"
 msgstr ""
 
-#: results/models.py:131
+#: results/models.py:144
 msgid "ballot submissions"
 msgstr ""
 
-#: results/models.py:163
+#: results/models.py:184
 #, python-format
 msgid "Debate is in %(round)s but motion (%(motion)s) is not in round"
 msgstr ""
 
-#: results/models.py:170
+#: results/models.py:191
 msgid "A ballot can't be both confirmed and discarded!"
 msgstr ""
 
-#: results/models.py:249
+#: results/models.py:270
 msgid "text feedback"
 msgstr ""
 
-#: results/models.py:252
+#: results/models.py:273
 msgid "updated by adjudicator"
 msgstr ""
 
-#: results/models.py:255
+#: results/models.py:276
 msgid "updated by user"
 msgstr ""
 
-#: results/models.py:256 results/models.py:605
+#: results/models.py:277 results/models.py:626
 msgid "created at"
 msgstr ""
 
-#: results/models.py:257 results/models.py:606
+#: results/models.py:278 results/models.py:627
 msgid "updated at"
 msgstr ""
 
-#: results/models.py:261 results/models.py:262
+#: results/models.py:282 results/models.py:283
 msgid "ballot text feedback"
 msgstr ""
 
-#: results/models.py:265
+#: results/models.py:286
 #, python-format
 msgid "Text feedback for %(ballot)s"
 msgstr ""
 
-#: results/models.py:274 results/models.py:318 results/models.py:511
+#: results/models.py:295 results/models.py:339 results/models.py:532
 msgid "debate adjudicator"
 msgstr ""
 
-#: results/models.py:276 results/models.py:320 results/models.py:367
-#: results/models.py:410 results/models.py:475 results/models.py:513
+#: results/models.py:297 results/models.py:341 results/models.py:388
+#: results/models.py:431 results/models.py:496 results/models.py:534
 msgid "debate team"
 msgstr ""
 
-#: results/models.py:279 results/models.py:372
+#: results/models.py:300 results/models.py:393
 msgid "win"
 msgstr ""
 
-#: results/models.py:281 results/models.py:374
+#: results/models.py:302 results/models.py:395
 msgid "margin"
 msgstr ""
 
-#: results/models.py:283 results/models.py:321 results/models.py:376
-#: results/models.py:415 results/models.py:478 results/models.py:516
-#: results/models.py:649 results/models.py:666
+#: results/models.py:304 results/models.py:342 results/models.py:397
+#: results/models.py:436 results/models.py:499 results/models.py:537
+#: results/models.py:670 results/models.py:687
 msgid "score"
 msgstr ""
 
-#: results/models.py:290
+#: results/models.py:311
 msgid "team score by adjudicator"
 msgstr ""
 
-#: results/models.py:291
+#: results/models.py:312
 msgid "team scores by adjudicator"
 msgstr ""
 
-#: results/models.py:307 results/models.py:352 results/models.py:541
+#: results/models.py:328 results/models.py:373 results/models.py:562
 msgid "The debate team, debate adjudicator and ballot submission must all relate to the same debate."
 msgstr ""
 
-#: results/models.py:322 results/models.py:416
+#: results/models.py:343 results/models.py:437
 msgid "position"
 msgstr ""
 
-#: results/models.py:336
+#: results/models.py:357
 msgid "speaker score by adjudicator"
 msgstr ""
 
-#: results/models.py:337
+#: results/models.py:358
 msgid "speaker scores by adjudicator"
 msgstr ""
 
-#: results/models.py:370
+#: results/models.py:391
 msgid "points"
 msgstr ""
 
-#: results/models.py:378
+#: results/models.py:399
 msgid "votes given"
 msgstr ""
 
-#: results/models.py:380
+#: results/models.py:401
 msgid "votes possible"
 msgstr ""
 
-#: results/models.py:381
+#: results/models.py:402
 msgid "has ghost score"
 msgstr ""
 
-#: results/models.py:385
+#: results/models.py:406
 msgid "team score"
 msgstr ""
 
-#: results/models.py:386
+#: results/models.py:407
 msgid "team scores"
 msgstr ""
 
-#: results/models.py:412
+#: results/models.py:433
 msgid "speaker"
 msgstr ""
 
-#: results/models.py:414
+#: results/models.py:435
 msgid "rank"
 msgstr ""
 
-#: results/models.py:418
+#: results/models.py:439
 msgid "ghost"
 msgstr ""
 
-#: results/models.py:419
+#: results/models.py:440
 msgid "If checked, this score does not count towards the speaker tab. This is typically checked for speeches where someone spoke twice to make up for an absent teammate (sometimes known as \"iron-person\" or \"iron-man\" speeches)."
 msgstr ""
 
-#: results/models.py:428
+#: results/models.py:449
 msgid "speaker score"
 msgstr ""
 
-#: results/models.py:429
+#: results/models.py:450
 msgid "speaker scores"
 msgstr ""
 
-#: results/models.py:439
+#: results/models.py:460
 msgid "The debate team and speaker must be from the same team."
 msgstr ""
 
-#: results/models.py:442 results/models.py:500
+#: results/models.py:463 results/models.py:521
 msgid "The ballot submission and debate team must relate to the same debate."
 msgstr ""
 
-#: results/models.py:452 results/models.py:557
+#: results/models.py:473 results/models.py:578
 msgid "tournament"
 msgstr ""
 
-#: results/models.py:453 results/models.py:560 results/models.py:629
+#: results/models.py:474 results/models.py:581 results/models.py:650
 msgid "sequence"
 msgstr ""
 
-#: results/models.py:454 results/models.py:602 results/models.py:630
+#: results/models.py:475 results/models.py:623 results/models.py:651
 msgid "name"
 msgstr ""
 
-#: results/models.py:455 results/models.py:561 results/models.py:631
+#: results/models.py:476 results/models.py:582 results/models.py:652
 msgid "weight"
 msgstr ""
 
-#: results/models.py:456 results/models.py:562 results/models.py:632
+#: results/models.py:477 results/models.py:583 results/models.py:653
 msgid "minimum score"
 msgstr ""
 
-#: results/models.py:457 results/models.py:563 results/models.py:633
+#: results/models.py:478 results/models.py:584 results/models.py:654
 msgid "maximum score"
 msgstr ""
 
-#: results/models.py:458 results/models.py:564 results/models.py:634
+#: results/models.py:479 results/models.py:585 results/models.py:655
 msgid "step"
 msgstr ""
 
-#: results/models.py:459 results/models.py:635
+#: results/models.py:480 results/models.py:656
 msgid "required"
 msgstr ""
 
-#: results/models.py:464 results/models.py:477 results/models.py:515
+#: results/models.py:485 results/models.py:498 results/models.py:536
 msgid "cross-examination"
 msgstr ""
 
-#: results/models.py:465
+#: results/models.py:486
 msgid "cross-examinations"
 msgstr ""
 
-#: results/models.py:485
+#: results/models.py:506
 msgid "cross-examination score"
 msgstr ""
 
-#: results/models.py:486
+#: results/models.py:507
 msgid "cross-examination scores"
 msgstr ""
 
-#: results/models.py:502 results/models.py:543
+#: results/models.py:523 results/models.py:564
 msgid "Cross-examination must be from the same tournament as this ballot submission."
 msgstr ""
 
-#: results/models.py:523
+#: results/models.py:544
 msgid "cross-examination score by adjudicator"
 msgstr ""
 
-#: results/models.py:524
+#: results/models.py:545
 msgid "cross-examination scores by adjudicator"
 msgstr ""
 
-#: results/models.py:551
+#: results/models.py:572
 msgid "All speeches"
 msgstr ""
 
-#: results/models.py:552 results/models.py:621
+#: results/models.py:573 results/models.py:642
 msgid "Substantive speeches"
 msgstr ""
 
-#: results/models.py:553 results/models.py:622
+#: results/models.py:574 results/models.py:643
 msgid "Reply speeches"
 msgstr ""
 
-#: results/models.py:569
+#: results/models.py:590
 msgid "speech type"
 msgstr ""
 
-#: results/models.py:575 results/models.py:651 results/models.py:668
+#: results/models.py:596 results/models.py:672 results/models.py:689
 msgid "score criterion"
 msgstr ""
 
-#: results/models.py:576
+#: results/models.py:597
 msgid "score criteria"
 msgstr ""
 
-#: results/models.py:603
+#: results/models.py:624
 msgid "description"
 msgstr ""
 
-#: results/models.py:604
+#: results/models.py:625
 msgid "built-in"
 msgstr ""
 
-#: results/models.py:610
+#: results/models.py:631
 msgid "criterion preset"
 msgstr ""
 
-#: results/models.py:611
+#: results/models.py:632
 msgid "criterion presets"
 msgstr ""
 
-#: results/models.py:626
+#: results/models.py:647
 msgid "preset"
 msgstr ""
 
-#: results/models.py:628
+#: results/models.py:649
 msgid "section"
 msgstr ""
 
-#: results/models.py:640
+#: results/models.py:661
 msgid "criterion preset item"
 msgstr ""
 
-#: results/models.py:641
+#: results/models.py:662
 msgid "criterion preset items"
 msgstr ""
 
-#: results/models.py:657
+#: results/models.py:678
 msgid "speaker score for criterion"
 msgstr ""
 
-#: results/models.py:658
+#: results/models.py:679
 msgid "speaker scores for criteria"
 msgstr ""
 
-#: results/models.py:674
+#: results/models.py:695
 msgid "speaker score for criterion by adjudicator"
 msgstr ""
 
-#: results/models.py:675
+#: results/models.py:696
 msgid "speaker scores for criteria by adjudicator"
 msgstr ""
 
-#: results/result.py:249 results/utils.py:174
+#: results/result.py:250 results/utils.py:177
 msgid "Reply"
 msgstr ""
 
-#: results/result.py:256
+#: results/result.py:257
 msgid "Bye"
 msgstr ""
 
-#: results/result.py:1010
+#: results/result.py:1005
 msgid "Inconsistent speaker order"
 msgstr ""
 
-#: results/result.py:1016
+#: results/result.py:1011
 msgid "Inconsistent marking of duplicate (iron-person) speeches"
 msgstr ""
 
-#: results/result.py:1261
+#: results/result.py:1257
 msgid "Winners are not identical"
 msgstr ""
 
-#: results/result.py:1420
+#: results/result.py:1433
 msgid "Criterion scores are not identical"
 msgstr ""
 
-#: results/result.py:1425
+#: results/result.py:1438
 msgid "Scores are not identical"
 msgstr ""
 
-#: results/result.py:1430
+#: results/result.py:1443
 msgid "Speech ranks are not identical"
 msgstr ""
 
-#: results/result.py:1438
+#: results/result.py:1451
 msgid "Cross-examination scores are not identical"
 msgstr ""
 
-#: results/result.py:1444
+#: results/result.py:1457
 msgid "Cross-examination totals are not identical"
 msgstr ""
 
@@ -762,68 +792,68 @@ msgstr ""
 msgid "Teams who have recently missed a speaker"
 msgstr ""
 
-#: results/templates/admin_results.html:48
+#: results/templates/admin_results.html:47
 #, python-format
 msgid "A speaker from %(team)s gave multiple speeches in the previous round"
 msgstr ""
 
-#: results/templates/admin_results.html:55
+#: results/templates/admin_results.html:54
 #, python-format
 msgid "A speaker from %(team)s gave multiple speeches in the current round"
 msgstr ""
 
-#: results/templates/admin_results.html:64
+#: results/templates/admin_results.html:63
 msgid "No known cases in the current or previous round"
 msgstr ""
 
-#: results/templates/admin_results.html:84
+#: results/templates/admin_results.html:83
 msgid "Unmark as Silent"
 msgstr ""
 
-#: results/templates/admin_results.html:86
+#: results/templates/admin_results.html:85
 msgid "Mark as Silent"
 msgstr ""
 
-#: results/templates/admin_results.html:93
+#: results/templates/admin_results.html:92
 msgid "Complete Round"
 msgstr ""
 
-#: results/templates/admin_results.html:103
+#: results/templates/admin_results.html:102
 msgid "This page automatically updates with the new ballot entries and checkins as they occur. You will, however, need to reload it once all ballots are completed in order to advance the round."
 msgstr ""
 
-#: results/templates/admin_results.html:115
+#: results/templates/admin_results.html:114
 #, python-format
 msgid "The following debate appears to have scoresheets from trainees: %(debates_list)s."
 msgid_plural "The following %(ndebates)s debates appear to have scoresheets from trainees: %(debates_list)s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: results/templates/admin_results.html:121
+#: results/templates/admin_results.html:120
 #, python-format
 msgid "This can happen if you demote a panellist to trainee after a result has been submitted for that debate. This may indicate that there is an inconsistency in results data, which may cause unexpected results (or crashes). Please consider going to the Edit Database area and deleting the offending <a href=\"%(editdb_speakerscorebyadj_url)s?debate_adjudicator__type__exact=T\" class=\"alert-link\">\"speaker scores by adj\" objects</a>, and then opening and resaving the result here."
 msgstr ""
 
-#: results/templates/admin_results.html:140
+#: results/templates/admin_results.html:139
 msgid "One or more debates in this round appear to have more than one confirmed ballot submission. This can cause unexpected results (or crashes), because Tabbycat assumes that each debate has at most one confirmed ballot submission. This inconsistency can generally only arise if you manipulate the database with SQL queries directly. You'll need to find the offending debate(s) and ballot submissions yourself in the Edit Database area, or if that doesn't work, you might need to find them using SQL queries directly."
 msgstr ""
 
-#: results/templates/admin_results.html:154
+#: results/templates/admin_results.html:153
 #, python-format
 msgid "This tournament's configuration is set to <strong>British Parliamentary</strong> with <strong>one ballot per voting adjudicator</strong>. This combination isn't allowed: BP tournaments must use consensus ballots. Results can't be entered while this configuration is in place. Please <a href=\"%(debate_rules_url)s\">revise this tournament's configuration</a> before you try to enter results."
 msgstr ""
 
-#: results/templates/admin_results.html:162
+#: results/templates/admin_results.html:161
 #, python-format
 msgid "Currently there are no motions entered for this round, so debate results cannot be entered. <a href=\"%(motions_url)s\" class=\"alert-link\">Add Motions.</a>"
 msgstr ""
 
-#: results/templates/admin_results.html:171
+#: results/templates/admin_results.html:170
 #, python-format
 msgid "Your tournament configuration allows ballots to be submitted online by adjudicators. The draw <a href=\"%(display_url)s\" class=\"alert-link\">must be released</a> before they can do so for this round."
 msgstr ""
 
-#: results/templates/admin_results.html:178
+#: results/templates/admin_results.html:177
 #, python-format
 msgid "Your tournament configuration allows feedback to be submitted online by participants. The draw <a href=\"%(display_url)s\" class=\"alert-link\">must be released</a> before they can do so for this round."
 msgstr ""
@@ -861,7 +891,7 @@ msgid "Emails will be sent to adjudicators when the ballot is confirmed."
 msgstr ""
 
 #: results/templates/assistant_results.html:4
-#: results/templates/assistant_results.html:5 results/views.py:682
+#: results/templates/assistant_results.html:5 results/views.py:675
 msgid "Enter Results"
 msgstr ""
 
@@ -897,10 +927,6 @@ msgstr ""
 
 #: results/templates/ballot/ballot_debate_info.html:51
 msgid "A speaker spoke twice (an 'iron-person' speech)"
-msgstr ""
-
-#: results/templates/ballot/ballot_scoresheet.html:14
-msgid "Forfeit"
 msgstr ""
 
 #: results/templates/ballot/ballot_scoresheet.html:35
@@ -1346,10 +1372,6 @@ msgstr ""
 msgid "Return to Results for %(round)s"
 msgstr ""
 
-#: results/templates/public_ballot_set.html:95
-msgid "Motion"
-msgstr ""
-
 #: results/templates/public_ballot_set.html:109
 #, python-format
 msgid "From %(name)s (%(institution)s)"
@@ -1483,32 +1505,36 @@ msgid "%(team)s received a bye"
 msgstr ""
 
 #: results/utils.py:50
+msgid "Double forfeit"
+msgstr ""
+
+#: results/utils.py:53
 #, python-format
 msgid "%(team)s (%(side)s) won"
 msgstr ""
 
 #. Translators: The team here is the losing team
-#: results/utils.py:52
+#: results/utils.py:55
 #, python-format
 msgid "vs %(team)s (%(side)s)"
 msgstr ""
 
-#: results/utils.py:54
+#: results/utils.py:57
 #, python-format
 msgid "Advancing: %(advancing_list)s<br>"
 msgstr ""
 
-#: results/utils.py:57
+#: results/utils.py:60
 #, python-format
 msgid "Eliminated: %(eliminated_list)s"
 msgstr ""
 
-#: results/utils.py:65
+#: results/utils.py:68
 #, python-format
 msgid "1st: %(first_team)s<br>"
 msgstr ""
 
-#: results/utils.py:66
+#: results/utils.py:69
 #, python-format
 msgid ""
 "2nd: %(second_team)s<br>\n"
@@ -1516,186 +1542,182 @@ msgid ""
 "4th: %(fourth_team)s"
 msgstr ""
 
-#: results/utils.py:81
+#: results/utils.py:84
 #, python-format
 msgid "Error with result for %(debate)s"
 msgstr ""
 
 #. Translators: Abbreviation for Prime Minister
-#: results/utils.py:132
+#: results/utils.py:135
 msgid "PM"
 msgstr ""
 
 #. Translators: Abbreviation for Deputy Prime Minister
-#: results/utils.py:134
+#: results/utils.py:137
 msgid "DPM"
 msgstr ""
 
 #. Translators: Abbreviation for Leader of the Opposition
-#: results/utils.py:136
+#: results/utils.py:139
 msgid "LO"
 msgstr ""
 
 #. Translators: Abbreviation for Deputy Leader of the Opposition
-#: results/utils.py:138
+#: results/utils.py:141
 msgid "DLO"
 msgstr ""
 
 #. Translators: Abbreviation for Member for the Government
-#: results/utils.py:140
+#: results/utils.py:143
 msgid "MG"
 msgstr ""
 
 #. Translators: Abbreviation for Government Whip
-#: results/utils.py:142
+#: results/utils.py:145
 msgid "GW"
 msgstr ""
 
 #. Translators: Abbreviation for Member for the Opposition
-#: results/utils.py:144
+#: results/utils.py:147
 msgid "MO"
 msgstr ""
 
 #. Translators: Abbreviation for Opposition Whip
-#: results/utils.py:146
+#: results/utils.py:149
 msgid "OW"
 msgstr ""
 
-#: results/views.py:240
+#: results/views.py:239
 msgid "There are no ballots available to download yet."
 msgstr ""
 
-#: results/views.py:402 results/views.py:404
+#: results/views.py:398 results/views.py:400
 msgid " vs "
 msgstr ""
 
-#: results/views.py:405
+#: results/views.py:401
 #, python-format
 msgid "%(matchup)s: %(round)s @ %(room)s"
 msgstr ""
 
-#: results/views.py:407
+#: results/views.py:403
 msgid "N/A"
 msgstr ""
 
-#: results/views.py:566
+#: results/views.py:559
 msgid "New Ballot Set"
 msgstr ""
 
-#: results/views.py:569
+#: results/views.py:562
 #, python-format
 msgid "Ballot set for %(debate)s added."
 msgstr ""
 
-#: results/views.py:571 results/views.py:644
+#: results/views.py:564 results/views.py:637
 msgid " Email receipts queued to be sent."
 msgstr ""
 
-#: results/views.py:588
+#: results/views.py:581
 #, python-format
 msgid "Whoops! The debate %(debate)s doesn't have a chair, so you can't enter results for it."
 msgstr ""
 
-#: results/views.py:594
+#: results/views.py:587
 #, python-format
 msgid "Whoops! The debate %(debate)s doesn't have its sides confirmed, so you can't enter results for it."
 msgstr ""
 
-#: results/views.py:620
+#: results/views.py:613
 msgid "Edit Ballot Set"
 msgstr ""
 
-#: results/views.py:637
+#: results/views.py:630
 #, python-format
 msgid "Ballot set for %(matchup)s discarded."
 msgstr ""
 
-#: results/views.py:639
+#: results/views.py:632
 #, python-format
 msgid "Ballot set for %(matchup)s confirmed."
 msgstr ""
 
-#: results/views.py:641
+#: results/views.py:634
 #, python-format
 msgid "Edits to ballot set for %(matchup)s saved."
 msgstr ""
 
-#: results/views.py:699
+#: results/views.py:692
 #, python-format
 msgid "Thanks, %(user)s! Your ballot for %(debate)s has been recorded."
 msgstr ""
 
-#: results/views.py:721
+#: results/views.py:714
 msgid "The draw for this round hasn't been released yet."
 msgstr ""
 
-#: results/views.py:725
+#: results/views.py:718
 msgid "The motions for this round haven't been released yet."
 msgstr ""
 
-#: results/views.py:730
+#: results/views.py:723
 msgid "It looks like you don't have a debate this round."
 msgstr ""
 
-#: results/views.py:735
+#: results/views.py:728
 msgid "It looks like you're assigned to two or more debates this round. Please contact a tab room official."
 msgstr ""
 
-#: results/views.py:765
+#: results/views.py:758
 msgid "Your debate doesn't have a chair, so you can't enter results for it. Please contact a tab room official."
 msgstr ""
 
-#: results/views.py:770
+#: results/views.py:763
 msgid "It looks like the sides for this debate haven't yet been confirmed, so you can't enter results for it. Please contact a tab room official."
 msgstr ""
 
-#: results/views.py:942 results/views.py:1008 results/views.py:1059
-#: results/views.py:1134 results/views.py:1177
+#: results/views.py:888 results/views.py:954 results/views.py:1005
+#: results/views.py:1080 results/views.py:1123
 msgid "It looks like you were assigned to two or more debates. Please contact a tab room official."
 msgstr ""
 
-#: results/views.py:960
+#: results/views.py:906
 #, python-format
 msgid "This debate is in %s, which is a silent round."
 msgstr ""
 
-#: results/views.py:963
+#: results/views.py:909
 #, python-format
 msgid "This debate is in %s, the results for which aren't available yet."
 msgstr ""
 
-#: results/views.py:967
+#: results/views.py:913
 #, python-format
 msgid "The result for debate %s is not confirmed."
 msgstr ""
 
-#: results/views.py:970
+#: results/views.py:916
 #, python-format
 msgid "The debate %s does not have a confirmed ballot."
 msgstr ""
 
-#: results/views.py:999
+#: results/views.py:945
 #, python-format
 msgid "There is no result yet for debate %s."
 msgstr ""
 
-#: results/views.py:1070 results/views.py:1100
-msgid "Notes can only be added after submitting your own ballot."
-msgstr ""
-
-#: results/views.py:1076
+#: results/views.py:1022
 msgid "Notes saved."
 msgstr ""
 
-#: results/views.py:1220
+#: results/views.py:1166
 #, python-format
 msgid "Add result from %(adjudicator)s"
 msgstr ""
 
-#: results/views.py:1224
+#: results/views.py:1170
 msgid "Adjudicator"
 msgstr ""
 
-#: results/views.py:1261
+#: results/views.py:1207
 msgid "Merge Ballots"
 msgstr ""

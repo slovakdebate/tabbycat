@@ -28,7 +28,7 @@
     {% if allocation_summary %}
       <section class="card mb-3" aria-labelledby="saved-allocation-heading">
         <div class="card-body">
-          <h2 class="h6 mb-3" id="saved-allocation-heading">{% trans "Saved allocations" %} <span class="text-muted font-weight-normal">· {{ selected_round.name }}</span></h2>
+          <h2 class="h6 mb-3" id="saved-allocation-heading">{% trans "Saved allocations" %} <span class="text-muted fw-normal">· {{ selected_round.name }}</span></h2>
           <div class="side-allocation-stats">
             <div><span class="side-allocation-stat-value">{{ active_teams|length }}</span><span class="text-muted">{% trans "Active teams" %}</span></div>
             <div><span class="side-allocation-stat-value" data-matrix-assigned>{{ allocation_summary.assigned }}</span><span class="text-muted">{% trans "Assigned" %}</span></div>
@@ -53,13 +53,13 @@
     <div class="card mb-3 side-allocation-toolbar">
       <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-center">
-          <div class="mr-3 mb-2">
+          <div class="me-3 mb-2">
             <h2 class="h5 mb-1">{% trans "Round workspace" %}</h2>
             <p class="text-muted mb-0">{% trans "Prepare sides, review teams, and manage the bye for a preliminary round." %}</p>
           </div>
           <form method="get" class="mb-2">
             <label for="selected-round-seq">{% trans "Round to edit" %}</label>
-            <select id="selected-round-seq" name="round_seq" class="custom-select" onchange="this.form.submit()">
+            <select id="selected-round-seq" name="round_seq" class="form-select" onchange="this.form.submit()">
               {% for round in rounds %}
                 <option value="{{ round.seq }}" {% if selected_round and round.id == selected_round.id %}selected{% endif %}>{{ round.name }}</option>
               {% endfor %}
@@ -72,25 +72,23 @@
             <label for="side-team-search">{% trans "Search teams" %}</label>
             <div class="input-group">
               <input id="side-team-search" type="search" class="form-control" placeholder="{% trans 'Short or full team name' %}" aria-describedby="side-team-search-help" autocomplete="off">
-              <div class="input-group-append">
-                <button type="button" class="btn btn-outline-secondary" data-clear-search>{% trans "Clear" %}</button>
-              </div>
+              <button type="button" class="btn btn-outline-secondary" data-clear-search>{% trans "Clear" %}</button>
             </div>
           </div>
           <div class="col-sm-7 col-lg-3 mb-3 mb-lg-0">
             <label for="side-team-sort">{% trans "Sort teams" %}</label>
-            <select id="side-team-sort" class="custom-select" aria-describedby="side-ranking-context">
+            <select id="side-team-sort" class="form-select" aria-describedby="side-ranking-context">
               <option value="alphabetical" {% if not team_navigation.available %}selected{% endif %}>{% trans "Alphabetical" %}</option>
               <option value="bracket" {% if team_navigation.available %}selected{% else %}disabled{% endif %}>{% trans "Bracket / standings" %}</option>
             </select>
           </div>
           <div class="col-sm-5 col-lg-auto mb-3 mb-lg-0">
-            <button type="button" class="btn btn-outline-primary btn-block" data-reverse-sort aria-pressed="false" aria-label="{% trans 'Reverse team order' %}">
+            <button type="button" class="btn btn-outline-primary w-100" data-reverse-sort aria-pressed="false" aria-label="{% trans 'Reverse team order' %}">
               <span aria-hidden="true">↕</span> <span data-sort-direction>{% trans "A–Z" %}</span>
             </button>
           </div>
           <div class="col-lg-auto">
-            <button type="button" class="btn btn-primary btn-block" data-apply-sort>{% trans "Apply sort" %}</button>
+            <button type="button" class="btn btn-primary w-100" data-apply-sort>{% trans "Apply sort" %}</button>
           </div>
           <div class="col-12">
             <p class="small text-muted mt-2 mb-0" id="side-team-search-help">{% trans "Search and sorting apply to the editor and overview. All teams are still included when saving or generating allocations." %}</p>
@@ -119,7 +117,7 @@
               {% if manual_form.non_field_errors %}<div class="alert alert-danger m-3">{{ manual_form.non_field_errors }}</div>{% endif %}
               <div class="table-responsive side-allocation-editor-table">
                 <table class="table table-sm mb-0">
-                  <caption class="sr-only">{% blocktrans with round=selected_round.name %}Manual side allocations for {{ round }}{% endblocktrans %}</caption>
+                  <caption class="visually-hidden">{% blocktrans with round=selected_round.name %}Manual side allocations for {{ round }}{% endblocktrans %}</caption>
                   <thead>
                     <tr>
                       <th scope="col" class="side-allocation-rank-column">{% trans "Rank" %}</th>
@@ -190,7 +188,7 @@
               {{ generate_form.source_round }}
               {% if generate_form.source_round.errors %}<div class="text-danger small mt-1">{{ generate_form.source_round.errors }}</div>{% endif %}
             </div>
-            <button type="submit" class="btn btn-primary btn-block" {% if not target_round_choices %}disabled{% endif %}>{% trans "Generate allocations" %}</button>
+            <button type="submit" class="btn btn-primary w-100" {% if not target_round_choices %}disabled{% endif %}>{% trans "Generate allocations" %}</button>
           </form>
         </section>
 
@@ -216,7 +214,7 @@
                   {{ bye_form.team }}
                   {% if bye_form.team.errors %}<div class="text-danger small mt-1">{{ bye_form.team.errors }}</div>{% endif %}
                 </div>
-                <button type="submit" class="btn btn-outline-primary btn-block" {% if not editable_round %}disabled{% endif %}>{% trans "Save bye override" %}</button>
+                <button type="submit" class="btn btn-outline-primary w-100" {% if not editable_round %}disabled{% endif %}>{% trans "Save bye override" %}</button>
                 <p class="small text-muted mt-2 mb-0">{% trans "Choose Automatic to keep using the tournament's configured bye selection method for this round." %}</p>
               </form>
             {% else %}<p class="mb-0 text-muted">{% trans "There are no preliminary rounds to edit yet." %}</p>{% endif %}
@@ -232,7 +230,7 @@
       </div>
       <div class="table-responsive side-allocation-overview-table" role="region" aria-labelledby="overview-heading" tabindex="0">
         <table class="table table-sm table-bordered mb-0">
-          <caption class="sr-only">{% trans "Saved team side allocations by round" %}</caption>
+          <caption class="visually-hidden">{% trans "Saved team side allocations by round" %}</caption>
           <thead><tr><th scope="col">{% trans "Team" %}</th>{% for round in rounds %}<th scope="col" {% if selected_round and round.id == selected_round.id %}class="side-allocation-selected-round" aria-current="true"{% endif %}>{{ round.abbreviation }}</th>{% endfor %}</tr></thead>
           <tbody data-team-table="overview">
             {% for row in allocation_rows %}
@@ -242,7 +240,7 @@
                   <td {% if selected_round and cell.round.id == selected_round.id %}class="side-allocation-selected-round"{% endif %}>
                     {% if cell.editable %}
                       {% blocktrans with team=row.team.short_name round=cell.round.name asvar side_label %}Side for {{ team }} in {{ round }}{% endblocktrans %}
-                      <select class="custom-select custom-select-sm" aria-label="{{ side_label }}" data-side-preallocation data-team-id="{{ row.team.id }}" data-round-id="{{ cell.round.id }}" data-saved-value="{{ cell.side|default_if_none:'' }}">
+                      <select class="form-select form-select-sm" aria-label="{{ side_label }}" data-side-preallocation data-team-id="{{ row.team.id }}" data-round-id="{{ cell.round.id }}" data-saved-value="{{ cell.side|default_if_none:'' }}">
                         <option value="" {% if cell.side == None %}selected{% endif %}>{% trans "Unallocated" %}</option>
                         {% for value, label in matrix_side_choices %}<option value="{{ value }}" {% if cell.side == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
                       </select>

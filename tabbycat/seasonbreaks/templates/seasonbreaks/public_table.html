@@ -8,10 +8,10 @@
       {% if include_region %}
         <th>{% trans "Region" %}</th>
       {% endif %}
-      <th class="text-right">{% trans "Wins" %}</th>
-      <th class="text-right">{% trans "Ballots" %}</th>
-      <th class="text-right">{% trans "Speaker points" %}</th>
-      <th class="text-right">{% trans "Participations" %}</th>
+      <th class="text-end">{% trans "Wins" %}</th>
+      <th class="text-end">{% trans "Ballots" %}</th>
+      <th class="text-end">{% trans "Speaker points" %}</th>
+      <th class="text-end">{% trans "Participations" %}</th>
     </tr>
   </thead>
   <tbody>
@@ -22,10 +22,10 @@
         {% if include_region %}
           <td>{{ row.region }}</td>
         {% endif %}
-        <td class="text-right">{{ row.wins|floatformat:0 }}</td>
-        <td class="text-right">{{ row.ballots|floatformat:0 }}</td>
-        <td class="text-right">{{ row.speaker_score|floatformat:0 }}</td>
-        <td class="text-right">{{ row.participations }}</td>
+        <td class="text-end">{{ row.wins|floatformat:0 }}</td>
+        <td class="text-end">{{ row.ballots|floatformat:0 }}</td>
+        <td class="text-end">{{ row.speaker_score|floatformat:0 }}</td>
+        <td class="text-end">{{ row.participations }}</td>
       </tr>
     {% empty %}
       <tr>

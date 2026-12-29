@@ -1,16 +1,15 @@
 from typing import Sequence
 
-from asgiref.sync import async_to_sync
-from channels.layers import get_channel_layer
 from django.contrib import messages
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Count, F, Max, Prefetch, Sum
-from django.db.models.functions import Coalesce
-from django.forms import HiddenInput, modelformset_factory, Textarea
+from django.db.models import Count, F, Prefetch, Sum
+from django.forms import modelformset_factory
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
+from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _, gettext_lazy, ngettext
+from django.views.generic import TemplateView
 from django.views.generic.edit import FormView
 from formtools.wizard.views import SessionWizardView
 
@@ -30,11 +29,12 @@ from participants.models import (
     TournamentInstitution,
 )
 from tournaments.mixins import PublicTournamentPageMixin, TournamentMixin
-from users.permissions import Permission
+from users.permissions import has_permission, Permission
+from utils.channels import send_on_commit
 from utils.misc import reverse_tournament
 from utils.mixins import AdministratorMixin
 from utils.tables import TabbycatTableBuilder
-from utils.views import ModelFormSetView, PostOnlyRedirectView, VueTableTemplateView
+from utils.views import PostOnlyRedirectView, VueTableTemplateView
 
 from .forms import (
     AdjudicatorForm,
@@ -49,6 +49,7 @@ from .forms import (
     TournamentInstitutionForm,
 )
 from .models import Invitation, Question, SlotTransferRequest
+from .question_editor import question_section_revision, QuestionEditorForm, QuestionEditorFormSet, serialize_question_section, system_questions
 from .utils import (
     add_confirm_button_column,
     add_edit_button_column,
@@ -160,7 +161,7 @@ class CreateInstitutionFormView(LogActionMixin, PublicTournamentPageMixin, Custo
             landing_url = self.request.build_absolute_uri(
                 reverse_tournament('reg-inst-landing', self.tournament, kwargs={'url_key': coach.url_key}),
             )
-            async_to_sync(get_channel_layer().send)("notifications", {
+            send_on_commit("notifications", {
                 "type": "email",
                 "message": BulkNotification.EventType.INSTITUTION_REG,
                 "extra": {"tournament_id": self.tournament.pk, "url": landing_url},
@@ -316,7 +317,7 @@ class BaseCreateTeamFormView(LogActionMixin, PublicTournamentPageMixin, CustomQu
     def _numerical_reference(team, speakers: Sequence[Speaker], *, exclude_team=None):
         teams = Team.objects.all_with_unconfirmed.filter(tournament=team.tournament, institution=team.institution, reference__regex=r"^\d+$").values_list('reference', flat=True)
         team_numbers = [int(t) for t in teams]
-        return str(max(team_numbers) + 1)
+        return str(max(team_numbers, default=0) + 1)
 
     @staticmethod
     def _team_reference_taken(team, reference, *, exclude_team=None):
@@ -570,7 +571,7 @@ class InstitutionalLandingPageView(TournamentMixin, InstitutionalRegistrationMix
 
     def get_team_table(self):
         teams = Team.objects.all_with_unconfirmed.filter(tournament=self.tournament, institution=self.institution)
-        table = TabbycatTableBuilder(view=self, title=_('Teams'), sort_key='name')
+        table = TabbycatTableBuilder(view=self, title=_('Teams'), sort_key='team')
         table.add_team_columns(teams)
 
         return table
@@ -893,7 +894,7 @@ def handle_question_columns(table: TabbycatTableBuilder, objects, questions=None
     for obj in objects:
         obj_answers = {answer.question: answer.answer for answer in obj.answers.all()} if obj is not None else {}
         for question, answers in question_columns.items():
-            answers.append(obj_answers.get(question, ''))
+            answers.append(escape(obj_answers.get(question, '')))
 
     for question, answers in question_columns.items():
         table.add_column({'key': f'cq-{question.pk}-{suffix}', 'title': question.name}, answers)
@@ -923,16 +924,16 @@ class InstitutionRegistrationTableView(TournamentMixin, AdministratorMixin, VueT
 
         table = TabbycatTableBuilder(view=self, title=_('Responses'), sort_key='name')
         table.add_column({'key': 'name', 'title': _("Name")}, [
-            {'text': t_inst.institution.name, 'link': reverse_tournament('reg-institution-edit', self.tournament, kwargs={'pk': t_inst.pk})}
+            {'text': escape(t_inst.institution.name), 'link': reverse_tournament('reg-institution-edit', self.tournament, kwargs={'pk': t_inst.pk})}
             for t_inst in t_institutions
         ])
-        table.add_column({'key': 'code', 'title': _("Code")}, [t_inst.institution.code for t_inst in t_institutions])
+        table.add_column({'key': 'code', 'title': _("Code")}, [escape(t_inst.institution.code) for t_inst in t_institutions])
         table.add_column({'key': 'coach', 'title': _("Coach")}, [{
-            'text': coach.name,
+            'text': escape(coach.name),
             'link': reverse_tournament('reg-inst-landing', self.tournament, kwargs={'url_key': coach.url_key}) if coach.url_key else None,
         } if coach else '' for coach in coaches])
         table.add_column({'key': 'email', 'title': _("Email")}, [{
-            'text': coach.email,
+            'text': escape(coach.email),
             'link': 'mailto:%s' % coach.email,
         } if coach and coach.email else '' for coach in coaches])
 
@@ -965,7 +966,7 @@ class InstitutionRegistrationTableView(TournamentMixin, AdministratorMixin, VueT
             table.add_column({'key': 'adjudicators_registered', 'title': _("Adjudicators Registered")}, [inst_adj_count[t_inst.id] for t_inst in t_institutions])
 
         if 'region' in self.tournament.pref('reg_institution_fields'):
-            table.add_column({'key': 'region', 'title': _("Region")}, [getattr(t_inst.institution.region, 'name', '') for t_inst in t_institutions])
+            table.add_column({'key': 'region', 'title': _("Region")}, [escape(getattr(t_inst.institution.region, 'name', '')) for t_inst in t_institutions])
 
         handle_question_columns(table, t_institutions)
 
@@ -998,7 +999,7 @@ class InstitutionRegistrationTableView(TournamentMixin, AdministratorMixin, VueT
         subject = self.tournament.pref('slots_allocated_email_subject')
         body = self.tournament.pref('slots_allocated_email_body')
         if coach_ids and subject and body and self.tournament.pref('reg_institution_slots'):
-            async_to_sync(get_channel_layer().send)("notifications", {
+            send_on_commit("notifications", {
                 "type": "email",
                 "message": BulkNotification.EventType.SLOTS_ALLOCATED,
                 "extra": {
@@ -1081,7 +1082,7 @@ class EmailInstitutionCoachesView(TournamentTemplateEmailCreateView):
         coaches = self.get_queryset()
 
         table.add_column({'key': 'institution', 'title': _("Institution")}, [
-            c.tournament_institution.institution.name for c in coaches
+            escape(c.tournament_institution.institution.name) for c in coaches
         ])
         table.add_column({'key': 'teams', 'title': _("Teams (req. / alloc.)")}, [
             '%d / %d' % (c.tournament_institution.teams_requested, c.tournament_institution.teams_allocated)
@@ -1128,10 +1129,10 @@ class TeamRegistrationTableView(TournamentMixin, AdministratorMixin, VueTableTem
         for i in range(n_speakers):
             speakers = [get_speaker(team, i) for team in teams]
             table.add_column({'key': 'spk-%d' % i, 'title': _("Speaker %d") % (i+1,)}, [
-                {'text': s.name, 'link': 'mailto:%s' % s.email} if s.email and not show_emails else s.name
+                {'text': escape(s.name), 'link': 'mailto:%s' % s.email} if s.email and not show_emails else escape(s.name)
                 for s in speakers])
             if show_emails:
-                table.add_column({'key': 'email-%d' % i, 'title': _("Email")}, [s.email for s in speakers])
+                table.add_column({'key': 'email-%d' % i, 'title': _("Email")}, [escape(s.email) for s in speakers])
 
             handle_question_columns(table, speakers, questions=spk_questions, suffix=i)
 
@@ -1150,7 +1151,7 @@ class AdjudicatorRegistrationTableView(TournamentMixin, AdministratorMixin, VueT
 
         table = TabbycatTableBuilder(view=self, title=_('Responses'), sort_key='name')
         table.add_adjudicator_columns(adjudicators, show_metadata=False)
-        table.add_column({'key': 'email', 'title': _("Email")}, [adj.email for adj in adjudicators])
+        table.add_column({'key': 'email', 'title': _("Email")}, [escape(adj.email) for adj in adjudicators])
         add_edit_button_column(table, adjudicators, 'reg-adjudicator-edit')
         add_confirm_button_column(table, adjudicators, 'reg-adjudicator-confirm', self.request)
 
@@ -1159,62 +1160,101 @@ class AdjudicatorRegistrationTableView(TournamentMixin, AdministratorMixin, VueT
         return table
 
 
-class CustomQuestionFormsetView(TournamentMixin, AdministratorMixin, ModelFormSetView):
-    formset_model = Question
-    formset_factory_kwargs = {
-        'fields': ['tournament', 'for_content_type', 'name', 'text', 'help_text', 'answer_type', 'required', 'min_value', 'max_value', 'choices'],
-        'widgets': {
-            'tournament': HiddenInput,
-            'for_content_type': HiddenInput,
-            'help_text': Textarea(attrs={'rows': 3}),
-        },
-        'extra': 3,
-    }
+class CustomQuestionFormsetView(TournamentMixin, AdministratorMixin, TemplateView):
     question_model = None
     template_name = 'questions_edit.html'
-
     view_permission = True
     edit_permission = Permission.EDIT_QUESTIONS
-
     page_emoji = '❓'
-    page_title = gettext_lazy("Custom Questions")
+    page_title = gettext_lazy("Registration Questions")
+    formset_model = Question
+    question_form_class = QuestionEditorForm
+    success_message = gettext_lazy("Registration questions were successfully saved.")
+    editor_help = gettext_lazy(
+        "Use Add question to add a custom question, then drag its handle or use the arrow buttons to reorder it within its section. "
+        "Built-in questions appear first; optional built-in questions can be included or removed using their checkboxes.")
 
-    def get_formset_kwargs(self):
-        return {
-            'initial': [{
-                'tournament': self.tournament,
-                'for_content_type': ContentType.objects.get_for_model(self.question_model),
-            }] * 3,
-        }
+    def get_system_questions(self, model, data, editable):
+        return system_questions(self.tournament, model, data, editable)
 
-    def get_page_subtitle(self):
-        return _("for %s") % self.question_model._meta.verbose_name_plural
-
-    def get_formset_queryset(self):
-        return super().get_formset_queryset().filter(tournament=self.tournament, for_content_type=ContentType.objects.get_for_model(self.question_model)).order_by('seq')
-
-    def formset_valid(self, formset):
-        self.instances = formset.save(commit=False)
-        if self.instances:
-            for cat, fields in formset.changed_objects:
-                cat.save()
-
-            for i, question in enumerate(formset.new_objects, start=self.get_formset_queryset().aggregate(m=Coalesce(Max('seq'), 0) + 1)['m']):
-                question.tournament = self.tournament
-                question.for_content_type = ContentType.objects.get_for_model(self.question_model)
-                question.seq = i
-                question.save()
-
-            messages.success(self.request, _("Questions for %(model)s were successfully saved.") % {'model': self.question_model._meta.verbose_name_plural})
+    def get_sections(self, data=None):
+        if self.question_model in (Team, Speaker):
+            models = (Team, Speaker)
+        elif self.question_model in (TournamentInstitution, Coach):
+            models = (TournamentInstitution, Coach)
         else:
-            messages.success(self.request, _("No changes were made to the questions."))
+            models = (self.question_model,)
+        factory = modelformset_factory(
+            self.formset_model, form=self.question_form_class, formset=QuestionEditorFormSet,
+            extra=0, can_order=True, can_delete=True,
+        )
+        can_edit_system = has_permission(self.request.user, Permission.EDIT_SETTINGS, self.tournament)
+        sections = []
+        for model in models:
+            content_type = ContentType.objects.get_for_model(model)
+            queryset = self.formset_model.objects.filter(tournament=self.tournament, for_content_type=content_type).order_by('seq', 'pk')
+            if data is not None:
+                queryset = queryset.select_for_update()
+            system_form, questions, preference = self.get_system_questions(model, data, can_edit_system)
+            formset = factory(data=data, queryset=queryset, prefix=model._meta.model_name)
+            sections.append({
+                'title': _("Primary contact") if model is Coach else model._meta.verbose_name_plural.capitalize(),
+                'prefix': model._meta.model_name,
+                'content_type': content_type,
+                'formset': formset,
+                'revision': question_section_revision(formset, system_form),
+                'system_form': system_form, 'system_questions': questions, 'preference': preference,
+            })
+        return sections
 
-        if "add_more" in self.request.POST:
-            return HttpResponseRedirect(self.request.path_info)
-        return super().formset_valid(formset)
+    def get_context_data(self, conflict_sections=(), **kwargs):
+        if 'sections' not in kwargs:
+            kwargs['sections'] = self.get_sections()
+        kwargs['can_edit_system'] = has_permission(self.request.user, Permission.EDIT_SETTINGS, self.tournament)
+        context = super().get_context_data(**kwargs)
+        context['editor_help'] = self.editor_help
+        context['question_editor_data'] = {
+            'canEdit': context['can_edit'], 'canEditSystem': context['can_edit_system'],
+            'saveFailed': self.request.method == 'POST', 'conflictSections': list(conflict_sections),
+            'latestUrl': reverse_tournament(self.request.resolver_match.view_name, self.tournament),
+            'sections': [serialize_question_section(section) for section in context['sections']],
+        }
+        return context
 
-    def get_success_url(self, *args, **kwargs):
-        return reverse_tournament(self.success_url, self.tournament)
+    def post(self, request, *args, **kwargs):
+        # Bind after locking so a waiting editor sees earlier saves and deletions.
+        type(self.tournament).objects.select_for_update(no_key=True).get(pk=self.tournament.pk)
+        sections = self.get_sections(request.POST)
+        conflicts = [section['title'] for section in sections
+                     if request.POST.get(f"{section['prefix']}-revision") != section['revision']]
+        if conflicts:
+            return self.render_to_response(self.get_context_data(sections=sections, conflict_sections=conflicts), status=409)
+        valid = all([section['formset'].is_valid() and section['system_form'].is_valid() for section in sections])
+        if not valid:
+            return self.render_to_response(self.get_context_data(sections=sections))
+        for section in sections:
+            formset = section['formset']
+            queryset = formset.get_queryset()
+            # Move sequences above their maximum so swaps stay unique.
+            maximum = max((question.seq for question in queryset), default=0)
+            for index, question in enumerate(queryset, start=max(maximum, len(formset.forms)) + 1):
+                Question.objects.filter(pk=question.pk).update(seq=index)
+            for form in formset.deleted_forms:
+                if form.instance.pk:
+                    form.instance.delete()
+            for seq, form in enumerate(formset.ordered_forms):
+                question = form.save(commit=False)
+                question.tournament = self.tournament
+                question.for_content_type = section['content_type']
+                question.seq = seq
+                question.save()
+        for section in sections:
+            if section['preference'] and section['system_form'].has_changed():
+                self.tournament.preferences['registration__' + section['preference'].name] = [
+                    name for name, enabled in section['system_form'].cleaned_data.items() if enabled
+                ]
+        messages.success(request, self.success_message)
+        return HttpResponseRedirect(reverse_tournament(request.resolver_match.view_name, self.tournament))
 
 
 class BaseConfirmRegistrationView(LogActionMixin, TournamentMixin, AdministratorMixin, PostOnlyRedirectView):
@@ -1265,11 +1305,11 @@ class SlotTransferApprovalView(TournamentMixin, AdministratorMixin, VueTableTemp
 
         def receiving_inst_cell(transfer):
             if transfer.receiving_institution_id is None:
-                return {'text': transfer.receiving_institution_name, 'link': 'mailto:' + transfer.receiving_institution_email if transfer.receiving_institution_email else None}
-            return {'text': transfer.receiving_institution.institution.name}
+                return {'text': escape(transfer.receiving_institution_name), 'link': 'mailto:' + transfer.receiving_institution_email if transfer.receiving_institution_email else None}
+            return {'text': escape(transfer.receiving_institution.institution.name)}
 
         table = TabbycatTableBuilder(view=self, title=_('Slot transfer requests'))
-        table.add_column({'key': 'source_institution', 'title': _("From")}, [t.source_tournament_institution.institution.name for t in transfers])
+        table.add_column({'key': 'source_institution', 'title': _("From")}, [escape(t.source_tournament_institution.institution.name) for t in transfers])
         table.add_column({'key': 'receiving_institution', 'title': _("To")}, [receiving_inst_cell(t) for t in transfers])
         table.add_column({'key': 'teams_transferred', 'title': _("Teams")}, [t.teams_transferred for t in transfers])
         table.add_column({'key': 'adjudicators_transferred', 'title': _("Adjudicators")}, [t.adjudicators_transferred for t in transfers])
@@ -1362,7 +1402,7 @@ class SlotTransferSummaryView(TournamentMixin, AdministratorMixin, VueTableTempl
             net_new_adjs[sid] = net_new_adjs.get(sid, 0) - t['adjudicators_transferred']
 
         table = TabbycatTableBuilder(view=self, title=_('Slot transfer summary'))
-        table.add_column({'key': 'institution', 'title': _("Institution name")}, [ti.institution.name for ti in t_institutions])
+        table.add_column({'key': 'institution', 'title': _("Institution name")}, [escape(ti.institution.name) for ti in t_institutions])
         table.add_column({'key': 'teams_allocated', 'title': _("Teams allocated")}, [ti.teams_allocated for ti in t_institutions])
         table.add_column({'key': 'adjudicators_allocated', 'title': _("Adjudicators allocated")}, [ti.adjudicators_allocated for ti in t_institutions])
         table.add_column({'key': 'teams_net', 'title': _("Net new teams")}, [net_new_teams.get(ti.id, 0) for ti in t_institutions])

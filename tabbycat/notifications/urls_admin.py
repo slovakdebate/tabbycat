@@ -14,4 +14,11 @@ urlpatterns = [
     path('status/',
         views.EmailStatusView.as_view(),
         name='notifications-status'),
+
+    path('reminders/ballots/round/<int:round_seq>/',
+        views.RemindBallotsView.as_view(),
+        name='notifications-remind-ballots'),
+    path('reminders/feedback/',
+        views.RemindFeedbackView.as_view(),
+        name='notifications-remind-feedback'),
 ]

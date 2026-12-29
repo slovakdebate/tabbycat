@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tabbycat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 03:42+0100\n"
+"POT-Creation-Date: 2026-12-22 12:33+1100\n"
 "PO-Revision-Date: 2026-04-26 13:46+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,26 +14,24 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
 "X-Generator: Poedit 3.7\n"
 
-#: standings/base.py:319
+#: standings/base.py:324
 msgid "The same metric would be added twice:"
 msgstr "Tá istá metrika by sa pridala dvakrát:"
 
-#: standings/base.py:320
+#: standings/base.py:325
 msgid "The same ranking would be added twice:"
 msgstr "Toto poradie by sa pridalo dvakrát:"
 
-#: standings/base.py:471
+#: standings/base.py:496
 #, python-format
 msgid "Unrecognized metric code: \"%(code)s\""
 msgstr "Neznámy kód metriky: „%(code)s“"
 
-#: standings/diversity.py:141 standings/diversity.py:176
-#: standings/diversity.py:197
+#: standings/diversity.py:141 standings/diversity.py:176 standings/diversity.py:197
 msgid "All"
 msgstr "Všetci"
 
-#: standings/diversity.py:150 standings/diversity.py:165
-#: standings/diversity.py:183 standings/diversity.py:201
+#: standings/diversity.py:150 standings/diversity.py:165 standings/diversity.py:183 standings/diversity.py:201
 msgid "Breaking"
 msgstr "Postupujúci"
 
@@ -123,265 +121,272 @@ msgstr "Priemer rečníka/rečníčky %(num)d"
 msgid "Average Finals Score"
 msgstr "Priemerné skóre vo finále"
 
-#: standings/speakers.py:89 standings/speakers.py:254
+#: standings/speakers.py:95 standings/speakers.py:260
 msgid "total"
 msgstr "súčet"
 
-#: standings/speakers.py:90 standings/speakers.py:255 standings/speakers.py:415
+#: standings/speakers.py:96 standings/speakers.py:261 standings/speakers.py:424
 msgid "Total"
 msgstr "Súčet"
 
-#: standings/speakers.py:97 standings/speakers.py:264
+#: standings/speakers.py:103 standings/speakers.py:270
 msgid "average"
 msgstr "priemer"
 
-#: standings/speakers.py:98 standings/speakers.py:265 standings/speakers.py:424
+#: standings/speakers.py:104 standings/speakers.py:271 standings/speakers.py:433
 msgid "Avg"
 msgstr "Priemer"
 
-#: standings/speakers.py:160
+#: standings/speakers.py:166
 msgid "team points"
 msgstr "tímové body"
 
-#: standings/speakers.py:161
+#: standings/speakers.py:167
 msgid "Team"
 msgstr "Tím"
 
-#: standings/speakers.py:170 standings/speakers.py:171 standings/teams.py:135
-#: standings/views.py:756
+#: standings/speakers.py:176 standings/speakers.py:177 standings/teams.py:151 standings/views.py:756
 msgid "Wins"
 msgstr "Výhry"
 
-#: standings/speakers.py:181 standings/teams.py:408
+#: standings/speakers.py:187 standings/teams.py:434
 msgid "number of firsts"
 msgstr "počet prvých miest"
 
-#: standings/speakers.py:182 standings/teams.py:409
+#: standings/speakers.py:188 standings/teams.py:435
 msgid "1sts"
 msgstr "1."
 
-#: standings/speakers.py:192 standings/teams.py:418
+#: standings/speakers.py:198 standings/teams.py:445
 msgid "number of seconds"
 msgstr "počet druhých miest"
 
-#: standings/speakers.py:193 standings/teams.py:419
+#: standings/speakers.py:199 standings/teams.py:446
 msgid "2nds"
 msgstr "2."
 
-#: standings/speakers.py:203 standings/teams.py:428
+#: standings/speakers.py:209 standings/teams.py:456
 msgid "number of thirds"
 msgstr "počet tretích miest"
 
-#: standings/speakers.py:204 standings/teams.py:429
+#: standings/speakers.py:210 standings/teams.py:457
 msgid "3rds"
 msgstr "3."
 
-#: standings/speakers.py:213 standings/teams.py:382
+#: standings/speakers.py:219 standings/teams.py:406
 msgid "number of adjudicators who voted for this team"
 msgstr "počet rozhodcov, ktorí hlasovali za tento tím"
 
-#: standings/speakers.py:214 standings/teams.py:383
+#: standings/speakers.py:220 standings/teams.py:407
 msgid "Ballots"
 msgstr "Balloty"
 
-#: standings/speakers.py:215 standings/teams.py:384
+#: standings/speakers.py:221 standings/teams.py:408
 msgid "votes/ballots carried"
 msgstr "získané hlasy/balloty"
 
-#: standings/speakers.py:236 standings/speakers.py:273
+#: standings/speakers.py:242 standings/speakers.py:279
 msgid "standard deviation"
 msgstr "štandardná odchýlka"
 
-#: standings/speakers.py:237 standings/speakers.py:274
+#: standings/speakers.py:243 standings/speakers.py:280
 msgid "Stdev"
 msgstr "Odchýlka"
 
-#: standings/speakers.py:245
+#: standings/speakers.py:251
 msgid "number of speeches given"
 msgstr "počet rečí"
 
-#: standings/speakers.py:246 standings/speakers.py:285
+#: standings/speakers.py:252 standings/speakers.py:291
 msgid "Num"
 msgstr "Počet"
 
-#: standings/speakers.py:284
+#: standings/speakers.py:290
 msgid "replies given"
 msgstr "počet záverečných rečí"
 
-#: standings/speakers.py:295
+#: standings/speakers.py:301
 msgid "trimmed mean (high-low drop)"
 msgstr "orezaný priemer (bez najvyššieho a najnižšieho)"
 
-#: standings/speakers.py:296
+#: standings/speakers.py:302
 msgid "Trim"
 msgstr "B-MIN/MAX Priemer"
 
-#: standings/speakers.py:335
+#: standings/speakers.py:344
 msgid "trimmed total (high-low drop)"
 msgstr "orezaný súčet (bez najvyššieho a najnižšieho)"
 
-#: standings/speakers.py:336
+#: standings/speakers.py:345
 msgid "TrimTot"
 msgstr "B-MIN/MAX"
 
-#: standings/speakers.py:356
+#: standings/speakers.py:365
 msgid "speech ranks"
 msgstr "poradie prejavov"
 
-#: standings/speakers.py:357
+#: standings/speakers.py:366
 msgid "SRank"
 msgstr "PPrej"
 
-#: standings/speakers.py:413
+#: standings/speakers.py:422
 #, python-format
 msgid "total for %(criterion)s"
 msgstr "súčet za %(criterion)s"
 
-#: standings/speakers.py:414
+#: standings/speakers.py:423
 #, python-format
 msgid "%(criterion)s Total"
 msgstr "%(criterion)s – súčet"
 
-#: standings/speakers.py:422
+#: standings/speakers.py:431
 #, python-format
 msgid "average for %(criterion)s"
 msgstr "priemer za %(criterion)s"
 
-#: standings/speakers.py:423
+#: standings/speakers.py:432
 #, python-format
 msgid "%(criterion)s Avg"
 msgstr "%(criterion)s – priemer"
 
-#: standings/speakers.py:537
+#: standings/speakers.py:583
 #, python-format
 msgid "The speaker standings reference unavailable score criteria: %(metrics)s. Update the speaker standings precedence and extra metrics in Setup > Standings."
 msgstr "Rebríček rečníkov odkazuje na nedostupné hodnotiace kritériá: %(metrics)s. Uprav poradie kritérií a doplnkové ukazovatele v Nastavenia > Rebríčky."
 
-#: standings/teams.py:31
+#: standings/teams.py:36
 msgid "progression through elimination rounds"
 msgstr "postup vo vyraďovacích kolách"
 
-#: standings/teams.py:32
+#: standings/teams.py:37
 msgid "Elim"
 msgstr "Vyraď."
 
-#: standings/teams.py:120
+#: standings/teams.py:135
 msgid "points"
 msgstr "body"
 
-#: standings/teams.py:121
+#: standings/teams.py:136
 msgid "Pts"
 msgstr "Body"
 
-#: standings/teams.py:134
+#: standings/teams.py:150
 msgid "wins"
 msgstr "výhry"
 
-#: standings/teams.py:145
+#: standings/teams.py:161
 msgid "total speaker score"
 msgstr "celkové rečnícke body"
 
-#: standings/teams.py:146
+#: standings/teams.py:162
 msgid "Spk"
 msgstr "RB"
 
-#: standings/teams.py:156
+#: standings/teams.py:172
 msgid "average total speaker score"
 msgstr "priemer celkových rečníckych bodov"
 
-#: standings/teams.py:157
+#: standings/teams.py:173
 msgid "ATSS"
 msgstr "PCRB"
 
-#: standings/teams.py:167
+#: standings/teams.py:183
 msgid "speaker score standard deviation"
 msgstr "štandardná odchýlka rečníckych bodov"
 
-#: standings/teams.py:168
+#: standings/teams.py:184
 msgid "SSD"
 msgstr "OdchRB"
 
-#: standings/teams.py:179
+#: standings/teams.py:195
 msgid "sum of margins"
 msgstr "súčet rozdielov"
 
-#: standings/teams.py:180
+#: standings/teams.py:196
 msgid "Marg"
 msgstr "Rozdiel"
 
-#: standings/teams.py:190
+#: standings/teams.py:206
 msgid "average margin"
 msgstr "priemerný rozdiel"
 
-#: standings/teams.py:191
+#: standings/teams.py:207
 msgid "AWM"
 msgstr "PriemRozd"
 
-#: standings/teams.py:201
+#: standings/teams.py:217
 msgid "average individual speaker score"
 msgstr "priemerné individuálne rečnícke body"
 
-#: standings/teams.py:202
+#: standings/teams.py:218
 msgid "AISS"
 msgstr "PIRB"
 
-#: standings/teams.py:282
+#: standings/teams.py:302
 msgid "draw strength by rank"
 msgstr "sila pairingu podľa poradia"
 
-#: standings/teams.py:283
+#: standings/teams.py:303
 msgid "DSR"
 msgstr "SPPP"
 
-#: standings/teams.py:323
+#: standings/teams.py:343
 msgid "draw strength by wins"
 msgstr "sila pairingu podľa výhier"
 
-#: standings/teams.py:324
+#: standings/teams.py:344
 msgid "DS"
 msgstr "SP"
 
-#: standings/teams.py:331
+#: standings/teams.py:351
 msgid "draw strength by total speaker score"
 msgstr "sila pairingu podľa celkových rečníckych bodov"
 
-#: standings/teams.py:332
+#: standings/teams.py:352
 msgid "DSS"
 msgstr "SDRB"
 
-#: standings/teams.py:344
+#: standings/teams.py:364
 msgid "number of pullups"
 msgstr "počet pullupov"
 
-#: standings/teams.py:345
+#: standings/teams.py:365
 msgid "PU"
 msgstr "PU"
 
-#: standings/teams.py:366
+#: standings/teams.py:383
 msgid "number of times in pullup debates"
 msgstr "počet debát v pullupe"
 
-#: standings/teams.py:367
+#: standings/teams.py:384
 msgid "SPu"
 msgstr "DebPU"
 
-#: standings/teams.py:439
+#: standings/teams.py:467
 msgid "number of times ironed"
 msgstr "počet iron-person rečí"
 
-#: standings/teams.py:440
+#: standings/teams.py:468
 msgid "Irons"
 msgstr "Iron-person"
 
-#: standings/teams.py:453
+#: standings/teams.py:480
+msgid "number of debates"
+msgstr "počet debát"
+
+#: standings/teams.py:481
+msgid "Debates"
+msgstr "Debaty"
+
+#: standings/teams.py:497
 msgid "Who-beat-whom"
 msgstr "Kto porazil koho"
 
-#: standings/teams.py:454
+#: standings/teams.py:498
 msgid "WBW"
 msgstr "KPK"
 
-#: standings/teams.py:455
+#: standings/teams.py:499
 msgid "who-beat-whom"
 msgstr "kto porazil koho"
 
@@ -421,8 +426,7 @@ msgstr "Rečníci, ktorí vynechajú viac ako %(count)s záverečných rečí, s
 msgid "All reply speakers appear in these standings, no matter how many replies they've missed."
 msgstr "Všetci rečníci záverečných rečí sa zobrazujú v tomto poradí bez ohľadu na to, koľko záverečných rečí vynechali."
 
-#: standings/templates/reply_standings.html:18
-#: standings/templates/speaker_standings.html:40
+#: standings/templates/reply_standings.html:18 standings/templates/speaker_standings.html:40
 #, python-format
 msgid "These settings can be changed in the <a href=\"%(standings_config_url)s\" class=\"alert-link\">Standings section of this tournament's configuration</a>."
 msgstr "Tieto nastavenia je možné zmeniť v sekcii <a href=\"%(standings_config_url)s\" class=\"alert-link\">Poradie v konfigurácii tohto turnaja</a>."
@@ -454,8 +458,7 @@ msgstr "Všetci rečníci sa zobrazujú v tomto poradí bez ohľadu na to, koľk
 msgid "Enforcing the limit on the number of missed debates requires the \"number of speeches given\" metric to be included in the speaker standings calculations, so it's been automatically added. To remove this warning message, add <strong>Number of speeches given</strong> to the <strong>Speaker standings extra metrics</strong> in the <a href=\"%(standings_config_url)s\" class=\"alert-link\">Standings section of this tournament's configuration</a>."
 msgstr "Na uplatnenie obmedzenia počtu vynechaných debát je potrebné zahrnúť ukazovateľ „počet prednesených rečí“ do výpočtov rebríčka rečníkov, preto bol automaticky pridaný. Ak chceš toto upozornenie odstrániť, pridaj <strong>Počet prednesených rečí</strong> do nastavenia <strong>Dodatočné ukazovatele rebríčka rečníkov</strong> v <a href=\"%(standings_config_url)s\" class=\"alert-link\">sekcii Poradie v konfigurácii tohto turnaja</a>."
 
-#: standings/templates/standings_diversity.html:4
-#: standings/templates/standings_diversity.html:5
+#: standings/templates/standings_diversity.html:4 standings/templates/standings_diversity.html:5
 msgid "Diversity Overview"
 msgstr "Prehľad diverzity"
 
@@ -475,8 +478,7 @@ msgstr "Identifikuje sa ako cis muž"
 msgid "Unspecified/unrecorded"
 msgstr "Neuvedené/nezaznamenané"
 
-#: standings/templates/standings_index.html:5
-#: standings/templates/standings_index.html:6
+#: standings/templates/standings_index.html:5 standings/templates/standings_index.html:6
 msgid "Standings"
 msgstr "Poradie"
 
@@ -484,21 +486,12 @@ msgstr "Poradie"
 msgid "Top Speaks"
 msgstr "Najvyššie rečnícke body"
 
-#: standings/templates/standings_index.html:22
-#: standings/templates/standings_index.html:41
+#: standings/templates/standings_index.html:22 standings/templates/standings_index.html:41
 #, python-format
 msgid "%(speaker)s in %(round)s"
 msgstr "%(speaker)s v %(round)s"
 
-#: standings/templates/standings_index.html:28
-#: standings/templates/standings_index.html:47
-#: standings/templates/standings_index.html:66
-#: standings/templates/standings_index.html:87
-#: standings/templates/standings_index.html:108
-#: standings/templates/standings_index.html:129
-#: standings/templates/standings_index.html:152
-#: standings/templates/standings_index.html:167
-#: standings/templates/standings_index.html:186
+#: standings/templates/standings_index.html:28 standings/templates/standings_index.html:47 standings/templates/standings_index.html:66 standings/templates/standings_index.html:87 standings/templates/standings_index.html:108 standings/templates/standings_index.html:129 standings/templates/standings_index.html:152 standings/templates/standings_index.html:167 standings/templates/standings_index.html:186
 msgid "No data yet"
 msgstr "Zatiaľ žiadne dáta"
 
@@ -510,8 +503,7 @@ msgstr "Najnižšie rečnícke body"
 msgid "Largest Margins"
 msgstr "Najväčšie rozdiely"
 
-#: standings/templates/standings_index.html:60
-#: standings/templates/standings_index.html:81
+#: standings/templates/standings_index.html:60 standings/templates/standings_index.html:81
 #, python-format
 msgid "%(team)s vs %(opp)s in %(round)s"
 msgstr "%(team)s vs %(opp)s v %(round)s"
@@ -524,8 +516,7 @@ msgstr "Najtesnejšie rozdiely"
 msgid "Top Team Scores"
 msgstr "Najvyššie tímové skóre"
 
-#: standings/templates/standings_index.html:102
-#: standings/templates/standings_index.html:123
+#: standings/templates/standings_index.html:102 standings/templates/standings_index.html:123
 #, python-format
 msgid "%(team)s in %(round)s"
 msgstr "%(team)s v %(round)s"
@@ -546,8 +537,7 @@ msgstr "Priemerné rečnícke body"
 msgid "Overview"
 msgstr "Prehľad"
 
-#: standings/templates/standings_menu.html:12
-#: standings/templates/standings_menu.html:19
+#: standings/templates/standings_menu.html:12 standings/templates/standings_menu.html:19
 msgid "Teams"
 msgstr "Tímy"
 
@@ -556,8 +546,7 @@ msgctxt "All [Teams]"
 msgid "All"
 msgstr "Všetky"
 
-#: standings/templates/standings_menu.html:25
-#: standings/templates/standings_menu.html:53
+#: standings/templates/standings_menu.html:25 standings/templates/standings_menu.html:53
 msgid "All Categories"
 msgstr "Všetky kategórie"
 
@@ -593,8 +582,7 @@ msgstr "Záverečné reči"
 msgid "%(criterion)s"
 msgstr "%(criterion)s"
 
-#: standings/templates/standings_menu.html:83
-#: standings/templates/standings_menu.html:96
+#: standings/templates/standings_menu.html:83 standings/templates/standings_menu.html:96
 msgid "Motions"
 msgstr "Tézy"
 

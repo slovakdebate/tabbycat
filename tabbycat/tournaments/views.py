@@ -7,8 +7,9 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import UserPassesTestMixin
+from django.contrib.contenttypes.prefetch import GenericPrefetch
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Prefetch, prefetch_related_objects, Q
 from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, resolve_url
 from django.utils import formats, timezone
@@ -23,12 +24,15 @@ from formtools.wizard.views import SessionWizardView
 
 from actionlog.mixins import LogActionMixin
 from actionlog.models import ActionLogEntry
+from adjallocation.models import PreformedPanel
+from adjfeedback.models import AdjudicatorBaseScoreHistory, AdjudicatorFeedback
 from breakqual.models import BreakCategory
 from breakqual.utils import auto_make_break_rounds
-from draw.models import Debate
+from draw.models import Debate, DebateTeam
 from draw.types import DebateSide
 from feedbackexport.permissions import can_view_feedback_export
 from notifications.models import BulkNotification
+from participants.models import SpeakerCategory, Team, TournamentInstitution
 from results.models import BallotSubmission
 from results.prefetch import populate_results
 from seasonbreaks.models import BreakSeason
@@ -40,12 +44,13 @@ from utils.misc import redirect_round, redirect_tournament, reverse_round, rever
 from utils.mixins import AdministratorMixin, AssistantMixin, CacheMixin, TabbycatPageTitlesMixin, WarnAboutDatabaseUseMixin, WarnAboutLegacySendgridConfigVarsMixin
 from utils.tables import TabbycatTableBuilder
 from utils.views import ModelFormSetView, PostOnlyRedirectView, VueTableTemplateView
+from venues.models import Venue
 from xmlconverter.permissions import can_use_converter
 
 from .forms import (clear_all_round_caches, RoundRobinPrelimSetupForm, RoundWeightForm, ScheduleEventForm, SetCurrentRoundMultipleBreakCategoriesForm, SetCurrentRoundSingleBreakCategoryForm,
-                    TournamentConfigureForm, TournamentStartForm)
+                    TournamentConfigureForm, TournamentIconForm, TournamentStartForm)
 from .mixins import PublicTournamentPageMixin, RoundMixin, TournamentMixin
-from .models import ScheduleEvent, Tournament, TournamentCategory
+from .models import ScheduleEvent, Tournament, TournamentCategory, TournamentIcon
 from .utils import auto_make_rounds_rr, DRAW_FORMAT_ROUND_ROBIN, get_side_name
 
 User = get_user_model()
@@ -433,8 +438,28 @@ class BaseTournamentDashboardHomeView(TournamentMixin, WarnAboutDatabaseUseMixin
 
         action_perm = has_permission(self.request.user, 'view.actionlogentry', self.tournament)
         if action_perm:
-            actions = ActionLogEntry.objects.filter(tournament=t).prefetch_related(
-                        'content_object', 'user').order_by('-timestamp')[:updates]
+            logged_ballots = BallotSubmission.objects.select_related('debate__round__tournament').prefetch_related(
+                Prefetch('debate__debateteam_set', queryset=DebateTeam.objects.select_related('team')),
+            )
+            actions = list(ActionLogEntry.objects.filter(tournament=t).select_related(
+                'content_type', 'tournament', 'user',
+            ).order_by('-timestamp')[:updates])
+            # GenericPrefetch resolves the content type of every supplied queryset.
+            logged_models = {action.content_type.model_class() for action in actions if action.content_type_id}
+            content_querysets = [
+                logged_ballots,
+                AdjudicatorBaseScoreHistory.objects.select_related('adjudicator'),
+                AdjudicatorFeedback.objects.select_related('adjudicator'),
+                PreformedPanel.objects.select_related('round'),
+                ScheduleEvent.objects.select_related('tournament', 'round'),
+                SpeakerCategory.objects.select_related('tournament'),
+                Team.objects.select_related('tournament'),
+                TournamentInstitution.objects.select_related('tournament', 'institution'),
+                Venue.objects.prefetch_related('venuecategory_set'),
+            ]
+            prefetch_related_objects(actions, GenericPrefetch(
+                'content_object', [queryset for queryset in content_querysets if queryset.model in logged_models],
+            ))
             kwargs["initialActions"] = json.dumps([a.serialize for a in actions])
         else:
             kwargs["initialActions"] = json.dumps([])
@@ -458,7 +483,7 @@ class BaseTournamentDashboardHomeView(TournamentMixin, WarnAboutDatabaseUseMixin
         if (status == Round.Status.CONFIRMED or status == Round.Status.RELEASED) and graph_perm:
             ballots = BallotSubmission.objects.filter(
                 debate__round=t.current_round, discarded=False).select_related(
-                'submitter', 'debate')
+                'submitter', 'participant_submitter', 'debate')
             stats = [{'ballot': bs.serialize(t)} for bs in ballots]
             kwargs["initial_graph_data"] = json.dumps(stats)
         else:
@@ -728,6 +753,47 @@ class SetRoundWeightingsView(AdministratorMixin, TournamentMixin, FormView):
 
     def get_success_url(self):
         return reverse_tournament('options-tournament-index', self.tournament)
+
+
+class EditTournamentIconView(AdministratorMixin, LogActionMixin, TournamentMixin, FormView):
+    template_name = 'edit_tournament_icon.html'
+    form_class = TournamentIconForm
+    view_permission = Permission.VIEW_SETTINGS
+    edit_permission = Permission.EDIT_SETTINGS
+    action_log_type = ActionLogEntry.ActionType.TOURNAMENT_EDIT
+
+    def get_context_data(self, **kwargs):
+        kwargs['icon'] = TournamentIcon.objects.defer('image').filter(tournament=self.tournament).first()
+        return super().get_context_data(**kwargs)
+
+    def post(self, request, *args, **kwargs):
+        if 'remove' in request.POST:
+            if TournamentIcon.objects.filter(tournament=self.tournament).delete()[0]:
+                self.log_action()
+                messages.success(request, _("Tournament icon removed."))
+            return HttpResponseRedirect(self.get_success_url())
+        return super().post(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.save(self.tournament)
+        messages.success(self.request, _("Tournament icon saved."))
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_tournament('tournament-icon-edit', self.tournament)
+
+
+class TournamentIconView(View):
+    """The image itself. Public, as Compass shows it to judges who aren't logged in here."""
+
+    def get(self, request, tournament_slug):
+        icon = get_object_or_404(TournamentIcon, tournament__slug=tournament_slug)
+        response = HttpResponse(bytes(icon.image), content_type=icon.content_type)
+        response['X-Content-Type-Options'] = 'nosniff'
+        # Only an address with the current digest is certain never to change.
+        current = request.GET.get('v') == icon.digest
+        response['Cache-Control'] = 'public, max-age=31536000, immutable' if current else 'no-cache'
+        return response
 
 
 class FixDebateTeamsView(AdministratorMixin, TournamentMixin, TemplateView):

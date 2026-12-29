@@ -55,21 +55,21 @@ const { dragStart, dragEnd, drag } = useDraggable({
   cursor: grab;
   transition: background .12s;
 }
-.cm-row:hover { background: #f7f5fb; }
+.cm-row:hover { background: var(--bs-tertiary-bg); }
 
-.cm-grip { display: inline-flex; color: #cdd1d8; cursor: grab; flex: 0 0 16px; }
+.cm-grip { display: inline-flex; color: var(--bs-secondary-color); cursor: grab; flex: 0 0 16px; }
 .cm-grip svg { width: 16px; height: 16px; }
-.cm-fileicon { display: inline-flex; color: #aab0b8; flex: 0 0 auto; }
+.cm-fileicon { display: inline-flex; color: var(--bs-secondary-color); flex: 0 0 auto; }
 .cm-fileicon svg { width: 17px; height: 17px; }
 
-.cm-name { font-weight: 500; color: #41464d; min-width: 0; }
+.cm-name { font-weight: 500; color: var(--bs-body-color); min-width: 0; }
 .cm-tag {
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
-  color: #9aa0a8;
-  background: #eef0f2;
+  color: var(--bs-secondary-color);
+  background: var(--bs-secondary-bg);
   padding: 2px 7px;
   border-radius: 5px;
 }
@@ -86,11 +86,11 @@ const { dragStart, dragEnd, drag } = useDraggable({
   justify-content: center;
   border: none;
   background: transparent;
-  color: #8b929a;
+  color: var(--bs-secondary-color);
   border-radius: 7px;
   cursor: pointer;
   padding: 0;
 }
 .cm-iconbtn svg { width: 15px; height: 15px; }
-.cm-iconbtn:hover { background: #ece8f5; color: #663da0; }
+.cm-iconbtn:hover { background: var(--bs-primary-bg-subtle); color: var(--bs-primary); }
 </style>
