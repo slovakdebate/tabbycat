@@ -51,6 +51,9 @@ class ParticipantsBaseScoreTests(CompletedTournamentTestMixin, TableViewTestsMix
         self.assertEqual(scores["Whole"], {'text': '3', 'sort': 3.0})
         self.assertEqual(scores["Fractional"], {'text': '3.25', 'sort': 3.25})
         self.assertEqual((table['sort_key'], table['sort_order']), ('base-score', 'desc'))
+        # Ties keep the order of the rows, which must be alphabetical
+        self.assertEqual([row[0]['sort'] for row in table['data']],
+            list(self.tournament.adjudicator_set.order_by('name').values_list('name', flat=True)))
 
     def test_hidden_when_preference_off(self):
         self.tournament.preferences['public_features__participants_base_score'] = False

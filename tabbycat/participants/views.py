@@ -52,16 +52,14 @@ class BaseParticipantsListView(TournamentMixin, VueTableTemplateView):
     page_emoji = '🚌'
 
     def get_tables(self):
-        adjudicators = self.tournament.adjudicator_set.select_related('institution')
+        # Ordered by name so that adjudicators with equal base scores stay alphabetical
+        adjudicators = self.tournament.adjudicator_set.select_related('institution').order_by('name')
         # Base scores are sensitive, so require the same permission as the feedback overview
         show_base_scores = self.admin and self.tournament.pref('participants_base_score') and has_permission(
             self.request.user, Permission.VIEW_FEEDBACK_OVERVIEW, self.tournament)
-        sort_history = [('name', 'asc')]
-        if show_base_scores:
-            sort_history.insert(0, ('base-score', 'desc'))
-
         adjs_table = TabbycatTableBuilder(view=self, title=_("Adjudicators"),
-                sort_history=sort_history, admin=self.admin)
+                sort_key='base-score' if show_base_scores else 'name',
+                sort_order='desc' if show_base_scores else 'asc', admin=self.admin)
         adjs_table.add_adjudicator_columns(adjudicators, show_base_scores=show_base_scores)
 
         speakers = Speaker.objects.filter(team__tournament=self.tournament).select_related(
