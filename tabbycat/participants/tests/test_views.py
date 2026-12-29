@@ -5,6 +5,7 @@ from django.test import override_settings, TestCase
 
 from participants.models import Adjudicator, Institution, Speaker, Team
 from tournaments.models import Tournament
+from users.permissions import Permission
 from utils.tests import CompletedTournamentTestMixin, ConditionalTableViewTestsMixin, TableViewTestsMixin
 
 
@@ -18,6 +19,57 @@ class PublicParticipantsViewTestCase(ConditionalTableViewTestsMixin, TestCase):
             self.tournament.adjudicator_set.count(),
             Speaker.objects.filter(team__tournament=self.tournament).count(),
         ]
+
+
+@override_settings(STORAGES={**settings.STORAGES, 'staticfiles': {
+    'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+}})
+class ParticipantsBaseScoreTests(CompletedTournamentTestMixin, TableViewTestsMixin, TestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.tournament.preferences['public_features__participants_base_score'] = True
+
+    def get_adjs_table(self, view_name, user=None):
+        cache.clear()  # sessions are cached too, so log in afterwards
+        if user:
+            self.client.force_login(user)
+        response = self.client.get(self.reverse_url(view_name))
+        self.assertEqual(response.status_code, 200)
+        return self.get_table_data(response)[0]
+
+    def test_admin_sees_base_scores_without_trailing_zero(self):
+        whole, fractional = self.tournament.adjudicator_set.all()[:2]
+        Adjudicator.objects.filter(pk=whole.pk).update(name="Whole", base_score=3.0)
+        Adjudicator.objects.filter(pk=fractional.pk).update(name="Fractional", base_score=3.25)
+
+        table = self.get_adjs_table('participants-list', get_user_model().objects.get(username='admin'))
+        keys = [h['key'] for h in table['head']]
+        column = keys.index('base-score')
+        self.assertEqual(keys[column + 1], 'adjcore')
+        scores = {row[0]['sort']: row[column] for row in table['data']}
+        self.assertEqual(scores["Whole"], {'text': '3', 'sort': 3.0})
+        self.assertEqual(scores["Fractional"], {'text': '3.25', 'sort': 3.25})
+        self.assertEqual((table['sort_key'], table['sort_order']), ('base-score', 'desc'))
+
+    def test_hidden_when_preference_off(self):
+        self.tournament.preferences['public_features__participants_base_score'] = False
+        table = self.get_adjs_table('participants-list', get_user_model().objects.get(username='admin'))
+        self.assertNotIn('base-score', [h['key'] for h in table['head']])
+        self.assertEqual((table['sort_key'], table['sort_order']), ('name', 'asc'))
+
+    def test_hidden_without_feedback_overview_permission(self):
+        user = get_user_model().objects.create_user(username='viewer', password='viewer')
+        user.userpermission_set.create(tournament=self.tournament, permission=Permission.ACCESS_ASSISTANT)
+        table = self.get_adjs_table('participants-assistant-list', user)
+        self.assertNotIn('base-score', [h['key'] for h in table['head']])
+        self.assertEqual((table['sort_key'], table['sort_order']), ('name', 'asc'))
+
+    def test_hidden_from_public(self):
+        self.tournament.preferences['public_features__public_participants'] = True
+        table = self.get_adjs_table('participants-public-list')
+        self.assertNotIn('base-score', [h['key'] for h in table['head']])
+        self.assertEqual((table['sort_key'], table['sort_order']), ('name', 'asc'))
 
 
 @override_settings(STORAGES={**settings.STORAGES, 'staticfiles': {

@@ -599,7 +599,7 @@ class TabbycatTableBuilder(BaseTableBuilder):
         self.add_column(header, data)
 
     def add_adjudicator_columns(self, adjudicators, show_institutions=True,
-            show_metadata=True, subtext=None):
+            show_metadata=True, subtext=None, show_base_scores=False):
 
         adj_data = []
         unredact = self.admin and has_permission(self.user, Permission.VIEW_ANONYMOUS, self.tournament)
@@ -626,6 +626,13 @@ class TabbycatTableBuilder(BaseTableBuilder):
                 'icon': 'house',
                 'tooltip': _("Institution"),
             }, [escape(adj.institution.code) if adj.institution else self.BLANK_TEXT for adj in adjudicators])
+
+        if show_base_scores:
+            self.add_column({
+                'key': 'base-score',
+                'icon': 'star',
+                'tooltip': _("Base score"),
+            }, [{'text': f'{adj.base_score:g}', 'sort': adj.base_score} for adj in adjudicators])
 
         if show_metadata:
             adjcore_header = {

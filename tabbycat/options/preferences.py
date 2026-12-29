@@ -1368,6 +1368,16 @@ class PublicBreakCategories(BooleanPreference):
 
 
 @tournament_preferences_registry.register
+class ParticipantsBaseScore(BooleanPreference):
+    help_text = _("Shows adjudicators' base scores on the participants page and sorts adjudicators by them, highest first. "
+                  "Only visible to users who can view the feedback overview, never on the public page.")
+    verbose_name = _("Show base scores on participants page")
+    section = public_features
+    name = 'participants_base_score'
+    default = False
+
+
+@tournament_preferences_registry.register
 class PublicSideAllocations(BooleanPreference):
     help_text = _("Enables the public page listing pre-allocated sides")
     verbose_name = _("Show pre-allocated sides to public")
