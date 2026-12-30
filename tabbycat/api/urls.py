@@ -104,6 +104,9 @@ urlpatterns = [
                         path('/ballot-status',
                             compass_views.CompassBallotStatusView.as_view(),
                             name='api-compass-ballot-status'),
+                        path('/ballot-reminders',
+                            compass_views.CompassBallotRemindersView.as_view(),
+                            name='api-compass-ballot-reminders'),
 
                         path('/pairings', include([
                             path('',
