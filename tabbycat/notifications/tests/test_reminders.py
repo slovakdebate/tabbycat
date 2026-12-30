@@ -4,6 +4,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.test import override_settings, TestCase
+from django.urls import reverse
 
 from actionlog.models import ActionLogEntry
 from adjallocation.models import DebateAdjudicator
@@ -330,3 +331,78 @@ class RemindersViewTests(RemindersTestMixin, TestCase):
         self.client.force_login(user)
         self.assertContains(self.client.get(self.results_url), self.ballots_url)
         self.assertEqual(self.client.get(self.ballots_url).status_code, 200)
+
+
+@override_settings(ENABLE_PUSH_NOTIFICATIONS=True)
+class CompassBallotRemindersTests(RemindersTestMixin, TestCase):
+
+    def setUp(self):
+        super().setUp()
+        cache.clear()
+        self.admin = get_user_model().objects.create(username='admin', is_superuser=True)
+        self.client.force_login(self.admin)
+        self.add_device(self.adjs[0])
+
+    def request(self, method='get', name='reminders'):
+        url = reverse(f'api-compass-ballot-{name}', kwargs={'tournament_slug': self.tournament.slug, 'round_seq': 1})
+        with (
+            patch('notifications.views.send_on_commit') as queue,
+            self.captureOnCommitCallbacks(execute=True),
+        ):
+            response = getattr(self.client, method)(url)
+        self.jobs = [call.args for call in queue.call_args_list]
+        return response
+
+    def to_remind(self):
+        return self.request(name='status').json()['to_remind']
+
+    def test_list_does_not_send(self):
+        self.assertEqual(self.request().json(), {
+            'reachable': [{'name': "Judge 0", 'owed': "101"}],
+            'unreachable': [{'name': "Judge 1", 'owed': "102"}],
+            'last_sent': None,
+        })
+        self.assertEqual(self.jobs, [])
+        self.assertEqual(self.to_remind(), 2)
+
+    def test_send_once(self):
+        self.assertEqual(self.request('post').json(), {'count': 1})
+        self.assertEqual(self.jobs, [('notifications', {
+            'type': 'remind', 'round_id': self.round.pk, 'base_url': 'http://testserver'})])
+        entry = ActionLogEntry.objects.get()
+        self.assertEqual((entry.type, entry.agent, entry.user, entry.round, entry.content_object), (
+            ActionLogEntry.ActionType.REMIND_BALLOTS, ActionLogEntry.Agent.API, self.admin, self.round, self.round))
+        self.assertIsNotNone(self.request().json()['last_sent'])
+        self.assertEqual(self.request('post').json(), {'count': 1})  # a double click
+        self.assertEqual(self.jobs, [])
+        # Nor from Tabbycat's own page at the same time
+        self.client.post(reverse_round('notifications-remind-ballots', self.round))
+        self.assertEqual(ActionLogEntry.objects.count(), 1)
+
+    def test_nobody_to_remind(self):
+        ParticipantWebPushDevice.objects.all().delete()
+        self.assertEqual(self.request('post').json(), {'count': 0})
+        self.assertEqual((self.jobs, ActionLogEntry.objects.count()), ([], 0))
+
+    def test_not_offered(self):
+        self.set_prefs(data_entry__participant_ballots='off')
+        self.assertEqual(self.to_remind(), 0)
+        for method in ('get', 'post'):
+            self.assertEqual(self.request(method).status_code, 404)
+        self.assertEqual(self.jobs, [])
+
+    def test_permission(self):
+        user = get_user_model().objects.create(username='limited')
+        UserPermission.objects.create(user=user, tournament=self.tournament, permission='view.ballotsubmission')
+        self.client.force_login(user)
+        self.assertEqual(self.to_remind(), 0)
+        for method in ('get', 'post'):
+            self.assertEqual(self.request(method).status_code, 403)
+        self.client.logout()
+        self.assertIn(self.request('post').status_code, (401, 403))
+        self.assertEqual(self.jobs, [])
+        UserPermission.objects.create(user=user, tournament=self.tournament, permission='send.emails')
+        cache.clear()
+        self.client.force_login(user)
+        self.assertEqual(self.to_remind(), 2)
+        self.assertEqual(self.request('post').json(), {'count': 1})

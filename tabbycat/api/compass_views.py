@@ -1,4 +1,4 @@
-"""Read-only pages for administrators in the Compass app."""
+"""Pages for administrators in the Compass app."""
 
 from django.db.models import Q
 from django.utils.timezone import localtime
@@ -7,13 +7,16 @@ from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from actionlog.models import ActionLogEntry
 from adjallocation.models import DebateAdjudicator
 from draw.models import Debate
 from draw.types import DebateSide
+from notifications.reminders import BallotReminders
+from notifications.views import BallotRemindersMixin
 from options.utils import use_team_code_names_data_entry
 from results.compass_views import debate_info
 from results.models import BallotSubmission
-from users.permissions import Permission
+from users.permissions import has_permission, Permission
 from utils.misc import reverse_round, reverse_tournament
 
 from .mixins import RoundAPIMixin
@@ -36,7 +39,18 @@ class CompassBallotStatusView(RoundAPIMixin, APIView):
         self.individual = t.pref('individual_ballots')
         self.chair_only = not self.individual or (t.pref('solo_speech_format') and t.pref('teams_in_debate') == 1)
         use_codes = use_team_code_names_data_entry(t, True)
-        return Response({'debates': [{**debate_info(debate, use_codes), **self.ballot_status(debate)} for debate in debates]})
+        return Response({
+            'debates': [{**debate_info(debate, use_codes), **self.ballot_status(debate)} for debate in debates],
+            'to_remind': self.count_to_remind(),
+        })
+
+    def count_to_remind(self):
+        """How many judges CompassBallotRemindersView would list, or 0 if it isn't available."""
+        user = self.request.user
+        reminders = BallotReminders(self.round)
+        if not reminders.enabled or not (user.is_staff or has_permission(user, Permission.SEND_EMAILS, self.tournament)):
+            return 0
+        return len(reminders.owed())
 
     def ballot_status(self, debate):
         ballots = sorted(debate.ballotsubmission_set.all(), key=lambda b: -b.version)
@@ -98,3 +112,23 @@ class CompassBallotStatusView(RoundAPIMixin, APIView):
             'confirmed_by': ballot.confirmer.username if ballot.confirmed and ballot.confirmer else '',
             'discarded': ballot.discarded,
         }
+
+
+class CompassBallotRemindersView(BallotRemindersMixin, RoundAPIMixin, APIView):
+    """Lists the judges who owe a ballot, and on POST reminds them, just like RemindBallotsView."""
+
+    permission_classes = [IsAdminUser | PerTournamentPermissionRequired]
+    list_permission = update_permission = Permission.SEND_EMAILS
+    action_log_content_object_attr = 'round'
+
+    @extend_schema(exclude=True)
+    def get(self, request, **kwargs):
+        last_sent = self.get_last_sent()
+        return Response({
+            **{key: [{'name': adj.name, 'owed': owed} for adj, owed in judges] for key, judges in self.get_adjudicators().items()},
+            'last_sent': localtime(last_sent).isoformat() if last_sent else None,
+        })
+
+    @extend_schema(exclude=True)
+    def post(self, request, **kwargs):
+        return Response({'count': self.remind(agent=ActionLogEntry.Agent.API)})

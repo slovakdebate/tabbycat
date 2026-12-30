@@ -422,10 +422,8 @@ class RoundTemplateEmailCreateView(TemplateEmailCreateView, RoundMixin):
         return extra
 
 
-class BaseRemindersView(AdministratorMixin, LogActionMixin, TournamentMixin, TemplateView):
-    """Lists the adjudicators who haven't submitted something, and on POST reminds them with a push notification."""
-    template_name = 'reminders.html'
-    edit_permission = Permission.SEND_EMAILS
+class RemindersMixin(LogActionMixin):
+    """Works out who hasn't submitted something, and reminds them. Used by the pages below and by Compass."""
 
     def get_reminders(self) -> BaseReminders:
         raise NotImplementedError
@@ -446,40 +444,55 @@ class BaseRemindersView(AdministratorMixin, LogActionMixin, TournamentMixin, Tem
             lists['reachable' if adj.pk in with_push else 'unreachable'].append((adj, reminders.describe(owed[adj.pk])))
         return lists
 
+    def get_last_sent(self) -> Optional[datetime]:
+        return ActionLogEntry.objects.filter(
+            type=self.action_log_type, **self.get_job()).order_by('-timestamp').values_list('timestamp', flat=True).first()
+
+    def remind(self, **log_fields) -> int:
+        """Has the worker send the reminders, and returns how many judges will get one."""
+        count = len(self.get_adjudicators()['reachable'])
+        # A double click must not remind anyone twice.
+        if count and cache.add('reminders_%s_%s' % (self.action_log_type, tuple(self.get_job().values())[0]), True, 10):
+            send_on_commit("notifications", {
+                "type": "remind", "base_url": self.request.build_absolute_uri('/').rstrip('/'), **self.get_job(),
+            })
+            self.log_action(**log_fields)
+        return count
+
+
+class BaseRemindersView(AdministratorMixin, RemindersMixin, TournamentMixin, TemplateView):
+    """Lists the adjudicators who haven't submitted something, and on POST reminds them with a push notification."""
+    template_name = 'reminders.html'
+    edit_permission = Permission.SEND_EMAILS
+
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
         kwargs.update(self.get_adjudicators())
         kwargs['page_title'] = self.get_reminders().title
         kwargs['back_url'] = self.get_redirect_url()
-        kwargs['last_sent'] = ActionLogEntry.objects.filter(
-            type=self.action_log_type, **self.get_job()).order_by('-timestamp').values_list('timestamp', flat=True).first()
+        kwargs['last_sent'] = self.get_last_sent()
         return super().get_context_data(**kwargs)
 
     def post(self, request: 'HttpRequest', *args, **kwargs) -> 'HttpResponseRedirect':
-        count = len(self.get_adjudicators()['reachable'])
-        if not count:
+        if count := self.remind():
+            messages.success(request, ngettext(
+                "%(count)d reminder is being sent.", "%(count)d reminders are being sent.", count) % {'count': count})
+        else:
             messages.warning(request, _("There is nobody to remind."))
-            return HttpResponseRedirect(self.get_redirect_url())
-
-        # A double click must not remind anyone twice.
-        if cache.add('reminders_%s_%s' % (self.action_log_type, tuple(self.get_job().values())[0]), True, 10):
-            send_on_commit("notifications", {
-                "type": "remind", "base_url": request.build_absolute_uri('/').rstrip('/'), **self.get_job(),
-            })
-            self.log_action()
-        messages.success(request, ngettext(
-            "%(count)d reminder is being sent.", "%(count)d reminders are being sent.", count) % {'count': count})
         return HttpResponseRedirect(self.get_redirect_url())
 
 
-class RemindBallotsView(RoundMixin, BaseRemindersView):
+class BallotRemindersMixin(RemindersMixin):
     action_log_type = ActionLogEntry.ActionType.REMIND_BALLOTS
-    round_redirect_pattern_name = 'results-round-list'
 
     def get_reminders(self) -> BallotReminders:
         return BallotReminders(self.round)
 
     def get_job(self) -> Dict[str, int]:
         return {'round_id': self.round.pk}
+
+
+class RemindBallotsView(BallotRemindersMixin, RoundMixin, BaseRemindersView):
+    round_redirect_pattern_name = 'results-round-list'
 
 
 class RemindFeedbackView(BaseRemindersView):
